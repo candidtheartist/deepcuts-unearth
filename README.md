@@ -268,9 +268,18 @@ To add a label, put `{"name": "…"}` in `labels_list.json` (with `"appleMusicID
 and run `--resolve`. A label with no `"appleMusicID"` is one Apple Music has no page for (Warp, Columbia, Interscope):
 the app makes a page for each of those itself, from the records listed here, once it has at least three.
 `"aka"` lists other spellings of its name that albums carry (`"Universal-Island Records Ltd."` for Island Records).
-For a label with no page on Apple Music the build also looks for a logo: MusicBrainz's link to Wikidata, then
-Wikidata's logo image, written to `labels.json` as the address of a picture on Wikimedia Commons (`"logo"`).
-About half have one. To give a label one by hand, add `"logo": "https://…"` to its entry in `labels_list.json`.
+For every label the build also looks for a logo and a short write-up: MusicBrainz's link to Wikidata, then
+Wikidata's logo image, written to `labels.json` as the address of a picture on Wikimedia Commons (`"logo"`), and
+the opening of the label's English Wikipedia article (`"about"`, with the article's address as `"aboutURL"`: the
+text is Wikipedia's, CC BY-SA, and the app links back to it). About half have a logo. To give a label one by hand,
+add `"logo": "https://…"` to its entry in `labels_list.json`; to point one at its article, add `"wikipedia": "Article title"`
+(MusicBrainz sometimes links a label to a Wikidata entry that has no article of its own).
+
+A label with no page on Apple Music also gets its best-known albums (`"popular"`, most played first): its albums
+from MusicBrainz (all of them for a small label, a few hundred from each stretch of years for a big one), ranked
+by how often [ListenBrainz](https://listenbrainz.org)'s listeners have played them, at most three per artist.
+That takes a dozen or two requests per label, so it's done once a month for each (`"popularAt"`), not every day;
+the first run after a label is added takes longer.
 Labels it calls "unsure" share their name with others: look the right one up on
 musicbrainz.org and add its id as `"mbid"` by hand. `.github/workflows/labels.yml` runs the build once a day.
 
