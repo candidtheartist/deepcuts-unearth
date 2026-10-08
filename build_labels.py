@@ -6,6 +6,9 @@ behind. MusicBrainz can, so once a day this asks it about every label in labels_
 writes the answers to labels.json. The app reads that one file, finds the records on Apple Music
 itself (by barcode, or by title and artist) and uses them as a way in to the label's newer artists.
 
+Each label also gets a logo and a short write-up when Wikidata and Wikipedia have them, and a label
+Apple Music has no page for gets its best-known albums (the ones ListenBrainz's listeners play most).
+
 Nothing here knows which labels anyone follows: the list is the same for everybody.
 
     python3 build_labels.py             # writes labels.json
@@ -15,9 +18,11 @@ Nothing here knows which labels anyone follows: the list is the same for everybo
 import datetime
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
+import urllib.request
 
 import build_feed
 from build_feed import fetch, log
@@ -41,6 +46,17 @@ ENDINGS = {"records", "record", "recordings", "recording", "recs", "music", "inc
 WIKIDATA = "https://www.wikidata.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/wiki/Special:FilePath/"
 LOGO_WIDTH = 330
+# Where a label's write-up comes from (the opening of its English Wikipedia article), and about how long it's kept.
+WIKIPEDIA = "https://en.wikipedia.org/w/api.php"
+ABOUT_LENGTH = 700
+# Where a record's popularity comes from: how many times ListenBrainz's listeners have played it.
+POPULARITY = "https://api.listenbrainz.org/1/popularity/release-group"
+# How many of a label's best-known records are kept, how many of them one artist can have,
+# and how many days go by before they're worked out again (it's slow, and it hardly changes).
+POPULAR_MOST, POPULAR_PER_ARTIST, POPULAR_DAYS = 40, 3, 30
+# A label with more albums than MOST_PER_ASK is asked about a stretch of years at a time, this many releases from each.
+POPULAR_PER_STRETCH = 300
+STRETCHES = [(1900, 1969), (1970, 1979), (1980, 1989), (1990, 1999), (2000, 2009), (2010, 2019), (2020, 2100)]
 # What a label "is" on MusicBrainz. A publisher or holding company with the same name isn't the label.
 NOT_LABELS = {"Publisher", "Holding", "Rights Society", "Manufacturer", "Bootleg Production"}
 
@@ -189,23 +205,91 @@ def logo_url(file):
     return COMMONS + urllib.parse.quote(file.replace(" ", "_")) + f"?width={LOGO_WIDTH}"
 
 
-def add_logos(out, labels, kept):
-    """Gives each label Apple Music has no page for its logo, when Wikidata has one. (A label with a page has
-    Apple Music's own picture.) A logo set by hand in labels_list.json wins. The Wikidata id is looked up once
-    and kept in labels.json; the logo itself is asked for each day, since they get added and replaced.
+def article(entity):
+    """The title of the label's English Wikipedia article ("Warp Records"), or None."""
+    return (((entity.get("sitelinks") or {}).get("enwiki") or {}).get("title")) or None
+
+
+def about(text, most=ABOUT_LENGTH):
+    """The opening of a Wikipedia article, cut to about `most` characters at the end of a sentence.
+    Paragraphs are kept apart by a blank line. None when there's nothing worth showing."""
+    # Wikipedia's plain text leaves the brackets of a pronunciation behind with a gap where the symbols were:
+    # "Arista Records ( ARR-ist-ə) is…". Those go, and so do brackets left empty.
+    text = re.sub(r"\s*\(\s+[^()]*\)|\s*\(\s*\)", "", text or "")
+    paragraphs = [" ".join(p.split()) for p in text.split("\n")]
+    paragraphs = [p for p in paragraphs if p]
+    kept, length = [], 0
+    for paragraph in paragraphs:
+        if length + len(paragraph) <= most:
+            kept.append(paragraph)
+            length += len(paragraph)
+            continue
+        # The part of this paragraph that fits, up to its last full stop.
+        room = paragraph[:max(0, most - length)]
+        stop = room.rfind(". ")
+        if stop > 80 or (kept and stop > 0):
+            kept.append(room[:stop + 1])
+        elif not kept:
+            # One long sentence: all of it rather than half.
+            stop = paragraph.find(". ", most)
+            kept.append(paragraph if stop < 0 or stop > most * 2 else paragraph[:stop + 1])
+        break
+    result = "\n\n".join(kept).strip()
+    return result if len(result) >= 40 else None
+
+
+def article_url(title):
+    return "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))
+
+
+def openings(titles):
+    """The opening of each of these Wikipedia articles, as plain text, by the title asked for."""
+    found = {}
+    for start in range(0, len(titles), 20):
+        batch = titles[start:start + 20]
+        query = urllib.parse.urlencode({"action": "query", "prop": "extracts", "exintro": 1, "explaintext": 1, "exlimit": 20,
+                                        "redirects": 1, "format": "json", "titles": "|".join(batch)})
+        try:
+            answer = json.loads(fetch(WIKIPEDIA + "?" + query)).get("query", {})
+        except Exception as error:
+            log(f"  Wikipedia: {error}")
+            continue
+        found.update(extracts(batch, answer))
+        time.sleep(0.5)
+    return found
+
+
+def extracts(titles, answer):
+    """Wikipedia answers under the article's own title, which isn't always the one asked for:
+    it tidies titles ("normalized") and follows redirects. This files each answer under what was asked."""
+    moved = {}
+    for step in ("normalized", "redirects"):
+        for change in answer.get(step, []):
+            moved[change["from"]] = change["to"]
+    by_title = {page.get("title"): page.get("extract") for page in (answer.get("pages") or {}).values()}
+    found = {}
+    for title in titles:
+        now = title
+        for _ in range(3):
+            now = moved.get(now, now)
+        if by_title.get(now):
+            found[title] = by_title[now]
+    return found
+
+
+def add_wikidata(out, labels, kept):
+    """Gives each label its logo and a short write-up, when Wikidata and Wikipedia have them. The app shows the
+    logo only for a label with no picture on Apple Music, and the write-up only when Apple Music has none.
+    A logo or an article set by hand in labels_list.json wins. The Wikidata id is looked up once and kept in labels.json;
+    the rest is asked for each day, since logos and articles get added and rewritten.
     A label that can't be asked about keeps what it had."""
     by_hand = {label.get("mbid"): label["logo"] for label in labels if label.get("logo")}
     wanted = []
     for entry in out:
         before = kept.get(entry["mbid"]) or {}
-        if before.get("logo"):
-            entry["logo"] = before["logo"]
-        if entry["mbid"] in by_hand:
-            entry["logo"] = by_hand[entry["mbid"]]
-            continue
-        if entry.get("appleMusicID"):
-            entry.pop("logo", None)
-            continue
+        for field in ("logo", "about", "aboutURL"):
+            if before.get(field):
+                entry[field] = before[field]
         if "wikidata" in before:
             entry["wikidata"] = before["wikidata"]
         else:
@@ -216,9 +300,10 @@ def add_logos(out, labels, kept):
                 continue
         if entry["wikidata"]:
             wanted.append(entry)
+    articles = {}
     for start in range(0, len(wanted), 50):
         batch = wanted[start:start + 50]
-        query = urllib.parse.urlencode({"action": "wbgetentities", "props": "claims", "format": "json",
+        query = urllib.parse.urlencode({"action": "wbgetentities", "props": "claims|sitelinks", "sitefilter": "enwiki", "format": "json",
                                         "ids": "|".join(entry["wikidata"] for entry in batch)})
         try:
             entities = json.loads(fetch(WIKIDATA + "?" + query)).get("entities", {})
@@ -226,12 +311,131 @@ def add_logos(out, labels, kept):
             log(f"  Wikidata: {error}")
             continue
         for entry in batch:
-            file = logo_file(entities.get(entry["wikidata"]) or {})
+            entity = entities.get(entry["wikidata"]) or {}
+            file = logo_file(entity)
             if file:
                 entry["logo"] = logo_url(file)
             else:
                 entry.pop("logo", None)
-    log(f'{sum(1 for entry in out if entry.get("logo"))} logos')
+            if article(entity):
+                articles[entry["mbid"]] = article(entity)
+            else:
+                entry.pop("about", None)
+                entry.pop("aboutURL", None)
+    # An article named by hand in labels_list.json ("wikipedia") wins: MusicBrainz sometimes links a label to a
+    # Wikidata entry with no article of its own (RCA's points at "RCA Records Label").
+    for label in labels:
+        if label.get("wikipedia") and label.get("mbid"):
+            articles[label["mbid"]] = label["wikipedia"]
+    texts = openings(sorted(set(articles.values())))
+    for entry in out:
+        title = articles.get(entry["mbid"])
+        text = about(texts.get(title)) if title else None
+        if text:
+            entry["about"], entry["aboutURL"] = text, article_url(title)
+        if entry["mbid"] in by_hand:
+            entry["logo"] = by_hand[entry["mbid"]]
+    log(f'{sum(1 for entry in out if entry.get("logo"))} logos, {sum(1 for entry in out if entry.get("about"))} write-ups')
+
+
+def albums_of(mbid):
+    """The label's albums, as MusicBrainz releases (every edition its own). All of them for a label with a few
+    hundred; for a bigger one, some from each stretch of years, so its early records get a look in beside its new ones."""
+    query = f"laid:{mbid} AND primarytype:album AND status:official"
+    first = ask("release", query=query, limit=100, offset=0)
+    count = first.get("count", 0)
+    if count <= MOST_PER_ASK:
+        found, offset = first.get("releases", []), 100
+        while offset < count:
+            found += ask("release", query=query, limit=100, offset=offset).get("releases", [])
+            offset += 100
+        return found
+    found = []
+    for since, until in STRETCHES:
+        offset = 0
+        while offset < POPULAR_PER_STRETCH:
+            answer = ask("release", query=f"{query} AND date:[{since} TO {until}]", limit=100, offset=offset)
+            found += answer.get("releases", [])
+            offset += 100
+            if offset >= answer.get("count", 0):
+                break
+    return found
+
+
+def listens(groups):
+    """How many times each of these records (MusicBrainz release groups) has been played on ListenBrainz."""
+    counts = {}
+    for start in range(0, len(groups), 400):
+        body = json.dumps({"release_group_mbids": groups[start:start + 400]}).encode()
+        request = urllib.request.Request(POPULARITY, data=body, headers={"User-Agent": build_feed.USER_AGENT, "Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=60) as response:
+            for row in json.loads(response.read()):
+                counts[row["release_group_mbid"]] = row.get("total_listen_count") or 0
+        time.sleep(PAUSE)
+    return counts
+
+
+def best_known(releases, counts, most=POPULAR_MOST, per_artist=POPULAR_PER_ARTIST):
+    """The label's most-played albums, most played first, in the shape `records` gives: one entry per record
+    with every barcode. Nobody gets more than `per_artist` (or Columbia's list would be all Bob Dylan),
+    compilations by various artists are left out, and so is anything nobody has played."""
+    groups = {}
+    for release in releases:
+        group = (release.get("release-group") or {}).get("id")
+        if group:
+            groups.setdefault(group, []).append(release)
+    ranked = sorted(groups, key=lambda group: (-counts.get(group, 0), group))
+    found, taken = [], {}
+    for group in ranked:
+        if counts.get(group, 0) <= 0 or len(found) >= most:
+            break
+        editions = groups[group]
+        first = editions[0]
+        artist = credit(first)
+        title = (first.get("release-group") or {}).get("title") or first.get("title", "")
+        if not title or not artist or artist.lower() == "various artists" or taken.get(artist.lower(), 0) >= per_artist:
+            continue
+        taken[artist.lower()] = taken.get(artist.lower(), 0) + 1
+        dates = sorted(e["date"] for e in editions if e.get("date"))
+        found.append({"title": title, "artist": artist, "date": dates[0] if dates else None,
+                      "upcs": sorted({e["barcode"] for e in editions if e.get("barcode")})[:12]})
+    return found
+
+
+def due(entry, before, today):
+    """Whether a label's best-known records should be worked out again: never done, or done long enough ago.
+    Labels take turns (by their id), so they don't all come round on the same day."""
+    if "popular" not in before or not before.get("popularAt"):
+        return True
+    try:
+        done = datetime.date.fromisoformat(before["popularAt"])
+    except ValueError:
+        return True
+    return (today - done).days >= POPULAR_DAYS + int(entry["mbid"][:2], 16) % 10
+
+
+def add_popular(out, kept, today):
+    """Gives each label Apple Music has no page for its best-known albums. (A label with a page has Apple
+    Music's own list.) Worked out once a month per label; one that can't be asked about keeps what it had."""
+    done = 0
+    for entry in out:
+        if entry.get("appleMusicID"):
+            continue
+        before = kept.get(entry["mbid"]) or {}
+        if "popular" in before:
+            entry["popular"], entry["popularAt"] = before["popular"], before.get("popularAt")
+        if not due(entry, before, today):
+            continue
+        try:
+            releases = albums_of(entry["mbid"])
+            groups = sorted({(r.get("release-group") or {}).get("id") for r in releases} - {None})
+            entry["popular"] = best_known(releases, listens(groups))
+            entry["popularAt"] = today.isoformat()
+            done += 1
+            log(f'{entry["name"]}: {len(entry["popular"])} best known, from {len(groups)} albums')
+        except Exception as error:
+            log(f'  {entry["name"]}: no best known ({error})')
+    log(f"Best known worked out for {done} labels")
 
 
 def build(labels, before, today):
@@ -255,7 +459,8 @@ def build(labels, before, today):
             entry["releases"] = (kept.get(label["mbid"]) or {}).get("releases", [])
         log(f'{label["name"]}: {len(entry["releases"])}')
         out.append(entry)
-    add_logos(out, labels, kept)
+    add_wikidata(out, labels, kept)
+    add_popular(out, kept, today)
     return out, failed
 
 
