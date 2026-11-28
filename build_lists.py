@@ -521,6 +521,15 @@ def midyear_lists(year):
         return []
 
 
+def yearend_lists(year):
+    """Year-end lists kept by hand in midyear_lists.json under "yearEnd" (a page the index doesn't carry and the
+    readers get wrong): [{outlet, url, title?, entries}], the albums copied from the page."""
+    try:
+        return json.load(open(MIDYEAR)).get("yearEnd", {}).get(str(year), [])
+    except (OSError, ValueError):
+        return []
+
+
 def gather(year, now, memory, budget, discovered, so_far=False):
     """Every list for one year, each read once and kept in memory: [{id, outlet, title, url, ranked, entries, from}].
     `so_far`: the year's mid-year lists instead, from midyear_lists.json and the feeds (the index doesn't keep them)."""
@@ -554,6 +563,12 @@ def gather(year, now, memory, budget, discovered, so_far=False):
                    "ranked": None, "entries": [tuple(e) for e in m.get("entries", [])], "writer": None,
                    "byHand": bool(m.get("entries"))}
                   for m in midyear_lists(year)]
+    else:
+        held = {l["url"] for l in lists}
+        lists += [{"outlet": m["outlet"], "title": m.get("title", f"Best albums of {year}"), "url": m["url"],
+                   "ranked": None, "entries": [tuple(e) for e in m.get("entries", [])], "writer": None,
+                   "byHand": bool(m.get("entries"))}
+                  for m in yearend_lists(year) if m["url"] not in held]
     known = {l["url"] for l in lists}
     lists += [{"outlet": d["outlet"], "title": d["title"], "url": d["url"], "ranked": None, "entries": [], "writer": None}
               for d in discovered if d["year"] == year and d.get("soFar", False) == so_far and d["url"] not in known]
