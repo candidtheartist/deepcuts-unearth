@@ -89,9 +89,9 @@ html:has(body.features){overflow-x:clip}.features{overflow-x:clip}
 /* Experiment: on 21:9 and wider windows the Features page scrolls sideways */
 @media (min-aspect-ratio:22/10) and (min-width:1700px){
 html:has(body.features),body.features{height:100%;overflow:hidden}
-.features .wrap{max-width:none;height:100vh;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;padding:0;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain}
+.features .wrap{max-width:none;height:100vh;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;padding:0;scrollbar-width:thin;overscroll-behavior-x:contain}
 .features .nav{position:fixed;top:0;left:0;right:0;padding:1.1rem 3rem;z-index:10;background:linear-gradient(var(--bg),transparent)}
-.features .wrap>section,.features .wrap>footer{flex:0 0 auto;height:100vh;width:140vh;padding:6rem 5rem 3rem;border-top:0;border-left:1px solid var(--line);scroll-snap-align:start;overflow:hidden}
+.features .wrap>section,.features .wrap>footer{flex:0 0 auto;height:100vh;width:140vh;padding:6rem 5rem 3rem;border-top:0;border-left:1px solid var(--line);overflow:hidden}
 .features .wrap>section.feat{display:grid;align-content:center}
 .features .wrap>section.band:not(.feat){display:flex;flex-direction:column;justify-content:center}
 .features .wrap>.intro{width:95vh;border-left:0;display:flex;flex-direction:column;justify-content:center;text-align:left;margin:0;max-width:none;padding-left:6rem}
