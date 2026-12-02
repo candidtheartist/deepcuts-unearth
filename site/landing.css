@@ -39,3 +39,21 @@ footer a{color:var(--mute)}
 .card-shot{width:100%;border-radius:1rem;overflow:hidden;border:1px solid var(--line)}.card-shot img{display:block;width:100%;height:auto}
 .hero .phone{width:min(17rem,100%)}
 .trio{display:flex;gap:1.2rem;justify-content:center;margin-top:1.8rem}.trio .phone{width:min(13rem,31%)}
+.nav a.brand{color:var(--fg);font-weight:900;font-size:1.15rem;letter-spacing:-.02em;margin:0}
+.nav a[aria-current]{color:var(--fg);font-weight:600}
+.intro{text-align:center;padding:3rem 0 1rem;max-width:40rem;margin:0 auto}
+.intro h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1;font-weight:900;letter-spacing:-.04em;margin:0 0 1rem}
+.intro h1 em{font-style:normal;color:var(--acc)}
+.intro .lead{margin:0 auto 1.5rem}
+.intro.page{padding-bottom:2.5rem}
+.collage{position:relative;height:clamp(22rem,52vw,36rem);margin:2.5rem auto 3rem;max-width:56rem}
+.collage .phone{position:absolute;bottom:0;left:50%;width:clamp(8rem,20vw,13rem)}
+.collage .c3{width:clamp(10rem,25vw,16rem);transform:translateX(-50%);z-index:3}
+.collage .c2{transform:translateX(-112%) rotate(-5deg) translateY(-4%);z-index:2}
+.collage .c4{transform:translateX(12%) rotate(5deg) translateY(-4%);z-index:2}
+.collage .c1{transform:translateX(-190%) rotate(-9deg) translateY(-1%);z-index:1}
+.collage .c5{transform:translateX(90%) rotate(9deg) translateY(-1%);z-index:1}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+a.card{text-decoration:none;color:inherit;transition:transform .15s}a.card:hover{transform:translateY(-2px)}
+.more{margin-top:1.5rem}.more a{color:var(--acc);font-weight:600;text-decoration:none}
+@media(max-width:760px){.glance{grid-template-columns:1fr 1fr}.collage{height:clamp(20rem,108vw,30rem)}.collage .phone{width:36vw}.collage .c3{width:46vw}.collage .c1,.collage .c5{display:none}.collage .c2{transform:translateX(-98%) rotate(-6deg) translateY(-4%)}.collage .c4{transform:translateX(-2%) rotate(6deg) translateY(-4%)}}
