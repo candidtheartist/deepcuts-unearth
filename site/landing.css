@@ -61,3 +61,28 @@ h3.group{font-size:1.15rem;margin:2rem 0 .8rem}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.mini .card h3{font-size:1rem}
 .tease{grid-template-columns:repeat(2,1fr);margin-top:1.5rem}.tease .card{border:1px dashed var(--line);background:transparent}
 @media(max-width:760px){.mini{grid-template-columns:1fr}.tease{grid-template-columns:1fr}}
+/* Features page on very wide screens */
+.features .shot{position:relative}
+.features .shot::before{content:"";position:absolute;inset:-15% -20%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 12%,transparent),transparent);z-index:-1;pointer-events:none}
+@media(min-width:1700px){
+.features .wrap{max-width:min(92vw,150rem)}
+.features .feat{grid-template-columns:1fr 1.2fr;gap:6rem}
+.features .feat p,.features .feat ul{font-size:1.15rem;max-width:38rem}
+.features .shot .phone{width:clamp(15rem,14vw,30rem)}
+.features .pair .phone{width:clamp(12rem,11vw,24rem)}
+.features .trio .phone{width:clamp(13rem,13vw,27rem)}
+.features .band h2{font-size:clamp(2.8rem,2.6vw,4.4rem)}
+.features .intro{max-width:70rem}.features .intro h1{font-size:clamp(5rem,6vw,9rem)}
+.features .mini{grid-template-columns:repeat(6,1fr)}
+.features .tease{grid-template-columns:repeat(4,1fr)}
+.features .grid3{grid-template-columns:repeat(3,1fr)}
+.features .phone.wide{width:min(70rem,70%)}
+.features .devices{max-width:110rem;margin-left:auto;margin-right:auto}
+.features .card-shot{max-width:44rem}
+}
+@media(min-width:2600px){
+.features .mini h3.group{font-size:1.4rem}
+.features .mini .card{padding:1.5rem}
+.features .mini .card p{font-size:1.05rem}
+}
+html:has(body.features){overflow-x:clip}.features{overflow-x:clip}
