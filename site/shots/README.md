@@ -12,7 +12,7 @@ Nothing else needs to change if the shape is similar.
   - `duo-open-<tab>`: opened out sideways (2048x1441 shrunk to 1200x844).
   - `duo-up-<tab>`: opened out upright (shrunk to 760x1080).
   The tab buttons under them swap all three at once. All three have light versions except `duo-up-shuffle`, which shows dark in both themes until a light one is added (put it in `shots/light/` and the LIGHT list).
-- `ipad`: still a demo-library placeholder; replace with a real iPad screenshot.
+- iPad: no shot on the page for now. Add one as `ipad.jpg` with a `<figure class="ipad">` after the Duo in features.html (the CSS for it is still there).
 
 ## Light and dark
 
