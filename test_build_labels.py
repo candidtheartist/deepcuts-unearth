@@ -68,7 +68,7 @@ class Build(unittest.TestCase):
         import datetime
         import build_labels
         asked = build_labels.releases_of
-        build_labels.releases_of = lambda mbid, today: []
+        build_labels.releases_of = lambda mbid, today, years=1: []
         try:
             out, failed = build_labels.build([
                 {"name": "Island Records", "mbid": "a", "aka": ["Universal-Island Records Ltd."]},
@@ -81,6 +81,19 @@ class Build(unittest.TestCase):
         self.assertEqual(out[0], {"name": "Island Records", "mbid": "a", "releases": [], "aka": ["Universal-Island Records Ltd."]})
         self.assertNotIn("aka", out[1])
         self.assertEqual(len(out), 2)
+
+
+    def test_a_quiet_label_is_looked_at_over_two_years(self):
+        import datetime
+        import build_labels
+        asked, made = build_labels.releases_of, build_labels.records
+        build_labels.releases_of = lambda mbid, today, years=1: ["r"] * (1 if years == 1 else 4)
+        build_labels.records = lambda found: list(found)
+        try:
+            out, _ = build_labels.build([{"name": "Soulection", "mbid": "s"}], {}, datetime.date(2026, 12, 2))
+        finally:
+            build_labels.releases_of, build_labels.records = asked, made
+        self.assertEqual(len(out[0]["releases"]), 4)
 
 
 class LongLists(unittest.TestCase):

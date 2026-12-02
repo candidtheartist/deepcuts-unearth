@@ -32,6 +32,7 @@ API = "https://musicbrainz.org/ws/2/"
 PAUSE = 1.1
 # How far back releases are kept, and how far ahead (records announced but not out yet).
 DAYS_BACK, DAYS_AHEAD = 365, 240
+FEWEST = 3                 # the app makes a page for a label with no Apple Music page once it has this many (AppBuiltLabel.fewest)
 # A label with more than this many releases in a year is cut off at the newest.
 MOST = 400
 # Words on the end of a label's name that don't tell two labels apart.
@@ -114,9 +115,9 @@ def records(releases):
     return found[:MOST]
 
 
-def releases_of(mbid, today):
-    """Everything MusicBrainz has on the label from the last year, and what's announced."""
-    return between(mbid, today - datetime.timedelta(days=DAYS_BACK), today + datetime.timedelta(days=DAYS_AHEAD))
+def releases_of(mbid, today, years=1):
+    """Everything MusicBrainz has on the label from the last year (or `years`), and what's announced."""
+    return between(mbid, today - datetime.timedelta(days=years * DAYS_BACK), today + datetime.timedelta(days=DAYS_AHEAD))
 
 
 # MusicBrainz refuses to page far into a long list of answers, so a stretch with more than this is asked for in two halves.
@@ -248,6 +249,9 @@ def build(labels, before, today):
             entry["aka"] = label["aka"]
         try:
             entry["releases"] = records(releases_of(label["mbid"], today))
+            if len(entry["releases"]) < FEWEST:
+                # A quiet year: the year before too, so the app still has enough to make the label a page.
+                entry["releases"] = records(releases_of(label["mbid"], today, years=2))
         except Exception as error:
             failed += 1
             log(f'  {label["name"]}: {error}')
