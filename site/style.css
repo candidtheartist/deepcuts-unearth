@@ -1,0 +1,4 @@
+:root{color-scheme:light dark;--fg:#1d1d1f;--bg:#fff;--mute:#6e6e73}
+@media(prefers-color-scheme:dark){:root{--fg:#f5f5f7;--bg:#111;--mute:#a1a1a6}}
+body{font:17px/1.55 -apple-system,system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:42rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:2rem;margin:.2em 0}h2{margin-top:2rem}a{color:#0a84ff}.mute{color:var(--mute)}
