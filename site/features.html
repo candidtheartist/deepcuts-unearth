@@ -78,4 +78,4 @@ function paint(){busy=0;var on=q.matches,vw=innerWidth,m=w.scrollWidth-w.clientW
 items.forEach(function(el){if(!on){el.style.opacity="";el.style.transform="";return}var r=el.getBoundingClientRect(),i=Array.prototype.indexOf.call(el.parentNode.children,el),
 t=Math.max(0,Math.min(1,(vw-r.left)/(vw*.38)-i*.08));var e=1-Math.pow(1-t,3);el.style.opacity=(.08+.92*e).toFixed(3);el.style.transform=still.matches?"":"translateX("+((1-e)*9).toFixed(2)+"rem)"})}
 function req(){if(!busy)busy=requestAnimationFrame(paint)}
-w.addEventListener("scroll",req,{passive:true});addEventListener("resize",req);q.addEventListener&&q.addEventListener("change",req);paint()})()</script><script src="theme.js?v=202612021530"></script></body></html>
+w.addEventListener("scroll",req,{passive:true});addEventListener("resize",req);q.addEventListener&&q.addEventListener("change",req);paint()})()</script><script src="theme.js?v=202612021535"></script></body></html>

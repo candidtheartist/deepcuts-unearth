@@ -1,7 +1,7 @@
 // Light or dark for the site, and the matching app screenshots.
 // To add a light-mode screenshot, put it in shots/light/ with the same name and list it here.
 (function(){
-  var LIGHT=["resurface","unheard","shuffle","discover","foryou","labels","library","player","bestof"];
+  var LIGHT=["resurface","unheard","shuffle","discover","foryou","labels","library","player","bestof","car"];
   var root=document.documentElement,btn=document.querySelector(".theme");
   function apply(t){
     root.dataset.theme=t;
