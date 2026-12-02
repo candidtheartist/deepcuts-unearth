@@ -1,0 +1,42 @@
+name: Publish site
+
+# Puts feed.json, lists.json, labels.json and the small website (site/) on Cloudflare Pages, which the app asks first.
+# Needs two repository secrets, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; without them this does nothing.
+# GitHub's raw address keeps working as the app's fallback.
+
+on:
+  workflow_run:
+    workflows: ["Build Unearth feed", "Build year-end lists", "Build label releases"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/site.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check for Cloudflare secrets
+        id: has
+        run: echo "ok=${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.has.outputs.ok == 'true'
+        with:
+          ref: main
+      - name: Assemble the site
+        if: steps.has.outputs.ok == 'true'
+        run: |
+          mkdir out
+          cp -r site/. out/
+          cp feed.json lists.json labels.json out/
+      - name: Deploy to Cloudflare Pages
+        if: steps.has.outputs.ok == 'true'
+        run: npx --yes wrangler@3 pages deploy out --project-name deepcuts-app --branch main
