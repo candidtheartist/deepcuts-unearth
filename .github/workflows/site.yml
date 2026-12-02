@@ -37,6 +37,9 @@ jobs:
           mkdir out
           cp -r site/. out/
           cp feed.json lists.json labels.json out/
+      - name: Create the Pages project if it does not exist yet
+        if: steps.has.outputs.ok == 'true'
+        run: npx --yes wrangler@3 pages project create deepcuts-space --production-branch main || echo "already exists"
       - name: Deploy to Cloudflare Pages
         if: steps.has.outputs.ok == 'true'
         run: npx --yes wrangler@3 pages deploy out --project-name deepcuts-space --branch main
