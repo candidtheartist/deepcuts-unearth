@@ -121,3 +121,25 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .theme{margin-left:1.2rem;width:2.1rem;height:2.1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);display:inline-grid;place-items:center;cursor:pointer;padding:0}
 .theme svg{width:1.05rem;height:1.05rem}.theme .sun{display:none}
 :root[data-theme="dark"] .theme .sun{display:block}:root[data-theme="dark"] .theme .moon{display:none}
+.devices{grid-template-columns:1fr}
+.duo-stage{display:grid;grid-template-columns:1.421fr .704fr .687fr;gap:clamp(.8rem,2.2vw,2rem);align-items:end}
+.dv p{margin:.7rem 0 0;font-size:.85rem;color:var(--mute);text-align:center}
+.dv .scr{overflow:hidden;background:#111;box-shadow:0 0 0 3px #2a2a2e,0 14px 34px rgba(0,0,0,.22);border-radius:3.6%/5.1%}
+.dv.tall .scr{border-radius:7.2%/5.1%}.dv.outer .scr{border-radius:7%/4.8%}
+.devices .dv img{border:0;border-radius:0;transition:opacity .17s ease}
+.duo-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:1.3rem 0 .4rem}
+.duo-tabs button{font:inherit;font-size:.85rem;padding:.4rem .9rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.duo-tabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.devices figure.duo figcaption{text-align:center;max-width:40rem;margin:0 auto}
+.devices figure.ipad{max-width:24rem;margin:2.5rem auto 0}
+@media(max-width:760px){.duo-stage{grid-template-columns:.704fr .687fr}.dv.wide{grid-column:1/-1}}
+@media (min-aspect-ratio:22/10) and (min-width:1700px){
+.features #everywhere{width:auto}
+.features .devices{display:flex;align-items:flex-end;gap:3rem}
+.features .devices figure.duo{flex:0 0 auto}
+.features .duo-stage{grid-template-columns:calc((100vh - 27rem)*1.421) calc((100vh - 27rem)*.704) calc((100vh - 27rem)*.687)}
+.features .devices .dv img{max-height:none;width:100%}
+.features .duo-tabs{margin-top:1rem}
+.features .devices figure.ipad{margin:0;max-width:none}
+.features .devices figure.ipad img{max-height:calc(100vh - 27rem)}
+}

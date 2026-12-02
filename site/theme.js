@@ -3,11 +3,13 @@
 (function(){
   var LIGHT=["resurface","unheard","shuffle","discover","foryou","labels","library","player","bestof","car"];
   var root=document.documentElement,btn=document.querySelector(".theme");
+  function path(n,t){return (t==="light"&&LIGHT.indexOf(n)>=0?"shots/light/":"shots/")+n+".jpg"}
+  window.dcShotPath=function(n){return path(n,root.dataset.theme==="dark"?"dark":"light")};
   function apply(t){
     root.dataset.theme=t;
     document.querySelectorAll("img[data-shot]").forEach(function(img){
       var n=img.getAttribute("data-shot"),v=(img.getAttribute("src").split("?")[1]||"");
-      var p=(t==="light"&&LIGHT.indexOf(n)>=0?"shots/light/":"shots/")+n+".jpg"+(v?"?"+v:"");
+      var p=path(n,t)+(v?"?"+v:"");
       if(img.getAttribute("src")!==p)img.setAttribute("src",p);
     });
     if(btn)btn.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode");
