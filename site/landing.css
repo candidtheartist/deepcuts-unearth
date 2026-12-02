@@ -57,3 +57,7 @@ footer a{color:var(--mute)}
 a.card{text-decoration:none;color:inherit;transition:transform .15s}a.card:hover{transform:translateY(-2px)}
 .more{margin-top:1.5rem}.more a{color:var(--acc);font-weight:600;text-decoration:none}
 @media(max-width:760px){.glance{grid-template-columns:1fr 1fr}.collage{height:clamp(20rem,108vw,30rem)}.collage .phone{width:36vw}.collage .c3{width:46vw}.collage .c1,.collage .c5{display:none}.collage .c2{transform:translateX(-98%) rotate(-6deg) translateY(-4%)}.collage .c4{transform:translateX(-2%) rotate(6deg) translateY(-4%)}}
+h3.group{font-size:1.15rem;margin:2rem 0 .8rem}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.mini .card h3{font-size:1rem}
+.tease{grid-template-columns:repeat(2,1fr);margin-top:1.5rem}.tease .card{border:1px dashed var(--line);background:transparent}
+@media(max-width:760px){.mini{grid-template-columns:1fr}.tease{grid-template-columns:1fr}}
