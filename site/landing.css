@@ -35,3 +35,6 @@ figcaption{color:var(--mute);font-size:.85rem;margin-top:.4rem}
 footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 footer a{color:var(--mute)}
 @media(max-width:760px){.hero,.feat,.devices{grid-template-columns:1fr}.feat.flip .shot{order:0}.grid3{grid-template-columns:1fr}.hero .phone{transform:none}}
+.phone.wide{width:min(46rem,100%);margin:1.5rem auto 0;border-radius:1.8rem}
+.card-shot{width:100%;border-radius:1rem;overflow:hidden;border:1px solid var(--line)}.card-shot img{display:block;width:100%;height:auto}
+.hero .phone{width:min(17rem,100%)}
