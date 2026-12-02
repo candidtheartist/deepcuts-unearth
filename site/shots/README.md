@@ -1,8 +1,9 @@
 # Screenshots on the home page
 
-`index.html` shows these files. To swap in real-library screenshots, replace a file with the same name
-(JPEG, about 700 px wide, portrait for `resurface album shuffle discover player theme`; landscape or square
-for `ipad duo duo-outer`). Nothing else needs to change; update the `width`/`height` attributes in
-`index.html` only if the shape is different.
+`index.html` shows these files. To swap one, replace it with a file of the same name (JPEG, about 700 px wide).
+Nothing else needs to change if the shape is similar.
 
-Current files are from the demo library (placeholder covers).
+- `resurface unheard shuffle discover labels library player`: real iPhone screenshots, status bar cropped off.
+- `car`: iPhone on its side (Shuffle car layout), wide.
+- `bestof`: crop of the Best of 2026 card from Discover.
+- `ipad`, `duo`: still demo-library placeholders; replace with real iPad and Duo screenshots.
