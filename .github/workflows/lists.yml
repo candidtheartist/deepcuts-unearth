@@ -2,7 +2,7 @@ name: Build year-end lists
 
 on:
   schedule:
-    - cron: "23 6,18 * * *"   # twice a day: lists come out in a rush in December
+    - cron: "23 */4 * * *"   # every four hours: lists come out in a rush in December
   workflow_dispatch:          # lets you run it by hand from the Actions tab
   push:                       # and when the build itself changes
     branches: [main]

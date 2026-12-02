@@ -2,7 +2,7 @@ name: Build Unearth feed
 
 on:
   schedule:
-    - cron: "17 * * * *"   # every hour, at 17 minutes past
+    - cron: "17 */2 * * *"  # every two hours, at 17 past: a build takes 25-80 minutes, so hourly runs only queued up
   workflow_dispatch:        # lets you run it by hand from the Actions tab
   push:                     # a change to the job shows in the feed at once, not at the next scheduled run
     branches: [main]
