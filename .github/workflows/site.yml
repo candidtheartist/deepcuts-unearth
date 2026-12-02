@@ -39,4 +39,4 @@ jobs:
           cp feed.json lists.json labels.json out/
       - name: Deploy to Cloudflare Pages
         if: steps.has.outputs.ok == 'true'
-        run: npx --yes wrangler@3 pages deploy out --project-name deepcuts-app --branch main
+        run: npx --yes wrangler@3 pages deploy out --project-name deepcuts-fm --branch main
