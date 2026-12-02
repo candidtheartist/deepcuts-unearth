@@ -3,7 +3,7 @@
 <title>Features · Deep Cuts</title>
 <meta name="description" content="Deep Cuts reads your Apple Music library and brings back the albums you used to love and stopped playing. For iPhone and iPad.">
 <meta property="og:title" content="Deep Cuts: Music Rediscovery"><meta property="og:description" content="Your Apple Music library, rediscovered.">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("dc-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script><link rel="stylesheet" href="landing.css?v=202612021530"><script>try{history.scrollRestoration="manual"}catch(e){}if(!location.hash)addEventListener("pageshow",function(){scrollTo(0,0)})</script></head>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("dc-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script><link rel="stylesheet" href="landing.css?v=202612022245"><script>try{history.scrollRestoration="manual"}catch(e){}if(!location.hash)addEventListener("pageshow",function(){scrollTo(0,0)})</script></head>
 <body class="home features"><div class="progress" aria-hidden="true"></div><div class="wrap">
 <div class="nav"><a class="brand" href="./">Deep Cuts</a><span><a href="features.html" aria-current="page">Features</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a><button class="theme" type="button" aria-label="Switch to dark mode" title="Light or dark"><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg></button></span></div>
 
@@ -46,8 +46,13 @@
 
 <section id="everywhere" class="band"><p class="tag">Everywhere</p><h2>iPhone, iPad, and everything in between.</h2>
 <p style="color:var(--mute);max-width:36rem">Built for every orientation, with layouts that use the room on iPad and on dual-screen and foldable iPhones.</p>
-<div class="devices"><figure><img data-shot="duo" src="shots/duo.jpg?v=202612021530" width="700" height="493" alt="Shuffle on a wide screen" loading="lazy"><figcaption>Wide screens get a layout of their own.</figcaption></figure>
-<figure><img data-shot="ipad" src="shots/ipad.jpg?v=202612021530" width="700" height="1066" alt="Shuffle on iPad mini" loading="lazy"><figcaption>iPad</figcaption></figure></div></section>
+<div class="devices"><figure class="duo"><div class="duo-stage">
+<div class="dv wide"><div class="scr"><img data-shot="duo-open-resurface" data-set="duo-open-" src="shots/duo-open-resurface.jpg?v=202612022245" width="1200" height="844" alt="Resurface on iPhone Duo, opened out sideways"></div><p>Opened out, sideways</p></div>
+<div class="dv tall"><div class="scr"><img data-shot="duo-up-resurface" data-set="duo-up-" src="shots/duo-up-resurface.jpg?v=202612022245" width="760" height="1080" alt="Resurface on iPhone Duo, opened out upright"></div><p>Opened out, upright</p></div>
+<div class="dv outer"><div class="scr"><img data-shot="duo-resurface" data-set="duo-" src="shots/duo-resurface.jpg?v=202612022245" width="560" height="815" alt="Resurface on iPhone Duo's outer screen"></div><p>Folded</p></div>
+</div><div class="duo-tabs" role="group" aria-label="Show a tab on iPhone Duo"><button type="button" data-tab="resurface" aria-pressed="true">Resurface</button><button type="button" data-tab="unheard" aria-pressed="false">Unheard</button><button type="button" data-tab="shuffle" aria-pressed="false">Shuffle</button><button type="button" data-tab="discover" aria-pressed="false">Discover</button><button type="button" data-tab="library" aria-pressed="false">Library</button></div>
+<figcaption>iPhone Duo, every way you hold it. Opened out, pages fill the big screen and the tabs float in a glass pill at the corner. Folded, it’s the phone layout, fitted to the narrower screen.</figcaption></figure>
+<figure class="ipad"><img data-shot="ipad" src="shots/ipad.jpg?v=202612022245" width="700" height="1066" alt="Shuffle on iPad mini" loading="lazy"><figcaption>iPad</figcaption></figure></div></section>
 
 <section id="little-things" class="band"><p class="tag">The little things</p><h2>Small touches, all over.</h2>
 <p style="color:var(--mute);max-width:36rem">The bits you only notice once you’ve used it for a week.</p>
@@ -78,4 +83,12 @@ function paint(){busy=0;var on=q.matches,vw=innerWidth,m=w.scrollWidth-w.clientW
 items.forEach(function(el){if(!on){el.style.opacity="";el.style.transform="";return}var r=el.getBoundingClientRect(),i=Array.prototype.indexOf.call(el.parentNode.children,el),
 t=Math.max(0,Math.min(1,(vw-r.left)/(vw*.38)-i*.08));var e=1-Math.pow(1-t,3);el.style.opacity=(.08+.92*e).toFixed(3);el.style.transform=still.matches?"":"translateX("+((1-e)*9).toFixed(2)+"rem)"})}
 function req(){if(!busy)busy=requestAnimationFrame(paint)}
-w.addEventListener("scroll",req,{passive:true});addEventListener("resize",req);q.addEventListener&&q.addEventListener("change",req);paint()})()</script><script src="theme.js?v=202612021535"></script></body></html>
+w.addEventListener("scroll",req,{passive:true});addEventListener("resize",req);q.addEventListener&&q.addEventListener("change",req);paint()})()</script><script>(function(){var imgs=[].slice.call(document.querySelectorAll(".duo-stage img")),btns=[].slice.call(document.querySelectorAll(".duo-tabs button")),tabs=btns.map(function(b){return b.dataset.tab}),cur=0,timer=0,user=0,V="202612022245";
+if(!imgs.length)return;
+function show(i){cur=i;btns.forEach(function(b,j){b.setAttribute("aria-pressed",j==i?"true":"false")});
+imgs.forEach(function(img){var n=img.dataset.set+tabs[i];if(img.dataset.shot==n)return;img.dataset.shot=n;var alt=img.alt.replace(/^\w+/,btns[i].textContent);img.style.opacity="0";
+setTimeout(function(){img.onload=function(){img.style.opacity=""};img.src=(window.dcShotPath?dcShotPath(n):"shots/"+n+".jpg")+"?v="+V;img.alt=alt},170)})}
+btns.forEach(function(b,i){b.addEventListener("click",function(){user=1;clearInterval(timer);show(i)})});
+addEventListener("load",function(){imgs.forEach(function(img){tabs.forEach(function(t){(new Image).src=(window.dcShotPath?dcShotPath(img.dataset.set+t):"shots/"+img.dataset.set+t+".jpg")+"?v="+V})})});
+if(matchMedia("(prefers-reduced-motion:reduce)").matches||!window.IntersectionObserver)return;
+new IntersectionObserver(function(es){clearInterval(timer);if(!user&&es[0].isIntersecting)timer=setInterval(function(){show((cur+1)%tabs.length)},3800)},{threshold:.4}).observe(document.querySelector(".duo-stage"))})()</script><script src="theme.js?v=202612022245"></script></body></html>
