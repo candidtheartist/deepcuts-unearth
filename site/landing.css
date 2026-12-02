@@ -38,3 +38,4 @@ footer a{color:var(--mute)}
 .phone.wide{width:min(46rem,100%);margin:1.5rem auto 0;border-radius:1.8rem}
 .card-shot{width:100%;border-radius:1rem;overflow:hidden;border:1px solid var(--line)}.card-shot img{display:block;width:100%;height:auto}
 .hero .phone{width:min(17rem,100%)}
+.trio{display:flex;gap:1.2rem;justify-content:center;margin-top:1.8rem}.trio .phone{width:min(13rem,31%)}
