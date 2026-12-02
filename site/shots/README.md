@@ -10,7 +10,7 @@ Nothing else needs to change if the shape is similar.
   - `duo-<tab>`: folded, outer screen.
   - `duo-open-<tab>`: opened out sideways (2048x1441 shrunk to 1200x844).
   - `duo-up-<tab>`: opened out upright (shrunk to 760x1080).
-  The tab buttons under them swap all three at once. `duo-<tab>` and `duo-open-<tab>` have light versions; `duo-up-<tab>` is dark-only until light shots arrive (add them to `shots/light/` and the LIGHT list).
+  The tab buttons under them swap all three at once. All three have light versions except `duo-up-shuffle`, which shows dark in both themes until a light one is added (put it in `shots/light/` and the LIGHT list).
 - `ipad`: still a demo-library placeholder; replace with a real iPad screenshot.
 
 ## Light and dark
