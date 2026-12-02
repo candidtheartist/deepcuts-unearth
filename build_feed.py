@@ -851,7 +851,8 @@ def key(artist, album):
     """Same idea as the app's matchKey: ignore case, accents, punctuation, '(Deluxe)' and a leading 'The'.
     Letters of any alphabet are kept, and so is a bracket the title opens with: "(Don't Fear) The Reaper"."""
     def clean(s):
-        s = unicodedata.normalize("NFKD", s).lower().strip()
+        # "WOR$T GIRL IN AMERICA" is "Worst Girl in America" on most lists, and "A$AP" is "ASAP".
+        s = unicodedata.normalize("NFKD", s.replace("$", "s")).lower().strip()
         s = re.sub(r"(?<!^)[\(\[].*$", "", s)
         s = re.sub(r"^the\s+", "", s)
         return re.sub(r"[\W_]", "", s)
