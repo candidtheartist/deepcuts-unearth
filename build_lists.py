@@ -124,10 +124,15 @@ def points(rank, size):
 # ---------------------------------------------------------------------------------------------
 
 
+# The list's own heading ("The 20 best albums of 2026, ranked") read as an entry.
+HEADING = r"(?i)\b(?:best|top)\s+(?:\d+\s+)?(?:albums|records|lps)\b"
+
+
 def plausible(artist, album):
     """Whether a pair read off a page could be an artist and an album, not a byline, a date or a heading."""
     return (bool(artist and album) and len(artist) <= 80 and len(artist.split()) <= 7 and len(album) <= 120
-            and not re.match(LABELS, artist) and not re.search(BYLINE, artist) and not re.match(DATE, album))
+            and not re.match(LABELS, artist) and not re.search(BYLINE, artist) and not re.match(DATE, album)
+            and not re.search(HEADING, artist))
 
 
 def entry(text, strict=False):
@@ -483,6 +488,8 @@ def aggregate(lists):
     for item in lists:
         size = len(item["entries"])
         for rank, artist, album in item["entries"]:
+            if not plausible(artist, album):
+                continue  # read before a rule that now keeps it out, and still held in memory
             # "Avalon Emerson & The Charm" on one list and "Avalon Emerson" on another is one album.
             k = feed.key(feed.lead_artist(artist), album)
             entry = albums.setdefault(k, {"key": k, "artist": artist, "title": album, "points": 0, "lists": 0,

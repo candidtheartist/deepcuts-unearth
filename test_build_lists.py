@@ -21,6 +21,13 @@ class EntryTests(unittest.TestCase):
         self.assertEqual(b.entry("Bruno Mars, The Romantic"), (None, "Bruno Mars", "The Romantic"))
         self.assertEqual(b.entry("‘Westside Trapped’ – heavensouls"), (None, "heavensouls", "Westside Trapped"))
 
+    def test_a_dollar_sign_reads_as_an_s(self):
+        self.assertEqual(feed.key("Slayyyter", "WOR$T GIRL IN AMERICA"), feed.key("Slayyyter", "Worst Girl in America"))
+
+    def test_a_lists_heading_is_not_an_entry(self):
+        self.assertFalse(b.plausible("The 20 best albums of 2026, ranked", "Dazed"))
+        self.assertTrue(b.plausible("Best Coast", "Always Tomorrow"))
+
     def test_labels_and_prose_are_not_entries(self):
         for text in ("Produced By: DJ Toomp", "Listen/Buy: Bandcamp", "Featuring: Quavo", "A year of great records"):
             self.assertIsNone(b.entry(text), text)
