@@ -7,3 +7,10 @@ Nothing else needs to change if the shape is similar.
 - `car`: iPhone on its side (Shuffle car layout), wide.
 - `bestof`: crop of the Best of 2026 card from Discover.
 - `ipad`, `duo`: still demo-library placeholders; replace with real iPad and Duo screenshots.
+
+## Light and dark
+
+The site opens in light mode and has a light/dark button in the top bar. Files in this folder are the
+dark-mode screenshots. Light-mode ones go in `shots/light/` under the same name, and their names must be
+added to the `LIGHT` list at the top of `site/theme.js`. A screenshot with no light version shows the
+dark one in both modes.
