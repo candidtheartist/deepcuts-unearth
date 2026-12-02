@@ -1,9 +1,9 @@
 # Screenshots on the home page
 
-`index.html` shows these files. To swap one, replace it with a file of the same name (JPEG, about 700 px wide).
+`index.html` shows these files. To swap one, replace it with a file of the same name (JPEG, about 700 px wide, the whole screenshot including the status bar, from an iPhone 16 Pro Max or similar; the page rounds the corners to match).
 Nothing else needs to change if the shape is similar.
 
-- `resurface unheard shuffle discover foryou labels library player`: real iPhone screenshots, status bar cropped off.
+- `resurface unheard shuffle discover foryou labels library player`: real iPhone screenshots.
 - `car`: iPhone on its side (Shuffle car layout), wide.
 - `bestof`: crop of the Best of 2026 card from Discover.
 - `ipad`, `duo`: still demo-library placeholders; replace with real iPad and Duo screenshots.
