@@ -5,7 +5,8 @@ Nothing else needs to change if the shape is similar.
 
 - `resurface unheard shuffle discover foryou labels library player`: real iPhone screenshots.
 - `car`: iPhone on its side (Shuffle car layout), wide.
-- `bestof`: crop of the Best of 2026 card from Discover.
+- `bestof`: crop of the Best of 2026 card from Discover (no longer on the page).
+- `bestof-list`: the Best of 2026 ranking. Only a light shot so far, so `shots/bestof-list.jpg` is a copy of the light one; replace it with a dark shot when there is one.
 - iPhone Duo, under Everywhere, one set per tab (resurface, unheard, shuffle, discover, library), dark:
   - `duo-<tab>`: folded, outer screen.
   - `duo-open-<tab>`: opened out sideways (2048x1441 shrunk to 1200x844).

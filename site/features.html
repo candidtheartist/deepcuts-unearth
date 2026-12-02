@@ -36,8 +36,8 @@
 
 <section id="best-of-the-year" class="band feat"><div>
 <p class="tag">Best of the Year</p><h2>Every year-end list, added up.</h2>
-<p>Year-end and mid-year lists from the music press, combined into one ranking, with each list linking to the publication's own page.</p>
-</div><div class="shot"><div class="card-shot"><img data-shot="bestof" src="shots/bestof.jpg?v=202612021530" width="900" height="225" alt="Best of 2026: what 25 year-end lists agreed on" loading="lazy"></div></div></section>
+<p>Year-end and mid-year lists from the music press, combined into one ranking. Each album shows its points, how many lists it made and how many put it at #1, and every list links to the publication’s own page. Narrow it by genre, or show only what you don’t own yet.</p>
+</div><div class="shot"><div class="phone"><img data-shot="bestof-list" src="shots/bestof-list.jpg?v=202612022300" width="700" height="1521" alt="Best of 2026: what 25 year-end lists agreed on, ranked" loading="lazy"></div></div></section>
 
 <section id="library" class="band feat flip"><div>
 <p class="tag">Your library</p><h2>All of it, at your fingertips.</h2>
@@ -91,4 +91,4 @@ setTimeout(function(){img.onload=function(){img.style.opacity=""};img.src=(windo
 btns.forEach(function(b,i){b.addEventListener("click",function(){user=1;clearInterval(timer);show(i)})});
 addEventListener("load",function(){imgs.forEach(function(img){tabs.forEach(function(t){(new Image).src=(window.dcShotPath?dcShotPath(img.dataset.set+t):"shots/"+img.dataset.set+t+".jpg")+"?v="+V})})});
 if(matchMedia("(prefers-reduced-motion:reduce)").matches||!window.IntersectionObserver)return;
-new IntersectionObserver(function(es){clearInterval(timer);if(!user&&es[0].isIntersecting)timer=setInterval(function(){show((cur+1)%tabs.length)},3800)},{threshold:.4}).observe(document.querySelector(".duo-stage"))})()</script><script src="theme.js?v=202612022255"></script></body></html>
+new IntersectionObserver(function(es){clearInterval(timer);if(!user&&es[0].isIntersecting)timer=setInterval(function(){show((cur+1)%tabs.length)},3800)},{threshold:.4}).observe(document.querySelector(".duo-stage"))})()</script><script src="theme.js?v=202612022300"></script></body></html>
