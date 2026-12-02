@@ -100,7 +100,7 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .features .shot .phone{width:min(28rem,calc((100vh - 11rem)/2.173))}
 .features .pair .phone{width:min(22rem,calc((100vh - 11rem)/2.173))}
 .features .trio .phone{width:min(22rem,calc((100vh - 20rem)/2.173))}
-.features #car{width:230vh}.features .phone.wide{width:min(80%,calc((100vh - 18rem)*2.17))}
+.features #car{width:140vh}.features #car .phone.wide{width:min(85%,calc((100vh - 26rem)*2.17),52rem)}
 .features #discover{width:180vh}
 .features #best-of-the-year{width:130vh}
 .features #everywhere{width:200vh}.features .devices{max-width:none;grid-template-columns:auto auto;justify-content:center}.features .devices img{max-height:calc(100vh - 22rem);width:auto;max-width:100%}
@@ -108,4 +108,17 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .features #coming{width:160vh}.features #coming .tease{grid-template-columns:repeat(2,1fr)}
 .features .wrap>section:last-of-type{width:130vh}
 .features .wrap>footer{width:80vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:4rem}
+}
+/* Sideways mode: features drift in as they arrive */
+@media (min-aspect-ratio:22/10) and (min-width:1700px){
+.features .wrap>section{border-left-color:transparent;box-shadow:inset 1px 0 0 color-mix(in srgb,var(--line) 60%,transparent)}
+.features .wrap>.intro{box-shadow:none}
+.features .progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:11}
+}
+@media (min-aspect-ratio:22/10) and (min-width:1700px) and (prefers-reduced-motion:no-preference){
+.features .wrap>section>*{transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.features .wrap>section:not(.seen)>*{opacity:0;transform:translateX(6rem)}
+.features .wrap>section.seen>:nth-child(2){transition-delay:.12s}
+.features .wrap>section.seen>:nth-child(3){transition-delay:.24s}
+.features .wrap>section.seen>:nth-child(n+4){transition-delay:.32s}
 }
