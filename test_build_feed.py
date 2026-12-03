@@ -345,6 +345,21 @@ Sample the albums via our <a href="https://x">New Music Friday playlist</a>.<br>
         finally:
             b.fetch, b.time.sleep = real
 
+    def test_a_review_read_before_dates_were_kept_uses_when_it_was_read(self):
+        now = dt.datetime(2026, 12, 3, tzinfo=dt.timezone.utc)
+        url = "https://www.thelineofbestfit.com/albums/dummy-offer-up"
+        source = [s for s in b.SOURCES if s["id"] == "line-of-best-fit"]
+        real = b.fetch
+        b.fetch = lambda url, timeout=30, accept=None, headers=(): (
+            "User-agent: *" if url.endswith("/robots.txt") else '<a href="/albums/dummy-offer-up">x</a>').encode()
+        try:
+            for at, expected in [("2026-11-20T10:00:00Z", 1), ("2026-08-01T10:00:00Z", 0)]:
+                b.ROBOTS.clear()
+                pages = {url: {"album": "Album", "artist": "Dummy", "score": 0.7, "at": at}}
+                self.assertEqual(len(b.blog_mentions(now, source, pages)[0]), expected, at)
+        finally:
+            b.fetch = real
+
     def test_pages_are_left_alone_where_robots_txt_says_so_or_the_run_has_read_enough(self):
         self.assertEqual(self.lobf(7, {}, robots="User-agent: *\nDisallow: /albums/"), ([], []))
         self.assertEqual(self.lobf(7, {}, budget=0), ([], []))
@@ -882,3 +897,45 @@ class HandPickTests(unittest.TestCase):
         self.assertEqual((found, len(problems)), ([], 3))
         self.assertEqual(self.picks('{"picks": [ {"source": "uncut",, } ]}', b.SOURCES)[0], [])
         self.assertIn("isn't valid JSON", self.picks('{"picks": [', b.SOURCES)[1][0])
+
+    def test_a_pick_of_the_wrong_kind_is_reported_not_fatal(self):
+        found, problems = self.picks([{"source": "uncut", "artist": 1999, "title": "B", "date": "2026-11-28"},
+                                      {"source": "uncut", "artist": "A", "title": "B", "date": "2026-11-28", "url": 5},
+                                      {"source": "uncut", "artist": "A", "title": "B", "date": "2026-13-45"}], b.SOURCES)
+        self.assertEqual((found, len(problems)), ([], 3))
+        self.assertEqual(self.picks('[]', b.SOURCES), ([], []))
+        self.assertEqual(len(self.picks('{"picks": "x"}', b.SOURCES)[1]), 1)
+        self.assertEqual(len(self.picks('"x"', b.SOURCES)[1]), 1)
+
+
+class RobotsTests(unittest.TestCase):
+    def rules(self, text):
+        return b.RobotsRules(text.splitlines())
+
+    def test_a_blank_line_does_not_end_a_group(self):
+        # Chorus.fm's: Python's own robotparser stops at the blank line and lets the job read /feed/.
+        rules = self.rules("User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nDisallow: /feed/\n")
+        self.assertFalse(rules.can_fetch(b.USER_AGENT, "https://chorus.fm/feed/"))
+        self.assertTrue(rules.can_fetch(b.USER_AGENT, "https://chorus.fm/category/news/feed/"))
+
+    def test_longest_rule_wins_and_wildcards_work(self):
+        rules = self.rules("User-agent: *\nDisallow: /\nAllow: /feed\nDisallow: /*.rss$\n")
+        self.assertTrue(rules.can_fetch(b.USER_AGENT, "https://x/feed/"))
+        self.assertFalse(rules.can_fetch(b.USER_AGENT, "https://x/page"))
+        self.assertFalse(rules.can_fetch(b.USER_AGENT, "https://x/new.rss"))
+        self.assertFalse(self.rules("User-agent: *\nDisallow: /*/feed/\n").can_fetch(b.USER_AGENT, "https://x/reviews/feed/"))
+
+    def test_a_group_naming_the_job_is_the_one_it_follows(self):
+        text = "User-agent: *\nDisallow: /\n\nUser-agent: DeepCutsUnearth\nUser-agent: Other\nAllow: /\n"
+        self.assertTrue(self.rules(text).can_fetch(b.USER_AGENT, "https://x/feed/"))
+        self.assertFalse(self.rules("User-agent: *\nAllow: /\n\nUser-agent: deepcutsunearth\nDisallow: /\n").can_fetch(b.USER_AGENT, "https://x/"))
+        self.assertTrue(self.rules("User-agent: *\nDisallow:\n").can_fetch(b.USER_AGENT, "https://x/"))
+
+
+class KeepDaysTests(unittest.TestCase):
+    def test_youtube_mentions_are_kept_30_days_at_most(self):
+        now = dt.datetime(2026, 12, 3, tzinfo=dt.timezone.utc)
+        old = [{"source": "needle-drop", "artist": "A", "album": "B", "url": "u1", "date": "2026-10-20T00:00:00Z"},
+               {"source": "needle-drop", "artist": "C", "album": "D", "url": "u2", "date": "2026-11-20T00:00:00Z"}]
+        kept = b.remember([], old, b.SOURCES, now)
+        self.assertEqual([m["album"] for m in kept], ["D"])

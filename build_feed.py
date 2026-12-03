@@ -27,7 +27,6 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-import urllib.robotparser
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -549,7 +548,8 @@ SOURCES = [
     {"id": "needle-drop", "name": "The Needle Drop", "kind": "curator", "weight": 1.5,
      "site": "https://www.youtube.com/@theneedledrop",  # its uploads, through the YouTube Data API
      "feed": "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=UUt7fwAhXDy3oNFTAzF2o8Pw",
-     "listing": youtube_uploads(), "parse": needle_drop},
+     "listing": youtube_uploads(), "parse": needle_drop,
+     "keep_days": 30},  # YouTube's API terms: what it gives isn't kept more than 30 days without asking again
     {"id": "beats-per-minute", "name": "Beats Per Minute", "kind": "blog", "weight": 1.5,
      "site": "https://beatsperminute.com/category/reviews/album-reviews/",
      "feed": "https://beatsperminute.com/category/reviews/album-reviews/feed/", "parse": beats_per_minute},
@@ -1025,8 +1025,8 @@ def fetch_once(url, timeout=30, accept="*/*", headers=()):
             ["curl", "--silent", "--show-error", "--fail", "--location", "--compressed", "--max-time", str(timeout),
              "--retry", "2", "--retry-max-time", "60",
              "--user-agent", USER_AGENT, "--header", f"Accept: {accept}",
-             *[part for header in headers for part in ("--header", header)], url],
-            capture_output=True)
+             *(["--header", "@-"] if headers else []), url],  # other headers (an API key) go in on stdin, never on the command line
+            input="\n".join(headers).encode() if headers else None, capture_output=True)
         if result.returncode != 0:
             message = result.stderr.decode(errors="replace").strip() or f"curl exit {result.returncode}"
             status = re.search(r"returned error: (\d{3})", message)
@@ -1167,8 +1167,8 @@ def read_feed(address):
 
 
 def read_listing(address, listing):
-    """The items a web page lists (see `listing` in SOURCES), or the error that stopped it. A page, unlike a
-    feed, is only read where robots.txt allows."""
+    """The items a web page lists (see `listing` in SOURCES), or the error that stopped it. Read only where
+    robots.txt allows, as a feed is. A listing that needs an API key says so with `listing.headers`."""
     try:
         if not allowed(address):
             raise RuntimeError("robots.txt asks this job to keep out")
@@ -1183,6 +1183,53 @@ def read_listing(address, listing):
 ROBOTS = {}
 
 
+class RobotsRules:
+    """A robots.txt read the way RFC 9309 says (Python's own `urllib.robotparser` doesn't): a blank line doesn't end a
+    group (so Chorus.fm's "Disallow: /feed/", written below a blank line, counts), groups for the same agent add up,
+    `*` and `$` work in paths, and the longest matching rule wins, Allow winning a tie."""
+
+    def __init__(self, lines):
+        self.groups = []  # (agents, [(allow, path), …])
+        agents, rules, in_agents = [], [], False
+        for raw in lines:
+            line = raw.split("#", 1)[0].strip()
+            if ":" not in line:
+                continue
+            field, value = (part.strip() for part in line.split(":", 1))
+            field = field.lower()
+            if field == "user-agent":
+                if not in_agents:
+                    agents, rules = [], []
+                    self.groups.append((agents, rules))
+                agents.append(value.lower())
+                in_agents = True
+            elif field in ("allow", "disallow"):
+                if self.groups:
+                    rules.append((field == "allow", value))
+                in_agents = False
+            else:
+                in_agents = False  # Sitemap, Crawl-delay, Content-Signal…: not part of a group's agents
+
+    def can_fetch(self, agent, url):
+        token = re.match(r"[A-Za-z_-]*", agent).group(0).lower()
+        mine = [rules for agents, rules in self.groups if token in agents]
+        if not mine:
+            mine = [rules for agents, rules in self.groups if "*" in agents]
+        parts = urllib.parse.urlsplit(url)
+        path = (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+        best = None  # (length, allow)
+        for rules in mine:
+            for allow, pattern in rules:
+                if not pattern:
+                    continue  # "Disallow:" with nothing after it allows everything
+                anchored = pattern.endswith("$")
+                regex = ".*".join(re.escape(urllib.parse.unquote(piece)) for piece in pattern.rstrip("$").split("*"))
+                if re.match(regex + ("$" if anchored else ""), urllib.parse.unquote(path)):
+                    if best is None or len(pattern) > best[0] or (len(pattern) == best[0] and allow):
+                        best = (len(pattern), allow)
+        return best is None or best[1]
+
+
 def allowed(url):
     """Whether the site's robots.txt lets this job read the page, read the way RFC 9309 says: a site with no
     robots.txt (404, 410 or another 4xx) allows everything, one that refuses to show it (401, 403) or can't be
@@ -1190,14 +1237,11 @@ def allowed(url):
     parts = urllib.parse.urlsplit(url)
     site = f"{parts.scheme}://{parts.netloc}"
     if site not in ROBOTS:
-        rules = urllib.robotparser.RobotFileParser()
         try:
-            rules.parse(fetch(site + "/robots.txt", accept="text/plain,*/*").decode(errors="replace").splitlines())
-            ROBOTS[site] = rules
+            ROBOTS[site] = RobotsRules(fetch(site + "/robots.txt", accept="text/plain,*/*").decode(errors="replace").splitlines())
         except FetchError as error:
             if 400 <= error.status < 500 and error.status not in (401, 403):
-                rules.parse([])  # no robots.txt: nothing is off limits
-                ROBOTS[site] = rules
+                ROBOTS[site] = RobotsRules([])  # no robots.txt: nothing is off limits
             else:
                 ROBOTS[site] = None
         except Exception:
@@ -1319,7 +1363,7 @@ def blog_mentions(now, sources, pages=None):
             if found >= source.get("top", len(items)):  # `top`: only the first few of a feed that's in order of merit
                 break
             undated = not item["date"] and "page" in source  # a listed review whose page says when it came out
-            if not undated and (not item["date"] or (now - item["date"]).days > LONG_WINDOW_DAYS):
+            if not undated and (not item["date"] or (now - item["date"]).days > source.get("keep_days", LONG_WINDOW_DAYS)):
                 continue
             if "category" in source and source["category"] not in item["categories"]:
                 continue
@@ -1337,7 +1381,9 @@ def blog_mentions(now, sources, pages=None):
             elif "page" in source:
                 review = read_review(item, pages, now, budget, source["page"])
                 if review and undated:
-                    item = {**item, "date": parse_date(review.get("date") or "")}
+                    # Pages read before reviews kept their date have none: when the job first read them, from the
+                    # feed while they were new, is close enough.
+                    item = {**item, "date": parse_date(review["date"] or "") if "date" in review else parse_date(review.get("at"))}
                     if not item["date"] or (now - item["date"]).days > LONG_WINDOW_DAYS:
                         continue
                 factor = score_factor(review.get("score")) if review else 0
@@ -1361,11 +1407,14 @@ def hand_picks(sources, now, path=None):
     Returns the mentions and what was wrong with any pick that couldn't be used, so a typo never stops a build."""
     try:
         with open(path or HAND_PICKS, encoding="utf-8") as file:
-            picks = json.load(file).get("picks", [])
+            picks = json.load(file)
     except FileNotFoundError:
         return [], []
     except ValueError as error:
         return [], [f"hand_picks.json isn't valid JSON ({error})"]
+    picks = picks.get("picks", []) if isinstance(picks, dict) else picks
+    if not isinstance(picks, list):
+        return [], ['"picks" should be a list: [ {…}, {…} ]']
     weights = {s["id"]: s["weight"] for s in sources}
     known = {s["id"] for s in SOURCES + SONG_SOURCES}
     found, problems = [], []
@@ -1377,8 +1426,10 @@ def hand_picks(sources, now, path=None):
         date = parse_date(text + "T12:00:00Z") if re.fullmatch(r"\d{4}-\d\d-\d\d", text) else None
         if pick.get("source") not in known:
             problems.append(f"pick {number}: no outlet with the id {pick.get('source')!r}")
-        elif not str(pick.get("artist", "")).strip() or not str(pick.get("title", "")).strip():
-            problems.append(f"pick {number}: needs an artist and a title")
+        elif not all(isinstance(pick.get(field), str) and pick[field].strip() for field in ("artist", "title")):
+            problems.append(f"pick {number}: needs an artist and a title, each in quotes")
+        elif pick.get("url") is not None and not (isinstance(pick["url"], str) and re.match(r"https?://\S+$", pick["url"])):
+            problems.append(f"pick {number}: the url should start with https://")
         elif not date:
             problems.append(f"pick {number}: the date should read YYYY-MM-DD")
         elif pick["source"] in weights and (now - date).days <= LONG_WINDOW_DAYS and date <= now + dt.timedelta(days=1):
@@ -1391,6 +1442,7 @@ def remember(fresh, remembered, sources, now):
     """Adds mentions from earlier runs that have scrolled out of their feed but are still inside the window.
     A source that has been removed takes its old mentions with it; weights are today's."""
     weights = {s["id"]: s["weight"] for s in sources}
+    keep = {s["id"]: s.get("keep_days", LONG_WINDOW_DAYS) for s in sources}
     def post(m):  # one post is one mention, except for a source that lists several records in a post
         return (m["source"], m.get("url")) + ((key(m["artist"], m["album"]),) if m["source"] in LISTS else ())
     seen = {post(m) for m in fresh}
@@ -1399,7 +1451,7 @@ def remember(fresh, remembered, sources, now):
         date = parse_date(old.get("date"))
         if old.get("source") not in weights or post(old) in seen:
             continue
-        if not date or (now - date).days > LONG_WINDOW_DAYS:
+        if not date or (now - date).days > keep[old["source"]]:
             continue
         seen.add(post(old))
         merged.append({"source": old["source"], "artist": old["artist"], "album": old["album"], "url": old.get("url"),
