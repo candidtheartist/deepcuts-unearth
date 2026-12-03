@@ -47,6 +47,8 @@ MIN_ENTRIES = 5            # fewer than this isn't a list
 MAX_ALBUMS = 300           # per year, in lists.json
 MAX_PAGES = 150            # new pages one run may read (index and publications together), a second apart
 MAX_LOOKUPS = 200          # new Apple look-ups one run may make (about 20 a minute)
+MAX_ELSEWHERE = 40         # albums Apple Music doesn't have that one run may look for on MusicBrainz
+ELSEWHERE_DAYS = 7         # a MusicBrainz answer (found or not) is trusted this long
 RETRY_DAYS = 3             # a page that couldn't be read is tried again after this long
 AGREEMENT = 0.6            # a publication's page has to find this share of the index's albums to be believed
 VERSION = 3                # bump when reading changes, so saved pages are read again
@@ -615,6 +617,112 @@ def gather(year, now, memory, budget, discovered, so_far=False):
     return one_per_outlet(result)
 
 
+
+# ---------------------------------------------------------------------------------------------
+# Albums Apple Music doesn't have: their cover, tracklist and where to get them, from MusicBrainz
+# (its open data; one request a second, as it asks) and the Cover Art Archive. Never another streaming
+# service: the link is the record's Bandcamp page when MusicBrainz knows it, else a Bandcamp search.
+# ---------------------------------------------------------------------------------------------
+
+def named(artist):
+    """Whether an artist credit is a name a search can use: mostly letters and digits, not a string of symbols."""
+    chars = [c for c in artist if not c.isspace()]
+    return bool(chars) and sum(c.isalnum() for c in chars) / len(chars) > 0.6
+
+
+def bandcamp_album(url):
+    """Whether a link is an album page on Bandcamp itself (an artist's or label's *.bandcamp.com), read the way a
+    browser would, so a look-alike such as `https://elsewhere.example?x.bandcamp.com/album/` never passes."""
+    # Spaces, tabs and backslashes are dropped or bent by some readers, and the app can't read an address with them.
+    if not isinstance(url, str) or re.search(r"[\s\\\x00-\x1f\x7f]", url):
+        return False
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:
+        return False
+    # The whole address part, not just the host: no login, no port, no stray characters.
+    return (parts.scheme == "https" and re.fullmatch(r"[a-z0-9-]+\.bandcamp\.com", parts.netloc.lower()) is not None
+            and parts.path.startswith("/album/"))
+
+
+def bandcamp_search(artist, title):
+    """Bandcamp's own search for the record: where to look when nobody has written down its page."""
+    words = f"{artist} {title}" if named(artist) and artist.lower() != "various artists" else title
+    return "https://bandcamp.com/search?item_type=a&q=" + urllib.parse.quote_plus(words)
+
+
+def musicbrainz(path):
+    data = json.loads(feed.fetch("https://musicbrainz.org/ws/2/" + path, accept="application/json"))
+    time.sleep(1.1)  # MusicBrainz allows one request a second
+    return data
+
+
+def elsewhere(artist, title):
+    """{url, site, cover?, tracks} for a record, or None when MusicBrainz has no release that's clearly it."""
+    if not named(artist):
+        return None  # a credit made of symbols can't tell one record of that name from another
+    def quoted(text):
+        return text.replace('\\', ' ').replace('"', '\\"')
+    query = f'release:"{quoted(title)}" AND artist:"{quoted(artist)}"'
+    found = musicbrainz("release/?fmt=json&limit=10&query=" + urllib.parse.quote(query)).get("releases", [])
+    wanted = feed.key("", title)
+    names = {feed.key(n, "") for n in feed.artist_names(artist)}
+    def credited(r):
+        return {feed.key(c.get("name", ""), "") for c in r.get("artist-credit", [])} | {feed.key(c.get("artist", {}).get("name", ""), "") for c in r.get("artist-credit", [])}
+    same = [r for r in found if r.get("score", 0) >= 90 and feed.key("", r.get("title", "")) == wanted
+            and names & credited(r) and r.get("status", "Official") == "Official"]
+    best, url = None, None
+    for r in same[:4]:
+        full = musicbrainz(f"release/{r['id']}?fmt=json&inc=url-rels+recordings")
+        links = [x["url"]["resource"] for x in full.get("relations", []) if "url" in x]
+        camp = next((u for u in links if bandcamp_album(u)), None)
+        art = full.get("cover-art-archive", {}).get("front")
+        score = (bool(camp), bool(art))
+        if best is None or score > best[0]:
+            best, url = (score, full), camp
+        if camp and art:
+            break
+    if not best:
+        return None
+    full = best[1]
+    tracks = [{"title": t.get("title", ""), **({"length": round(t["length"] / 1000)} if t.get("length") else {})}
+              for m in full.get("media", []) for t in m.get("tracks", [])]
+    return {"url": url or bandcamp_search(artist, title), "site": "Bandcamp", "page": bool(url),
+            **({"cover": f"https://coverartarchive.org/release/{full['id']}/front-500"}
+               if full.get("cover-art-archive", {}).get("front") else {}),
+            "tracks": tracks[:60]}
+
+
+def add_elsewhere(albums, cache, now, budget):
+    """Fills in `elsewhere` (and a cover) for the albums Apple Music doesn't have, best placed first."""
+    for album in albums:
+        if album.get("appleMusicID"):
+            continue
+        k = feed.key(album["artist"], album["title"])
+        held = cache.get(k)
+        fresh = held and (now - (parse_date_safe(held.get("at")) or now)).days < ELSEWHERE_DAYS
+        if not fresh and budget[0] > 0:
+            budget[0] -= 1
+            try:
+                held = {"at": stamp(now), "found": elsewhere(album["artist"], album["title"])}
+                cache[k] = held
+            except Exception as error:  # MusicBrainz busy or away: tried again next run
+                feed.log(f"  MusicBrainz failed for {album['artist']} – {album['title']}: {error}")
+        found = (held or {}).get("found")
+        album["elsewhere"] = {"url": (found or {}).get("url") or bandcamp_search(album["artist"], album["title"]),
+                              "site": "Bandcamp", "page": bool((found or {}).get("page")),
+                              "tracks": (found or {}).get("tracks", [])}
+        if not album.get("artworkURL") and (found or {}).get("cover"):
+            album["artworkURL"] = found["cover"]
+
+
+def parse_date_safe(value):
+    try:
+        return dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc) if value else None
+    except ValueError:
+        return None
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     memory = {}
@@ -633,7 +741,8 @@ def main():
     # Last year's lists until the end of February (a few come late), and this year's from November. Until this
     # year's year-end lists are out, its mid-year ones make a "so far" page.
     years = sorted({now.year - 1} | ({now.year} if now.month >= 11 else set()))
-    budget, lookups = [MAX_PAGES], [MAX_LOOKUPS]
+    budget, lookups, others = [MAX_PAGES], [MAX_LOOKUPS], [MAX_ELSEWHERE]
+    elsewhere_cache = memory.setdefault("elsewhere", {})
     log("Looking for year-end and mid-year lists in the feeds…")
     discovered = lists_in_feeds(set(years) | {now.year})
 
@@ -661,6 +770,7 @@ def main():
                 "points": e["points"], "lists": e["lists"], "top10": e["top10"], "firsts": e["firsts"],
                 "placements": e["placements"],
             })
+        add_elsewhere(albums, elsewhere_cache, now, others)
         print(f"{year}{' so far' if so_far else ''}: {len(lists)} lists, {len(albums)} albums "
               f"({sum(1 for a in albums if a['appleMusicID'])} found on Apple Music)")
         for a in albums[:10]:
