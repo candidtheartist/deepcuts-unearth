@@ -231,12 +231,17 @@ class NewSourceTests(unittest.TestCase):
             # Only the title track is out plain, as a single: the album edition is kept.
             b.fetch = answers([sides], [album(5, "Music, Fashion, Film - Single")])
             self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", {})["id"], "2")
-            # Search answers but the artist's page can't be reached: the edition search found is kept (and saved).
+            # Search answers but the artist's page can't be reached: the edition search found is kept (and saved),
+            # but not marked checked, so the next run asks again and then finds the plain record.
             found = answers([sides], [])
             b.fetch = lambda url: (_ for _ in ()).throw(OSError("offline")) if "musicArtist" in url else found(url)
             cache = {}
             self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", cache)["id"], "2")
             self.assertEqual(cache["musicfashionfilm|charlixcx"]["id"], "2")
+            self.assertNotIn("checked", cache["musicfashionfilm|charlixcx"])
+            b.fetch = answers([sides], [sides, plain])
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", cache)["id"], "1")
+            self.assertTrue(cache["musicfashionfilm|charlixcx"]["checked"])
         finally:
             b.fetch, b.time.sleep = real_fetch, real_sleep
 

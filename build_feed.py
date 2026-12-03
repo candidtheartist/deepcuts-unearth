@@ -1867,6 +1867,7 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
     wanted = {k, key(lead, title)}
     cache_key = k if kind == "album" else "song:" + k
     USED_LOOKUPS.add(cache_key)
+    unsure = False  # the plain-record check couldn't be made
     if cache_key in cache:
         hit = cache[cache_key]
         # Hits saved before genres were kept are looked up again, and so are extra editions found before the
@@ -1923,6 +1924,10 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
                         break
             except Exception as error:
                 log(f"  plain record check failed for {artist} / {title}: {error}")
+                # Saved without `checked`, so the next run asks the artist's page again: one throttled answer
+                # mustn't settle on the edition for good.
+                result.pop("checked", None)
+                unsure = True
         if not result and kind == "album" and artist:
             # Apple's search leaves out many recent albums ("Geese Getting Killed" finds nothing), but the artist's
             # own list of albums has them: find the artist, then the album among theirs.
@@ -1935,7 +1940,7 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
         stale = cache.get(cache_key) or {}
         # Don't cache failures. A saved edition being checked again still stands until Apple answers.
         return stale if "missAt" not in stale and "genre" in stale else None
-    if result:
+    if result and not unsure:
         result["checked"] = True
     cache[cache_key] = result or {"missAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                   **({"loose": True} if loose else {}), **({"lead": True} if lead != artist else {})}
