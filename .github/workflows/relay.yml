@@ -47,14 +47,14 @@ jobs:
       - name: Deploy the Worker
         if: steps.has.outputs.ok == 'true'
         working-directory: relay
-        run: npx --yes wrangler@4 deploy | tee deploy.log
+        run: npx --yes wrangler@4.165.0 deploy | tee deploy.log
       - name: Give it its secrets
         if: steps.has.outputs.ok == 'true'
         working-directory: relay
         run: |
-          printf '%s' "$RELAY_TOKEN" | npx --yes wrangler@4 secret put RELAY_TOKEN
+          printf '%s' "$RELAY_TOKEN" | npx --yes wrangler@4.165.0 secret put RELAY_TOKEN
           # Without this one the relay still reads for the build, it just doesn't start builds on time.
-          if [ -n "$DISPATCH_TOKEN" ]; then printf '%s' "$DISPATCH_TOKEN" | npx --yes wrangler@4 secret put GITHUB_TOKEN; fi
+          if [ -n "$DISPATCH_TOKEN" ]; then printf '%s' "$DISPATCH_TOKEN" | npx --yes wrangler@4.165.0 secret put GITHUB_TOKEN; fi
       - name: Check it reads the sites GitHub's servers can't
         if: steps.has.outputs.ok == 'true'
         working-directory: relay
