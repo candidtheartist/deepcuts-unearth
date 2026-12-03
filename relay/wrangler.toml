@@ -1,0 +1,16 @@
+# The Unearth relay (see src/index.js and the README's "The Cloudflare relay"). Deployed by .github/workflows/relay.yml.
+name = "deepcuts-unearth-relay"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Every two hours at ten past: starts the feed build (and, at 04:10 UTC, the label build) unless one is already
+# running or ran recently. All on Cloudflare's free plan.
+[triggers]
+crons = ["10 */2 * * *"]
+
+[vars]
+PAUSED = "no"
+
+[observability]
+enabled = true

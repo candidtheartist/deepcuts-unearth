@@ -1035,3 +1035,91 @@ class KeepDaysTests(unittest.TestCase):
                {"source": "needle-drop", "artist": "C", "album": "D", "url": "u2", "date": "2026-11-20T00:00:00Z"}]
         kept = b.remember([], old, b.SOURCES, now)
         self.assertEqual([m["album"] for m in kept], ["D"])
+
+
+class RelayTests(unittest.TestCase):
+    """A 403 from GitHub's servers is asked again through the Cloudflare relay, when it's set up."""
+
+    def setUp(self):
+        self.saved = b.fetch_direct, b.fetch_once, b.RELAY_URL, b.RELAY_TOKEN, dict(b.RELAYED)
+        self.relay_asked = []
+        b.RELAYED.clear()
+
+        def direct(url, timeout=30, accept="*/*", headers=()):
+            if "firstfloor" in url:
+                raise b.FetchError("The requested URL returned error: 403", 403)
+            if "gone" in url:
+                raise b.FetchError("The requested URL returned error: 404", 404)
+            return b"direct"
+
+        def once(url, timeout=30, accept="*/*", headers=()):
+            self.relay_asked.append((url, accept, headers))
+            if "boomkat" in url:
+                raise b.FetchError("The requested URL returned error: 403", 403)
+            return b"relayed"
+
+        b.fetch_direct, b.fetch_once = direct, once
+
+    def tearDown(self):
+        b.fetch_direct, b.fetch_once, b.RELAY_URL, b.RELAY_TOKEN, saved = self.saved
+        b.RELAYED.clear()
+        b.RELAYED.update(saved)
+
+    def test_without_the_relay_a_403_stands(self):
+        b.RELAY_URL, b.RELAY_TOKEN = "", ""
+        with self.assertRaises(b.FetchError):
+            b.fetch("https://firstfloor.substack.com/feed")
+        self.assertEqual(self.relay_asked, [])
+
+    def test_a_403_is_asked_again_through_the_relay_with_the_password_off_the_command_line(self):
+        b.RELAY_URL, b.RELAY_TOKEN = "https://relay.example", "pw"
+        self.assertEqual(b.fetch("https://firstfloor.substack.com/feed", accept=b.FEED_ACCEPT), b"relayed")
+        url, accept, headers = self.relay_asked[0]
+        self.assertEqual(url, "https://relay.example/fetch?url=https%3A%2F%2Ffirstfloor.substack.com%2Ffeed")
+        self.assertEqual(accept, b.FEED_ACCEPT)
+        self.assertEqual(headers, ("Authorization: Bearer pw",))
+        self.assertEqual(b.RELAYED["firstfloor.substack.com"], {"ok": 1, "refused": 0})
+
+    def test_only_a_403_and_never_a_request_with_its_own_key(self):
+        b.RELAY_URL, b.RELAY_TOKEN = "https://relay.example", "pw"
+        self.assertEqual(b.fetch("https://example.com/feed"), b"direct")
+        with self.assertRaises(b.FetchError):
+            b.fetch("https://gone.example/feed")
+        with self.assertRaises(b.FetchError):
+            b.fetch("https://firstfloor.substack.com/feed", headers=("X-Api-Key: k",))
+        self.assertEqual(self.relay_asked, [])
+
+    def test_only_sites_on_the_list_are_asked_again(self):
+        b.RELAY_URL, b.RELAY_TOKEN = "https://relay.example", "pw"
+
+        def direct(url, timeout=30, accept="*/*", headers=()):
+            raise b.FetchError("The requested URL returned error: 403", 403)
+        b.fetch_direct = direct
+        for url in ("https://www.theguardian.com/music/2026/dec/01/best-albums", "https://treble.example/feed/",
+                    "https://substack.com/feed", "https://firstfloor.substack.com.evil.example/feed"):
+            with self.assertRaises(b.FetchError):
+                b.fetch(url)
+        self.assertEqual(self.relay_asked, [])
+        self.assertEqual(b.RELAYED, {})
+
+    def test_when_the_relay_is_turned_away_too_the_sites_own_answer_stands(self):
+        b.RELAY_URL, b.RELAY_TOKEN = "https://relay.example", "pw"
+
+        def direct(url, timeout=30, accept="*/*", headers=()):
+            raise b.FetchError("The requested URL returned error: 403", 403)
+        b.fetch_direct = direct
+        with self.assertRaises(b.FetchError) as caught:
+            b.fetch("https://boomkat.com/new-releases.rss")
+        self.assertEqual(caught.exception.status, 403)
+        self.assertEqual(b.RELAYED["boomkat.com"], {"ok": 0, "refused": 1})
+
+    def test_robots_txt_goes_through_the_relay_too(self):
+        b.RELAY_URL, b.RELAY_TOKEN = "https://relay.example", "pw"
+        saved = dict(b.ROBOTS)
+        b.ROBOTS.clear()
+        try:
+            self.assertTrue(b.allowed("https://firstfloor.substack.com/feed"))  # "relayed" is a robots.txt with no rules
+            self.assertIn("robots.txt", self.relay_asked[0][0])
+        finally:
+            b.ROBOTS.clear()
+            b.ROBOTS.update(saved)

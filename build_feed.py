@@ -997,7 +997,48 @@ class FetchError(RuntimeError):
         self.status = status
 
 
+# The Cloudflare relay (relay/ and the README's "The Cloudflare relay"): a few sites turn away every request from
+# GitHub's servers with a 403 but answer the same bot from anywhere else. When the relay is set up, a 403 is asked
+# again through it. It asks as the same named bot, only where robots.txt allows, and passes back any bot check.
+RELAY_URL = os.environ.get("UNEARTH_RELAY_URL", "").strip().rstrip("/")
+RELAY_TOKEN = os.environ.get("UNEARTH_RELAY_TOKEN", "").strip()
+# Only these sites are ever asked again through the relay. Each was checked by hand first: it answers this bot (same
+# User-Agent) from an ordinary connection and turns away only GitHub's servers, whatever the User-Agent, so the block is
+# on GitHub's address range and not aimed at us. A site that refuses this bot by name, by robots.txt or with a bot check
+# everyone gets never goes on the list. Keep in step with SITES in relay/src/relay.js (the relay enforces it too).
+RELAY_SITES = {"firstfloor.substack.com", "boomkat.com", "www.boomkat.com"}
+# What the relay did this run, site by site: {"firstfloor.substack.com": {"ok": 2, "refused": 0}}.
+RELAYED = {}
+
+
 def fetch(url, timeout=30, accept="*/*", headers=()):
+    """Downloads a URL, asking through the Cloudflare relay when GitHub's servers are turned away (403) and the relay is
+    set up. A request that carries its own headers (an API key) never goes through the relay."""
+    try:
+        return fetch_direct(url, timeout, accept, headers)
+    except FetchError as error:
+        if (error.status != 403 or headers or not (RELAY_URL and RELAY_TOKEN) or url.startswith(RELAY_URL)
+                or (urllib.parse.urlsplit(url).hostname or "").lower() not in RELAY_SITES):
+            raise
+        return fetch_via_relay(url, timeout, accept, error)
+
+
+def fetch_via_relay(url, timeout, accept, original):
+    site = urllib.parse.urlsplit(url).netloc
+    tally = RELAYED.setdefault(site, {"ok": 0, "refused": 0})
+    address = f"{RELAY_URL}/fetch?url={urllib.parse.quote(url, safe='')}"
+    try:
+        data = fetch_once(address, timeout, accept, headers=(f"Authorization: Bearer {RELAY_TOKEN}",))
+    except Exception as error:
+        tally["refused"] += 1
+        log(f"  relay couldn't read {url} either: {error}")
+        raise original from error  # the site's own answer is the one that counts
+    tally["ok"] += 1
+    log(f"  read {url} through the relay")
+    return data
+
+
+def fetch_direct(url, timeout=30, accept="*/*", headers=()):
     """Downloads a URL, trying once more after a pause if it fails: with this many feeds,
     one of them hiccups on most days. A site that says it's busy (429, 503) is given the time it asks for."""
     try:
@@ -2199,6 +2240,8 @@ def main():
         print(f"Wrote {len(items)} {name} ({matched} matched to Apple Music)")
     for source, result in status.items():
         print(f"  {source}: {result}")
+    for site, tally in sorted(RELAYED.items()):
+        print(f"  through the relay: {site}: {tally['ok']} read, {tally['refused']} turned away there too")
     for genre, name in dict((g, name) for g, name, _ in GENRES).items():
         print(f"  {name}: {sum(genre in a['genres'] for a in albums)} albums, {sum(genre in a['genres'] for a in songs)} songs")
     if not albums and not songs:

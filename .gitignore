@@ -1,3 +1,7 @@
 __pycache__/
 .DS_Store
 probe/
+relay/node_modules/
+relay/.wrangler/
+relay/.dev.vars
+relay/deploy.log
