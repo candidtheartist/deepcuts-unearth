@@ -194,7 +194,6 @@ def targets():
 
     for source in feed.SOURCES + feed.SONG_SOURCES:
         add(source.get("feed"), source["name"], True)
-    add(feed.REDDIT_FRESH, "Reddit", True)
     add("https://api.kexp.org/v2/plays/?limit=5", "KEXP", True)
     add("https://www.yearendlists.com/category/2025-albums", "yearendlists.com", False)
     try:

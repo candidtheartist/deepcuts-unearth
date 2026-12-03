@@ -254,15 +254,6 @@ def electronic_sound(item):
     return (m.group(1).strip(), m.group(2).strip()) if m and "/reviews/" in item["link"] else None
 
 
-def reddit_fresh(item):
-    """'[FRESH ALBUM] Artist - Album'. Posters add who the artist is in brackets: 'Johnny Venus (of EARTHGANG)'."""
-    m = re.match(r"^\[FRESH ALBUM\] (.+?) [–—-] (.+)$", item["title"], re.I)
-    if not m:
-        return None
-    artist = re.sub(r"\s*\([^)]*\)?\s*$", "", m.group(1)).strip()
-    return (artist, m.group(2).strip()) if artist and len(artist) <= 80 else None
-
-
 def listed(pattern, after, before=None):
     """A parser for a post that lists several records, one to a line: every (artist, album) on a line matching
     `pattern`, in the part of the post that follows the heading `after` (and stops at the heading `before`)."""
@@ -314,8 +305,6 @@ def titled(pattern, skip=None):
 
 DASH = r"^(?P<artist>[^:]+?) [–—-] (?P<album>.+)$"
 QUOTED = r"[“”‘’\"']"
-REDDIT_FRESH = ("https://www.reddit.com/r/hiphopheads+indieheads/search.rss"
-                "?q=title%3A%22FRESH+ALBUM%22&restrict_sr=1&sort=top&t=week&limit=100")
 
 # ---------------------------------------------------------------------------------------------
 # Genres. The app keeps the same table (UnearthGenre.swift) to read the genres in your library,
@@ -593,16 +582,6 @@ SOURCES = [
      "site": "https://www.thewordisbond.com",
      "feed": "https://www.thewordisbond.com/feed/",
      "parse": titled(r"^(?P<artist>.+?) – [‘'](?P<album>.+)[’'] \[Album Review\]$")},
-
-    # Reddit: the week's most upvoted "[FRESH ALBUM]" threads. People posting about a record rather than
-    # an outlet reviewing it, so it counts as listeners. One request covers both (Reddit allows very few),
-    # and `category` says which subreddit a thread is from.
-    {"id": "r-hiphopheads", "name": "r/hiphopheads", "kind": "listeners", "weight": 1.0, "genres": ["hiphop"],
-     "site": "https://www.reddit.com/r/hiphopheads/", "feed": REDDIT_FRESH, "category": "hiphopheads", "top": 15,
-     "parse": reddit_fresh},
-    {"id": "r-indieheads", "name": "r/indieheads", "kind": "listeners", "weight": 1.0, "genres": ["indie"],
-     "site": "https://www.reddit.com/r/indieheads/", "feed": REDDIT_FRESH, "category": "indieheads", "top": 15,
-     "parse": reddit_fresh},
 
     # Jazz
     {"id": "guardian-jazz", "name": "The Guardian Jazz Album of the Month", "kind": "blog", "weight": 3.0, "family": "guardian",
