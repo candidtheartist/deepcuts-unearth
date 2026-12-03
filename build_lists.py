@@ -630,6 +630,21 @@ def named(artist):
     return bool(chars) and sum(c.isalnum() for c in chars) / len(chars) > 0.6
 
 
+def bandcamp_album(url):
+    """Whether a link is an album page on Bandcamp itself (an artist's or label's *.bandcamp.com), read the way a
+    browser would, so a look-alike such as `https://elsewhere.example?x.bandcamp.com/album/` never passes."""
+    # Spaces, tabs and backslashes are dropped or bent by some readers, and the app can't read an address with them.
+    if not isinstance(url, str) or re.search(r"[\s\\\x00-\x1f\x7f]", url):
+        return False
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:
+        return False
+    # The whole address part, not just the host: no login, no port, no stray characters.
+    return (parts.scheme == "https" and re.fullmatch(r"[a-z0-9-]+\.bandcamp\.com", parts.netloc.lower()) is not None
+            and parts.path.startswith("/album/"))
+
+
 def bandcamp_search(artist, title):
     """Bandcamp's own search for the record: where to look when nobody has written down its page."""
     words = f"{artist} {title}" if named(artist) and artist.lower() != "various artists" else title
@@ -660,7 +675,7 @@ def elsewhere(artist, title):
     for r in same[:4]:
         full = musicbrainz(f"release/{r['id']}?fmt=json&inc=url-rels+recordings")
         links = [x["url"]["resource"] for x in full.get("relations", []) if "url" in x]
-        camp = next((u for u in links if re.match(r"https?://[^/]+\.bandcamp\.com/album/", u)), None)
+        camp = next((u for u in links if bandcamp_album(u)), None)
         art = full.get("cover-art-archive", {}).get("front")
         score = (bool(camp), bool(art))
         if best is None or score > best[0]:
