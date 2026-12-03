@@ -176,6 +176,24 @@ class NewSourceTests(unittest.TestCase):
         self.assertEqual(b.electronic_sound(review), ("Marina Herlop", "Dja Dja"))
         self.assertIsNone(b.electronic_sound(column))
 
+    def test_the_plain_record_wins_over_an_extra_edition(self):
+        # Apple's B-Sides Edition of Music, Fashion, Film doesn't stream; the list means the plain album.
+        self.assertTrue(b.extra_edition("Music, Fashion, Film (B-Sides Edition)", "Music, Fashion, Film"))
+        self.assertTrue(b.extra_edition("caroline 2 (deluxe)", "caroline 2"))
+        self.assertFalse(b.extra_edition("Music, Fashion, Film", "Music, Fashion, Film"))
+        self.assertFalse(b.extra_edition("People Watching (Deluxe Edition)", "People Watching (Deluxe Edition)"))
+        self.assertFalse(b.extra_edition("(Don't Fear) The Reaper", "(Don't Fear) The Reaper"))
+        self.assertFalse(b.extra_edition("U - EP", "U"))
+        # A hit saved before this rule is asked again; one saved since (`checked`) is kept, edition or not.
+        old = {"musicfashionfilm|charlixcx": {"id": "1", "artist": "Charli xcx", "album": "Music, Fashion, Film (B-Sides Edition)", "genre": "Pop"}}
+        kept = {"musicfashionfilm|charlixcx": {**old["musicfashionfilm|charlixcx"], "checked": True}}
+        real, b.fetch = b.fetch, lambda url: (_ for _ in ()).throw(OSError("offline"))
+        try:
+            self.assertIsNone(b.apple_lookup("Charli xcx", "Music, Fashion, Film", old))
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", kept)["id"], "1")
+        finally:
+            b.fetch = real
+
     def test_sources_that_share_a_feed_ask_once_and_take_their_own_threads(self):
         now = dt.datetime(2026, 10, 13, tzinfo=dt.timezone.utc)
         shared = "https://example.com/both.rss"

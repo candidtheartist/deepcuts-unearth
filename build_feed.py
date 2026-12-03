@@ -1813,6 +1813,15 @@ def only_picks(entry):
 USED_LOOKUPS = set()
 
 
+def extra_edition(name, title):
+    """Whether Apple's name for a record adds an edition the list didn't ask for: "Music, Fashion, Film
+    (B-Sides Edition)" for "Music, Fashion, Film". Those can be a later, smaller or region-only release that
+    Apple Music doesn't stream, so the plain record is taken whenever Apple has it too."""
+    def editions(s):
+        return {e.strip().lower() for e in re.findall(r"(?<!^)[\(\[]([^)\]]*)[\)\]]", re.sub(r" - (?:EP|Single)$", "", s))}
+    return bool(editions(name) - editions(title))
+
+
 def album_by_artist(artist, title):
     """An album found through its artist's page on Apple rather than by search: up to two artists of that name,
     and an album of theirs with the same title ("- EP" and "- Single" aside, a single only when nothing else fits)."""
@@ -1825,7 +1834,7 @@ def album_by_artist(artist, title):
         time.sleep(3.2)
         same = [a for a in albums if a.get("wrapperType") == "collection"
                 and key("", re.sub(r" - (?:EP|Single)$", "", a.get("collectionName", ""))) == wanted]
-        same.sort(key=lambda a: a["collectionName"].endswith(" - Single"))
+        same.sort(key=lambda a: (a["collectionName"].endswith(" - Single"), extra_edition(a["collectionName"], title)))
         if same:
             hit = same[0]
             return {"id": str(hit["collectionId"]), "artist": hit["artistName"], "album": hit["collectionName"],
@@ -1848,7 +1857,9 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
     USED_LOOKUPS.add(cache_key)
     if cache_key in cache:
         hit = cache[cache_key]
-        if "missAt" not in hit and "genre" in hit:  # hits saved before genres were kept are looked up again
+        # Hits saved before genres were kept are looked up again, and so are extra editions found before the
+        # plain record was preferred (`checked` marks a hit made since).
+        if "missAt" not in hit and "genre" in hit and (hit.get("checked") or not extra_edition(hit.get("album", ""), title)):
             return hit
         # A miss is trusted for two days, then tried again (new releases show up late).
         # A loose search doesn't trust a miss from a strict one.
@@ -1865,6 +1876,8 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
             hits = json.loads(fetch(f"https://itunes.apple.com/search?media=music&entity={kind}&limit=5&term={term}")).get("results", [])
             time.sleep(3.2)  # Apple's search allows roughly 20 requests a minute
             found = None
+            # The plain record before an extra edition of it ("(B-Sides Edition)"): see `extra_edition`.
+            hits = sorted(hits, key=lambda hit: extra_edition(hit.get(name_field, ""), title))
             for hit in hits:
                 if kind == "album" and re.search(r" - Single$", hit[name_field]):
                     continue  # "Eusexua (Anyma Remix) - Single" isn't the album Eusexua
@@ -1884,7 +1897,7 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
                 result = {"id": str(found[id_field]), "artist": found["artistName"], "album": found[name_field],
                           "artwork": found.get("artworkUrl100", "").replace("100x100", "600x600"),
                           "year": (found.get("releaseDate") or "")[:4], "genre": found.get("primaryGenreName", ""),
-                          **({"collection": found.get("collectionName", "")} if kind == "song" else {})}
+                          **({"collection": found.get("collectionName", "")} if kind == "song" else {}), "checked": True}
                 break
         if not result and kind == "album" and artist:
             # Apple's search leaves out many recent albums ("Geese Getting Killed" finds nothing), but the artist's
@@ -1896,6 +1909,8 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
     except Exception as error:
         log(f"  apple lookup failed for {artist} / {title}: {error}")
         return None  # don't cache failures
+    if result:
+        result["checked"] = True
     cache[cache_key] = result or {"missAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                   **({"loose": True} if loose else {}), **({"lead": True} if lead != artist else {})}
     return result
