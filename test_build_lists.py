@@ -290,5 +290,49 @@ class AggregateTests(unittest.TestCase):
                                   ("Simon & Garfunkel", "Bookends"): 1, ("Simon", "Bookends"): 1})
 
 
+class ElsewhereTests(unittest.TestCase):
+    """Albums Apple Music doesn't have get a cover, a tracklist and a Bandcamp link from MusicBrainz."""
+
+    def answers(self, path):
+        if path.startswith("release/?"):
+            return {"releases": [
+                {"id": "wrong", "score": 100, "title": "A ? of WHEN (Ultimate Drive Time Mix)", "status": "Promotion",
+                 "artist-credit": [{"name": "Panda Bear"}]},
+                {"id": "cd", "score": 100, "title": "A ? of WHEN", "status": "Official", "artist-credit": [{"name": "Panda Bear"}, {"name": "Sonic Boom"}]},
+                {"id": "web", "score": 100, "title": "A ? of WHEN", "status": "Official", "artist-credit": [{"name": "Panda Bear"}, {"name": "Sonic Boom"}]}]}
+        if path.startswith("release/cd"):
+            return {"id": "cd", "cover-art-archive": {"front": False}, "relations": [{"url": {"resource": "https://www.discogs.com/release/1"}}],
+                    "media": [{"tracks": [{"title": "Never Givin’ In", "length": 330693}]}]}
+        return {"id": "web", "cover-art-archive": {"front": True},
+                "relations": [{"url": {"resource": "https://pandabearmusic.bandcamp.com/album/a-of-when"}}],
+                "media": [{"tracks": [{"title": "Never Givin’ In", "length": 330703}, {"title": "Lucky Charm"}]}]}
+
+    def test_finds_the_bandcamp_page_cover_and_tracks(self):
+        real, b.musicbrainz = b.musicbrainz, self.answers
+        try:
+            albums = [{"artist": "Panda Bear and Sonic Boom", "title": "A ? of When", "appleMusicID": None, "artworkURL": None},
+                      {"artist": "Geese", "title": "Getting Killed", "appleMusicID": "1"}]
+            now = b.dt.datetime(2026, 12, 3, tzinfo=b.dt.timezone.utc)
+            cache = {}
+            b.add_elsewhere(albums, cache, now, [5])
+        finally:
+            b.musicbrainz = real
+        found = albums[0]["elsewhere"]
+        self.assertEqual(found["url"], "https://pandabearmusic.bandcamp.com/album/a-of-when")
+        self.assertTrue(found["page"])
+        self.assertEqual(found["tracks"], [{"title": "Never Givin’ In", "length": 331}, {"title": "Lucky Charm"}])
+        self.assertEqual(albums[0]["artworkURL"], "https://coverartarchive.org/release/web/front-500")
+        self.assertNotIn("elsewhere", albums[1])  # on Apple Music: nothing to add
+        # Kept for a week: the next run asks nothing.
+        b.add_elsewhere([dict(albums[0], elsewhere=None)], cache, now, [0])
+        self.assertEqual(len(cache), 1)
+
+    def test_nothing_found_still_points_to_a_bandcamp_search(self):
+        self.assertEqual(b.bandcamp_search("Djrum", "DJ-Kicks"), "https://bandcamp.com/search?item_type=a&q=Djrum+DJ-Kicks")
+        self.assertEqual(b.bandcamp_search("Various Artists", "The Collected Works of Dek Bass"),
+                         "https://bandcamp.com/search?item_type=a&q=The+Collected+Works+of+Dek+Bass")
+        self.assertEqual(b.bandcamp_search("⣎⡇ꉺლ༽இ", "Wingdings"), "https://bandcamp.com/search?item_type=a&q=Wingdings")
+
+
 if __name__ == "__main__":
     unittest.main()
