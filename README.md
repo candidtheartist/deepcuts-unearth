@@ -44,7 +44,7 @@ dated the week's first day; The Line of Best Fit's albums page (`linked(...)`) g
 review's page gives the rest (see Review pages).
 
 Blog feeds are RSS, which sites publish for other apps to read. The job says who it is in its User-Agent
-(`DeepCutsUnearth/1.1` with this repository's address), asks for feeds as a feed reader does, waits as long as a
+(`DeepCutsUnearth/1.2 (+https://deepcuts.space/bot)`, whose page, `site/bot.html`, says what it reads, what it keeps and how to turn it away), asks for feeds as a feed reader does, waits as long as a
 busy site's `Retry-After` asks, and reads robots.txt as RFC 9309 says (no robots.txt means nothing is off limits;
 one the site won't show means keep out). ListenBrainz data is open, and the
 stations' playlists come from the JSON their own sites and apps read.

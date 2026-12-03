@@ -37,7 +37,8 @@ OUTPUT = os.path.join(HERE, "feed.json")
 MEMORY = os.path.join(HERE, "memory.json")
 # Who the job is and where to find out more, as sites ask of anything that reads them automatically. Firewalls are
 # quick to turn away a nameless reader coming from a cloud server, so the address has to lead somewhere real.
-USER_AGENT = "DeepCutsUnearth/1.1 (+https://github.com/candidtheartist/deepcuts-unearth)"
+# Who the job says it is. The page explains what it reads and how to turn it away; sites match on "DeepCutsUnearth".
+USER_AGENT = "DeepCutsUnearth/1.2 (+https://deepcuts.space/bot)"
 # What the job asks for: a feed reader that says it wants feeds is less likely to be taken for a scraper.
 FEED_ACCEPT = "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8"
 PAGE_ACCEPT = "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8"
