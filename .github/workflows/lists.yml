@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "23 */4 * * *"   # every four hours: lists come out in a rush in December
   workflow_dispatch:          # lets you run it by hand from the Actions tab
+  # And after every feed build: GitHub often skips scheduled runs (the four-hourly one fired about once a day
+  # in late November), and the feed's runs are the ones that do happen.
+  workflow_run:
+    workflows: ["Build Unearth feed"]
+    types: [completed]
   push:                       # and when the build itself changes
     branches: [main]
     paths:
@@ -37,5 +42,11 @@ jobs:
           git config user.email "unearth-bot@users.noreply.github.com"
           git add lists.json lists_memory.json
           git diff --cached --quiet || git commit -m "Update year-end lists"
-          git pull --rebase
-          git push
+          # Main can move while the build runs (another job's update, a merged change), and a plain push then fails
+          # and throws the whole build away: take the newer main first, and try again if it moves once more.
+          for attempt in 1 2 3 4; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 15))
+          done
+          exit 1
