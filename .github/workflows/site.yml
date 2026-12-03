@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   publish:
+    # A build that was skipped (GitHub's schedule standing down for the relay) changed nothing to publish.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'skipped'
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

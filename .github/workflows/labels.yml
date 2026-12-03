@@ -24,6 +24,9 @@ concurrency:
 
 jobs:
   build:
+    # Once the Cloudflare relay starts this build on time (repository variable RELAY_STARTS_BUILDS = true), GitHub's own
+    # schedule stands down so the two don't queue a second build behind each other. Runs by hand or on push still go.
+    if: github.event_name != 'schedule' || vars.RELAY_STARTS_BUILDS != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +37,11 @@ jobs:
         run: python3 -m unittest test_build_labels
       - name: Build labels.json
         run: python3 build_labels.py
+        env:
+          # The Cloudflare relay, for the few sites that turn GitHub's servers away (README, "The Cloudflare relay").
+          # Without these two, every request goes straight to the site as before.
+          UNEARTH_RELAY_URL: ${{ vars.UNEARTH_RELAY_URL }}
+          UNEARTH_RELAY_TOKEN: ${{ secrets.UNEARTH_RELAY_TOKEN }}
       - name: Commit if it changed
         run: |
           git config user.name "unearth-bot"

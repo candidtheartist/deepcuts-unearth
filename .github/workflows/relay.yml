@@ -1,0 +1,73 @@
+name: Deploy the Cloudflare relay
+
+# Puts the Unearth relay (relay/) on Cloudflare Workers, gives it its two secrets, and checks it can read the sites it's
+# for. Nothing happens until the repository has the secrets CLOUDFLARE_WORKERS_TOKEN and UNEARTH_RELAY_TOKEN: adding
+# them is the go-ahead. Steps are in the README, "The Cloudflare relay".
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["relay/**", ".github/workflows/relay.yml"]
+  pull_request:
+    paths: ["relay/**", ".github/workflows/relay.yml"]
+
+concurrency:
+  group: relay
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check the relay
+        working-directory: relay
+        run: npm test
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKERS_TOKEN }}  # its own token, so the site's Pages token keeps only what it needs
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      RELAY_TOKEN: ${{ secrets.UNEARTH_RELAY_TOKEN }}
+      DISPATCH_TOKEN: ${{ secrets.UNEARTH_DISPATCH_TOKEN }}
+      RELAY_URL: ${{ vars.UNEARTH_RELAY_URL }}
+    steps:
+      - name: Check it's been set up
+        id: has
+        run: echo "ok=${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' && env.RELAY_TOKEN != '' }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.has.outputs.ok == 'true'
+      - name: Deploy the Worker
+        if: steps.has.outputs.ok == 'true'
+        working-directory: relay
+        run: npx --yes wrangler@4 deploy | tee deploy.log
+      - name: Give it its secrets
+        if: steps.has.outputs.ok == 'true'
+        working-directory: relay
+        run: |
+          printf '%s' "$RELAY_TOKEN" | npx --yes wrangler@4 secret put RELAY_TOKEN
+          # Without this one the relay still reads for the build, it just doesn't start builds on time.
+          if [ -n "$DISPATCH_TOKEN" ]; then printf '%s' "$DISPATCH_TOKEN" | npx --yes wrangler@4 secret put GITHUB_TOKEN; fi
+      - name: Check it reads the sites GitHub's servers can't
+        if: steps.has.outputs.ok == 'true'
+        working-directory: relay
+        run: |
+          address="${RELAY_URL:-$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)}"
+          echo "The relay is at $address"
+          if [ -z "$RELAY_URL" ]; then
+            echo "::notice::Copy $address into the repository variable UNEARTH_RELAY_URL so the builds use the relay."
+          fi
+          sleep 10  # a new Worker can take a few seconds to answer everywhere
+          for url in https://firstfloor.substack.com/feed https://boomkat.com/new-releases.rss; do
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 60 \
+              --header @- "$address/fetch?url=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$url")" \
+              <<< "Authorization: Bearer $RELAY_TOKEN")
+            echo "$url: $code"
+          done

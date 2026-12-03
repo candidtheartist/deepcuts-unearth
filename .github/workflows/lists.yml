@@ -29,8 +29,8 @@ concurrency:
 
 jobs:
   build:
-    # A feed run that was cancelled before it started did nothing, so there's no reason to follow it.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
+    # A feed run that was cancelled or skipped before it started did nothing, so there's no reason to follow it.
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +41,11 @@ jobs:
         run: python3 -m unittest test_build_lists
       - name: Build lists.json
         run: python3 build_lists.py
+        env:
+          # The Cloudflare relay, for the few sites that turn GitHub's servers away (README, "The Cloudflare relay").
+          # Without these two, every request goes straight to the site as before.
+          UNEARTH_RELAY_URL: ${{ vars.UNEARTH_RELAY_URL }}
+          UNEARTH_RELAY_TOKEN: ${{ secrets.UNEARTH_RELAY_TOKEN }}
       - name: Commit if it changed
         run: |
           git config user.name "unearth-bot"

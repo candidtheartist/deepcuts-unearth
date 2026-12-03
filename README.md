@@ -57,8 +57,56 @@ what each answers, in `probe/fetched/`, to look at a feed's new format.
 
 Treble, Uncut, Muzikalia, Americana UK and Headphone Commute are on the list but answer every request with a
 Cloudflare check (or a plain 403), and Boomkat and First Floor do so only to GitHub's servers, so they show as failed
-in `status` until that changes. DJ Mag was dropped: its feed carries news only. Our Culture was dropped in Dec 2026: it
+in `status` unless the Cloudflare relay (below) is set up. DJ Mag was dropped: its feed carries news only. Our Culture was dropped in Dec 2026: it
 stopped writing album reviews. Hearing Things was looked at and left out: its weekly picks are for paying subscribers.
+
+## The Cloudflare relay
+
+Boomkat and First Floor (and maybe others) turn away every request from GitHub's servers with a 403 but answer the same
+bot from anywhere else, and GitHub skips many scheduled runs. `relay/` is a small Cloudflare Worker (free plan) that helps
+with both:
+
+- **Asking again from Cloudflare.** When a site answers the build with a 403 and the relay is set up (`UNEARTH_RELAY_URL`
+  and `UNEARTH_RELAY_TOKEN`), `fetch` asks once more through the relay's `/fetch`. The relay asks as the same bot (same
+  User-Agent, the build's Accept, nothing else), reads robots.txt itself under the same RFC 9309 rules (`relay/src/robots.js`
+  mirrors `RobotsRules`; keep them in step) at every redirect, and hands back whatever the site said, bot checks
+  included: it never tries to get past one. A request that carries its own headers (an API key) never goes through
+  it. robots.txt goes through it too, so a site whose robots.txt GitHub's servers can't see is read by its real rules.
+  The end of a feed build's log lists each site the relay was asked about and how it went. Only the build can use it
+  (it needs the password in `UNEARTH_RELAY_TOKEN`), and only for plain http(s) addresses on named hosts.
+- **Starting builds on time.** Every two hours at ten past, the relay starts the feed build (and at 04:10 UTC the label
+  build) through GitHub's "run workflow" API, unless one is waiting or running or began recently. Lists still follow
+  each feed build. Once that's seen working, the repository variable `RELAY_STARTS_BUILDS = true` makes GitHub's own
+  schedule stand down (its runs show as skipped), so the two don't queue a second build behind each other.
+
+It changes nothing for sites that turn everyone away (Treble, Uncut, the Cloudflare checks above) or whose robots.txt
+says no. `npm test` in `relay/` checks it; `.github/workflows/relay.yml` checks it on pull requests and deploys it.
+
+Setting it up (once, after this is on `main`):
+
+1. **A Cloudflare token for Workers.** dash.cloudflare.com › profile icon (top right) › My Profile › API Tokens › Create
+   Token › "Edit Cloudflare Workers" › Use template. Account Resources: your account. Zone Resources: Specific zone ›
+   deepcuts.space. Continue to summary › Create Token › copy it.
+2. **A workers.dev address.** In the dashboard's left menu, Workers & Pages. If it asks you to pick a workers.dev
+   subdomain, pick one (say `deepcuts`).
+3. **A GitHub token that can only start builds.** github.com › your picture › Settings › Developer settings › Personal
+   access tokens › Fine-grained tokens › Generate new token. Name "Unearth relay", the longest expiry offered, Repository
+   access › Only select repositories › deepcuts-unearth, Permissions › Repository permissions › Actions › Read and write.
+   Generate token › copy it.
+4. **A password for the relay.** In Terminal on the Mac: `openssl rand -hex 32`, and copy what it prints.
+5. **Give them to this repository.** Settings › Secrets and variables › Actions › New repository secret, three times:
+   `CLOUDFLARE_WORKERS_TOKEN` (1), `UNEARTH_DISPATCH_TOKEN` (3), `UNEARTH_RELAY_TOKEN` (4). `CLOUDFLARE_ACCOUNT_ID` is
+   already there from the site.
+6. **Deploy.** Actions › Deploy the Cloudflare relay › Run workflow › Run. In the finished run, the last step prints the
+   relay's address and what First Floor and Boomkat answered through it (200 means it works).
+7. **Point the builds at it.** Settings › Secrets and variables › Actions › Variables › New repository variable:
+   `UNEARTH_RELAY_URL` = the address from step 6.
+8. **A day later**, when Actions shows feed builds started by `workflow_dispatch` every two hours, add the variable
+   `RELAY_STARTS_BUILDS` = `true`.
+
+To pause it: in Cloudflare, Workers & Pages › deepcuts-unearth-relay › Settings › Variables and Secrets › PAUSED = `yes`
+(or delete the `UNEARTH_RELAY_URL` variable here, and the builds stop asking it). Removing `RELAY_STARTS_BUILDS` brings
+GitHub's own schedule back.
 
 Feeds, like pages, are read only where robots.txt allows. That keeps out Chorus.fm (it bars `/feed/`) and Acid Stag
 (it won't show its robots.txt), which show as failed in `status`. YouTube's robots.txt bars its RSS feeds, so The Needle
