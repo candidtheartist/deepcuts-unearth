@@ -1813,6 +1813,27 @@ def only_picks(entry):
 USED_LOOKUPS = set()
 
 
+def extra_edition(name, title):
+    """Whether Apple's name for a record adds an edition the list didn't ask for: "Music, Fashion, Film
+    (B-Sides Edition)" for "Music, Fashion, Film". Those can be a later, smaller or region-only release that
+    Apple Music doesn't stream, so the plain record is taken whenever Apple has it too."""
+    return edition_rank(name, title) == 2
+
+
+def editions(s):
+    """The bracketed editions in a name, worded loosely: "(Deluxe)" and "[Deluxe Edition]" are the same one."""
+    found = re.findall(r"(?<!^)[\(\[]([^)\]]*)[\)\]]", re.sub(r" - (?:EP|Single)$", "", s))
+    words = (re.sub(r"\b(?:edition|version|the)\b|[\W_]", "", e.lower()) for e in found)
+    return {w for w in words if w}
+
+
+def edition_rank(name, title):
+    """How well Apple's name fits the edition the list asked for: 0 the same edition (or both plain), 1 the plain
+    record when the list named an edition, 2 an edition the list didn't name."""
+    have, asked = editions(name), editions(title)
+    return 2 if have - asked else 0 if have == asked else 1
+
+
 def album_by_artist(artist, title):
     """An album found through its artist's page on Apple rather than by search: up to two artists of that name,
     and an album of theirs with the same title ("- EP" and "- Single" aside, a single only when nothing else fits)."""
@@ -1825,7 +1846,7 @@ def album_by_artist(artist, title):
         time.sleep(3.2)
         same = [a for a in albums if a.get("wrapperType") == "collection"
                 and key("", re.sub(r" - (?:EP|Single)$", "", a.get("collectionName", ""))) == wanted]
-        same.sort(key=lambda a: a["collectionName"].endswith(" - Single"))
+        same.sort(key=lambda a: (a["collectionName"].endswith(" - Single"), edition_rank(a["collectionName"], title)))
         if same:
             hit = same[0]
             return {"id": str(hit["collectionId"]), "artist": hit["artistName"], "album": hit["collectionName"],
@@ -1846,9 +1867,12 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
     wanted = {k, key(lead, title)}
     cache_key = k if kind == "album" else "song:" + k
     USED_LOOKUPS.add(cache_key)
+    unsure = False  # the plain-record check couldn't be made
     if cache_key in cache:
         hit = cache[cache_key]
-        if "missAt" not in hit and "genre" in hit:  # hits saved before genres were kept are looked up again
+        # Hits saved before genres were kept are looked up again, and so are extra editions found before the
+        # plain record was preferred (`checked` marks a hit made since).
+        if "missAt" not in hit and "genre" in hit and (hit.get("checked") or not extra_edition(hit.get("album", ""), title)):
             return hit
         # A miss is trusted for two days, then tried again (new releases show up late).
         # A loose search doesn't trust a miss from a strict one.
@@ -1865,6 +1889,8 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
             hits = json.loads(fetch(f"https://itunes.apple.com/search?media=music&entity={kind}&limit=5&term={term}")).get("results", [])
             time.sleep(3.2)  # Apple's search allows roughly 20 requests a minute
             found = None
+            # The plain record before an extra edition of it ("(B-Sides Edition)"): see `extra_edition`.
+            hits = sorted(hits, key=lambda hit: edition_rank(hit.get(name_field, ""), title))
             for hit in hits:
                 if kind == "album" and re.search(r" - Single$", hit[name_field]):
                     continue  # "Eusexua (Anyma Remix) - Single" isn't the album Eusexua
@@ -1884,8 +1910,24 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
                 result = {"id": str(found[id_field]), "artist": found["artistName"], "album": found[name_field],
                           "artwork": found.get("artworkUrl100", "").replace("100x100", "600x600"),
                           "year": (found.get("releaseDate") or "")[:4], "genre": found.get("primaryGenreName", ""),
-                          **({"collection": found.get("collectionName", "")} if kind == "song" else {})}
+                          **({"collection": found.get("collectionName", "")} if kind == "song" else {}), "checked": True}
                 break
+        if result and kind == "album" and artist and extra_edition(result["album"], title):
+            # Search's five results may hold only an edition ("(B-Sides Edition)") when Apple has the plain
+            # record too: the artist's own list of albums is asked before settling for the edition.
+            # A failure here keeps the edition search found, and a single of the same name never replaces an album.
+            try:
+                for credit in dict.fromkeys([artist, lead]):
+                    plain = album_by_artist(credit, title)
+                    if plain and not extra_edition(plain["album"], title) and not plain["album"].endswith(" - Single"):
+                        result = plain
+                        break
+            except Exception as error:
+                log(f"  plain record check failed for {artist} / {title}: {error}")
+                # Saved without `checked`, so the next run asks the artist's page again: one throttled answer
+                # mustn't settle on the edition for good.
+                result.pop("checked", None)
+                unsure = True
         if not result and kind == "album" and artist:
             # Apple's search leaves out many recent albums ("Geese Getting Killed" finds nothing), but the artist's
             # own list of albums has them: find the artist, then the album among theirs.
@@ -1895,7 +1937,11 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
                     break
     except Exception as error:
         log(f"  apple lookup failed for {artist} / {title}: {error}")
-        return None  # don't cache failures
+        stale = cache.get(cache_key) or {}
+        # Don't cache failures. A saved edition being checked again still stands until Apple answers.
+        return stale if "missAt" not in stale and "genre" in stale else None
+    if result and not unsure:
+        result["checked"] = True
     cache[cache_key] = result or {"missAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                   **({"loose": True} if loose else {}), **({"lead": True} if lead != artist else {})}
     return result

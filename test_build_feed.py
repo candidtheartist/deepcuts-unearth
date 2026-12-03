@@ -176,6 +176,75 @@ class NewSourceTests(unittest.TestCase):
         self.assertEqual(b.electronic_sound(review), ("Marina Herlop", "Dja Dja"))
         self.assertIsNone(b.electronic_sound(column))
 
+    def test_the_plain_record_wins_over_an_extra_edition(self):
+        # Apple's B-Sides Edition of Music, Fashion, Film doesn't stream; the list means the plain album.
+        self.assertTrue(b.extra_edition("Music, Fashion, Film (B-Sides Edition)", "Music, Fashion, Film"))
+        self.assertTrue(b.extra_edition("caroline 2 (deluxe)", "caroline 2"))
+        self.assertFalse(b.extra_edition("Music, Fashion, Film", "Music, Fashion, Film"))
+        self.assertFalse(b.extra_edition("People Watching (Deluxe Edition)", "People Watching (Deluxe Edition)"))
+        self.assertFalse(b.extra_edition("(Don't Fear) The Reaper", "(Don't Fear) The Reaper"))
+        self.assertFalse(b.extra_edition("U - EP", "U"))
+        # Loosely worded editions are the same edition, and a named edition beats the plain record.
+        self.assertFalse(b.extra_edition("caroline 2 (Deluxe Edition)", "caroline 2 (deluxe)"))
+        self.assertLess(b.edition_rank("caroline 2 (Deluxe Edition)", "caroline 2 (Deluxe)"),
+                        b.edition_rank("caroline 2", "caroline 2 (Deluxe)"))
+        self.assertLess(b.edition_rank("caroline 2", "caroline 2 (Deluxe)"),
+                        b.edition_rank("caroline 2 (Live)", "caroline 2 (Deluxe)"))
+        # A hit saved before this rule is asked again; one saved since (`checked`) is kept, edition or not.
+        old = {"musicfashionfilm|charlixcx": {"id": "1", "artist": "Charli xcx", "album": "Music, Fashion, Film (B-Sides Edition)", "genre": "Pop"}}
+        kept = {"musicfashionfilm|charlixcx": {**old["musicfashionfilm|charlixcx"], "checked": True}}
+        real, b.fetch = b.fetch, lambda url: (_ for _ in ()).throw(OSError("offline"))
+        try:
+            # Apple can't be reached: the saved edition stands rather than losing the match for this run.
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", old)["id"], "1")
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", kept)["id"], "1")
+        finally:
+            b.fetch = real
+
+    def test_a_named_edition_and_a_record_only_out_as_an_edition_still_match(self):
+        def answers(results, artist_albums):
+            def fetch(url):
+                if "entity=musicArtist" in url:
+                    return json.dumps({"results": [{"artistName": "Charli xcx", "artistId": 9}]})
+                if "lookup?id=" in url:
+                    return json.dumps({"results": artist_albums})
+                return json.dumps({"results": results})
+            return fetch
+        album = lambda i, name: {"wrapperType": "collection", "collectionId": i, "collectionName": name,
+                                 "artistName": "Charli xcx", "primaryGenreName": "Pop", "releaseDate": "2026-01-01"}
+        plain, sides, deluxe = album(1, "Music, Fashion, Film"), album(2, "Music, Fashion, Film (B-Sides Edition)"), album(3, "Music, Fashion, Film (Deluxe)")
+        real_fetch, real_sleep = b.fetch, b.time.sleep
+        b.time.sleep = lambda s: None
+        try:
+            # The list names the deluxe: the deluxe, though Apple lists the plain record first.
+            b.fetch = answers([plain, sides, deluxe], [])
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film (Deluxe)", {})["id"], "3")
+            # Search shows only the B-Sides: the artist's albums find the plain record.
+            b.fetch = answers([sides], [sides, plain])
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", {})["id"], "1")
+            # Out only as an edition: the edition is still taken.
+            b.fetch = answers([sides], [sides])
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", {})["id"], "2")
+            # A different album with a similar name isn't swapped in.
+            b.fetch = answers([album(4, "Music, Fashion"), sides], [album(4, "Music, Fashion"), sides])
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", {})["id"], "2")
+            # Only the title track is out plain, as a single: the album edition is kept.
+            b.fetch = answers([sides], [album(5, "Music, Fashion, Film - Single")])
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", {})["id"], "2")
+            # Search answers but the artist's page can't be reached: the edition search found is kept (and saved),
+            # but not marked checked, so the next run asks again and then finds the plain record.
+            found = answers([sides], [])
+            b.fetch = lambda url: (_ for _ in ()).throw(OSError("offline")) if "musicArtist" in url else found(url)
+            cache = {}
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", cache)["id"], "2")
+            self.assertEqual(cache["musicfashionfilm|charlixcx"]["id"], "2")
+            self.assertNotIn("checked", cache["musicfashionfilm|charlixcx"])
+            b.fetch = answers([sides], [sides, plain])
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", cache)["id"], "1")
+            self.assertTrue(cache["musicfashionfilm|charlixcx"]["checked"])
+        finally:
+            b.fetch, b.time.sleep = real_fetch, real_sleep
+
     def test_sources_that_share_a_feed_ask_once_and_take_their_own_threads(self):
         now = dt.datetime(2026, 10, 13, tzinfo=dt.timezone.utc)
         shared = "https://example.com/both.rss"
