@@ -27,7 +27,6 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-import urllib.robotparser
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,9 +34,11 @@ OUTPUT = os.path.join(HERE, "feed.json")
 # Mentions seen on earlier runs. Many blogs only keep their last ten posts in the feed, so without this
 # a review would drop out of Unearth a few days after it was written.
 MEMORY = os.path.join(HERE, "memory.json")
+HAND_PICKS = os.path.join(HERE, "hand_picks.json")
 # Who the job is and where to find out more, as sites ask of anything that reads them automatically. Firewalls are
 # quick to turn away a nameless reader coming from a cloud server, so the address has to lead somewhere real.
-USER_AGENT = "DeepCutsUnearth/1.1 (+https://github.com/candidtheartist/deepcuts-unearth)"
+# Who the job says it is. The page explains what it reads and how to turn it away; sites match on "DeepCutsUnearth".
+USER_AGENT = "DeepCutsUnearth/1.2 (+https://deepcuts.space/bot)"
 # What the job asks for: a feed reader that says it wants feeds is less likely to be taken for a scraper.
 FEED_ACCEPT = "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8"
 PAGE_ACCEPT = "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8"
@@ -254,6 +255,139 @@ def electronic_sound(item):
     return (m.group(1).strip(), m.group(2).strip()) if m and "/reviews/" in item["link"] else None
 
 
+def rockdelux(item):
+    """Rockdelux's headlines are only the artist; the summary says the rest: 'Crítica de “All Ages” (2026), disco de
+    Lorenzo Senni, en Rockdelux.' Reissues ('Crítica de la reedición…') are left out."""
+    m = re.search(r"Crítica de [“\"](?P<album>[^”\"]+)[”\"] \(\d{4}\), disco de (?P<artist>.+?), en Rockdelux", item["description"])
+    return (m.group("artist").strip(), m.group("album").strip()) if m else None
+
+
+def rockdelux_song(item):
+    """Its song of the day: 'Canción del día según Rockdelux. 2 de diciembre de 2026: “Sartayaña Salay” (2026) de Chuquimamani-Condori.'"""
+    m = re.search(r"[“\"](?P<song>[^”\"]+)[”\"] \(\d{4}\) de (?P<artist>.+?)\.(?: Por\b|\s*$)", item["description"])
+    return (m.group("artist").strip(), m.group("song").strip()) if m else None
+
+
+def bandcamp_picks(page):
+    """A Bandcamp Daily list's records, each under a heading that reads 'Artist<br>' then a link to the album
+    ('<a …/album/…><em>Album</em></a>', its tags in any order). Tracks and various-artists records are left out."""
+    def text(part):
+        return html.unescape(re.sub(r"<[^>]+>", "", part)).strip(" \n“”\"")
+    found = []
+    for heading in re.findall(r"<h3[^>]*>(.*?)</h3>", page, re.S):
+        parts = re.split(r"<br\s*/?>", heading, maxsplit=1)
+        if len(parts) == 2 and "/album/" in parts[1]:
+            artist, album = text(parts[0]), text(parts[1])
+            if artist and album and not re.match(r"various artists?$", artist, re.I):
+                found.append((artist, album))
+    return found
+
+
+def youtube_uploads():
+    """The Needle Drop's videos through the YouTube Data API (its RSS feed is barred by YouTube's robots.txt), as feed
+    items. Needs an API key in the YOUTUBE_API_KEY secret; it's sent in a header, so it never shows in a log."""
+    def listing(page, address):
+        return [{"title": html.unescape(v["snippet"]["title"]), "link": f"https://www.youtube.com/watch?v={v['snippet']['resourceId']['videoId']}",
+                 "date": parse_date(v["snippet"].get("publishedAt")), "image": None, "description": "", "text": "", "html": "",
+                 "categories": []} for v in json.loads(page).get("items", [])]
+    listing.headers = lambda: [f"X-Goog-Api-Key: {os.environ['YOUTUBE_API_KEY']}"] if os.environ.get("YOUTUBE_API_KEY") else None
+    return listing
+
+
+def slug_named(item):
+    """Headlines that are only the album (Mondo Sonoro's "Madarikatu"), whose link reads artist-album:
+    '…/discos-musica/barrrk-madarikatu/' → ('Barrrk', 'Madarikatu'). A link that is only the album is skipped."""
+    title = re.sub(r",.*$", "", item["title"]) if "," in item["title"] and slugify(item["title"]) not in item["link"] else item["title"]
+    return pitchfork({"title": title, "link": item["link"]})
+
+
+def no_depression(item):
+    """No Depression's headlines are sentences that quote the album: "On ‘Heirloom,’ Nathan Evans Fox Balances…"
+    or "Jim Kweskin's 'A Songster's Journey' Is…". The link spells the artist out; the headline says how to write them.
+    Looks back at old records ("2005 album", anniversaries) are left out."""
+    title = item["title"]
+    if re.search(r"\b(?:19|20)\d\d\b|anniversary|reissue|revisit|\byears\b", title, re.I):
+        return None
+    albums = quoted(title)
+    if not albums:
+        return None
+    album = albums[0]
+    words = slugify(urllib.parse.urlsplit(item["link"]).path.rstrip("/").rsplit("/", 1)[-1])  # "album-review-on-heirloom-nathan-evans-fox-…"
+    tokens = re.sub(r"^ALBUM REVIEW:\s*", "", title).replace(album, " ").split()
+    names, run = [], []
+    for i, token in enumerate(tokens + [""]):
+        after = tokens[i + 1] if i + 1 < len(tokens) else ""
+        if token[:1].isupper() or token[:1].isdigit() or (run and token in ("and", "of", "the", "de", "la")):
+            run.append(token)
+            # A verb ends the name: "Nathan Evans Fox Balances the Beauty…" (a word in -s before a small word).
+            if token.endswith("s") and after[:1].islower() and after not in ("and", "of", "de", "la"):
+                run.pop()
+                names.append(run)
+                run = []
+            elif re.search(r"[’']s?$|[,:]$", token):
+                names.append(run)
+                run = []
+        else:
+            names.append(run)
+            run = []
+    for run in names:
+        run = [re.sub(r"[’']s?$|[,:]$", "", t) for t in run]
+        while run:  # the name is the longest start of the run that the link spells out
+            name = " ".join(run)
+            if name.lower() in ("on", "in", "with", "the", "a", "an", "for", "at", "from"):
+                break
+            if slugify(name) and re.search("(?:^|-)" + re.escape(slugify(name)) + "s?-", words) and slugify(name) != slugify(album):
+                return name, album
+            run.pop()
+    return None
+
+
+def capsule_garden(item):
+    """Foxy Digitalis's Capsule Garden: a dozen tapes and small-run records, each under a heading that reads
+    'Artist <em>Album</em> (Label)'."""
+    found = []
+    for heading in re.findall(r"<h3[^>]*>(.*?)</h3>", item.get("html", ""), re.S):
+        m = re.match(r"^\s*(?P<artist>[^<]+?)\s*<em>(?P<album>[^<]+?)</em>", re.sub(r"</?(?:strong|a)[^>]*>", "", heading))
+        if m:
+            found.append((html.unescape(m.group("artist")).strip(), html.unescape(m.group("album")).strip(" .")))
+    return found
+
+
+def bbc_playlist(page, address):
+    """BBC 6 Music's weekly playlist page: its A, B and C lists, one "Artist - Song" to a line, under a heading
+    that gives the week ("30 November - 6 December 2026"). Each song is an item dated the week's first day."""
+    week = re.search(r"<h2>\s*(\d{1,2})(?: ([A-Z][a-z]+))? - \d{1,2} ([A-Z][a-z]+) (\d{4})\s*</h2>", page)
+    if not week:
+        raise RuntimeError("the page doesn't say which week it is")
+    day, month, end_month, year = week.groups()
+    month = month or end_month
+    start = dt.datetime.strptime(f"{day} {month} {year}", "%d %B %Y").replace(tzinfo=dt.timezone.utc)
+    if start.month == 12 and end_month == "January":  # a week that runs into a new year starts in the old one
+        start = start.replace(year=start.year - 1)
+    start_at = page.find("A LIST")
+    end_at = min([i for i in (page.find(h, start_at) for h in ("<h3", "</article>")) if i > 0] or [len(page)])
+    items = []
+    for line in re.findall(r"<p>((?:(?!<p>).)*?)</p>", page[start_at:end_at], re.S):  # the innermost: a list's heading opens a <p> it never closes
+        text = html.unescape(re.sub(r"<[^>]+>", "", line)).replace("↑", "").strip()
+        if " - " in text and "LIST" not in text:
+            items.append({"title": text, "link": f"{address}#{slugify(text)}", "date": start, "image": None,
+                          "description": "", "text": "", "html": "", "categories": []})
+    return items
+
+
+def linked(pattern):
+    """A listing: the links on a page whose addresses match `pattern`, as items with no title or date yet
+    (the review's own page gives those, see `page` in SOURCES)."""
+    regex = re.compile(pattern)
+
+    def listing(page, address):
+        links = dict.fromkeys(urllib.parse.urljoin(address, href) for href in re.findall(r'href="([^"]+)"', page)
+                              if regex.search(urllib.parse.urljoin(address, href)))
+        return [{"title": "", "link": link, "date": None, "image": None, "description": "", "text": "", "html": "",
+                 "categories": []} for link in links]
+    return listing
+
+
 def listed(pattern, after, before=None):
     """A parser for a post that lists several records, one to a line: every (artist, album) on a line matching
     `pattern`, in the part of the post that follows the heading `after` (and stops at the heading `before`)."""
@@ -360,7 +494,51 @@ SOURCES = [
      "feed": "https://pitchfork.com/feed/feed-album-reviews/rss", "parse": pitchfork},
     {"id": "bandcamp-daily", "name": "Bandcamp Daily", "kind": "blog", "weight": 3.0,
      "site": "https://daily.bandcamp.com/album-of-the-day",
-     "feed": "https://daily.bandcamp.com/feed", "parse": bandcamp_daily},
+     "feed": "https://daily.bandcamp.com/feed", "parse": bandcamp_daily, "family": "bandcamp-daily"},
+    # Bandcamp Daily's monthly column for each kind of music ("The Best Hip-Hop on Bandcamp, November 2026"): the feed
+    # gives only the headline, so the post's page is read once for the records it lists (see `read_post`).
+    {"id": "bandcamp-best-hiphop", "name": "Bandcamp Daily: The Best Hip-Hop", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["hiphop"], "site": "https://daily.bandcamp.com/best-hip-hop",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Hip-Hop", "post": bandcamp_picks},
+    {"id": "bandcamp-best-latin", "name": "Bandcamp Daily: The Best Latin", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["latin"], "site": "https://daily.bandcamp.com/best-latin",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Latin", "post": bandcamp_picks},
+    {"id": "bandcamp-best-country", "name": "Bandcamp Daily: The Best Country", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["country"], "site": "https://daily.bandcamp.com/best-country",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Country", "post": bandcamp_picks},
+    {"id": "bandcamp-best-jazz", "name": "Bandcamp Daily: The Best Jazz", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["jazz"], "site": "https://daily.bandcamp.com/best-jazz",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Jazz", "post": bandcamp_picks},
+    {"id": "bandcamp-best-metal", "name": "Bandcamp Daily: The Best Metal", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["metal"], "site": "https://daily.bandcamp.com/best-metal",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Metal", "post": bandcamp_picks},
+    {"id": "bandcamp-best-punk", "name": "Bandcamp Daily: The Best Punk", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["punk"], "site": "https://daily.bandcamp.com/best-punk",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Punk", "post": bandcamp_picks},
+    {"id": "bandcamp-best-ambient", "name": "Bandcamp Daily: The Best Ambient", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["ambient"], "site": "https://daily.bandcamp.com/best-ambient",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Ambient", "post": bandcamp_picks},
+    {"id": "bandcamp-best-electronic", "name": "Bandcamp Daily: The Best Electronic", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["electronic"], "site": "https://daily.bandcamp.com/best-electronic",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Electronic", "post": bandcamp_picks},
+    {"id": "bandcamp-best-classical", "name": "Bandcamp Daily: The Best Contemporary Classical", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["classical"], "site": "https://daily.bandcamp.com/best-contemporary-classical",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Contemporary Classical", "post": bandcamp_picks},
+    {"id": "bandcamp-best-soul", "name": "Bandcamp Daily: The Best Soul", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["rnb"], "site": "https://daily.bandcamp.com/best-soul",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Soul", "post": bandcamp_picks},
+    {"id": "bandcamp-best-experimental", "name": "Bandcamp Daily: The Best Experimental", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["ambient"], "site": "https://daily.bandcamp.com/best-experimental",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Experimental", "post": bandcamp_picks},
+    {"id": "bandcamp-best-field-recordings", "name": "Bandcamp Daily: The Best Field Recordings", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["ambient"], "site": "https://daily.bandcamp.com/best-field-recordings",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Field Recordings", "post": bandcamp_picks},
+    {"id": "bandcamp-best-folk", "name": "Bandcamp Daily: The Best Folk", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["folk"], "site": "https://daily.bandcamp.com/best-folk",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Folk", "post": bandcamp_picks},
+    {"id": "bandcamp-essential", "name": "Bandcamp Daily Essential Releases", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "site": "https://daily.bandcamp.com/essential-releases",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Essential Releases", "post": bandcamp_picks},
     {"id": "stereogum", "name": "Stereogum Album of the Week", "kind": "blog", "weight": 3.0,
      "site": "https://www.stereogum.com/category/reviews/album-of-the-week/",
      "feed": "https://www.stereogum.com/category/reviews/album-of-the-week/feed/", "parse": stereogum_aotw},
@@ -368,8 +546,10 @@ SOURCES = [
      "site": "https://aquariumdrunkard.com",
      "feed": "https://aquariumdrunkard.com/feed/", "parse": aquarium_drunkard},
     {"id": "needle-drop", "name": "The Needle Drop", "kind": "curator", "weight": 1.5,
-     "site": "https://www.youtube.com/@theneedledrop",
-     "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw", "parse": needle_drop},
+     "site": "https://www.youtube.com/@theneedledrop",  # its uploads, through the YouTube Data API
+     "feed": "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=UUt7fwAhXDy3oNFTAzF2o8Pw",
+     "listing": youtube_uploads(), "parse": needle_drop,
+     "keep_days": 30},  # YouTube's API terms: what it gives isn't kept more than 30 days without asking again
     {"id": "beats-per-minute", "name": "Beats Per Minute", "kind": "blog", "weight": 1.5,
      "site": "https://beatsperminute.com/category/reviews/album-reviews/",
      "feed": "https://beatsperminute.com/category/reviews/album-reviews/feed/", "parse": beats_per_minute},
@@ -423,10 +603,6 @@ SOURCES = [
      "site": "https://www.uncut.co.uk/reviews/",
      "feed": "https://www.uncut.co.uk/reviews/feed/",
      "parse": titled(r"^(?P<artist>[^:]+?)[’']s? (?P<album>.+?) reviewed\b")},
-    {"id": "our-culture", "name": "Our Culture", "kind": "blog", "weight": 1.5,
-     "site": "https://ourculturemag.com/category/music/",
-     "feed": "https://ourculturemag.com/category/music/feed/",
-     "parse": titled(r"^Album Review: (?P<artist>.+?), [‘'](?P<album>.+)[’']$")},
     {"id": "spectrum-culture", "name": "Spectrum Culture", "kind": "blog", "weight": 1.0,
      "site": "https://spectrumculture.com/category/music/",
      "feed": "https://spectrumculture.com/category/music/feed/",
@@ -467,13 +643,29 @@ SOURCES = [
     {"id": "npr-critics-picks", "name": "NPR New Music Friday (critics’ picks)", "kind": "blog", "weight": 2.0, "family": "npr",
      "site": "https://www.npr.org/sections/allsongs/", "feed": "https://feeds.npr.org/510019/podcast.xml",
      "title": r"^New Music Friday", "list": listed(NPR_LINE, after=r"The Lightning Round")},
-    # The Line of Best Fit's headlines are sentences and its feed has no tags, but each review's page says
-    # which album it is and what it scored, in the data it carries for search engines (see `read_review`).
-    # That data leaves the artist out, so `artist` is where the page links to them.
+    # The Line of Best Fit's feed has carried only news since late 2026, so its reviews are read from its albums
+    # page. Each review's page says which album it is, when it came out and what it scored, in the data it carries
+    # for search engines (see `read_review`). That data leaves the artist out, so `artist` is where the page links to them.
     {"id": "line-of-best-fit", "name": "The Line of Best Fit", "kind": "blog", "weight": 1.5,
      "site": "https://www.thelineofbestfit.com/albums",
-     "feed": "https://www.thelineofbestfit.com/feed", "category": "Albums",
+     "feed": "https://www.thelineofbestfit.com/albums", "listing": linked(r"^https://www\.thelineofbestfit\.com/albums/[a-z0-9-]+$"),
      "page": {"artist": r'href="[^"]*/artists/[^"]+">\s*([^<]+?)\s*</a>'}},
+    # No Ripcord: every review, and the ones it tags "Highly Rated" or "Believe the Hype" as its picks.
+    {"id": "no-ripcord-picks", "name": "No Ripcord Picks", "kind": "blog", "weight": 2.5, "family": "no-ripcord",
+     "site": "https://www.noripcord.com/reviews",
+     "feed": "https://www.noripcord.com/feed", "any_category": ["Highly Rated", "Believe The Hype"],
+     "parse": titled(DASH, skip=r"round-up|best albums|missed")},
+    {"id": "no-ripcord", "name": "No Ripcord", "kind": "blog", "weight": 1.0, "family": "no-ripcord",
+     "site": "https://www.noripcord.com/reviews",
+     "feed": "https://www.noripcord.com/feed", "category": "Reviews",
+     "parse": titled(DASH, skip=r"round-up|best albums|missed")},
+    {"id": "rockdelux", "name": "Rockdelux", "kind": "blog", "weight": 2.0, "family": "rockdelux",
+     "site": "https://www.rockdelux.com/es/discos",  # Spanish, since 1984
+     "feed": "https://www.rockdelux.com/feed", "category": "albumes", "parse": rockdelux},
+    # Spanish reviews: the headline is only the album, the link reads artist-album.
+    {"id": "mondo-sonoro", "name": "Mondo Sonoro", "kind": "blog", "weight": 1.5,
+     "site": "https://www.mondosonoro.com/criticas/discos-musica/",
+     "feed": "https://www.mondosonoro.com/criticas/feed/", "category": "Discos", "parse": slug_named},
     # A shop's new arrivals, as Hard Wax is: dozens a day, so it weighs little by itself and mostly
     # adds its voice to what others picked. Its many reissues are left out by what the blurb says.
     {"id": "boomkat", "name": "Boomkat", "kind": "curator", "weight": 0.8,
@@ -517,6 +709,9 @@ SOURCES = [
      "site": "https://americanahighways.org",
      "feed": "https://americanahighways.org/feed/",
      "parse": titled(r"^REVIEW: (?P<artist>.+?) [“\"](?P<album>.+?)[”\"]")},
+    {"id": "no-depression", "name": "No Depression", "kind": "blog", "weight": 1.5, "genres": ["country", "folk"],
+     "site": "https://www.nodepression.com/album-reviews/",
+     "feed": "https://www.nodepression.com/feed/", "category": "Album Reviews", "parse": no_depression},
     {"id": "americana-uk", "name": "Americana UK", "kind": "blog", "weight": 1.5, "genres": ["country", "folk"],
      "site": "https://americana-uk.com/category/reviews",
      "feed": "https://americana-uk.com/category/reviews/feed",
@@ -529,8 +724,8 @@ SOURCES = [
      "parse": titled(r"^Review: (?P<artist>.+?) – " + QUOTED + r"(?P<album>.+?)" + QUOTED + r"$")},
     {"id": "dying-scene", "name": "Dying Scene", "kind": "blog", "weight": 1.5, "genres": ["punk"],
      "site": "https://dyingscene.com",
-     "feed": "https://dyingscene.com/feed/",
-     "parse": titled(r"^DS Record Review: (?P<artist>.+?) [–-] [“\"](?P<album>.+?)[”\"]")},
+     "feed": "https://dyingscene.com/feed/", "category": "album reviews",  # "DS Album Review: The Brickbats Are Back…", tagged with the band
+     "parse": tagged(skip=r"^(?!DS (?:Album|Record) Review)")},
     {"id": "louder-than-war", "name": "Louder Than War", "kind": "blog", "weight": 1.0, "genres": ["punk", "rock"],
      "site": "https://louderthanwar.com",
      "feed": "https://louderthanwar.com/feed/",
@@ -551,6 +746,9 @@ SOURCES = [
      "site": "https://www.thesleepingshaman.com",
      "feed": "https://www.thesleepingshaman.com/feed/",
      "parse": titled(r"^Review: (?P<artist>.+?) [‘'](?P<album>.+)[’']$")},
+    {"id": "toilet-ov-hell", "name": "Toilet ov Hell", "kind": "blog", "weight": 1.5, "genres": ["metal"],
+     "site": "https://www.toiletovhell.com/category/reviews/",
+     "feed": "https://www.toiletovhell.com/category/reviews/feed/", "parse": titled(r"^Review: (?P<artist>.+?) – +(?P<album>.+)$")},
     {"id": "echoes-and-dust", "name": "Echoes and Dust", "kind": "blog", "weight": 1.0, "genres": ["metal", "rock"],
      "site": "https://echoesanddust.com",
      "feed": "https://echoesanddust.com/feed/", "parse": titled(DASH, skip=r" at |\blive\b|interview|premiere")},
@@ -625,6 +823,13 @@ SOURCES = [
      "feed": "https://headphonecommute.com/feed/",
      "parse": titled(DASH, skip=r"interview|featured artist|\bmix\b|headphone commute|in the studio")},
 
+    {"id": "freq", "name": "Freq", "kind": "curator", "weight": 2.0, "genres": ["ambient"],
+     "site": "https://freq.org.uk/reviews/",  # experimental, ambient and outsider records, from the UK
+     "feed": "https://freq.org.uk/feed/", "category": "album review", "parse": titled(DASH)},
+    {"id": "foxy-digitalis", "name": "Foxy Digitalis", "kind": "curator", "weight": 2.0, "genres": ["ambient"],
+     "site": "https://foxydigitalis.zone/category/the-capsule-garden/",  # tapes and small-run records
+     "feed": "https://foxydigitalis.zone/feed/", "title": r"^The Capsule Garden", "list": capsule_garden},
+
     {"id": "hard-wax", "name": "Hard Wax", "kind": "curator", "weight": 1.0, "genres": ["electronic"],
      "site": "https://hardwax.com/this-week/",  # the Berlin shop's new arrivals: techno, jungle, footwork, dubstep, dub techno
      "feed": "https://hardwax.com/feeds/news/",
@@ -670,7 +875,7 @@ SOURCES = [
      "feed": "https://beehy.pe/feed/", "parse": titled(r"^[^:]+: (?P<artist>.+?) – [“\"](?P<album>.+?)[”\"] (?:LP|EP)$")},
     {"id": "the-native", "name": "The NATIVE", "kind": "blog", "weight": 2.0, "genres": ["global"],
      "site": "https://thenativemag.com",
-     "feed": "https://thenativemag.com/category/reviews/feed/", "parse": native_review},  # the main feed rarely has reviews
+     "feed": "https://thenativemag.com/feed/", "parse": native_review},  # its reviews feed stopped in Oct 2025; they're in the main one
 ]
 
 SONG_SOURCES = [
@@ -686,6 +891,27 @@ SONG_SOURCES = [
     {"id": "stereogum-songs", "name": "Stereogum", "kind": "blog", "weight": 1.5,
      "site": "https://www.stereogum.com/category/music/",
      "feed": "https://www.stereogum.com/category/music/feed/", "parse": stereogum_song},
+    # Radio stations' own picks: a weekly playlist chosen by BBC 6 Music's team, and two public stations' Song of the Day.
+    {"id": "bbc-6music", "name": "BBC Radio 6 Music Playlist", "kind": "curator", "weight": 2.0,
+     "site": "https://www.bbc.co.uk/programmes/articles/5JDPyPdDGs3yCLdtPhGgWM7/bbc-radio-6-music-playlist",
+     "feed": "https://www.bbc.co.uk/programmes/articles/5JDPyPdDGs3yCLdtPhGgWM7/bbc-radio-6-music-playlist",
+     "listing": bbc_playlist, "parse": titled(r"^(?P<artist>.+?) - (?P<album>.+)$")},
+    {"id": "the-current", "name": "The Current Song of the Day", "kind": "curator", "weight": 2.0,
+     "site": "https://www.thecurrent.org/",
+     "feed": "https://feeds.publicradio.org/public_feeds/song-of-the-day/rss/rss",
+     "parse": titled(r"^(?P<artist>.+?) - (?P<album>.+)$")},
+    {"id": "kutx", "name": "KUTX Song of the Day", "kind": "curator", "weight": 1.5,
+     "site": "https://kutx.org/category/song-of-the-day/",
+     "feed": "https://kutx.org/category/song-of-the-day/feed/",
+     "parse": titled(r"^(?P<artist>[^:]+): [“\"](?P<album>[^”\"]+)[”\"]", skip=r"\[(?:KUTX )?live|live in studio|live at")},
+    {"id": "rockdelux-songs", "name": "Rockdelux Song of the Day", "kind": "blog", "weight": 2.0, "family": "rockdelux",
+     "site": "https://www.rockdelux.com/es/actualidad",
+     "feed": "https://www.rockdelux.com/feed", "category": "cancion-del-dia", "parse": rockdelux_song},
+    {"id": "boom-bap-nation", "name": "Boom Bap Nation", "kind": "curator", "weight": 1.5, "genres": ["hiphop"],
+     "site": "https://boombapnation.com",  # underground and boom-bap rap: "Homeboy Sandman x Jack Splash x Masta Ace Drop Track “Signal”"
+     "feed": "https://boombapnation.com/feed/",
+     "parse": titled(r"^(?P<artist>.+?)[’']? (?:drops?|releases?|shares?|unveils?|premieres?) .*?[“\"](?P<album>[^”\"]+)[”\"]",
+                     skip=r"\b(?:album|LP|EP|tape|mixtape)\s+[“\"]")},  # a post about a whole record
     {"id": "raven-sings-the-blues", "name": "Raven Sings the Blues", "kind": "curator", "weight": 2.0, "genres": ["rock"],
      "site": "https://www.ravensingstheblues.com",
      "feed": "https://www.ravensingstheblues.com/feed/",
@@ -748,7 +974,7 @@ SONG_SOURCES = [
 
 FAMILIES = {s["id"]: s.get("family", s["id"]) for s in SOURCES + SONG_SOURCES}
 PICKS = {s["id"] for s in SOURCES + SONG_SOURCES if s["weight"] >= PICK_WEIGHT}
-LISTS = {s["id"] for s in SOURCES + SONG_SOURCES if "list" in s}
+LISTS = {s["id"] for s in SOURCES + SONG_SOURCES if "list" in s or "post" in s}
 SOURCE_GENRES = {s["id"]: s.get("genres", []) for s in SOURCES + SONG_SOURCES}
 
 LISTENERS = {"id": "listenbrainz", "name": "ListenBrainz listeners", "kind": "listeners",
@@ -771,22 +997,22 @@ class FetchError(RuntimeError):
         self.status = status
 
 
-def fetch(url, timeout=30, accept="*/*"):
+def fetch(url, timeout=30, accept="*/*", headers=()):
     """Downloads a URL, trying once more after a pause if it fails: with this many feeds,
     one of them hiccups on most days. A site that says it's busy (429, 503) is given the time it asks for."""
     try:
-        return fetch_once(url, timeout, accept)
+        return fetch_once(url, timeout, accept, headers)
     except FetchError as error:
         if error.status in (401, 403, 404, 410):
             raise  # asking again won't change the answer
         time.sleep(3)
-        return fetch_once(url, timeout, accept)
+        return fetch_once(url, timeout, accept, headers)
     except Exception:
         time.sleep(3)
-        return fetch_once(url, timeout, accept)
+        return fetch_once(url, timeout, accept, headers)
 
 
-def fetch_once(url, timeout=30, accept="*/*"):
+def fetch_once(url, timeout=30, accept="*/*", headers=()):
     """Downloads a URL with curl, falling back to Python's own client if curl isn't installed.
 
     curl is used on purpose: Bandcamp's bot filter serves an HTML check page (not the feed) to
@@ -798,18 +1024,20 @@ def fetch_once(url, timeout=30, accept="*/*"):
         result = subprocess.run(
             ["curl", "--silent", "--show-error", "--fail", "--location", "--compressed", "--max-time", str(timeout),
              "--retry", "2", "--retry-max-time", "60",
-             "--user-agent", USER_AGENT, "--header", f"Accept: {accept}", url],
-            capture_output=True)
+             "--user-agent", USER_AGENT, "--header", f"Accept: {accept}",
+             *(["--header", "@-"] if headers else []), url],  # other headers (an API key) go in on stdin, never on the command line
+            input="\n".join(headers).encode() if headers else None, capture_output=True)
         if result.returncode != 0:
             message = result.stderr.decode(errors="replace").strip() or f"curl exit {result.returncode}"
             status = re.search(r"returned error: (\d{3})", message)
             raise FetchError(message, int(status.group(1)) if status else 0)
         return result.stdout
-    return fetch_with_urllib(url, timeout, accept=accept)
+    return fetch_with_urllib(url, timeout, accept=accept, headers=headers)
 
 
-def fetch_with_urllib(url, timeout=30, redirects=5, accept="*/*"):
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})
+def fetch_with_urllib(url, timeout=30, redirects=5, accept="*/*", headers=()):
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept,
+                                                   **dict(h.split(": ", 1) for h in headers)})
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return response.read()
@@ -817,7 +1045,7 @@ def fetch_with_urllib(url, timeout=30, redirects=5, accept="*/*"):
         # Older Pythons don't follow 307/308 redirects on their own.
         target = error.headers.get("Location")
         if error.code in (307, 308) and target and redirects > 0:
-            return fetch_with_urllib(urllib.parse.urljoin(url, target), timeout, redirects - 1, accept)
+            return fetch_with_urllib(urllib.parse.urljoin(url, target), timeout, redirects - 1, accept, headers)
         raise FetchError(f"HTTP {error.code}", error.code) from error
 
 
@@ -891,12 +1119,14 @@ def feed_items(xml_bytes):
         def numbered(m):
             character = html.unescape(m.group(0).decode())
             return f"&#{ord(character)};".encode() if len(character) == 1 else b""
-        root = ET.fromstring(re.sub(rb"&(?!(?:amp|lt|gt|quot|apos);)[A-Za-z][A-Za-z0-9]*;", numbered, xml_bytes))
+        xml_bytes = re.sub(rb"&(?!(?:amp|lt|gt|quot|apos);)[A-Za-z][A-Za-z0-9]*;", numbered, xml_bytes)
+        # and a bare "&" in an address (Toilet ov Hell's image links: "?fit=710%2C375&ssl=1") as "&amp;"
+        root = ET.fromstring(re.sub(rb"&(?!#?\w+;)", b"&amp;", xml_bytes))
     for element in root.iter():
         tag = element.tag.rsplit("}", 1)[-1]
         if tag not in ("item", "entry"):
             continue
-        item = {"title": "", "link": "", "date": None, "image": None, "description": "", "text": "", "categories": []}
+        item = {"title": "", "link": "", "date": None, "image": None, "description": "", "text": "", "html": "", "categories": []}
         for child in element:
             name = child.tag.rsplit("}", 1)[-1]
             if name == "category":
@@ -911,6 +1141,8 @@ def feed_items(xml_bytes):
                 item["description"] = re.sub(r"<[^>]+>", " ", html.unescape(child.text or ""))[:400]
                 # The same with its line breaks kept, for posts that list records one to a line.
                 item["text"] = re.sub(r"<[^>]+>", " ", re.sub(r"(?i)<br\s*/?>|</p>|</li>|</div>", "\n", html.unescape(child.text or "")))[:8000]
+            elif name == "encoded" and not item["html"]:  # content:encoded, the whole post, for posts that name records in headings
+                item["html"] = html.unescape(child.text or "")[:60000]
             elif name == "thumbnail" and child.attrib.get("url"):
                 item["image"] = child.attrib["url"]
         yield item
@@ -922,8 +1154,10 @@ def feed_items(xml_bytes):
 
 
 def read_feed(address):
-    """The items in one feed, or the error that stopped it."""
+    """The items in one feed, or the error that stopped it. A feed is read only where robots.txt allows, as a page is."""
     try:
+        if not allowed(address):
+            raise RuntimeError("robots.txt asks this job to keep out")
         data = fetch(address, accept=FEED_ACCEPT)
         if data.lstrip()[:15].lower().startswith((b"<!doctype html", b"<html")):
             raise RuntimeError("got a web page instead of a feed (the site may be turning this client away)")
@@ -932,24 +1166,89 @@ def read_feed(address):
         return error
 
 
+def read_listing(address, listing):
+    """The items a web page lists (see `listing` in SOURCES), or the error that stopped it. Read only where
+    robots.txt allows, as a feed is. A listing that needs an API key says so with `listing.headers`."""
+    try:
+        if not allowed(address):
+            raise RuntimeError("robots.txt asks this job to keep out")
+        headers = listing.headers() if hasattr(listing, "headers") else ()
+        if headers is None:
+            raise RuntimeError("needs an API key (see README)")
+        return listing(fetch(address, accept=PAGE_ACCEPT, headers=headers).decode(errors="replace"), address)
+    except Exception as error:
+        return error
+
+
 ROBOTS = {}
+
+
+class RobotsRules:
+    """A robots.txt read the way RFC 9309 says (Python's own `urllib.robotparser` doesn't): a blank line doesn't end a
+    group (so Chorus.fm's "Disallow: /feed/", written below a blank line, counts), groups for the same agent add up,
+    `*` and `$` work in paths, and the longest matching rule wins, Allow winning a tie. A group is found by the name
+    before any version ("DeepCutsUnearth/1.2"), and the spellings Google accepts ("User agent", "Dissallow") count."""
+
+    def __init__(self, lines):
+        self.groups = []  # (agents, [(allow, path), …])
+        agents, rules, in_agents = [], [], False
+        for raw in lines:
+            line = raw.split("#", 1)[0].strip().lstrip("\ufeff")  # a file saved with a byte order mark
+            if ":" in line:
+                field, value = (part.strip() for part in line.split(":", 1))
+            elif len(line.split()) == 2:  # "Disallow /feed/": Google takes a space for the colon when that's all there is
+                field, value = line.split()
+            else:
+                continue
+            field = re.sub(r"[\s_-]", "", field.lower())  # "User-agent", "User agent", "useragent"
+            field = {"dissallow": "disallow", "dissalow": "disallow", "disalow": "disallow"}.get(field, field)
+            if field == "useragent":
+                if not in_agents:
+                    agents, rules = [], []
+                    self.groups.append((agents, rules))
+                # The name before any "/1.2": a group for "DeepCutsUnearth/1.2" is a group for the job.
+                # "*" alone is everyone; "*AI*" is no one's name, so it isn't (beehy.pe bars "*AI*" only).
+                agents.append("*" if value.split()[:1] == ["*"] else re.match(r"[A-Za-z_-]*", value).group(0).lower())
+                in_agents = True
+            elif field in ("allow", "disallow"):
+                if self.groups:
+                    rules.append((field == "allow", value))
+                in_agents = False
+            # Anything else (Sitemap, Crawl-delay, Content-Signal…) neither starts nor ends a group, as Google reads it.
+
+    def can_fetch(self, agent, url):
+        token = re.match(r"[A-Za-z_-]*", agent).group(0).lower()
+        mine = [rules for agents, rules in self.groups if token in agents]
+        if not mine:
+            mine = [rules for agents, rules in self.groups if "*" in agents]
+        parts = urllib.parse.urlsplit(url)
+        path = (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+        best = None  # (length, allow)
+        for rules in mine:
+            for allow, pattern in rules:
+                if not pattern:
+                    continue  # "Disallow:" with nothing after it allows everything
+                anchored = pattern.endswith("$")
+                regex = ".*".join(re.escape(urllib.parse.unquote(piece)) for piece in pattern.rstrip("$").split("*"))
+                if re.match(regex + ("$" if anchored else ""), urllib.parse.unquote(path)):
+                    if best is None or len(pattern) > best[0] or (len(pattern) == best[0] and allow):
+                        best = (len(pattern), allow)
+        return best is None or best[1]
 
 
 def allowed(url):
     """Whether the site's robots.txt lets this job read the page, read the way RFC 9309 says: a site with no
-    robots.txt (404, 410 or another 4xx) allows everything, one that refuses to show it (401, 403) or can't be
-    reached allows nothing. Asked once per site per run."""
+    robots.txt (404, 410 or another 4xx) allows everything, one that refuses to show it (401, 403), asks the job to
+    slow down (429) or can't be reached allows nothing. Asked once per site per run."""
     parts = urllib.parse.urlsplit(url)
     site = f"{parts.scheme}://{parts.netloc}"
     if site not in ROBOTS:
-        rules = urllib.robotparser.RobotFileParser()
         try:
-            rules.parse(fetch(site + "/robots.txt", accept="text/plain,*/*").decode(errors="replace").splitlines())
-            ROBOTS[site] = rules
+            ROBOTS[site] = RobotsRules(fetch(site + "/robots.txt", accept="text/plain,*/*").decode(errors="replace").splitlines())
         except FetchError as error:
-            if 400 <= error.status < 500 and error.status not in (401, 403):
-                rules.parse([])  # no robots.txt: nothing is off limits
-                ROBOTS[site] = rules
+            # 429 (too many requests) is the site saying "not now", so it keeps the job out as a 5xx would, as Google does.
+            if 400 <= error.status < 500 and error.status not in (401, 403, 429):
+                ROBOTS[site] = RobotsRules([])  # no robots.txt: nothing is off limits
             else:
                 ROBOTS[site] = None
         except Exception:
@@ -991,7 +1290,10 @@ def review_data(page, artist_pattern=None):
             except (KeyError, TypeError, ValueError, ZeroDivisionError):
                 pass
             elsewhere = re.search(artist_pattern, page) if artist_pattern else None
+            published = review.get("datePublished") or album.get("datePublished") or \
+                (re.search(r'"datePublished"\s*:\s*"([^"]+)"', page) or [None, None])[1]
             return {"album": html.unescape(album["name"]).strip(),
+                    "date": published,
                     "artist": html.unescape(by["name"] if isinstance(by, dict) and by.get("name")
                                             else elsewhere.group(1) if elsewhere else "").strip(),
                     "score": round(score, 3) if score is not None else None}
@@ -1018,6 +1320,25 @@ def read_review(item, pages, now, budget, how):
     return known if known.get("album") and known.get("artist") else None
 
 
+def read_post(item, pages, now, budget, records_of):
+    """The records a post lists on its own page, when the feed carries only its headline (Bandcamp Daily's monthly
+    "The Best Hip-Hop on Bandcamp"). Read once and kept in memory.json like a review page, under the same rules."""
+    url, stamp = item["link"], now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    known = pages.get(url)
+    if known is None:
+        if budget[0] <= 0 or not allowed(url):
+            return []
+        budget[0] -= 1
+        try:
+            known = {"records": records_of(fetch(url, accept=PAGE_ACCEPT).decode(errors="replace"))}
+            time.sleep(1)
+        except Exception as error:
+            log(f"  couldn't read {url}: {error}")
+            return []
+        pages[url] = {**known, "at": stamp}
+    return [tuple(record) for record in known.get("records", [])]
+
+
 def score_factor(score):
     """What a review's score does to its weight: a low one isn't a recommendation, a high one counts for more."""
     if score is None:
@@ -1032,9 +1353,12 @@ def blog_mentions(now, sources, pages=None):
     pages = {} if pages is None else pages
     budget = [MAX_PAGES]
     mentions, status = [], {}
-    addresses = list(dict.fromkeys(s["feed"] for s in sources))  # sources that share a feed ask for it once
+    addresses = list(dict.fromkeys(s["feed"] for s in sources if "listing" not in s))  # sources that share a feed ask for it once
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         feeds = dict(zip(addresses, pool.map(read_feed, addresses)))
+    for source in sources:
+        if "listing" in source:
+            feeds[source["feed"]] = read_listing(source["feed"], source["listing"])
     for source in sources:
         items = feeds[source["feed"]]
         if isinstance(items, Exception):
@@ -1045,9 +1369,12 @@ def blog_mentions(now, sources, pages=None):
         for item in items:
             if found >= source.get("top", len(items)):  # `top`: only the first few of a feed that's in order of merit
                 break
-            if not item["date"] or (now - item["date"]).days > LONG_WINDOW_DAYS:
+            undated = not item["date"] and "page" in source  # a listed review whose page says when it came out
+            if not undated and (not item["date"] or (now - item["date"]).days > source.get("keep_days", LONG_WINDOW_DAYS)):
                 continue
             if "category" in source and source["category"] not in item["categories"]:
+                continue
+            if "any_category" in source and not set(source["any_category"]) & set(item["categories"]):
                 continue
             if "title" in source and not re.search(source["title"], item["title"], re.I):
                 continue
@@ -1056,8 +1383,16 @@ def blog_mentions(now, sources, pages=None):
             factor = 1.0
             if "list" in source:
                 records = source["list"](item)
+            elif "post" in source:
+                records = read_post(item, pages, now, budget, source["post"])
             elif "page" in source:
                 review = read_review(item, pages, now, budget, source["page"])
+                if review and undated:
+                    # Pages read before reviews kept their date have none: when the job first read them, from the
+                    # feed while they were new, is close enough.
+                    item = {**item, "date": parse_date(review["date"] or "") if "date" in review else parse_date(review.get("at"))}
+                    if not item["date"] or (now - item["date"]).days > LONG_WINDOW_DAYS:
+                        continue
                 factor = score_factor(review.get("score")) if review else 0
                 records = [(review["artist"], review["album"])] if factor else []
             else:
@@ -1072,10 +1407,49 @@ def blog_mentions(now, sources, pages=None):
     return mentions, status
 
 
+def hand_picks(sources, now, path=None):
+    """Picks copied by hand into hand_picks.json from outlets that turn the job away: each a mention from that
+    outlet, weighed as its feed's would be, for as long as one read from its feed would count. Picks whose
+    outlet isn't one of `sources` (a song outlet's, when reading albums) are for the other list.
+    Returns the mentions and what was wrong with any pick that couldn't be used, so a typo never stops a build."""
+    try:
+        with open(path or HAND_PICKS, encoding="utf-8") as file:
+            picks = json.load(file)
+    except FileNotFoundError:
+        return [], []
+    except ValueError as error:
+        return [], [f"hand_picks.json isn't valid JSON ({error})"]
+    picks = picks.get("picks", []) if isinstance(picks, dict) else picks
+    if not isinstance(picks, list):
+        return [], ['"picks" should be a list: [ {…}, {…} ]']
+    weights = {s["id"]: s["weight"] for s in sources}
+    known = {s["id"] for s in SOURCES + SONG_SOURCES}
+    found, problems = [], []
+    for number, pick in enumerate(picks, 1):
+        if not isinstance(pick, dict):
+            problems.append(f"pick {number} isn't a {{…}} entry")
+            continue
+        text = str(pick.get("date", ""))
+        date = parse_date(text + "T12:00:00Z") if re.fullmatch(r"\d{4}-\d\d-\d\d", text) else None
+        if not isinstance(pick.get("source"), str) or pick["source"] not in known:
+            problems.append(f"pick {number}: no outlet with the id {pick.get('source')!r}")
+        elif not all(isinstance(pick.get(field), str) and pick[field].strip() for field in ("artist", "title")):
+            problems.append(f"pick {number}: needs an artist and a title, each in quotes")
+        elif pick.get("url") is not None and not (isinstance(pick["url"], str) and re.fullmatch(r"https?://\S+", pick["url"])):
+            problems.append(f"pick {number}: the url should start with https://")
+        elif not date:
+            problems.append(f"pick {number}: the date should read YYYY-MM-DD")
+        elif pick["source"] in weights and (now - date).days <= LONG_WINDOW_DAYS and date <= now + dt.timedelta(days=1):
+            found.append({"source": pick["source"], "artist": pick["artist"].strip(), "album": pick["title"].strip(),
+                          "url": pick.get("url"), "date": date, "image": None, "weight": weights[pick["source"]]})
+    return found, problems
+
+
 def remember(fresh, remembered, sources, now):
     """Adds mentions from earlier runs that have scrolled out of their feed but are still inside the window.
     A source that has been removed takes its old mentions with it; weights are today's."""
     weights = {s["id"]: s["weight"] for s in sources}
+    keep = {s["id"]: s.get("keep_days", LONG_WINDOW_DAYS) for s in sources}
     def post(m):  # one post is one mention, except for a source that lists several records in a post
         return (m["source"], m.get("url")) + ((key(m["artist"], m["album"]),) if m["source"] in LISTS else ())
     seen = {post(m) for m in fresh}
@@ -1084,7 +1458,7 @@ def remember(fresh, remembered, sources, now):
         date = parse_date(old.get("date"))
         if old.get("source") not in weights or post(old) in seen:
             continue
-        if not date or (now - date).days > LONG_WINDOW_DAYS:
+        if not date or (now - date).days > keep[old["source"]]:
             continue
         seen.add(post(old))
         merged.append({"source": old["source"], "artist": old["artist"], "album": old["album"], "url": old.get("url"),
@@ -1640,6 +2014,10 @@ def build_list(kind, sources, now, apple_cache, status, memory, radio=()):
     mentions = remember(mentions, memory.get(kind, []), sources, now)
     memory[kind] = [{**m, "date": m["date"].strftime("%Y-%m-%dT%H:%M:%SZ"), "weight": None} for m in mentions]
     mentions += radio_mentions(radio)  # not remembered with the blogs' posts: radio is read fresh, a week at a time
+    by_hand, problems = hand_picks(sources, now)  # not remembered either: the file keeps them
+    status["hand-picks" if kind == "album" else "hand-picks-songs"] = \
+        f"{len(by_hand)} found" + (f"; skipped: {'; '.join(problems)}" if problems and kind == "album" else "")
+    mentions += by_hand
 
     log(f"Reading ListenBrainz {kind}s…")
     listener_key = "listenbrainz" if kind == "album" else "listenbrainz-songs"

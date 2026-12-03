@@ -9,17 +9,17 @@ There are no accounts and no server: GitHub runs the job and hosts the file.
 
 | Kind of music | Sources |
 |---|---|
-| Everything | Pitchfork (reviews, Best New Music, tracks, Best New Track), Bandcamp Daily, Stereogum (Album of the Week, single-song posts), The Guardian, Treble (reviews, Album of the Week), The Quietus, Beats Per Minute, Clash, God Is in the TV, Dusted, Sun 13, Everything Is Noise, musicOMH, Jenesaispop and Muzikalia (Spanish-language), Aquarium Drunkard, The Needle Drop, Gorilla vs. Bear, NME, DIY, Uncut, Our Culture, Spectrum Culture, Spill Magazine, mxdwn, Rolling Stone, Variety, Albumism, PopMatters (reviews, PopMatters Picks), NPR New Music Friday (the show's five albums and its critics' five picks, each week), The Line of Best Fit, Boomkat (the shop's new arrivals, less its reissues) |
+| Everything | Pitchfork (reviews, Best New Music, tracks, Best New Track), Bandcamp Daily (Album of the Day, Essential Releases, and its monthly "The Best … on Bandcamp" columns: hip-hop, Latin, country, jazz, metal, punk, ambient, electronic, contemporary classical, soul, experimental, field recordings and folk, each tagged with its genre), Stereogum (Album of the Week, single-song posts), The Guardian, Treble (reviews, Album of the Week), The Quietus, Beats Per Minute, Clash, God Is in the TV, Dusted, Sun 13, Everything Is Noise, musicOMH, Jenesaispop and Muzikalia (Spanish-language), Aquarium Drunkard, The Needle Drop (through the YouTube Data API), Gorilla vs. Bear, NME, DIY, Uncut, Spectrum Culture, Spill Magazine, mxdwn, Rolling Stone, Variety, Albumism, PopMatters (reviews, PopMatters Picks), NPR New Music Friday (the show's five albums and its critics' five picks, each week), The Line of Best Fit, No Ripcord (reviews, and the ones it tags Highly Rated or Believe the Hype), Mondo Sonoro and Rockdelux (Spanish-language; Rockdelux's Song of the Day too), Boomkat (the shop's new arrivals, less its reissues); songs: BBC Radio 6 Music's weekly playlist (its A, B and C lists), The Current and KUTX (each station's Song of the Day) |
 | Alternative & indie | Post-Trash, Various Small Flames, The Alternative |
 | Folk | KLOF Mag, The Guardian Folk Album of the Month, Various Small Flames |
-| Country & Americana | Saving Country Music, Americana Highways, Americana UK |
+| Country & Americana | Saving Country Music, Americana Highways, Americana UK, No Depression |
 | Punk & emo | The Alternative, Dying Scene, Louder Than War, Chorus.fm (songs) |
-| Metal & heavy | Angry Metal Guy, Last Rites, Heavy Blog Is Heavy, The Sleeping Shaman, Echoes and Dust |
-| Hip-hop | RapReviews, Shatter the Standards, Grown Up Rap, Monkeyboxing, The Word Is Bond, Underground Hip Hop Blog |
+| Metal & heavy | Angry Metal Guy, Last Rites, Heavy Blog Is Heavy, The Sleeping Shaman, Echoes and Dust, Toilet ov Hell |
+| Hip-hop | Boom Bap Nation (songs), RapReviews, Shatter the Standards, Grown Up Rap, Monkeyboxing, The Word Is Bond, Underground Hip Hop Blog |
 | R&B, soul and funk | Shatter the Standards, Twisted Soul, Monkeyboxing |
 | Jazz | The Guardian Jazz Album of the Month, Jazz Trail, The Free Jazz Collective, UK Vibe (4/5 and up), UK Jazz News |
 | Electronic | First Floor, Igloo Magazine, Electronic Sound, Inverted Audio (reviews), Hard Wax (the shop's new arrivals: techno, jungle, footwork, dubstep), Ban Ban Ton Ton (Balearic, downtempo), Acid Stag; songs: Inverted Audio, The Ransom Note, Bolting Bits (house), Trommel (minimal), Trance Attack (trance), Stereofox (beats, downtempo) |
-| Ambient & experimental | A Closer Listen, Headphone Commute, Ambientblog |
+| Ambient & experimental | A Closer Listen, Headphone Commute, Ambientblog, Freq, Foxy Digitalis (its Capsule Garden round-ups of tapes and small-run records) |
 | Classical | The Guardian Classical, I Care If You Listen, MusicWeb International, The Classic Review |
 | Global | The NATIVE, beehype, Rhythm Passport (songs), World A Reggae (songs) |
 | Rock | The Fire Note, At The Barrier, Louder Than War, Echoes and Dust, Raven Sings the Blues (songs) |
@@ -35,12 +35,19 @@ the record is read from the rest of the feed item with `tagged()`: the post is t
 artist-album-review, and the album is whatever the headline quotes or else the link's words after the artist.
 
 A post can also list several records, one to a line (NPR's New Music Friday episode notes): give the source a
-`list` made with `listed(...)` in place of `parse`, and `title` to say which of the feed's posts are lists.
+`list` made with `listed(...)` in place of `parse`, and `title` to say which of the feed's posts are lists. A list can
+read the whole post (`item["html"]`, the feed's `content:encoded`) when the records are in its headings (Foxy Digitalis).
+
+A few sources are web pages, not feeds: give the source a `listing`, a function that turns the page into items, and
+the page is read only where robots.txt allows. BBC 6 Music's playlist page (`bbc_playlist`) gives one item per song,
+dated the week's first day; The Line of Best Fit's albums page (`linked(...)`) gives the links to its reviews, and each
+review's page gives the rest (see Review pages).
 
 Blog feeds are RSS, which sites publish for other apps to read. The job says who it is in its User-Agent
-(`DeepCutsUnearth/1.1` with this repository's address), asks for feeds as a feed reader does, waits as long as a
+(`DeepCutsUnearth/1.2 (+https://deepcuts.space/bot)`, whose page, `site/bot.html`, says what it reads, what it keeps and how to turn it away), asks for feeds as a feed reader does, waits as long as a
 busy site's `Retry-After` asks, and reads robots.txt as RFC 9309 says (no robots.txt means nothing is off limits;
-one the site won't show means keep out). ListenBrainz data is open, and the
+one the site won't show means keep out; the job's own `RobotsRules` does this, because Python's `urllib.robotparser`
+stops a group at a blank line and so misses rules like Chorus.fm's `Disallow: /feed/`). ListenBrainz data is open, and the
 stations' playlists come from the JSON their own sites and apps read.
 
 `python3 probe_sources.py` (or the "Probe sources" workflow, which runs it from GitHub's own servers) asks every
@@ -48,12 +55,24 @@ source how it answers: the status, which firewall answered, what robots.txt says
 Given addresses (`python3 probe_sources.py https://…`, or listed in `probe_urls.txt` for the workflow) it only keeps
 what each answers, in `probe/fetched/`, to look at a feed's new format.
 
-Treble, Uncut, The Word Is Bond and First Floor are on the list but answer every request from GitHub's servers with
-a Cloudflare check, so they show as failed in `status` until that changes. DJ Mag was dropped: its feed carries news only.
+Treble, Uncut, Muzikalia, Americana UK and Headphone Commute are on the list but answer every request with a
+Cloudflare check (or a plain 403), and Boomkat and First Floor do so only to GitHub's servers, so they show as failed
+in `status` until that changes. DJ Mag was dropped: its feed carries news only. Our Culture was dropped in Dec 2026: it
+stopped writing album reviews. Hearing Things was looked at and left out: its weekly picks are for paying subscribers.
+
+Feeds, like pages, are read only where robots.txt allows. That keeps out Chorus.fm (it bars `/feed/`) and Acid Stag
+(it won't show its robots.txt), which show as failed in `status`. YouTube's robots.txt bars its RSS feeds, so The Needle
+Drop's videos come from the YouTube Data API instead, with a key kept in the repository's `YOUTUBE_API_KEY` secret
+(without it, that one source shows as failed). The key goes to curl on stdin, never on its command line or in a log.
+YouTube's API terms don't let what it gives be kept more than 30 days without asking again, so Needle Drop mentions
+have `keep_days: 30` (a source's own limit on how long a mention counts and is remembered; others use 60).
+
+A Bandcamp Daily column names its records only on its own page, so a source with `post` (a function that reads the
+page) opens each such post once, under the same rules as review pages below, and keeps the records it found.
 
 ## Review pages
 
-One outlet so far (The Line of Best Fit) has sentence headlines and a feed with no tags, so the job opens each
+One outlet so far (The Line of Best Fit) has sentence headlines and no review feed, so the job opens each
 of its review pages, once, and reads which album it's about and what it scored from the schema.org data the
 page carries for search engines (`review_data`). A source asks for this with `page` in place of `parse`. The rules:
 
@@ -67,6 +86,44 @@ A score changes what the review weighs: under 6.5 out of 10 it isn't a recommend
 
 Most outlets don't carry this data (Rolling Stone, NPR, Albumism and PopMatters mark reviews as plain articles),
 and Pitchfork shows its scores to subscribers only, which is why the others are read from their feeds.
+
+## Picks added by hand
+
+Some outlets turn the job away (a Cloudflare check, or a robots.txt that says no), so their picks can be copied in by
+hand: `hand_picks.json` holds them, and each counts exactly as if the job had read it from that outlet's feed, for 60
+days from its date. Copy only the artist, the title, the date and the link, never the outlet's words.
+
+To add one on GitHub's website:
+
+1. Open the repository, click `hand_picks.json`, then the pencil (Edit this file) at the top right of the file.
+2. Inside the square brackets after `"picks":`, add a line like this one (put a comma between picks, none after the last):
+
+   ```json
+   {"source": "treble-aotw", "artist": "Lily Seabird", "title": "Lightspheres On Their Way", "date": "2026-12-01", "url": "https://www.treblezine.com/…"}
+   ```
+
+3. Click **Commit changes…**, then **Commit changes** again. The feed rebuilds straight away (Actions › Build Unearth feed).
+
+`source` is the outlet's id. An album goes under an album outlet and a song under a song outlet. The outlets that turn
+the job away today:
+
+| id | Outlet | Kind |
+|---|---|---|
+| `treble-aotw` | Treble Album of the Week | album |
+| `treble` | Treble | album |
+| `uncut` | Uncut | album |
+| `muzikalia` | Muzikalia | album |
+| `americana-uk` | Americana UK | album |
+| `headphone-commute` | Headphone Commute | album |
+| `boomkat` | Boomkat | album |
+| `first-floor` | First Floor | album |
+| `chorus-fm` | Chorus.fm | song |
+| `acid-stag` | Acid Stag | album |
+| `acid-stag-songs` | Acid Stag | song |
+
+Any other id in `build_feed.py` works too. A pick the job can't use (an id it doesn't know, a missing title, a date not
+written YYYY-MM-DD) is skipped and named under `hand-picks` in `feed.json`'s `status`. It never stops the build, and
+neither does a broken file.
 
 ## Radio
 
@@ -125,8 +182,8 @@ so a review still counts after it has scrolled away (past 30 days, only an accla
 
 Change the numbers at the top of `build_feed.py`, or add a source to `SOURCES`: give it a `parse`
 (usually `titled(...)` with a pattern for its titles), and `genres` if it sticks to one kind of music.
-Two more things a source can say: `category` keeps only the items the feed files under that name (DIY's "Album Reviews"),
-and `top` takes only the first few of a feed that's in order of merit. Sources with the same `feed` ask for it once.
+More things a source can say: `category` keeps only the items the feed files under that name (DIY's "Album Reviews"),
+`any_category` keeps items filed under any of several (No Ripcord's "Highly Rated" and "Believe The Hype"), and `top` takes only the first few of a feed that's in order of merit. Sources with the same `feed` ask for it once.
 
 ## Running it
 

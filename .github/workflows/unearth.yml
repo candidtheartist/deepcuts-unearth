@@ -6,7 +6,7 @@ on:
   workflow_dispatch:        # lets you run it by hand from the Actions tab
   push:                     # a change to the job shows in the feed at once, not at the next scheduled run
     branches: [main]
-    paths: [build_feed.py]
+    paths: [build_feed.py, hand_picks.json]
 
 permissions:
   contents: write
@@ -32,6 +32,8 @@ jobs:
         run: python3 -m unittest test_build_feed
       - name: Build feed.json
         run: python3 build_feed.py
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}  # for The Needle Drop; without it that one source is skipped
       - name: Commit if it changed
         run: |
           git config user.name "unearth-bot"

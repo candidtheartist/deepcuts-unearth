@@ -122,7 +122,13 @@ class NewSourceTests(unittest.TestCase):
             ("diy", "Gilla Band — Pugnello", ("Gilla Band", "Pugnello")),
             ("uncut", "Julia Jacklin’s The Gem reviewed: Australian road warrior discovers there’s no place like home", ("Julia Jacklin", "The Gem")),
             ("uncut", "Neil Young & The Chrome Hearts’ Second Song reviewed: an epic meditation on memory", ("Neil Young & The Chrome Hearts", "Second Song")),
-            ("our-culture", "Album Review: Troye Sivan, ‘She’s the Best’", ("Troye Sivan", "She’s the Best")),
+            ("no-ripcord", "Atlas Sound – Thanatos", ("Atlas Sound", "Thanatos")),
+            ("no-ripcord-picks", "Steven Wilson - Requiem for a Village", ("Steven Wilson", "Requiem for a Village")),
+            ("toilet-ov-hell", "Review: Wayfarer –  Riders of the Setting Sun", ("Wayfarer", "Riders of the Setting Sun")),
+            ("freq", "ARC Soundtracks – Archive: Volume Two", ("ARC Soundtracks", "Archive: Volume Two")),
+            ("bbc-6music", "BICEP - Gas (feat. Lauren Duffus & SOARR)", ("BICEP", "Gas")),
+            ("the-current", "Moses Boyd - More To Life (feat. Shantéh)", ("Moses Boyd", "More To Life")),
+            ("kutx", "Spirit Ghost: “Dungeon Crawler”", ("Spirit Ghost", "Dungeon Crawler")),
             ("spectrum-culture", "Jeremiah Chiu: Edge Conditions", ("Jeremiah Chiu", "Edge Conditions")),
             ("spill", "SPILL ALBUM REVIEW: TEENAGE FANCLUB – DON’T DARE TO DREAM", ("Teenage Fanclub", "Don’t Dare To Dream")),
             ("mxdwn", "Album Review: Meshell Ndegeocello – Synonym", ("Meshell Ndegeocello", "Synonym")),
@@ -157,7 +163,9 @@ class NewSourceTests(unittest.TestCase):
             ("uncut", "Oasis: Don’t Look Back In Anger reviewed – the Gallaghers’ reunion as rock’n’roll psychodrama"),
             ("spectrum-culture", "Concert Review: Linda May Han Oh"),
             ("mxdwn", "Live Review: The Linda Lindas at Brooklyn Steel"),
-            ("our-culture", "8 New Songs Out Today to Listen To: @, Dummy, and More"),
+            ("no-ripcord", "New Album Release Round-Up: October 2026"),
+            ("kutx", "Paige Plaisance: “Swampwater” [Live In Studio 1A]"),
+            ("kutx", "Flight By Nothing: “Stay the Night” [KUTX Live At ACL Fest 2026]"),
             ("word-is-bond", "Top submissions  EP2 Oct 2026"),
         ]:
             self.assertIsNone(self.parse(source, title), title)
@@ -289,14 +297,14 @@ Sample the albums via our <a href="https://x">New Music Friday playlist</a>.<br>
             asked.append(url)
             return (robots if url.endswith("/robots.txt") else self.LOBF_PAGE % score).encode()
         source = [s for s in b.SOURCES if s["id"] == "line-of-best-fit"]
-        real = b.read_feed, b.fetch, b.time.sleep, b.MAX_PAGES
-        b.read_feed, b.fetch, b.time.sleep = (lambda address: [item]), fetch, (lambda seconds: None)
+        real = b.read_listing, b.fetch, b.time.sleep, b.MAX_PAGES
+        b.read_listing, b.fetch, b.time.sleep = (lambda address, listing: [item]), fetch, (lambda seconds: None)
         b.MAX_PAGES = real[3] if budget is None else budget
         b.ROBOTS.clear()
         try:
             return b.blog_mentions(now, source, pages)[0], [url for url in asked if not url.endswith("/robots.txt")]
         finally:
-            b.read_feed, b.fetch, b.time.sleep, b.MAX_PAGES = real
+            b.read_listing, b.fetch, b.time.sleep, b.MAX_PAGES = real
 
     def test_a_review_page_says_which_album_and_its_score(self):
         pages = {}
@@ -314,6 +322,43 @@ Sample the albums via our <a href="https://x">New Music Friday playlist</a>.<br>
         now = dt.datetime(2026, 10, 13, tzinfo=dt.timezone.utc)
         great = [{**m, "date": "2026-10-13T00:00:00Z", "weight": None} for m in self.lobf(9, {})[0]]
         self.assertEqual(b.remember([], great, b.SOURCES, now)[0]["weight"], 3.0)   # and still does once it's only remembered
+
+    def test_a_listed_review_takes_its_date_from_its_page(self):
+        page = self.LOBF_PAGE.replace('"@type": "MusicAlbum",', '"@type": "MusicAlbum", "datePublished": "%s",')
+        now = dt.datetime(2026, 10, 13, tzinfo=dt.timezone.utc)
+        listing = b.linked(r"^https://www\.thelineofbestfit\.com/albums/[a-z0-9-]+$")
+        self.assertEqual([i["link"] for i in listing('<a href="/albums/dummy-offer-up">x</a><a href="/albums">all</a>'
+                                                      '<a href="/albums/dummy-offer-up">again</a>', "https://www.thelineofbestfit.com/albums")],
+                         ["https://www.thelineofbestfit.com/albums/dummy-offer-up"])
+        source = [s for s in b.SOURCES if s["id"] == "line-of-best-fit"]
+        real = b.fetch, b.time.sleep
+        b.time.sleep = lambda seconds: None
+        try:
+            for published, expected in [("2026-10-01T08:00:00+00:00", 1), ("2026-06-01T08:00:00+00:00", 0)]:
+                b.ROBOTS.clear()
+                b.fetch = lambda url, timeout=30, accept=None, headers=(), published=published: (
+                    "User-agent: *" if url.endswith("/robots.txt") else
+                    '<a href="/albums/dummy-offer-up">x</a>' if url.endswith("/albums") else page % (published, 7)).encode()
+                mentions = b.blog_mentions(now, source, {})[0]
+                self.assertEqual(len(mentions), expected, published)   # an old review is left out, as in a feed
+            self.assertEqual(mentions, [])
+        finally:
+            b.fetch, b.time.sleep = real
+
+    def test_a_review_read_before_dates_were_kept_uses_when_it_was_read(self):
+        now = dt.datetime(2026, 12, 3, tzinfo=dt.timezone.utc)
+        url = "https://www.thelineofbestfit.com/albums/dummy-offer-up"
+        source = [s for s in b.SOURCES if s["id"] == "line-of-best-fit"]
+        real = b.fetch
+        b.fetch = lambda url, timeout=30, accept=None, headers=(): (
+            "User-agent: *" if url.endswith("/robots.txt") else '<a href="/albums/dummy-offer-up">x</a>').encode()
+        try:
+            for at, expected in [("2026-11-20T10:00:00Z", 1), ("2026-08-01T10:00:00Z", 0)]:
+                b.ROBOTS.clear()
+                pages = {url: {"album": "Album", "artist": "Dummy", "score": 0.7, "at": at}}
+                self.assertEqual(len(b.blog_mentions(now, source, pages)[0]), expected, at)
+        finally:
+            b.fetch = real
 
     def test_pages_are_left_alone_where_robots_txt_says_so_or_the_run_has_read_enough(self):
         self.assertEqual(self.lobf(7, {}, robots="User-agent: *\nDisallow: /albums/"), ([], []))
@@ -699,3 +744,225 @@ class HelperTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewerSourceTests(unittest.TestCase):
+    def test_mondo_sonoro_reads_the_artist_from_the_link(self):
+        self.assertEqual(b.slug_named({"title": "Madarikatu", "link": "https://www.mondosonoro.com/criticas/discos-musica/barrrk-madarikatu/"}),
+                         ("Barrrk", "Madarikatu"))
+        self.assertEqual(b.slug_named({"title": "Lucro Sucio, The Unfinished Business",
+                                       "link": "https://www.mondosonoro.com/criticas/discos-musica/the-mars-volta-lucro-sucio-the-unfinished-business/"}),
+                         ("The Mars Volta", "Lucro Sucio, The Unfinished Business"))
+        self.assertIsNone(b.slug_named({"title": "Gargot", "link": "https://www.mondosonoro.com/criticas/discos-musica/gargot/"}))
+
+    def test_no_depression_finds_the_artist_in_a_sentence(self):
+        cases = [
+            ("ALBUM REVIEW: On ‘Heirloom,’ Nathan Evans Fox Balances the Beauty and Brutality of Being",
+             "https://nodepression.org/album-review-on-heirloom-nathan-evans-fox-balances-the-beauty-and-brutality-of-being/",
+             ("Nathan Evans Fox", "Heirloom")),
+            ("ALBUM REVIEW: Jim Kweskin's 'A Songster's Journey' Is a Timeless Trek Through American Roots Music",
+             "https://nodepression.org/album-review-jim-kweskins-a-songsters-journey-is-a-timeless-trek-through-american-roots-music/",
+             ("Jim Kweskin", "A Songster's Journey")),
+            ("Kathleen Edwards’ 2005 Album ‘Back to Me’ Continues to Harness the Power of Survival",
+             "https://nodepression.org/kathleen-edwards-2005-album-back-to-me-continues-to-harness-the-power-of-survival/", None),
+        ]
+        for title, link, expected in cases:
+            self.assertEqual(b.no_depression({"title": title, "link": link}), expected, title)
+
+    def test_capsule_garden_lists_each_record(self):
+        post = {"html": '<h3><strong>Dream Crease <em>Blue Hour in the Living Room</em> (PFR Records)</strong></h3>'
+                        '<h3><strong>Court of Violets s/t (Magnetism Crafts)</strong></h3>'
+                        '<h3><strong>Steven R. Smith <em><a href="x">Half-light Unfolding</a></em> (Eiderdown)</strong></h3>'}
+        self.assertEqual(b.capsule_garden(post), [("Dream Crease", "Blue Hour in the Living Room"),
+                                                  ("Steven R. Smith", "Half-light Unfolding")])
+
+    def test_bbc_playlist_reads_the_week_and_its_lists(self):
+        page = """<h2>30 November - 6 December 2026</h2><p>New additions are in <strong>bold</strong></p>
+            <p><h2 class="beta">A LIST</h2>
+            <p>&uarr; Adult DVD - Jesus Christ Supercar</p><p><strong>BICEP - Gas (feat. Lauren Duffus &amp; SOARR)</strong></p>
+            <p><h2 class="beta">C LIST</h2><p>UNIIQU3 - Raving All Night Long</p>
+            <h3>ALBUMS OF THE YEAR - PRESENTER PICKS</h3><p><strong>Lip Critic - Theft World (selected by Nathan Shepherd)</strong></p>"""
+        items = b.bbc_playlist(page, "https://www.bbc.co.uk/playlist")
+        self.assertEqual([i["title"] for i in items],
+                         ["Adult DVD - Jesus Christ Supercar", "BICEP - Gas (feat. Lauren Duffus & SOARR)", "UNIIQU3 - Raving All Night Long"])
+        self.assertEqual(items[0]["date"], dt.datetime(2026, 11, 30, tzinfo=dt.timezone.utc))
+        self.assertEqual(len({i["link"] for i in items}), 3)
+        crossing = b.bbc_playlist(page.replace("30 November - 6 December 2026", "29 December - 4 January 2027"), "https://x")
+        self.assertEqual(crossing[0]["date"], dt.datetime(2026, 12, 29, tzinfo=dt.timezone.utc))
+
+    def test_a_feed_with_a_bare_ampersand_still_reads(self):
+        feed = (b'<rss><channel><item><title>Review: Northlane \xe2\x80\x93 Anemoia</title>'
+                b'<media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://x/a.jpg?fit=710%2C375&ssl=1"/>'
+                b'<content:encoded xmlns:content="http://purl.org/rss/1.0/modules/content/">&lt;h3&gt;Hi&lt;/h3&gt;</content:encoded></item></channel></rss>')
+        items = list(b.feed_items(feed))
+        self.assertEqual(items[0]["title"], "Review: Northlane – Anemoia")
+        self.assertEqual(items[0]["html"], "<h3>Hi</h3>")
+
+    def test_a_feed_robots_txt_keeps_out_is_left_alone(self):
+        real = b.fetch
+        asked = []
+
+        def fetch(url, timeout=30, accept=None):
+            asked.append(url)
+            return b"User-agent: *\nDisallow: /feed/" if url.endswith("/robots.txt") else b"<rss><channel></channel></rss>"
+        b.fetch = fetch
+        b.ROBOTS.clear()
+        try:
+            self.assertIsInstance(b.read_feed("https://example.com/feed/"), Exception)
+            self.assertEqual(b.read_feed("https://example.com/reviews/rss"), [])
+            self.assertNotIn("https://example.com/feed/", asked)
+        finally:
+            b.fetch = real
+            b.ROBOTS.clear()
+
+    def test_rockdelux_reads_its_summaries(self):
+        album = {"title": "Lorenzo Senni", "description": " Crítica de “All Ages” (2026), disco de Lorenzo Senni, en Rockdelux. Por Álvaro García Montoliu."}
+        reissue = {"title": "Agorazein", "description": " Crítica de la reedición (2026) de “Siempre” (2016), disco de Agorazein, en Rockdelux."}
+        song = {"title": "DVTR", "description": " Canción del día según Rockdelux. 30 de noviembre de 2026: “Queen Cong” (2026) de DVTR. Por Fran González."}
+        self.assertEqual(b.rockdelux(album), ("Lorenzo Senni", "All Ages"))
+        self.assertIsNone(b.rockdelux(reissue))
+        self.assertEqual(b.rockdelux_song(song), ("DVTR", "Queen Cong"))
+
+    def test_bandcamp_picks_reads_each_heading(self):
+        page = """<h3>Aesop Rock x Blockhead<br><a href="https://blockheadnyc.bandcamp.com/album/trouble-mountain"><em>Trouble Mountain</em></a></h3>
+            <h3><b>Artificial Brain<br></b><a href="https://artificialbrain.bandcamp.com/album/antillia"><b><i>Antillia</i></b></a></h3>
+            <h3>Big Fancy &amp; The Shiddy Cowboys<br><em><a href="https://bigfancy.bandcamp.com/album/x">Crushing Weight</a></em></h3>
+            <h3>Various Artists<br><a href="https://x.bandcamp.com/album/y"><em>Comp</em></a></h3>
+            <h3>Someone<br><a href="https://x.bandcamp.com/track/z"><em>A Track</em></a></h3><h3>Genres</h3>"""
+        self.assertEqual(b.bandcamp_picks(page), [("Aesop Rock x Blockhead", "Trouble Mountain"), ("Artificial Brain", "Antillia"),
+                                                  ("Big Fancy & The Shiddy Cowboys", "Crushing Weight")])
+
+    def test_boom_bap_nation_takes_single_songs(self):
+        parse = next(s for s in b.SONG_SOURCES if s["id"] == "boom-bap-nation")["parse"]
+        self.assertEqual(parse({"title": "Homeboy Sandman x Jack Splash x Masta Ace Drop Track “Signal”"}),
+                         ("Homeboy Sandman x Jack Splash x Masta Ace", "Signal"))
+        self.assertEqual(parse({"title": "Gently Da Spittah’ drops “Breathe” video off the Ground Beef Platter Vol.4 EP"}),
+                         ("Gently Da Spittah", "Breathe"))
+        self.assertIsNone(parse({"title": "Rome Streetz Drops Album “Hatred”"}))
+
+    def test_the_needle_drop_needs_a_key_and_never_puts_it_in_the_address(self):
+        source = next(s for s in b.SOURCES if s["id"] == "needle-drop")
+        real, key = b.fetch, b.os.environ.pop("YOUTUBE_API_KEY", None)
+        asked = []
+
+        def fetch(url, timeout=30, accept=None, headers=()):
+            asked.append((url, tuple(headers)))
+            return b"" if url.endswith("/robots.txt") else json.dumps({"items": [{"snippet": {
+                "title": "Tinashe - Popstar ALBUM REVIEW", "publishedAt": "2026-12-01T12:00:00Z",
+                "resourceId": {"videoId": "abc"}}}]}).encode()
+        b.fetch = fetch
+        b.ROBOTS.clear()
+        try:
+            self.assertIsInstance(b.read_listing(source["feed"], source["listing"]), Exception)
+            b.os.environ["YOUTUBE_API_KEY"] = "secret"
+            items = b.read_listing(source["feed"], source["listing"])
+            self.assertEqual(source["parse"](items[0]), ("Tinashe", "Popstar"))
+            self.assertEqual(items[0]["link"], "https://www.youtube.com/watch?v=abc")
+            self.assertNotIn("secret", source["feed"])
+            self.assertIn(("X-Goog-Api-Key: secret",), [h for _, h in asked])
+        finally:
+            b.fetch = real
+            b.ROBOTS.clear()
+            b.os.environ.pop("YOUTUBE_API_KEY", None)
+            if key:
+                b.os.environ["YOUTUBE_API_KEY"] = key
+
+
+class HandPickTests(unittest.TestCase):
+    def picks(self, picks, kind_sources):
+        import tempfile, os
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as file:
+            file.write(picks if isinstance(picks, str) else json.dumps({"picks": picks}))
+        try:
+            return b.hand_picks(kind_sources, dt.datetime(2026, 12, 3, tzinfo=dt.timezone.utc), file.name)
+        finally:
+            os.unlink(file.name)
+
+    def test_a_hand_pick_counts_as_its_outlet(self):
+        picks = [
+            {"source": "treble-aotw", "artist": "Lily Seabird", "title": "Lightspheres", "date": "2026-11-28", "url": "https://www.treblezine.com/x/"},
+            {"source": "chorus-fm", "artist": "Band", "title": "Song", "date": "2026-11-28", "url": "https://chorus.fm/x/"},
+            {"source": "treble-aotw", "artist": "Old", "title": "Record", "date": "2026-08-01", "url": "https://www.treblezine.com/y/"},
+        ]
+        albums, problems = self.picks(picks, b.SOURCES)
+        self.assertEqual([(m["source"], m["artist"], m["album"], m["weight"]) for m in albums],
+                         [("treble-aotw", "Lily Seabird", "Lightspheres", 3.0)])
+        self.assertEqual(problems, [])
+        self.assertEqual([m["album"] for m in self.picks(picks, b.SONG_SOURCES)[0]], ["Song"])
+
+    def test_a_mistake_in_the_file_is_reported_not_fatal(self):
+        found, problems = self.picks([{"source": "nobody", "artist": "A", "title": "B", "date": "2026-11-28"},
+                                      {"source": "uncut", "artist": "", "title": "B", "date": "2026-11-28"},
+                                      {"source": "uncut", "artist": "A", "title": "B", "date": "28/11/2026"}], b.SOURCES)
+        self.assertEqual((found, len(problems)), ([], 3))
+        self.assertEqual(self.picks('{"picks": [ {"source": "uncut",, } ]}', b.SOURCES)[0], [])
+        self.assertIn("isn't valid JSON", self.picks('{"picks": [', b.SOURCES)[1][0])
+
+    def test_a_pick_of_the_wrong_kind_is_reported_not_fatal(self):
+        found, problems = self.picks([{"source": "uncut", "artist": 1999, "title": "B", "date": "2026-11-28"},
+                                      {"source": "uncut", "artist": "A", "title": "B", "date": "2026-11-28", "url": 5},
+                                      {"source": "uncut", "artist": "A", "title": "B", "date": "2026-13-45"}], b.SOURCES)
+        self.assertEqual((found, len(problems)), ([], 3))
+        self.assertEqual(self.picks('[]', b.SOURCES), ([], []))
+        self.assertEqual(len(self.picks('{"picks": "x"}', b.SOURCES)[1]), 1)
+        self.assertEqual(len(self.picks('"x"', b.SOURCES)[1]), 1)
+        found, problems = self.picks([{"source": ["uncut"], "artist": "A", "title": "B", "date": "2026-11-28"},
+                                      {"source": "uncut", "artist": "A", "title": "B", "date": "2026-11-28",
+                                       "url": "https://x/a\n"}], b.SOURCES)
+        self.assertEqual((found, len(problems)), ([], 2))
+
+
+class RobotsTests(unittest.TestCase):
+    def rules(self, text):
+        return b.RobotsRules(text.splitlines())
+
+    def test_a_blank_line_does_not_end_a_group(self):
+        # Chorus.fm's: Python's own robotparser stops at the blank line and lets the job read /feed/.
+        rules = self.rules("User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nDisallow: /feed/\n")
+        self.assertFalse(rules.can_fetch(b.USER_AGENT, "https://chorus.fm/feed/"))
+        self.assertTrue(rules.can_fetch(b.USER_AGENT, "https://chorus.fm/category/news/feed/"))
+
+    def test_longest_rule_wins_and_wildcards_work(self):
+        rules = self.rules("User-agent: *\nDisallow: /\nAllow: /feed\nDisallow: /*.rss$\n")
+        self.assertTrue(rules.can_fetch(b.USER_AGENT, "https://x/feed/"))
+        self.assertFalse(rules.can_fetch(b.USER_AGENT, "https://x/page"))
+        self.assertFalse(rules.can_fetch(b.USER_AGENT, "https://x/new.rss"))
+        self.assertFalse(self.rules("User-agent: *\nDisallow: /*/feed/\n").can_fetch(b.USER_AGENT, "https://x/reviews/feed/"))
+
+    def test_a_group_naming_the_job_is_the_one_it_follows(self):
+        text = "User-agent: *\nDisallow: /\n\nUser-agent: DeepCutsUnearth\nUser-agent: Other\nAllow: /\n"
+        self.assertTrue(self.rules(text).can_fetch(b.USER_AGENT, "https://x/feed/"))
+        self.assertFalse(self.rules("User-agent: *\nAllow: /\n\nUser-agent: deepcutsunearth\nDisallow: /\n").can_fetch(b.USER_AGENT, "https://x/"))
+        self.assertTrue(self.rules("User-agent: *\nDisallow:\n").can_fetch(b.USER_AGENT, "https://x/"))
+
+    def test_rules_meant_for_the_job_are_not_missed(self):
+        for text in ["User-agent: DeepCutsUnearth/1.2\nDisallow: /\n",  # named with its version
+                     "\ufeffUser-agent: *\nDisallow: /\n",  # a byte order mark before the first line
+                     "User-agent: DeepCutsUnearth\nCrawl-delay: 5\nUser-agent: Other\nDisallow: /\n",  # one group
+                     "User agent: *\nDissallow: /\n",  # spellings Google accepts
+                     "User-agent *\nDisallow /feed/\n"]:  # a space where the colon should be
+            self.assertFalse(self.rules(text).can_fetch(b.USER_AGENT, "https://x/feed/"), text)
+        self.assertTrue(self.rules("User-agent: DeepCuts\nDisallow: /\n").can_fetch(b.USER_AGENT, "https://x/"))
+        self.assertTrue(self.rules("User-agent: *\nDisallow: /?s=\n\nUser-agent: *AI*\nDisallow: /\n").can_fetch(b.USER_AGENT, "https://x/feed/"))
+
+    def test_a_missing_robots_txt_allows_everything_and_an_unreadable_one_nothing(self):
+        real = b.fetch
+        try:
+            for status, expected in [(404, True), (410, True), (401, False), (403, False), (429, False), (500, False), (503, False), (0, False)]:
+                def refuse(url, timeout=30, accept=None, headers=(), status=status):
+                    raise b.FetchError("no", status)
+                b.fetch = refuse
+                b.ROBOTS.clear()
+                self.assertEqual(b.allowed("https://x/feed/"), expected, status)
+        finally:
+            b.fetch = real
+            b.ROBOTS.clear()
+
+
+class KeepDaysTests(unittest.TestCase):
+    def test_youtube_mentions_are_kept_30_days_at_most(self):
+        now = dt.datetime(2026, 12, 3, tzinfo=dt.timezone.utc)
+        old = [{"source": "needle-drop", "artist": "A", "album": "B", "url": "u1", "date": "2026-10-20T00:00:00Z"},
+               {"source": "needle-drop", "artist": "C", "album": "D", "url": "u2", "date": "2026-11-20T00:00:00Z"}]
+        kept = b.remember([], old, b.SOURCES, now)
+        self.assertEqual([m["album"] for m in kept], ["D"])
