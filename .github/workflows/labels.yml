@@ -14,9 +14,12 @@ on:
 permissions:
   contents: write
 
-# Shares the feed's queue, so the two never push at the same moment.
+# Each job queues behind its own earlier runs only. They used to share one queue, but GitHub keeps just one
+# waiting run per queue and cancels the one already waiting when another arrives, so a lists or labels run could
+# cancel a feed build that was waiting its turn. The jobs write different files and their pushes rebase and retry,
+# so running side by side is safe.
 concurrency:
-  group: unearth-feed
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
@@ -37,5 +40,11 @@ jobs:
           git config user.email "unearth-bot@users.noreply.github.com"
           git add labels.json
           git diff --cached --quiet || git commit -m "Update label releases"
-          git pull --rebase
-          git push
+          # Main can move while the build runs (another job's update, a merged change), and a plain push then fails
+          # and throws the whole build away: take the newer main first, and try again if it moves once more.
+          for attempt in 1 2 3 4; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 15))
+          done
+          exit 1
