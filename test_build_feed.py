@@ -336,7 +336,7 @@ Sample the albums via our <a href="https://x">New Music Friday playlist</a>.<br>
         try:
             for published, expected in [("2026-10-01T08:00:00+00:00", 1), ("2026-06-01T08:00:00+00:00", 0)]:
                 b.ROBOTS.clear()
-                b.fetch = lambda url, timeout=30, accept=None, published=published: (
+                b.fetch = lambda url, timeout=30, accept=None, headers=(), published=published: (
                     "User-agent: *" if url.endswith("/robots.txt") else
                     '<a href="/albums/dummy-offer-up">x</a>' if url.endswith("/albums") else page % (published, 7)).encode()
                 mentions = b.blog_mentions(now, source, {})[0]
@@ -782,3 +782,72 @@ class NewerSourceTests(unittest.TestCase):
         items = list(b.feed_items(feed))
         self.assertEqual(items[0]["title"], "Review: Northlane – Anemoia")
         self.assertEqual(items[0]["html"], "<h3>Hi</h3>")
+
+    def test_a_feed_robots_txt_keeps_out_is_left_alone(self):
+        real = b.fetch
+        asked = []
+
+        def fetch(url, timeout=30, accept=None):
+            asked.append(url)
+            return b"User-agent: *\nDisallow: /feed/" if url.endswith("/robots.txt") else b"<rss><channel></channel></rss>"
+        b.fetch = fetch
+        b.ROBOTS.clear()
+        try:
+            self.assertIsInstance(b.read_feed("https://example.com/feed/"), Exception)
+            self.assertEqual(b.read_feed("https://example.com/reviews/rss"), [])
+            self.assertNotIn("https://example.com/feed/", asked)
+        finally:
+            b.fetch = real
+            b.ROBOTS.clear()
+
+    def test_rockdelux_reads_its_summaries(self):
+        album = {"title": "Lorenzo Senni", "description": " Crítica de “All Ages” (2026), disco de Lorenzo Senni, en Rockdelux. Por Álvaro García Montoliu."}
+        reissue = {"title": "Agorazein", "description": " Crítica de la reedición (2026) de “Siempre” (2016), disco de Agorazein, en Rockdelux."}
+        song = {"title": "DVTR", "description": " Canción del día según Rockdelux. 30 de noviembre de 2026: “Queen Cong” (2026) de DVTR. Por Fran González."}
+        self.assertEqual(b.rockdelux(album), ("Lorenzo Senni", "All Ages"))
+        self.assertIsNone(b.rockdelux(reissue))
+        self.assertEqual(b.rockdelux_song(song), ("DVTR", "Queen Cong"))
+
+    def test_bandcamp_picks_reads_each_heading(self):
+        page = """<h3>Aesop Rock x Blockhead<br><a href="https://blockheadnyc.bandcamp.com/album/trouble-mountain"><em>Trouble Mountain</em></a></h3>
+            <h3><b>Artificial Brain<br></b><a href="https://artificialbrain.bandcamp.com/album/antillia"><b><i>Antillia</i></b></a></h3>
+            <h3>Big Fancy &amp; The Shiddy Cowboys<br><em><a href="https://bigfancy.bandcamp.com/album/x">Crushing Weight</a></em></h3>
+            <h3>Various Artists<br><a href="https://x.bandcamp.com/album/y"><em>Comp</em></a></h3>
+            <h3>Someone<br><a href="https://x.bandcamp.com/track/z"><em>A Track</em></a></h3><h3>Genres</h3>"""
+        self.assertEqual(b.bandcamp_picks(page), [("Aesop Rock x Blockhead", "Trouble Mountain"), ("Artificial Brain", "Antillia"),
+                                                  ("Big Fancy & The Shiddy Cowboys", "Crushing Weight")])
+
+    def test_boom_bap_nation_takes_single_songs(self):
+        parse = next(s for s in b.SONG_SOURCES if s["id"] == "boom-bap-nation")["parse"]
+        self.assertEqual(parse({"title": "Homeboy Sandman x Jack Splash x Masta Ace Drop Track “Signal”"}),
+                         ("Homeboy Sandman x Jack Splash x Masta Ace", "Signal"))
+        self.assertEqual(parse({"title": "Gently Da Spittah’ drops “Breathe” video off the Ground Beef Platter Vol.4 EP"}),
+                         ("Gently Da Spittah", "Breathe"))
+        self.assertIsNone(parse({"title": "Rome Streetz Drops Album “Hatred”"}))
+
+    def test_the_needle_drop_needs_a_key_and_never_puts_it_in_the_address(self):
+        source = next(s for s in b.SOURCES if s["id"] == "needle-drop")
+        real, key = b.fetch, b.os.environ.pop("YOUTUBE_API_KEY", None)
+        asked = []
+
+        def fetch(url, timeout=30, accept=None, headers=()):
+            asked.append((url, tuple(headers)))
+            return b"" if url.endswith("/robots.txt") else json.dumps({"items": [{"snippet": {
+                "title": "Tinashe - Popstar ALBUM REVIEW", "publishedAt": "2026-12-01T12:00:00Z",
+                "resourceId": {"videoId": "abc"}}}]}).encode()
+        b.fetch = fetch
+        b.ROBOTS.clear()
+        try:
+            self.assertIsInstance(b.read_listing(source["feed"], source["listing"]), Exception)
+            b.os.environ["YOUTUBE_API_KEY"] = "secret"
+            items = b.read_listing(source["feed"], source["listing"])
+            self.assertEqual(source["parse"](items[0]), ("Tinashe", "Popstar"))
+            self.assertEqual(items[0]["link"], "https://www.youtube.com/watch?v=abc")
+            self.assertNotIn("secret", source["feed"])
+            self.assertIn(("X-Goog-Api-Key: secret",), [h for _, h in asked])
+        finally:
+            b.fetch = real
+            b.ROBOTS.clear()
+            b.os.environ.pop("YOUTUBE_API_KEY", None)
+            if key:
+                b.os.environ["YOUTUBE_API_KEY"] = key

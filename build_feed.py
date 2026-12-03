@@ -254,6 +254,45 @@ def electronic_sound(item):
     return (m.group(1).strip(), m.group(2).strip()) if m and "/reviews/" in item["link"] else None
 
 
+def rockdelux(item):
+    """Rockdelux's headlines are only the artist; the summary says the rest: 'Crítica de “All Ages” (2026), disco de
+    Lorenzo Senni, en Rockdelux.' Reissues ('Crítica de la reedición…') are left out."""
+    m = re.search(r"Crítica de [“\"](?P<album>[^”\"]+)[”\"] \(\d{4}\), disco de (?P<artist>.+?), en Rockdelux", item["description"])
+    return (m.group("artist").strip(), m.group("album").strip()) if m else None
+
+
+def rockdelux_song(item):
+    """Its song of the day: 'Canción del día según Rockdelux. 2 de diciembre de 2026: “Sartayaña Salay” (2026) de Chuquimamani-Condori.'"""
+    m = re.search(r"[“\"](?P<song>[^”\"]+)[”\"] \(\d{4}\) de (?P<artist>.+?)\.(?: Por\b|\s*$)", item["description"])
+    return (m.group("artist").strip(), m.group("song").strip()) if m else None
+
+
+def bandcamp_picks(page):
+    """A Bandcamp Daily list's records, each under a heading that reads 'Artist<br>' then a link to the album
+    ('<a …/album/…><em>Album</em></a>', its tags in any order). Tracks and various-artists records are left out."""
+    def text(part):
+        return html.unescape(re.sub(r"<[^>]+>", "", part)).strip(" \n“”\"")
+    found = []
+    for heading in re.findall(r"<h3[^>]*>(.*?)</h3>", page, re.S):
+        parts = re.split(r"<br\s*/?>", heading, maxsplit=1)
+        if len(parts) == 2 and "/album/" in parts[1]:
+            artist, album = text(parts[0]), text(parts[1])
+            if artist and album and not re.match(r"various artists?$", artist, re.I):
+                found.append((artist, album))
+    return found
+
+
+def youtube_uploads():
+    """The Needle Drop's videos through the YouTube Data API (its RSS feed is barred by YouTube's robots.txt), as feed
+    items. Needs an API key in the YOUTUBE_API_KEY secret; it's sent in a header, so it never shows in a log."""
+    def listing(page, address):
+        return [{"title": html.unescape(v["snippet"]["title"]), "link": f"https://www.youtube.com/watch?v={v['snippet']['resourceId']['videoId']}",
+                 "date": parse_date(v["snippet"].get("publishedAt")), "image": None, "description": "", "text": "", "html": "",
+                 "categories": []} for v in json.loads(page).get("items", [])]
+    listing.headers = lambda: [f"X-Goog-Api-Key: {os.environ['YOUTUBE_API_KEY']}"] if os.environ.get("YOUTUBE_API_KEY") else None
+    return listing
+
+
 def slug_named(item):
     """Headlines that are only the album (Mondo Sonoro's "Madarikatu"), whose link reads artist-album:
     '…/discos-musica/barrrk-madarikatu/' → ('Barrrk', 'Madarikatu'). A link that is only the album is skipped."""
@@ -454,7 +493,51 @@ SOURCES = [
      "feed": "https://pitchfork.com/feed/feed-album-reviews/rss", "parse": pitchfork},
     {"id": "bandcamp-daily", "name": "Bandcamp Daily", "kind": "blog", "weight": 3.0,
      "site": "https://daily.bandcamp.com/album-of-the-day",
-     "feed": "https://daily.bandcamp.com/feed", "parse": bandcamp_daily},
+     "feed": "https://daily.bandcamp.com/feed", "parse": bandcamp_daily, "family": "bandcamp-daily"},
+    # Bandcamp Daily's monthly column for each kind of music ("The Best Hip-Hop on Bandcamp, November 2026"): the feed
+    # gives only the headline, so the post's page is read once for the records it lists (see `read_post`).
+    {"id": "bandcamp-best-hiphop", "name": "Bandcamp Daily: The Best Hip-Hop", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["hiphop"], "site": "https://daily.bandcamp.com/best-hip-hop",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Hip-Hop", "post": bandcamp_picks},
+    {"id": "bandcamp-best-latin", "name": "Bandcamp Daily: The Best Latin", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["latin"], "site": "https://daily.bandcamp.com/best-latin",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Latin", "post": bandcamp_picks},
+    {"id": "bandcamp-best-country", "name": "Bandcamp Daily: The Best Country", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["country"], "site": "https://daily.bandcamp.com/best-country",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Country", "post": bandcamp_picks},
+    {"id": "bandcamp-best-jazz", "name": "Bandcamp Daily: The Best Jazz", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["jazz"], "site": "https://daily.bandcamp.com/best-jazz",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Jazz", "post": bandcamp_picks},
+    {"id": "bandcamp-best-metal", "name": "Bandcamp Daily: The Best Metal", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["metal"], "site": "https://daily.bandcamp.com/best-metal",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Metal", "post": bandcamp_picks},
+    {"id": "bandcamp-best-punk", "name": "Bandcamp Daily: The Best Punk", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["punk"], "site": "https://daily.bandcamp.com/best-punk",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Punk", "post": bandcamp_picks},
+    {"id": "bandcamp-best-ambient", "name": "Bandcamp Daily: The Best Ambient", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["ambient"], "site": "https://daily.bandcamp.com/best-ambient",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Ambient", "post": bandcamp_picks},
+    {"id": "bandcamp-best-electronic", "name": "Bandcamp Daily: The Best Electronic", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["electronic"], "site": "https://daily.bandcamp.com/best-electronic",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Electronic", "post": bandcamp_picks},
+    {"id": "bandcamp-best-classical", "name": "Bandcamp Daily: The Best Contemporary Classical", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["classical"], "site": "https://daily.bandcamp.com/best-contemporary-classical",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Contemporary Classical", "post": bandcamp_picks},
+    {"id": "bandcamp-best-soul", "name": "Bandcamp Daily: The Best Soul", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["rnb"], "site": "https://daily.bandcamp.com/best-soul",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Soul", "post": bandcamp_picks},
+    {"id": "bandcamp-best-experimental", "name": "Bandcamp Daily: The Best Experimental", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["ambient"], "site": "https://daily.bandcamp.com/best-experimental",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Experimental", "post": bandcamp_picks},
+    {"id": "bandcamp-best-field-recordings", "name": "Bandcamp Daily: The Best Field Recordings", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["ambient"], "site": "https://daily.bandcamp.com/best-field-recordings",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Field Recordings", "post": bandcamp_picks},
+    {"id": "bandcamp-best-folk", "name": "Bandcamp Daily: The Best Folk", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "genres": ["folk"], "site": "https://daily.bandcamp.com/best-folk",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Best Folk", "post": bandcamp_picks},
+    {"id": "bandcamp-essential", "name": "Bandcamp Daily Essential Releases", "kind": "blog", "weight": 2.0, "family": "bandcamp-daily",
+     "site": "https://daily.bandcamp.com/essential-releases",
+     "feed": "https://daily.bandcamp.com/feed", "category": "Essential Releases", "post": bandcamp_picks},
     {"id": "stereogum", "name": "Stereogum Album of the Week", "kind": "blog", "weight": 3.0,
      "site": "https://www.stereogum.com/category/reviews/album-of-the-week/",
      "feed": "https://www.stereogum.com/category/reviews/album-of-the-week/feed/", "parse": stereogum_aotw},
@@ -462,8 +545,9 @@ SOURCES = [
      "site": "https://aquariumdrunkard.com",
      "feed": "https://aquariumdrunkard.com/feed/", "parse": aquarium_drunkard},
     {"id": "needle-drop", "name": "The Needle Drop", "kind": "curator", "weight": 1.5,
-     "site": "https://www.youtube.com/@theneedledrop",
-     "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw", "parse": needle_drop},
+     "site": "https://www.youtube.com/@theneedledrop",  # its uploads, through the YouTube Data API
+     "feed": "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=UUt7fwAhXDy3oNFTAzF2o8Pw",
+     "listing": youtube_uploads(), "parse": needle_drop},
     {"id": "beats-per-minute", "name": "Beats Per Minute", "kind": "blog", "weight": 1.5,
      "site": "https://beatsperminute.com/category/reviews/album-reviews/",
      "feed": "https://beatsperminute.com/category/reviews/album-reviews/feed/", "parse": beats_per_minute},
@@ -573,6 +657,9 @@ SOURCES = [
      "site": "https://www.noripcord.com/reviews",
      "feed": "https://www.noripcord.com/feed", "category": "Reviews",
      "parse": titled(DASH, skip=r"round-up|best albums|missed")},
+    {"id": "rockdelux", "name": "Rockdelux", "kind": "blog", "weight": 2.0, "family": "rockdelux",
+     "site": "https://www.rockdelux.com/es/discos",  # Spanish, since 1984
+     "feed": "https://www.rockdelux.com/feed", "category": "albumes", "parse": rockdelux},
     # Spanish reviews: the headline is only the album, the link reads artist-album.
     {"id": "mondo-sonoro", "name": "Mondo Sonoro", "kind": "blog", "weight": 1.5,
      "site": "https://www.mondosonoro.com/criticas/discos-musica/",
@@ -815,6 +902,14 @@ SONG_SOURCES = [
      "site": "https://kutx.org/category/song-of-the-day/",
      "feed": "https://kutx.org/category/song-of-the-day/feed/",
      "parse": titled(r"^(?P<artist>[^:]+): [“\"](?P<album>[^”\"]+)[”\"]", skip=r"\[(?:KUTX )?live|live in studio|live at")},
+    {"id": "rockdelux-songs", "name": "Rockdelux Song of the Day", "kind": "blog", "weight": 2.0, "family": "rockdelux",
+     "site": "https://www.rockdelux.com/es/actualidad",
+     "feed": "https://www.rockdelux.com/feed", "category": "cancion-del-dia", "parse": rockdelux_song},
+    {"id": "boom-bap-nation", "name": "Boom Bap Nation", "kind": "curator", "weight": 1.5, "genres": ["hiphop"],
+     "site": "https://boombapnation.com",  # underground and boom-bap rap: "Homeboy Sandman x Jack Splash x Masta Ace Drop Track “Signal”"
+     "feed": "https://boombapnation.com/feed/",
+     "parse": titled(r"^(?P<artist>.+?)[’']? (?:drops?|releases?|shares?|unveils?|premieres?) .*?[“\"](?P<album>[^”\"]+)[”\"]",
+                     skip=r"\b(?:album|LP|EP|tape|mixtape)\s+[“\"]")},  # a post about a whole record
     {"id": "raven-sings-the-blues", "name": "Raven Sings the Blues", "kind": "curator", "weight": 2.0, "genres": ["rock"],
      "site": "https://www.ravensingstheblues.com",
      "feed": "https://www.ravensingstheblues.com/feed/",
@@ -877,7 +972,7 @@ SONG_SOURCES = [
 
 FAMILIES = {s["id"]: s.get("family", s["id"]) for s in SOURCES + SONG_SOURCES}
 PICKS = {s["id"] for s in SOURCES + SONG_SOURCES if s["weight"] >= PICK_WEIGHT}
-LISTS = {s["id"] for s in SOURCES + SONG_SOURCES if "list" in s}
+LISTS = {s["id"] for s in SOURCES + SONG_SOURCES if "list" in s or "post" in s}
 SOURCE_GENRES = {s["id"]: s.get("genres", []) for s in SOURCES + SONG_SOURCES}
 
 LISTENERS = {"id": "listenbrainz", "name": "ListenBrainz listeners", "kind": "listeners",
@@ -900,22 +995,22 @@ class FetchError(RuntimeError):
         self.status = status
 
 
-def fetch(url, timeout=30, accept="*/*"):
+def fetch(url, timeout=30, accept="*/*", headers=()):
     """Downloads a URL, trying once more after a pause if it fails: with this many feeds,
     one of them hiccups on most days. A site that says it's busy (429, 503) is given the time it asks for."""
     try:
-        return fetch_once(url, timeout, accept)
+        return fetch_once(url, timeout, accept, headers)
     except FetchError as error:
         if error.status in (401, 403, 404, 410):
             raise  # asking again won't change the answer
         time.sleep(3)
-        return fetch_once(url, timeout, accept)
+        return fetch_once(url, timeout, accept, headers)
     except Exception:
         time.sleep(3)
-        return fetch_once(url, timeout, accept)
+        return fetch_once(url, timeout, accept, headers)
 
 
-def fetch_once(url, timeout=30, accept="*/*"):
+def fetch_once(url, timeout=30, accept="*/*", headers=()):
     """Downloads a URL with curl, falling back to Python's own client if curl isn't installed.
 
     curl is used on purpose: Bandcamp's bot filter serves an HTML check page (not the feed) to
@@ -927,18 +1022,20 @@ def fetch_once(url, timeout=30, accept="*/*"):
         result = subprocess.run(
             ["curl", "--silent", "--show-error", "--fail", "--location", "--compressed", "--max-time", str(timeout),
              "--retry", "2", "--retry-max-time", "60",
-             "--user-agent", USER_AGENT, "--header", f"Accept: {accept}", url],
+             "--user-agent", USER_AGENT, "--header", f"Accept: {accept}",
+             *[part for header in headers for part in ("--header", header)], url],
             capture_output=True)
         if result.returncode != 0:
             message = result.stderr.decode(errors="replace").strip() or f"curl exit {result.returncode}"
             status = re.search(r"returned error: (\d{3})", message)
             raise FetchError(message, int(status.group(1)) if status else 0)
         return result.stdout
-    return fetch_with_urllib(url, timeout, accept=accept)
+    return fetch_with_urllib(url, timeout, accept=accept, headers=headers)
 
 
-def fetch_with_urllib(url, timeout=30, redirects=5, accept="*/*"):
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})
+def fetch_with_urllib(url, timeout=30, redirects=5, accept="*/*", headers=()):
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept,
+                                                   **dict(h.split(": ", 1) for h in headers)})
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return response.read()
@@ -946,7 +1043,7 @@ def fetch_with_urllib(url, timeout=30, redirects=5, accept="*/*"):
         # Older Pythons don't follow 307/308 redirects on their own.
         target = error.headers.get("Location")
         if error.code in (307, 308) and target and redirects > 0:
-            return fetch_with_urllib(urllib.parse.urljoin(url, target), timeout, redirects - 1, accept)
+            return fetch_with_urllib(urllib.parse.urljoin(url, target), timeout, redirects - 1, accept, headers)
         raise FetchError(f"HTTP {error.code}", error.code) from error
 
 
@@ -1055,8 +1152,10 @@ def feed_items(xml_bytes):
 
 
 def read_feed(address):
-    """The items in one feed, or the error that stopped it."""
+    """The items in one feed, or the error that stopped it. A feed is read only where robots.txt allows, as a page is."""
     try:
+        if not allowed(address):
+            raise RuntimeError("robots.txt asks this job to keep out")
         data = fetch(address, accept=FEED_ACCEPT)
         if data.lstrip()[:15].lower().startswith((b"<!doctype html", b"<html")):
             raise RuntimeError("got a web page instead of a feed (the site may be turning this client away)")
@@ -1071,7 +1170,10 @@ def read_listing(address, listing):
     try:
         if not allowed(address):
             raise RuntimeError("robots.txt asks this job to keep out")
-        return listing(fetch(address, accept=PAGE_ACCEPT).decode(errors="replace"), address)
+        headers = listing.headers() if hasattr(listing, "headers") else ()
+        if headers is None:
+            raise RuntimeError("needs an API key (see README)")
+        return listing(fetch(address, accept=PAGE_ACCEPT, headers=headers).decode(errors="replace"), address)
     except Exception as error:
         return error
 
@@ -1165,6 +1267,25 @@ def read_review(item, pages, now, budget, how):
     return known if known.get("album") and known.get("artist") else None
 
 
+def read_post(item, pages, now, budget, records_of):
+    """The records a post lists on its own page, when the feed carries only its headline (Bandcamp Daily's monthly
+    "The Best Hip-Hop on Bandcamp"). Read once and kept in memory.json like a review page, under the same rules."""
+    url, stamp = item["link"], now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    known = pages.get(url)
+    if known is None:
+        if budget[0] <= 0 or not allowed(url):
+            return []
+        budget[0] -= 1
+        try:
+            known = {"records": records_of(fetch(url, accept=PAGE_ACCEPT).decode(errors="replace"))}
+            time.sleep(1)
+        except Exception as error:
+            log(f"  couldn't read {url}: {error}")
+            return []
+        pages[url] = {**known, "at": stamp}
+    return [tuple(record) for record in known.get("records", [])]
+
+
 def score_factor(score):
     """What a review's score does to its weight: a low one isn't a recommendation, a high one counts for more."""
     if score is None:
@@ -1209,6 +1330,8 @@ def blog_mentions(now, sources, pages=None):
             factor = 1.0
             if "list" in source:
                 records = source["list"](item)
+            elif "post" in source:
+                records = read_post(item, pages, now, budget, source["post"])
             elif "page" in source:
                 review = read_review(item, pages, now, budget, source["page"])
                 if review and undated:

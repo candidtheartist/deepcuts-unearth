@@ -9,13 +9,13 @@ There are no accounts and no server: GitHub runs the job and hosts the file.
 
 | Kind of music | Sources |
 |---|---|
-| Everything | Pitchfork (reviews, Best New Music, tracks, Best New Track), Bandcamp Daily, Stereogum (Album of the Week, single-song posts), The Guardian, Treble (reviews, Album of the Week), The Quietus, Beats Per Minute, Clash, God Is in the TV, Dusted, Sun 13, Everything Is Noise, musicOMH, Jenesaispop and Muzikalia (Spanish-language), Aquarium Drunkard, The Needle Drop, Gorilla vs. Bear, NME, DIY, Uncut, Spectrum Culture, Spill Magazine, mxdwn, Rolling Stone, Variety, Albumism, PopMatters (reviews, PopMatters Picks), NPR New Music Friday (the show's five albums and its critics' five picks, each week), The Line of Best Fit, No Ripcord (reviews, and the ones it tags Highly Rated or Believe the Hype), Mondo Sonoro (Spanish-language), Boomkat (the shop's new arrivals, less its reissues); songs: BBC Radio 6 Music's weekly playlist (its A, B and C lists), The Current and KUTX (each station's Song of the Day) |
+| Everything | Pitchfork (reviews, Best New Music, tracks, Best New Track), Bandcamp Daily (Album of the Day, Essential Releases, and its monthly "The Best … on Bandcamp" columns: hip-hop, Latin, country, jazz, metal, punk, ambient, electronic, contemporary classical, soul, experimental, field recordings and folk, each tagged with its genre), Stereogum (Album of the Week, single-song posts), The Guardian, Treble (reviews, Album of the Week), The Quietus, Beats Per Minute, Clash, God Is in the TV, Dusted, Sun 13, Everything Is Noise, musicOMH, Jenesaispop and Muzikalia (Spanish-language), Aquarium Drunkard, The Needle Drop (through the YouTube Data API), Gorilla vs. Bear, NME, DIY, Uncut, Spectrum Culture, Spill Magazine, mxdwn, Rolling Stone, Variety, Albumism, PopMatters (reviews, PopMatters Picks), NPR New Music Friday (the show's five albums and its critics' five picks, each week), The Line of Best Fit, No Ripcord (reviews, and the ones it tags Highly Rated or Believe the Hype), Mondo Sonoro and Rockdelux (Spanish-language; Rockdelux's Song of the Day too), Boomkat (the shop's new arrivals, less its reissues); songs: BBC Radio 6 Music's weekly playlist (its A, B and C lists), The Current and KUTX (each station's Song of the Day) |
 | Alternative & indie | Post-Trash, Various Small Flames, The Alternative |
 | Folk | KLOF Mag, The Guardian Folk Album of the Month, Various Small Flames |
 | Country & Americana | Saving Country Music, Americana Highways, Americana UK, No Depression |
 | Punk & emo | The Alternative, Dying Scene, Louder Than War, Chorus.fm (songs) |
 | Metal & heavy | Angry Metal Guy, Last Rites, Heavy Blog Is Heavy, The Sleeping Shaman, Echoes and Dust, Toilet ov Hell |
-| Hip-hop | RapReviews, Shatter the Standards, Grown Up Rap, Monkeyboxing, The Word Is Bond, Underground Hip Hop Blog |
+| Hip-hop | Boom Bap Nation (songs), RapReviews, Shatter the Standards, Grown Up Rap, Monkeyboxing, The Word Is Bond, Underground Hip Hop Blog |
 | R&B, soul and funk | Shatter the Standards, Twisted Soul, Monkeyboxing |
 | Jazz | The Guardian Jazz Album of the Month, Jazz Trail, The Free Jazz Collective, UK Vibe (4/5 and up), UK Jazz News |
 | Electronic | First Floor, Igloo Magazine, Electronic Sound, Inverted Audio (reviews), Hard Wax (the shop's new arrivals: techno, jungle, footwork, dubstep), Ban Ban Ton Ton (Balearic, downtempo), Acid Stag; songs: Inverted Audio, The Ransom Note, Bolting Bits (house), Trommel (minimal), Trance Attack (trance), Stereofox (beats, downtempo) |
@@ -58,6 +58,14 @@ Treble, Uncut, Muzikalia, Americana UK and Headphone Commute are on the list but
 Cloudflare check (or a plain 403), and Boomkat and First Floor do so only to GitHub's servers, so they show as failed
 in `status` until that changes. DJ Mag was dropped: its feed carries news only. Our Culture was dropped in Dec 2026: it
 stopped writing album reviews. Hearing Things was looked at and left out: its weekly picks are for paying subscribers.
+
+Feeds, like pages, are read only where robots.txt allows. That keeps out Chorus.fm (it bars `/feed/`) and Acid Stag
+(it won't show its robots.txt), which show as failed in `status`. YouTube's robots.txt bars its RSS feeds, so The Needle
+Drop's videos come from the YouTube Data API instead, with a key kept in the repository's `YOUTUBE_API_KEY` secret
+(without it, that one source shows as failed).
+
+A Bandcamp Daily column names its records only on its own page, so a source with `post` (a function that reads the
+page) opens each such post once, under the same rules as review pages below, and keeps the records it found.
 
 ## Review pages
 
