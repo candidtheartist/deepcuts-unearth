@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { handle, relay, checkedTarget, shouldStart, due, startBuilds, USER_AGENT } from "../src/relay.js";
+import { handle as handleListed, relay, checkedTarget, shouldStart, due, startBuilds, USER_AGENT, SITES } from "../src/relay.js";
+
+// The made-up sites these tests ask, put on the relay's list for them.
+const TEST_SITES = new Set([...SITES, "chorus.fm", "acidstag.example", "norobots.example", "robots.example", "treble.example",
+  "a.example", "b.example"]);
+const handle = (request, env, upstream) => handleListed(request, env, upstream, TEST_SITES);
 
 // A pretend internet: address -> Response (or a function making one). Records what was asked.
 function web(pages) {
@@ -86,6 +91,20 @@ test("only the build may use it, and only for plain web addresses", async () => 
   }
   assert.equal(checkedTarget("https://boomkat.com/new-releases.rss"), "https://boomkat.com/new-releases.rss");
   assert.equal((await handle(new Request("https://relay.example/"), env, upstream)).status, 200);
+});
+
+test("asks only the sites on its list, redirects included, and nothing at all for others", async () => {
+  const { upstream, asked } = web({
+    "https://firstfloor.substack.com/robots.txt": new Response(""),
+    "https://firstfloor.substack.com/feed": new Response("", { status: 302, headers: { Location: "https://elsewhere.example/feed" } }),
+  });
+  let answer = await handleListed(ask("https://pitchfork.example/feed"), env, upstream);
+  assert.equal(answer.status, 403);
+  assert.equal(answer.headers.get("X-Relay-Refused"), "not-listed");
+  assert.equal(asked.length, 0, "not even its robots.txt");
+  answer = await handleListed(ask("https://firstfloor.substack.com/feed"), env, upstream);
+  assert.equal(answer.headers.get("X-Relay-Refused"), "not-listed");
+  assert.ok(!asked.some((a) => a.address.includes("elsewhere")));
 });
 
 const run = (minutesAgo, status = "completed", conclusion = "success") =>
