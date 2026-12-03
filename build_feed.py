@@ -1002,6 +1002,11 @@ class FetchError(RuntimeError):
 # again through it. It asks as the same named bot, only where robots.txt allows, and passes back any bot check.
 RELAY_URL = os.environ.get("UNEARTH_RELAY_URL", "").strip().rstrip("/")
 RELAY_TOKEN = os.environ.get("UNEARTH_RELAY_TOKEN", "").strip()
+# Only these sites are ever asked again through the relay. Each was checked by hand first: it answers this bot (same
+# User-Agent) from an ordinary connection and turns away only GitHub's servers, whatever the User-Agent, so the block is
+# on GitHub's address range and not aimed at us. A site that refuses this bot by name, by robots.txt or with a bot check
+# everyone gets never goes on the list. Keep in step with SITES in relay/src/relay.js (the relay enforces it too).
+RELAY_SITES = {"firstfloor.substack.com", "boomkat.com", "www.boomkat.com"}
 # What the relay did this run, site by site: {"firstfloor.substack.com": {"ok": 2, "refused": 0}}.
 RELAYED = {}
 
@@ -1012,7 +1017,8 @@ def fetch(url, timeout=30, accept="*/*", headers=()):
     try:
         return fetch_direct(url, timeout, accept, headers)
     except FetchError as error:
-        if error.status != 403 or headers or not (RELAY_URL and RELAY_TOKEN) or url.startswith(RELAY_URL):
+        if (error.status != 403 or headers or not (RELAY_URL and RELAY_TOKEN) or url.startswith(RELAY_URL)
+                or (urllib.parse.urlsplit(url).hostname or "").lower() not in RELAY_SITES):
             raise
         return fetch_via_relay(url, timeout, accept, error)
 

@@ -16,6 +16,12 @@ import { RobotsRules } from "./robots.js";
 export const USER_AGENT = "DeepCutsUnearth/1.2 (+https://deepcuts.space/bot)";
 export const REPO = "candidtheartist/deepcuts-unearth";
 const MAX_REDIRECTS = 5;
+
+// The only sites the relay will ask, each one checked by hand first: it answers this bot (same User-Agent) with a 200
+// from an ordinary connection and a 403 only from GitHub's servers, whatever the User-Agent, so the block is on
+// GitHub's address range and not on us. A site that turns this bot away on purpose (by name, robots.txt, or a bot
+// check everyone gets) never goes on it. Keep in step with RELAY_SITES in build_feed.py.
+export const SITES = new Set(["firstfloor.substack.com", "boomkat.com", "www.boomkat.com"]);
 const ROBOTS_HOURS = 6;
 
 // What the timer starts: the feed every run (the Worker's cron fires every two hours), labels once a day.
@@ -25,7 +31,7 @@ export const BUILDS = [
   { workflow: "labels.yml", gapMinutes: 20 * 60, hours: [4] },
 ];
 
-export async function handle(request, env, upstream = fetch) {
+export async function handle(request, env, upstream = fetch, sites = SITES) {
   const url = new URL(request.url);
   if (url.pathname === "/" || url.pathname === "") {
     return text(200, "The Deep Cuts Unearth relay. What it is and how it behaves: https://deepcuts.space/bot\n");
@@ -39,13 +45,16 @@ export async function handle(request, env, upstream = fetch) {
   const target = checkedTarget(url.searchParams.get("url"));
   if (!target) return text(400, "Give an http(s) address on a named host.\n");
   const accept = request.headers.get("Accept") || "*/*";
-  return relay(target, accept, upstream);
+  return relay(target, accept, upstream, sites);
 }
 
 // Follows redirects by hand so robots.txt is asked about every address on the way, not just the first.
-export async function relay(target, accept, upstream = fetch) {
+export async function relay(target, accept, upstream = fetch, sites = SITES) {
   let address = target;
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    if (!sites.has(new URL(address).hostname)) {
+      return text(403, "The relay only asks the few sites on its list.\n", { "X-Relay-Refused": "not-listed" });
+    }
     if (!(await allowed(address, upstream))) {
       return text(403, "robots.txt asks this job to keep out\n", { "X-Relay-Refused": "robots" });
     }

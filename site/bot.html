@@ -17,7 +17,7 @@
 <li>It follows robots.txt for every feed and page, and stays away from a site whose robots.txt it can't read.</li>
 <li>It doesn't get past paywalls, logins or bot checks.</li>
 <li>It waits between page requests and honours <code>Retry-After</code>.</li>
-<li>It runs from GitHub Actions' servers. A site that turns those servers away is asked once more from Cloudflare's, by the same bot under the same rules; if that's turned away too, it leaves the site alone.</li>
+<li>It runs from GitHub Actions' servers. A few sites that turn away all of GitHub's servers but welcome this bot elsewhere are asked once more from Cloudflare's, by the same bot under the same rules; if that's turned away too, it leaves the site alone.</li>
 </ul>
 <h2>Turning it away, or letting it in</h2>
 <p>To keep it out, add this to your robots.txt:</p>

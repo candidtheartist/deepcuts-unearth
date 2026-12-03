@@ -73,11 +73,18 @@ with both:
   included: it never tries to get past one. A request that carries its own headers (an API key) never goes through
   it. robots.txt goes through it too, so a site whose robots.txt GitHub's servers can't see is read by its real rules.
   The end of a feed build's log lists each site the relay was asked about and how it went. Only the build can use it
-  (it needs the password in `UNEARTH_RELAY_TOKEN`), and only for plain http(s) addresses on named hosts.
+  (it needs the password in `UNEARTH_RELAY_TOKEN`), and only for the sites on its list (below).
 - **Starting builds on time.** Every two hours at ten past, the relay starts the feed build (and at 04:10 UTC the label
   build) through GitHub's "run workflow" API, unless one is waiting or running or began recently. Lists still follow
   each feed build. Once that's seen working, the repository variable `RELAY_STARTS_BUILDS = true` makes GitHub's own
   schedule stand down (its runs show as skipped), so the two don't queue a second build behind each other.
+
+**Only the sites on its list** (`RELAY_SITES` in `build_feed.py` and `SITES` in `relay/src/relay.js`, kept in step;
+the relay refuses anything else, redirects included): today First Floor and Boomkat. A site goes on the list only after
+checking by hand that it answers this bot, same User-Agent, from an ordinary connection, and turns away GitHub's
+servers whatever the User-Agent, so the block is on GitHub's address range and not aimed at the bot. A site that
+refuses the bot by name, by robots.txt or with a bot check it shows everyone never goes on it, and if a listed site
+starts turning the relay away too, take it off.
 
 It changes nothing for sites that turn everyone away (Treble, Uncut, the Cloudflare checks above) or whose robots.txt
 says no. `npm test` in `relay/` checks it; `.github/workflows/relay.yml` checks it on pull requests and deploys it.
@@ -92,7 +99,9 @@ Setting it up (once, after this is on `main`):
 3. **A GitHub token that can only start builds.** github.com › your picture › Settings › Developer settings › Personal
    access tokens › Fine-grained tokens › Generate new token. Name "Unearth relay", the longest expiry offered, Repository
    access › Only select repositories › deepcuts-unearth, Permissions › Repository permissions › Actions › Read and write.
-   Generate token › copy it.
+   Generate token › copy it. When it runs out, the relay stops starting builds, and with `RELAY_STARTS_BUILDS` on
+   nothing starts them: put the expiry date in your calendar, or pick "No expiration" (it can only start Actions runs
+   on this one repository).
 4. **A password for the relay.** In Terminal on the Mac: `openssl rand -hex 32`, and copy what it prints.
 5. **Give them to this repository.** Settings › Secrets and variables › Actions › New repository secret, three times:
    `CLOUDFLARE_WORKERS_TOKEN` (1), `UNEARTH_DISPATCH_TOKEN` (3), `UNEARTH_RELAY_TOKEN` (4). `CLOUDFLARE_ACCOUNT_ID` is

@@ -1089,6 +1089,19 @@ class RelayTests(unittest.TestCase):
             b.fetch("https://firstfloor.substack.com/feed", headers=("X-Api-Key: k",))
         self.assertEqual(self.relay_asked, [])
 
+    def test_only_sites_on_the_list_are_asked_again(self):
+        b.RELAY_URL, b.RELAY_TOKEN = "https://relay.example", "pw"
+
+        def direct(url, timeout=30, accept="*/*", headers=()):
+            raise b.FetchError("The requested URL returned error: 403", 403)
+        b.fetch_direct = direct
+        for url in ("https://www.theguardian.com/music/2026/dec/01/best-albums", "https://treble.example/feed/",
+                    "https://substack.com/feed", "https://firstfloor.substack.com.evil.example/feed"):
+            with self.assertRaises(b.FetchError):
+                b.fetch(url)
+        self.assertEqual(self.relay_asked, [])
+        self.assertEqual(b.RELAYED, {})
+
     def test_when_the_relay_is_turned_away_too_the_sites_own_answer_stands(self):
         b.RELAY_URL, b.RELAY_TOKEN = "https://relay.example", "pw"
 
