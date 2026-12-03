@@ -36332,6 +36332,24 @@
    "how": "page",
    "at": "2026-12-03T03:30:38Z",
    "version": 3
+  },
+  "https://people.com/best-albums-of-2026-people-picks-top-5-12293081": {
+   "entries": [],
+   "how": "firewall",
+   "at": "2026-12-03T04:17:55Z",
+   "version": 3
+  },
+  "https://nodepression.org/vote-for-your-favorite-roots-music-albums-of-2026-in-nds-reader-poll/": {
+   "entries": [
+    [
+     null,
+     "Thank you for participating",
+     "and thank you for supporting No Depression all year long"
+    ]
+   ],
+   "how": "no list found",
+   "at": "2026-12-03T04:17:55Z",
+   "version": 3
   }
  },
  "index": {
@@ -69624,6 +69642,41 @@
   },
   "/2026/new-yorker-the-best-books-of-2026": {
    "skip": true,
+   "version": 2
+  },
+  "/2026/people-the-5-best-albums-of-2026": {
+   "outlet": "People",
+   "writer": null,
+   "title": "The 5 Best Albums of 2026",
+   "url": "https://people.com/best-albums-of-2026-people-picks-top-5-12293081",
+   "ranked": true,
+   "entries": [
+    [
+     1,
+     "Olivia Rodrigo",
+     "You Seem Pretty Sad for a Girl So in Love"
+    ],
+    [
+     2,
+     "Slayyyter",
+     "Worst Girl in America"
+    ],
+    [
+     3,
+     "Kacey Musgraves",
+     "Middle of Nowhere"
+    ],
+    [
+     4,
+     "Noah Kahan",
+     "The Great Divide"
+    ],
+    [
+     5,
+     "Tinashe",
+     "Popstar"
+    ]
+   ],
    "version": 2
   }
  }
