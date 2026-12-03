@@ -906,6 +906,10 @@ class HandPickTests(unittest.TestCase):
         self.assertEqual(self.picks('[]', b.SOURCES), ([], []))
         self.assertEqual(len(self.picks('{"picks": "x"}', b.SOURCES)[1]), 1)
         self.assertEqual(len(self.picks('"x"', b.SOURCES)[1]), 1)
+        found, problems = self.picks([{"source": ["uncut"], "artist": "A", "title": "B", "date": "2026-11-28"},
+                                      {"source": "uncut", "artist": "A", "title": "B", "date": "2026-11-28",
+                                       "url": "https://x/a\n"}], b.SOURCES)
+        self.assertEqual((found, len(problems)), ([], 2))
 
 
 class RobotsTests(unittest.TestCase):
@@ -930,6 +934,29 @@ class RobotsTests(unittest.TestCase):
         self.assertTrue(self.rules(text).can_fetch(b.USER_AGENT, "https://x/feed/"))
         self.assertFalse(self.rules("User-agent: *\nAllow: /\n\nUser-agent: deepcutsunearth\nDisallow: /\n").can_fetch(b.USER_AGENT, "https://x/"))
         self.assertTrue(self.rules("User-agent: *\nDisallow:\n").can_fetch(b.USER_AGENT, "https://x/"))
+
+    def test_rules_meant_for_the_job_are_not_missed(self):
+        for text in ["User-agent: DeepCutsUnearth/1.2\nDisallow: /\n",  # named with its version
+                     "\ufeffUser-agent: *\nDisallow: /\n",  # a byte order mark before the first line
+                     "User-agent: DeepCutsUnearth\nCrawl-delay: 5\nUser-agent: Other\nDisallow: /\n",  # one group
+                     "User agent: *\nDissallow: /\n",  # spellings Google accepts
+                     "User-agent *\nDisallow /feed/\n"]:  # a space where the colon should be
+            self.assertFalse(self.rules(text).can_fetch(b.USER_AGENT, "https://x/feed/"), text)
+        self.assertTrue(self.rules("User-agent: DeepCuts\nDisallow: /\n").can_fetch(b.USER_AGENT, "https://x/"))
+        self.assertTrue(self.rules("User-agent: *\nDisallow: /?s=\n\nUser-agent: *AI*\nDisallow: /\n").can_fetch(b.USER_AGENT, "https://x/feed/"))
+
+    def test_a_missing_robots_txt_allows_everything_and_an_unreadable_one_nothing(self):
+        real = b.fetch
+        try:
+            for status, expected in [(404, True), (410, True), (401, False), (403, False), (429, False), (500, False), (503, False), (0, False)]:
+                def refuse(url, timeout=30, accept=None, headers=(), status=status):
+                    raise b.FetchError("no", status)
+                b.fetch = refuse
+                b.ROBOTS.clear()
+                self.assertEqual(b.allowed("https://x/feed/"), expected, status)
+        finally:
+            b.fetch = real
+            b.ROBOTS.clear()
 
 
 class KeepDaysTests(unittest.TestCase):

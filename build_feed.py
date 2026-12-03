@@ -1186,29 +1186,35 @@ ROBOTS = {}
 class RobotsRules:
     """A robots.txt read the way RFC 9309 says (Python's own `urllib.robotparser` doesn't): a blank line doesn't end a
     group (so Chorus.fm's "Disallow: /feed/", written below a blank line, counts), groups for the same agent add up,
-    `*` and `$` work in paths, and the longest matching rule wins, Allow winning a tie."""
+    `*` and `$` work in paths, and the longest matching rule wins, Allow winning a tie. A group is found by the name
+    before any version ("DeepCutsUnearth/1.2"), and the spellings Google accepts ("User agent", "Dissallow") count."""
 
     def __init__(self, lines):
         self.groups = []  # (agents, [(allow, path), …])
         agents, rules, in_agents = [], [], False
         for raw in lines:
-            line = raw.split("#", 1)[0].strip()
-            if ":" not in line:
+            line = raw.split("#", 1)[0].strip().lstrip("\ufeff")  # a file saved with a byte order mark
+            if ":" in line:
+                field, value = (part.strip() for part in line.split(":", 1))
+            elif len(line.split()) == 2:  # "Disallow /feed/": Google takes a space for the colon when that's all there is
+                field, value = line.split()
+            else:
                 continue
-            field, value = (part.strip() for part in line.split(":", 1))
-            field = field.lower()
-            if field == "user-agent":
+            field = re.sub(r"[\s_-]", "", field.lower())  # "User-agent", "User agent", "useragent"
+            field = {"dissallow": "disallow", "dissalow": "disallow", "disalow": "disallow"}.get(field, field)
+            if field == "useragent":
                 if not in_agents:
                     agents, rules = [], []
                     self.groups.append((agents, rules))
-                agents.append(value.lower())
+                # The name before any "/1.2": a group for "DeepCutsUnearth/1.2" is a group for the job.
+                # "*" alone is everyone; "*AI*" is no one's name, so it isn't (beehy.pe bars "*AI*" only).
+                agents.append("*" if value.split()[:1] == ["*"] else re.match(r"[A-Za-z_-]*", value).group(0).lower())
                 in_agents = True
             elif field in ("allow", "disallow"):
                 if self.groups:
                     rules.append((field == "allow", value))
                 in_agents = False
-            else:
-                in_agents = False  # Sitemap, Crawl-delay, Content-Signal…: not part of a group's agents
+            # Anything else (Sitemap, Crawl-delay, Content-Signal…) neither starts nor ends a group, as Google reads it.
 
     def can_fetch(self, agent, url):
         token = re.match(r"[A-Za-z_-]*", agent).group(0).lower()
@@ -1232,15 +1238,16 @@ class RobotsRules:
 
 def allowed(url):
     """Whether the site's robots.txt lets this job read the page, read the way RFC 9309 says: a site with no
-    robots.txt (404, 410 or another 4xx) allows everything, one that refuses to show it (401, 403) or can't be
-    reached allows nothing. Asked once per site per run."""
+    robots.txt (404, 410 or another 4xx) allows everything, one that refuses to show it (401, 403), asks the job to
+    slow down (429) or can't be reached allows nothing. Asked once per site per run."""
     parts = urllib.parse.urlsplit(url)
     site = f"{parts.scheme}://{parts.netloc}"
     if site not in ROBOTS:
         try:
             ROBOTS[site] = RobotsRules(fetch(site + "/robots.txt", accept="text/plain,*/*").decode(errors="replace").splitlines())
         except FetchError as error:
-            if 400 <= error.status < 500 and error.status not in (401, 403):
+            # 429 (too many requests) is the site saying "not now", so it keeps the job out as a 5xx would, as Google does.
+            if 400 <= error.status < 500 and error.status not in (401, 403, 429):
                 ROBOTS[site] = RobotsRules([])  # no robots.txt: nothing is off limits
             else:
                 ROBOTS[site] = None
@@ -1424,11 +1431,11 @@ def hand_picks(sources, now, path=None):
             continue
         text = str(pick.get("date", ""))
         date = parse_date(text + "T12:00:00Z") if re.fullmatch(r"\d{4}-\d\d-\d\d", text) else None
-        if pick.get("source") not in known:
+        if not isinstance(pick.get("source"), str) or pick["source"] not in known:
             problems.append(f"pick {number}: no outlet with the id {pick.get('source')!r}")
         elif not all(isinstance(pick.get(field), str) and pick[field].strip() for field in ("artist", "title")):
             problems.append(f"pick {number}: needs an artist and a title, each in quotes")
-        elif pick.get("url") is not None and not (isinstance(pick["url"], str) and re.match(r"https?://\S+$", pick["url"])):
+        elif pick.get("url") is not None and not (isinstance(pick["url"], str) and re.fullmatch(r"https?://\S+", pick["url"])):
             problems.append(f"pick {number}: the url should start with https://")
         elif not date:
             problems.append(f"pick {number}: the date should read YYYY-MM-DD")
