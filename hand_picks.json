@@ -1,0 +1,4 @@
+{
+ "_about": "Picks copied by hand from outlets that turn the job away (Treble, Uncut, Muzikalia, Americana UK, Headphone Commute, Boomkat, First Floor, Chorus.fm, Acid Stag…) or that Unearth doesn't read. Each counts exactly as if the job had read it from that outlet's feed, for 60 days from its date. source: the outlet's id from build_feed.py (an album outlet for an album, a song outlet for a song; see README › Picks added by hand). artist and title as the outlet writes them. date: when the outlet published it, YYYY-MM-DD. url: the outlet's page about it, so the app can link back. Copy only the artist, title, date and link, never the outlet's words.",
+ "picks": []
+}

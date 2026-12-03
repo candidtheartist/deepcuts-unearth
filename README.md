@@ -84,6 +84,44 @@ A score changes what the review weighs: under 6.5 out of 10 it isn't a recommend
 Most outlets don't carry this data (Rolling Stone, NPR, Albumism and PopMatters mark reviews as plain articles),
 and Pitchfork shows its scores to subscribers only, which is why the others are read from their feeds.
 
+## Picks added by hand
+
+Some outlets turn the job away (a Cloudflare check, or a robots.txt that says no), so their picks can be copied in by
+hand: `hand_picks.json` holds them, and each counts exactly as if the job had read it from that outlet's feed, for 60
+days from its date. Copy only the artist, the title, the date and the link, never the outlet's words.
+
+To add one on GitHub's website:
+
+1. Open the repository, click `hand_picks.json`, then the pencil (Edit this file) at the top right of the file.
+2. Inside the square brackets after `"picks":`, add a line like this one (put a comma between picks, none after the last):
+
+   ```json
+   {"source": "treble-aotw", "artist": "Lily Seabird", "title": "Lightspheres On Their Way", "date": "2026-12-01", "url": "https://www.treblezine.com/…"}
+   ```
+
+3. Click **Commit changes…**, then **Commit changes** again. The feed rebuilds straight away (Actions › Build Unearth feed).
+
+`source` is the outlet's id. An album goes under an album outlet and a song under a song outlet. The outlets that turn
+the job away today:
+
+| id | Outlet | Kind |
+|---|---|---|
+| `treble-aotw` | Treble Album of the Week | album |
+| `treble` | Treble | album |
+| `uncut` | Uncut | album |
+| `muzikalia` | Muzikalia | album |
+| `americana-uk` | Americana UK | album |
+| `headphone-commute` | Headphone Commute | album |
+| `boomkat` | Boomkat | album |
+| `first-floor` | First Floor | album |
+| `chorus-fm` | Chorus.fm | song |
+| `acid-stag` | Acid Stag | album |
+| `acid-stag-songs` | Acid Stag | song |
+
+Any other id in `build_feed.py` works too. A pick the job can't use (an id it doesn't know, a missing title, a date not
+written YYYY-MM-DD) is skipped and named under `hand-picks` in `feed.json`'s `status`. It never stops the build, and
+neither does a broken file.
+
 ## Radio
 
 A song counts as "getting played" with 3 or more spins across at least 2 broadcasts, or a play on more

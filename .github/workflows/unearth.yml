@@ -6,7 +6,7 @@ on:
   workflow_dispatch:        # lets you run it by hand from the Actions tab
   push:                     # a change to the job shows in the feed at once, not at the next scheduled run
     branches: [main]
-    paths: [build_feed.py]
+    paths: [build_feed.py, hand_picks.json]
 
 permissions:
   contents: write
