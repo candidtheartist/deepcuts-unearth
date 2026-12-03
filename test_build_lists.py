@@ -329,7 +329,13 @@ class ElsewhereTests(unittest.TestCase):
 
     def test_only_bandcamp_album_pages_count_as_its_page(self):
         self.assertTrue(b.bandcamp_album("https://pandabearmusic.bandcamp.com/album/a-of-when"))
-        self.assertTrue(b.bandcamp_album("http://label.bandcamp.com/album/x"))
+        self.assertTrue(b.bandcamp_album("https://some-label.bandcamp.com/album/x"))
+        self.assertFalse(b.bandcamp_album("http://label.bandcamp.com/album/x"))  # https only
+        self.assertFalse(b.bandcamp_album("https://evil.net\\.bandcamp.com/album/x"))
+        self.assertFalse(b.bandcamp_album("https://evilbandcamp.com/album/x"))
+        self.assertFalse(b.bandcamp_album("https://evil net.bandcamp.com/album/x"))
+        self.assertFalse(b.bandcamp_album("https://evil\tnet.bandcamp.com/album/x"))
+        self.assertFalse(b.bandcamp_album("https://label.bandcamp.com:8443/album/x"))
         self.assertFalse(b.bandcamp_album("https://bandcamp.com/album/x"))  # not an artist's or label's page
         self.assertFalse(b.bandcamp_album("https://pandabearmusic.bandcamp.com/track/x"))
         self.assertFalse(b.bandcamp_album("https://elsewhere.example?x.bandcamp.com/album/y"))

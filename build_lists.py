@@ -633,13 +633,16 @@ def named(artist):
 def bandcamp_album(url):
     """Whether a link is an album page on Bandcamp itself (an artist's or label's *.bandcamp.com), read the way a
     browser would, so a look-alike such as `https://elsewhere.example?x.bandcamp.com/album/` never passes."""
+    # Spaces, tabs and backslashes are dropped or bent by some readers, and the app can't read an address with them.
+    if not isinstance(url, str) or re.search(r"[\s\\\x00-\x1f\x7f]", url):
+        return False
     try:
         parts = urllib.parse.urlsplit(url)
     except ValueError:
         return False
-    host = (parts.hostname or "").lower()
-    return (parts.scheme in ("http", "https") and not parts.username and not parts.password
-            and host.endswith(".bandcamp.com") and parts.path.startswith("/album/"))
+    # The whole address part, not just the host: no login, no port, no stray characters.
+    return (parts.scheme == "https" and re.fullmatch(r"[a-z0-9-]+\.bandcamp\.com", parts.netloc.lower()) is not None
+            and parts.path.startswith("/album/"))
 
 
 def bandcamp_search(artist, title):
