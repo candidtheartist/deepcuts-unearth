@@ -1194,9 +1194,12 @@ class RobotsRules:
         agents, rules, in_agents = [], [], False
         for raw in lines:
             line = raw.split("#", 1)[0].strip().lstrip("\ufeff")  # a file saved with a byte order mark
-            if ":" not in line:
+            if ":" in line:
+                field, value = (part.strip() for part in line.split(":", 1))
+            elif len(line.split()) == 2:  # "Disallow /feed/": Google takes a space for the colon when that's all there is
+                field, value = line.split()
+            else:
                 continue
-            field, value = (part.strip() for part in line.split(":", 1))
             field = re.sub(r"[\s_-]", "", field.lower())  # "User-agent", "User agent", "useragent"
             field = {"dissallow": "disallow", "dissalow": "disallow", "disalow": "disallow"}.get(field, field)
             if field == "useragent":
@@ -1235,15 +1238,16 @@ class RobotsRules:
 
 def allowed(url):
     """Whether the site's robots.txt lets this job read the page, read the way RFC 9309 says: a site with no
-    robots.txt (404, 410 or another 4xx) allows everything, one that refuses to show it (401, 403) or can't be
-    reached allows nothing. Asked once per site per run."""
+    robots.txt (404, 410 or another 4xx) allows everything, one that refuses to show it (401, 403), asks the job to
+    slow down (429) or can't be reached allows nothing. Asked once per site per run."""
     parts = urllib.parse.urlsplit(url)
     site = f"{parts.scheme}://{parts.netloc}"
     if site not in ROBOTS:
         try:
             ROBOTS[site] = RobotsRules(fetch(site + "/robots.txt", accept="text/plain,*/*").decode(errors="replace").splitlines())
         except FetchError as error:
-            if 400 <= error.status < 500 and error.status not in (401, 403):
+            # 429 (too many requests) is the site saying "not now", so it keeps the job out as a 5xx would, as Google does.
+            if 400 <= error.status < 500 and error.status not in (401, 403, 429):
                 ROBOTS[site] = RobotsRules([])  # no robots.txt: nothing is off limits
             else:
                 ROBOTS[site] = None
