@@ -19,13 +19,18 @@ on:
 permissions:
   contents: write
 
-# Shares the feed's queue, so the jobs never push at the same moment.
+# Each job queues behind its own earlier runs only. They used to share one queue, but GitHub keeps just one
+# waiting run per queue and cancels the one already waiting when another arrives, so a lists or labels run could
+# cancel a feed build that was waiting its turn. The jobs write different files and their pushes rebase and retry,
+# so running side by side is safe.
 concurrency:
-  group: unearth-feed
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
   build:
+    # A feed run that was cancelled before it started did nothing, so there's no reason to follow it.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
