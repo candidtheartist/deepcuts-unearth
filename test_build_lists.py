@@ -327,6 +327,17 @@ class ElsewhereTests(unittest.TestCase):
         b.add_elsewhere([dict(albums[0], elsewhere=None)], cache, now, [0])
         self.assertEqual(len(cache), 1)
 
+    def test_only_bandcamp_album_pages_count_as_its_page(self):
+        self.assertTrue(b.bandcamp_album("https://pandabearmusic.bandcamp.com/album/a-of-when"))
+        self.assertTrue(b.bandcamp_album("http://label.bandcamp.com/album/x"))
+        self.assertFalse(b.bandcamp_album("https://bandcamp.com/album/x"))  # not an artist's or label's page
+        self.assertFalse(b.bandcamp_album("https://pandabearmusic.bandcamp.com/track/x"))
+        self.assertFalse(b.bandcamp_album("https://elsewhere.example?x.bandcamp.com/album/y"))
+        self.assertFalse(b.bandcamp_album("https://elsewhere.example#.bandcamp.com/album/y"))
+        self.assertFalse(b.bandcamp_album("https://x.bandcamp.com@elsewhere.example/album/y"))
+        self.assertFalse(b.bandcamp_album("https://x.bandcamp.com.elsewhere.example/album/y"))
+        self.assertFalse(b.bandcamp_album("https://open.spotify.com/album/1"))
+
     def test_nothing_found_still_points_to_a_bandcamp_search(self):
         self.assertEqual(b.bandcamp_search("Djrum", "DJ-Kicks"), "https://bandcamp.com/search?item_type=a&q=Djrum+DJ-Kicks")
         self.assertEqual(b.bandcamp_search("Various Artists", "The Collected Works of Dek Bass"),
