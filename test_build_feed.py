@@ -228,6 +228,15 @@ class NewSourceTests(unittest.TestCase):
             # A different album with a similar name isn't swapped in.
             b.fetch = answers([album(4, "Music, Fashion"), sides], [album(4, "Music, Fashion"), sides])
             self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", {})["id"], "2")
+            # Only the title track is out plain, as a single: the album edition is kept.
+            b.fetch = answers([sides], [album(5, "Music, Fashion, Film - Single")])
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", {})["id"], "2")
+            # Search answers but the artist's page can't be reached: the edition search found is kept (and saved).
+            found = answers([sides], [])
+            b.fetch = lambda url: (_ for _ in ()).throw(OSError("offline")) if "musicArtist" in url else found(url)
+            cache = {}
+            self.assertEqual(b.apple_lookup("Charli xcx", "Music, Fashion, Film", cache)["id"], "2")
+            self.assertEqual(cache["musicfashionfilm|charlixcx"]["id"], "2")
         finally:
             b.fetch, b.time.sleep = real_fetch, real_sleep
 

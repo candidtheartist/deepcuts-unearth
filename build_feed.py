@@ -1914,11 +1914,15 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
         if result and kind == "album" and artist and extra_edition(result["album"], title):
             # Search's five results may hold only an edition ("(B-Sides Edition)") when Apple has the plain
             # record too: the artist's own list of albums is asked before settling for the edition.
-            for credit in dict.fromkeys([artist, lead]):
-                plain = album_by_artist(credit, title)
-                if plain and not extra_edition(plain["album"], title):
-                    result = plain
-                    break
+            # A failure here keeps the edition search found, and a single of the same name never replaces an album.
+            try:
+                for credit in dict.fromkeys([artist, lead]):
+                    plain = album_by_artist(credit, title)
+                    if plain and not extra_edition(plain["album"], title) and not plain["album"].endswith(" - Single"):
+                        result = plain
+                        break
+            except Exception as error:
+                log(f"  plain record check failed for {artist} / {title}: {error}")
         if not result and kind == "album" and artist:
             # Apple's search leaves out many recent albums ("Geese Getting Killed" finds nothing), but the artist's
             # own list of albums has them: find the artist, then the album among theirs.
