@@ -46,7 +46,8 @@ review's page gives the rest (see Review pages).
 Blog feeds are RSS, which sites publish for other apps to read. The job says who it is in its User-Agent
 (`DeepCutsUnearth/1.2 (+https://deepcuts.space/bot)`, whose page, `site/bot.html`, says what it reads, what it keeps and how to turn it away), asks for feeds as a feed reader does, waits as long as a
 busy site's `Retry-After` asks, and reads robots.txt as RFC 9309 says (no robots.txt means nothing is off limits;
-one the site won't show means keep out). ListenBrainz data is open, and the
+one the site won't show means keep out; the job's own `RobotsRules` does this, because Python's `urllib.robotparser`
+stops a group at a blank line and so misses rules like Chorus.fm's `Disallow: /feed/`). ListenBrainz data is open, and the
 stations' playlists come from the JSON their own sites and apps read.
 
 `python3 probe_sources.py` (or the "Probe sources" workflow, which runs it from GitHub's own servers) asks every
@@ -62,7 +63,9 @@ stopped writing album reviews. Hearing Things was looked at and left out: its we
 Feeds, like pages, are read only where robots.txt allows. That keeps out Chorus.fm (it bars `/feed/`) and Acid Stag
 (it won't show its robots.txt), which show as failed in `status`. YouTube's robots.txt bars its RSS feeds, so The Needle
 Drop's videos come from the YouTube Data API instead, with a key kept in the repository's `YOUTUBE_API_KEY` secret
-(without it, that one source shows as failed).
+(without it, that one source shows as failed). The key goes to curl on stdin, never on its command line or in a log.
+YouTube's API terms don't let what it gives be kept more than 30 days without asking again, so Needle Drop mentions
+have `keep_days: 30` (a source's own limit on how long a mention counts and is remembered; others use 60).
 
 A Bandcamp Daily column names its records only on its own page, so a source with `post` (a function that reads the
 page) opens each such post once, under the same rules as review pages below, and keeps the records it found.
