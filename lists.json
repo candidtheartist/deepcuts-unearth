@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-03T04:27:41Z",
+ "generatedAt": "2026-12-03T04:35:10Z",
  "points": {
   "ranked": {
    "1": 10,
@@ -33,6 +33,14 @@
      "outlet": "Associated Press",
      "title": "Top Albums of 2026",
      "url": "https://apnews.com/article/best-music-albums-2026-d9f5f366260d384929f022e4764dbf4b",
+     "ranked": false,
+     "size": 10
+    },
+    {
+     "id": "bleep-2026",
+     "outlet": "Bleep",
+     "title": "Albums of the Year 2026",
+     "url": "https://bleep.com/albums-of-the-year-2026",
      "ranked": false,
      "size": 10
     },
@@ -195,14 +203,6 @@
      "url": "https://blog.roughtrade.com/albums-of-the-year-2026/",
      "ranked": true,
      "size": 129
-    },
-    {
-     "id": "saving-country-music-2026",
-     "outlet": "Saving Country Music",
-     "title": "2026 Saving Country Music Album of the Year Nominees",
-     "url": "https://savingcountrymusic.com/2026-saving-country-music-album-of-the-year-nominees/?utm_source=rss&utm_medium=rss&utm_campaign=2026-saving-country-music-album-of-the-year-nominees",
-     "ranked": false,
-     "size": 69
     },
     {
      "id": "shatter-the-standards-2026",
@@ -534,8 +534,8 @@
      "genres": [
       "electronic"
      ],
-     "points": 58,
-     "lists": 13,
+     "points": 63,
+     "lists": 14,
      "top10": 7,
      "firsts": 1,
      "placements": [
@@ -586,6 +586,9 @@
       {
        "list": "rolling-stone-2026",
        "rank": 68
+      },
+      {
+       "list": "bleep-2026"
       },
       {
        "list": "glide-magazine-2026"
@@ -802,6 +805,89 @@
      ]
     },
     {
+     "id": "2026:newavatar|kelela",
+     "title": "new avatar",
+     "artist": "Kelela",
+     "year": "2026",
+     "appleMusicID": "1888561538",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/a8/9e/7aa89e2c-ebb2-f4c4-fc20-42b17b465601/5056818808807.png/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 51,
+     "lists": 17,
+     "top10": 4,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "dazed-2026",
+       "rank": 4
+      },
+      {
+       "list": "resident-advisor-2026",
+       "rank": 7
+      },
+      {
+       "list": "the-line-of-best-fit-2026",
+       "rank": 7
+      },
+      {
+       "list": "stereogum-2026",
+       "rank": 10
+      },
+      {
+       "list": "les-inrockuptibles-2026",
+       "rank": 11
+      },
+      {
+       "list": "crack-magazine-2026",
+       "rank": 13
+      },
+      {
+       "list": "exclaim-2026",
+       "rank": 13
+      },
+      {
+       "list": "pitchfork-2026",
+       "rank": 15
+      },
+      {
+       "list": "paste-magazine-2026",
+       "rank": 18
+      },
+      {
+       "list": "popmatters-2026",
+       "rank": 19
+      },
+      {
+       "list": "still-listening-2026",
+       "rank": 20
+      },
+      {
+       "list": "consequence-2026",
+       "rank": 33
+      },
+      {
+       "list": "loud-and-quiet-2026",
+       "rank": 38
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 40
+      },
+      {
+       "list": "the-wire-2026",
+       "rank": 48
+      },
+      {
+       "list": "bleep-2026"
+      },
+      {
+       "list": "shatter-the-standards-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:dopaminechamber|fontainesdc",
      "title": "Dopamine Chamber",
      "artist": "Fontaines D.C.",
@@ -932,86 +1018,6 @@
       {
        "list": "gorilla-vs-bear-2026",
        "rank": 41
-      }
-     ]
-    },
-    {
-     "id": "2026:newavatar|kelela",
-     "title": "new avatar",
-     "artist": "Kelela",
-     "year": "2026",
-     "appleMusicID": "1888561538",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/a8/9e/7aa89e2c-ebb2-f4c4-fc20-42b17b465601/5056818808807.png/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 46,
-     "lists": 16,
-     "top10": 4,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "dazed-2026",
-       "rank": 4
-      },
-      {
-       "list": "resident-advisor-2026",
-       "rank": 7
-      },
-      {
-       "list": "the-line-of-best-fit-2026",
-       "rank": 7
-      },
-      {
-       "list": "stereogum-2026",
-       "rank": 10
-      },
-      {
-       "list": "les-inrockuptibles-2026",
-       "rank": 11
-      },
-      {
-       "list": "crack-magazine-2026",
-       "rank": 13
-      },
-      {
-       "list": "exclaim-2026",
-       "rank": 13
-      },
-      {
-       "list": "pitchfork-2026",
-       "rank": 15
-      },
-      {
-       "list": "paste-magazine-2026",
-       "rank": 18
-      },
-      {
-       "list": "popmatters-2026",
-       "rank": 19
-      },
-      {
-       "list": "still-listening-2026",
-       "rank": 20
-      },
-      {
-       "list": "consequence-2026",
-       "rank": 33
-      },
-      {
-       "list": "loud-and-quiet-2026",
-       "rank": 38
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 40
-      },
-      {
-       "list": "the-wire-2026",
-       "rank": 48
-      },
-      {
-       "list": "shatter-the-standards-2026"
       }
      ]
     },
@@ -1200,6 +1206,66 @@
      ]
     },
     {
+     "id": "2026:urgh|mandyindiana",
+     "title": "URGH",
+     "artist": "Mandy, Indiana",
+     "year": "2026",
+     "appleMusicID": "1846434012",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/15/ad/06/15ad06af-36f4-978f-542c-a4c37f77c296/59392.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
+     "points": 31,
+     "lists": 11,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-line-of-best-fit-2026",
+       "rank": 6
+      },
+      {
+       "list": "rough-trade-2026",
+       "rank": 9
+      },
+      {
+       "list": "exclaim-2026",
+       "rank": 19
+      },
+      {
+       "list": "loud-and-quiet-2026",
+       "rank": 21
+      },
+      {
+       "list": "consequence-2026",
+       "rank": 23
+      },
+      {
+       "list": "time-out-2026",
+       "rank": 23
+      },
+      {
+       "list": "stereogum-2026",
+       "rank": 28
+      },
+      {
+       "list": "pitchfork-2026",
+       "rank": 33
+      },
+      {
+       "list": "paste-magazine-2026",
+       "rank": 44
+      },
+      {
+       "list": "louder-than-war-2026",
+       "rank": 97
+      },
+      {
+       "list": "bleep-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:wendyeisenberg|wendyeisenberg",
      "title": "Wendy Eisenberg",
      "artist": "Wendy Eisenberg",
@@ -1249,63 +1315,6 @@
       {
        "list": "uncut-magazine-2026",
        "rank": 53
-      }
-     ]
-    },
-    {
-     "id": "2026:urgh|mandyindiana",
-     "title": "URGH",
-     "artist": "Mandy, Indiana",
-     "year": "2026",
-     "appleMusicID": "1846434012",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/15/ad/06/15ad06af-36f4-978f-542c-a4c37f77c296/59392.jpg/600x600bb.jpg",
-     "genres": [
-      "electronic"
-     ],
-     "points": 26,
-     "lists": 10,
-     "top10": 2,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-line-of-best-fit-2026",
-       "rank": 6
-      },
-      {
-       "list": "rough-trade-2026",
-       "rank": 9
-      },
-      {
-       "list": "exclaim-2026",
-       "rank": 19
-      },
-      {
-       "list": "loud-and-quiet-2026",
-       "rank": 21
-      },
-      {
-       "list": "consequence-2026",
-       "rank": 23
-      },
-      {
-       "list": "time-out-2026",
-       "rank": 23
-      },
-      {
-       "list": "stereogum-2026",
-       "rank": 28
-      },
-      {
-       "list": "pitchfork-2026",
-       "rank": 33
-      },
-      {
-       "list": "paste-magazine-2026",
-       "rank": 44
-      },
-      {
-       "list": "louder-than-war-2026",
-       "rank": 97
       }
      ]
     },
@@ -3025,6 +3034,44 @@
      ]
     },
     {
+     "id": "2026:beforetheworldblows|erykahbadu",
+     "title": "Before The World Blows",
+     "artist": "Erykah Badu & The Alchemist",
+     "year": "2026",
+     "appleMusicID": "6797941897",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ce/18/1c/ce181c37-98a4-463e-9336-7c3e55aa44e0/889030051578.png/600x600bb.jpg",
+     "genres": [
+      "rnb"
+     ],
+     "points": 12,
+     "lists": 6,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "time-out-2026",
+       "rank": 18
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 43
+      },
+      {
+       "list": "mojo-magazine-2026",
+       "rank": 70
+      },
+      {
+       "list": "bleep-2026"
+      },
+      {
+       "list": "glide-magazine-2026"
+      },
+      {
+       "list": "shatter-the-standards-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:redstarwutheworldwidescourge|genesisowusu",
      "title": "REDSTAR WU & THE WORLDWIDE SCOURGE",
      "artist": "Genesis Owusu",
@@ -4123,41 +4170,6 @@
      ]
     },
     {
-     "id": "2026:beforetheworldblows|erykahbadu",
-     "title": "Before The World Blows",
-     "artist": "Erykah Badu & The Alchemist",
-     "year": "2026",
-     "appleMusicID": "6797941897",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ce/18/1c/ce181c37-98a4-463e-9336-7c3e55aa44e0/889030051578.png/600x600bb.jpg",
-     "genres": [
-      "rnb"
-     ],
-     "points": 7,
-     "lists": 5,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "time-out-2026",
-       "rank": 18
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 43
-      },
-      {
-       "list": "mojo-magazine-2026",
-       "rank": 70
-      },
-      {
-       "list": "glide-magazine-2026"
-      },
-      {
-       "list": "shatter-the-standards-2026"
-      }
-     ]
-    },
-    {
      "id": "2026:sexistential|robyn",
      "title": "Sexistential",
      "artist": "Robyn",
@@ -4541,6 +4553,34 @@
       {
        "list": "mojo-magazine-2026",
        "rank": 38
+      }
+     ]
+    },
+    {
+     "id": "2026:xxxxx|arca",
+     "title": "XXXXX",
+     "artist": "Arca",
+     "year": "2026",
+     "appleMusicID": "6771049554",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e8/d9/a5/e8d9a50a-70a4-fdd4-3994-0bc8d4435389/191404166277.png/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
+     "points": 7,
+     "lists": 3,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-line-of-best-fit-2026",
+       "rank": 36
+      },
+      {
+       "list": "exclaim-2026",
+       "rank": 41
+      },
+      {
+       "list": "bleep-2026"
       }
      ]
     },
@@ -5723,33 +5763,6 @@
      ]
     },
     {
-     "id": "2026:universalbubba|willicarlisle",
-     "title": "The Universal Bubba",
-     "artist": "Willi Carlisle",
-     "year": "2026",
-     "appleMusicID": "6782666203",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/0a/03/cc0a03eb-c8ec-f18f-93eb-e6bd38208094/128092.jpg/600x600bb.jpg",
-     "genres": [
-      "folk"
-     ],
-     "points": 5,
-     "lists": 3,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "rolling-stone-2026",
-       "rank": 33
-      },
-      {
-       "list": "americana-highways-2026"
-      },
-      {
-       "list": "saving-country-music-2026"
-      }
-     ]
-    },
-    {
      "id": "2026:oldbelovedpath|jakexerxesfussell",
      "title": "The Old Beloved Path",
      "artist": "Jake Xerxes Fussell",
@@ -6705,6 +6718,26 @@
      ]
     },
     {
+     "id": "2026:12conversations|alvanotoryuichisakamoto",
+     "title": "12 Conversations",
+     "artist": "Alva Noto & Ryuichi Sakamoto",
+     "year": "2026",
+     "appleMusicID": "6790396235",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/26/6b/c4/266bc470-4ac4-12ff-a19d-551131e07c41/4251804155335_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "classical"
+     ],
+     "points": 5,
+     "lists": 1,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "bleep-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:freespirits|ca7rielypacoamoroso",
      "title": "Free Spirits",
      "artist": "Ca7riel y Paco Amoroso",
@@ -6719,6 +6752,84 @@
      "placements": [
       {
        "list": "associated-press-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:musicisinvisible|jonhassell",
+     "title": "Music Is Invisible (Pentimento Volume Three)",
+     "artist": "Jon Hassell",
+     "year": "2026",
+     "appleMusicID": "6785547006",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/7b/53/697b53d9-5051-8429-aa0a-5cdfd527e07c/5056818802577.png/600x600bb.jpg",
+     "genres": [
+      "ambient"
+     ],
+     "points": 5,
+     "lists": 1,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "bleep-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:varietymagic|plug",
+     "title": "Variety Magic",
+     "artist": "Plug",
+     "year": "2026",
+     "appleMusicID": "1895799444",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/17/e3/e3/17e3e374-528e-b732-7a4b-a19217f1cd2f/5414180240586.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
+     "points": 5,
+     "lists": 1,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "bleep-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:whenthesandboxhasnoedge|saintabdullaheomac",
+     "title": "When The Sandbox Has No Edge",
+     "artist": "Saint Abdullah & Eomac",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 5,
+     "lists": 1,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "bleep-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:industrialgrowth|warringtonruncornnewtowndevelopmentplan",
+     "title": "Industrial Growth",
+     "artist": "Warrington-Runcorn New Town Development Plan",
+     "year": "2026",
+     "appleMusicID": "6809817475",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/b3/c5/3eb3c508-9d38-1852-4097-7d4c69b86b60/17254.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
+     "points": 5,
+     "lists": 1,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "bleep-2026"
       }
      ]
     },
@@ -7616,6 +7727,30 @@
      ]
     },
     {
+     "id": "2026:universalbubba|willicarlisle",
+     "title": "The Universal Bubba",
+     "artist": "Willi Carlisle",
+     "year": "2026",
+     "appleMusicID": "6782666203",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/0a/03/cc0a03eb-c8ec-f18f-93eb-e6bd38208094/128092.jpg/600x600bb.jpg",
+     "genres": [
+      "folk"
+     ],
+     "points": 4,
+     "lists": 2,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "rolling-stone-2026",
+       "rank": 33
+      },
+      {
+       "list": "americana-highways-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:hopeisthethingwithfeathers|rhiannongiddens",
      "title": "Hope Is the Thing with Feathers",
      "artist": "Rhiannon Giddens",
@@ -7636,52 +7771,6 @@
       },
       {
        "list": "americana-highways-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:clovis|charleycrockett",
-     "title": "Clovis",
-     "artist": "Charley Crockett",
-     "year": "2026",
-     "appleMusicID": "6784374364",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7b/27/99/7b279952-4391-3d81-2d9f-5ff77f61b044/075679569585.jpg/600x600bb.jpg",
-     "genres": [
-      "country"
-     ],
-     "points": 4,
-     "lists": 2,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "americana-highways-2026"
-      },
-      {
-       "list": "saving-country-music-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:appalachia|emilyscottrobinson",
-     "title": "Appalachia",
-     "artist": "Emily Scott Robinson",
-     "year": "2026",
-     "appleMusicID": "1833347105",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/77/4c/20/774c20b2-4793-47d4-ff8b-b1494ccd8261/57993.jpg/600x600bb.jpg",
-     "genres": [
-      "folk"
-     ],
-     "points": 4,
-     "lists": 2,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "americana-highways-2026"
-      },
-      {
-       "list": "saving-country-music-2026"
       }
      ]
     },
@@ -8940,90 +9029,6 @@
       {
        "list": "popmatters-2026",
        "rank": 17
-      }
-     ]
-    },
-    {
-     "id": "2026:musicfortwofilmsaboutwater|lizharris",
-     "title": "Music For Two Films About Water",
-     "artist": "Liz Harris",
-     "year": "2026",
-     "appleMusicID": "6820211192",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d7/cc/80/d7cc80b4-8115-aee2-9207-2e9d7a26beda/796441825622.jpg/600x600bb.jpg",
-     "genres": [
-      "ambient"
-     ],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "resident-advisor-2026",
-       "rank": 17
-      }
-     ]
-    },
-    {
-     "id": "2026:wildlove|ninawinderlind",
-     "title": "Wild Love",
-     "artist": "Nina Winder-Lind",
-     "year": "2026",
-     "appleMusicID": "6775855830",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/33/cd/54/33cd5421-b91f-37af-4a62-2c7f943fa87d/8721555322738.png/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "loud-and-quiet-2026",
-       "rank": 17
-      }
-     ]
-    },
-    {
-     "id": "2026:humofhurt|converge",
-     "title": "Hum of Hurt",
-     "artist": "Converge",
-     "year": "2026",
-     "appleMusicID": "1883081837",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/89/78/63897801-6c41-a362-9137-52f5da56fd5c/0045778815661.png/600x600bb.jpg",
-     "genres": [
-      "metal"
-     ],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "exclaim-2026",
-       "rank": 18
-      }
-     ]
-    },
-    {
-     "id": "2026:ifyouknew|jaeychino",
-     "title": "IF YOU KNEW",
-     "artist": "Jaeychino",
-     "year": "2026",
-     "appleMusicID": "6775236621",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e2/4e/65/e24e65fa-0f10-9389-cfc2-2641fee81f2f/808391383029.jpg/600x600bb.jpg",
-     "genres": [
-      "hiphop"
-     ],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "crack-magazine-2026",
-       "rank": 18
       }
      ]
     }
