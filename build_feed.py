@@ -254,6 +254,100 @@ def electronic_sound(item):
     return (m.group(1).strip(), m.group(2).strip()) if m and "/reviews/" in item["link"] else None
 
 
+def slug_named(item):
+    """Headlines that are only the album (Mondo Sonoro's "Madarikatu"), whose link reads artist-album:
+    '…/discos-musica/barrrk-madarikatu/' → ('Barrrk', 'Madarikatu'). A link that is only the album is skipped."""
+    title = re.sub(r",.*$", "", item["title"]) if "," in item["title"] and slugify(item["title"]) not in item["link"] else item["title"]
+    return pitchfork({"title": title, "link": item["link"]})
+
+
+def no_depression(item):
+    """No Depression's headlines are sentences that quote the album: "On ‘Heirloom,’ Nathan Evans Fox Balances…"
+    or "Jim Kweskin's 'A Songster's Journey' Is…". The link spells the artist out; the headline says how to write them.
+    Looks back at old records ("2005 album", anniversaries) are left out."""
+    title = item["title"]
+    if re.search(r"\b(?:19|20)\d\d\b|anniversary|reissue|revisit|\byears\b", title, re.I):
+        return None
+    albums = quoted(title)
+    if not albums:
+        return None
+    album = albums[0]
+    words = slugify(urllib.parse.urlsplit(item["link"]).path.rstrip("/").rsplit("/", 1)[-1])  # "album-review-on-heirloom-nathan-evans-fox-…"
+    tokens = re.sub(r"^ALBUM REVIEW:\s*", "", title).replace(album, " ").split()
+    names, run = [], []
+    for i, token in enumerate(tokens + [""]):
+        after = tokens[i + 1] if i + 1 < len(tokens) else ""
+        if token[:1].isupper() or token[:1].isdigit() or (run and token in ("and", "of", "the", "de", "la")):
+            run.append(token)
+            # A verb ends the name: "Nathan Evans Fox Balances the Beauty…" (a word in -s before a small word).
+            if token.endswith("s") and after[:1].islower() and after not in ("and", "of", "de", "la"):
+                run.pop()
+                names.append(run)
+                run = []
+            elif re.search(r"[’']s?$|[,:]$", token):
+                names.append(run)
+                run = []
+        else:
+            names.append(run)
+            run = []
+    for run in names:
+        run = [re.sub(r"[’']s?$|[,:]$", "", t) for t in run]
+        while run:  # the name is the longest start of the run that the link spells out
+            name = " ".join(run)
+            if name.lower() in ("on", "in", "with", "the", "a", "an", "for", "at", "from"):
+                break
+            if slugify(name) and re.search("(?:^|-)" + re.escape(slugify(name)) + "s?-", words) and slugify(name) != slugify(album):
+                return name, album
+            run.pop()
+    return None
+
+
+def capsule_garden(item):
+    """Foxy Digitalis's Capsule Garden: a dozen tapes and small-run records, each under a heading that reads
+    'Artist <em>Album</em> (Label)'."""
+    found = []
+    for heading in re.findall(r"<h3[^>]*>(.*?)</h3>", item.get("html", ""), re.S):
+        m = re.match(r"^\s*(?P<artist>[^<]+?)\s*<em>(?P<album>[^<]+?)</em>", re.sub(r"</?(?:strong|a)[^>]*>", "", heading))
+        if m:
+            found.append((html.unescape(m.group("artist")).strip(), html.unescape(m.group("album")).strip(" .")))
+    return found
+
+
+def bbc_playlist(page, address):
+    """BBC 6 Music's weekly playlist page: its A, B and C lists, one "Artist - Song" to a line, under a heading
+    that gives the week ("30 November - 6 December 2026"). Each song is an item dated the week's first day."""
+    week = re.search(r"<h2>\s*(\d{1,2})(?: ([A-Z][a-z]+))? - \d{1,2} ([A-Z][a-z]+) (\d{4})\s*</h2>", page)
+    if not week:
+        raise RuntimeError("the page doesn't say which week it is")
+    day, month, end_month, year = week.groups()
+    month = month or end_month
+    start = dt.datetime.strptime(f"{day} {month} {year}", "%d %B %Y").replace(tzinfo=dt.timezone.utc)
+    if start.month == 12 and end_month == "January":  # a week that runs into a new year starts in the old one
+        start = start.replace(year=start.year - 1)
+    start_at = page.find("A LIST")
+    end_at = min([i for i in (page.find(h, start_at) for h in ("<h3", "</article>")) if i > 0] or [len(page)])
+    items = []
+    for line in re.findall(r"<p>((?:(?!<p>).)*?)</p>", page[start_at:end_at], re.S):  # the innermost: a list's heading opens a <p> it never closes
+        text = html.unescape(re.sub(r"<[^>]+>", "", line)).replace("↑", "").strip()
+        if " - " in text and "LIST" not in text:
+            items.append({"title": text, "link": f"{address}#{slugify(text)}", "date": start, "image": None,
+                          "description": "", "text": "", "html": "", "categories": []})
+    return items
+
+
+def linked(pattern):
+    """A listing: the links on a page whose addresses match `pattern`, as items with no title or date yet
+    (the review's own page gives those, see `page` in SOURCES)."""
+    regex = re.compile(pattern)
+
+    def listing(page, address):
+        links = dict.fromkeys(urllib.parse.urljoin(address, href) for href in re.findall(r'href="([^"]+)"', page)
+                              if regex.search(urllib.parse.urljoin(address, href)))
+        return [{"title": "", "link": link, "date": None, "image": None, "description": "", "text": "", "html": "",
+                 "categories": []} for link in links]
+    return listing
+
+
 def listed(pattern, after, before=None):
     """A parser for a post that lists several records, one to a line: every (artist, album) on a line matching
     `pattern`, in the part of the post that follows the heading `after` (and stops at the heading `before`)."""
@@ -423,10 +517,6 @@ SOURCES = [
      "site": "https://www.uncut.co.uk/reviews/",
      "feed": "https://www.uncut.co.uk/reviews/feed/",
      "parse": titled(r"^(?P<artist>[^:]+?)[’']s? (?P<album>.+?) reviewed\b")},
-    {"id": "our-culture", "name": "Our Culture", "kind": "blog", "weight": 1.5,
-     "site": "https://ourculturemag.com/category/music/",
-     "feed": "https://ourculturemag.com/category/music/feed/",
-     "parse": titled(r"^Album Review: (?P<artist>.+?), [‘'](?P<album>.+)[’']$")},
     {"id": "spectrum-culture", "name": "Spectrum Culture", "kind": "blog", "weight": 1.0,
      "site": "https://spectrumculture.com/category/music/",
      "feed": "https://spectrumculture.com/category/music/feed/",
@@ -467,13 +557,26 @@ SOURCES = [
     {"id": "npr-critics-picks", "name": "NPR New Music Friday (critics’ picks)", "kind": "blog", "weight": 2.0, "family": "npr",
      "site": "https://www.npr.org/sections/allsongs/", "feed": "https://feeds.npr.org/510019/podcast.xml",
      "title": r"^New Music Friday", "list": listed(NPR_LINE, after=r"The Lightning Round")},
-    # The Line of Best Fit's headlines are sentences and its feed has no tags, but each review's page says
-    # which album it is and what it scored, in the data it carries for search engines (see `read_review`).
-    # That data leaves the artist out, so `artist` is where the page links to them.
+    # The Line of Best Fit's feed has carried only news since late 2026, so its reviews are read from its albums
+    # page. Each review's page says which album it is, when it came out and what it scored, in the data it carries
+    # for search engines (see `read_review`). That data leaves the artist out, so `artist` is where the page links to them.
     {"id": "line-of-best-fit", "name": "The Line of Best Fit", "kind": "blog", "weight": 1.5,
      "site": "https://www.thelineofbestfit.com/albums",
-     "feed": "https://www.thelineofbestfit.com/feed", "category": "Albums",
+     "feed": "https://www.thelineofbestfit.com/albums", "listing": linked(r"^https://www\.thelineofbestfit\.com/albums/[a-z0-9-]+$"),
      "page": {"artist": r'href="[^"]*/artists/[^"]+">\s*([^<]+?)\s*</a>'}},
+    # No Ripcord: every review, and the ones it tags "Highly Rated" or "Believe the Hype" as its picks.
+    {"id": "no-ripcord-picks", "name": "No Ripcord Picks", "kind": "blog", "weight": 2.5, "family": "no-ripcord",
+     "site": "https://www.noripcord.com/reviews",
+     "feed": "https://www.noripcord.com/feed", "any_category": ["Highly Rated", "Believe The Hype"],
+     "parse": titled(DASH, skip=r"round-up|best albums|missed")},
+    {"id": "no-ripcord", "name": "No Ripcord", "kind": "blog", "weight": 1.0, "family": "no-ripcord",
+     "site": "https://www.noripcord.com/reviews",
+     "feed": "https://www.noripcord.com/feed", "category": "Reviews",
+     "parse": titled(DASH, skip=r"round-up|best albums|missed")},
+    # Spanish reviews: the headline is only the album, the link reads artist-album.
+    {"id": "mondo-sonoro", "name": "Mondo Sonoro", "kind": "blog", "weight": 1.5,
+     "site": "https://www.mondosonoro.com/criticas/discos-musica/",
+     "feed": "https://www.mondosonoro.com/criticas/feed/", "category": "Discos", "parse": slug_named},
     # A shop's new arrivals, as Hard Wax is: dozens a day, so it weighs little by itself and mostly
     # adds its voice to what others picked. Its many reissues are left out by what the blurb says.
     {"id": "boomkat", "name": "Boomkat", "kind": "curator", "weight": 0.8,
@@ -517,6 +620,9 @@ SOURCES = [
      "site": "https://americanahighways.org",
      "feed": "https://americanahighways.org/feed/",
      "parse": titled(r"^REVIEW: (?P<artist>.+?) [“\"](?P<album>.+?)[”\"]")},
+    {"id": "no-depression", "name": "No Depression", "kind": "blog", "weight": 1.5, "genres": ["country", "folk"],
+     "site": "https://www.nodepression.com/album-reviews/",
+     "feed": "https://www.nodepression.com/feed/", "category": "Album Reviews", "parse": no_depression},
     {"id": "americana-uk", "name": "Americana UK", "kind": "blog", "weight": 1.5, "genres": ["country", "folk"],
      "site": "https://americana-uk.com/category/reviews",
      "feed": "https://americana-uk.com/category/reviews/feed",
@@ -529,8 +635,8 @@ SOURCES = [
      "parse": titled(r"^Review: (?P<artist>.+?) – " + QUOTED + r"(?P<album>.+?)" + QUOTED + r"$")},
     {"id": "dying-scene", "name": "Dying Scene", "kind": "blog", "weight": 1.5, "genres": ["punk"],
      "site": "https://dyingscene.com",
-     "feed": "https://dyingscene.com/feed/",
-     "parse": titled(r"^DS Record Review: (?P<artist>.+?) [–-] [“\"](?P<album>.+?)[”\"]")},
+     "feed": "https://dyingscene.com/feed/", "category": "album reviews",  # "DS Album Review: The Brickbats Are Back…", tagged with the band
+     "parse": tagged(skip=r"^(?!DS (?:Album|Record) Review)")},
     {"id": "louder-than-war", "name": "Louder Than War", "kind": "blog", "weight": 1.0, "genres": ["punk", "rock"],
      "site": "https://louderthanwar.com",
      "feed": "https://louderthanwar.com/feed/",
@@ -551,6 +657,9 @@ SOURCES = [
      "site": "https://www.thesleepingshaman.com",
      "feed": "https://www.thesleepingshaman.com/feed/",
      "parse": titled(r"^Review: (?P<artist>.+?) [‘'](?P<album>.+)[’']$")},
+    {"id": "toilet-ov-hell", "name": "Toilet ov Hell", "kind": "blog", "weight": 1.5, "genres": ["metal"],
+     "site": "https://www.toiletovhell.com/category/reviews/",
+     "feed": "https://www.toiletovhell.com/category/reviews/feed/", "parse": titled(r"^Review: (?P<artist>.+?) – +(?P<album>.+)$")},
     {"id": "echoes-and-dust", "name": "Echoes and Dust", "kind": "blog", "weight": 1.0, "genres": ["metal", "rock"],
      "site": "https://echoesanddust.com",
      "feed": "https://echoesanddust.com/feed/", "parse": titled(DASH, skip=r" at |\blive\b|interview|premiere")},
@@ -625,6 +734,13 @@ SOURCES = [
      "feed": "https://headphonecommute.com/feed/",
      "parse": titled(DASH, skip=r"interview|featured artist|\bmix\b|headphone commute|in the studio")},
 
+    {"id": "freq", "name": "Freq", "kind": "curator", "weight": 2.0, "genres": ["ambient"],
+     "site": "https://freq.org.uk/reviews/",  # experimental, ambient and outsider records, from the UK
+     "feed": "https://freq.org.uk/feed/", "category": "album review", "parse": titled(DASH)},
+    {"id": "foxy-digitalis", "name": "Foxy Digitalis", "kind": "curator", "weight": 2.0, "genres": ["ambient"],
+     "site": "https://foxydigitalis.zone/category/the-capsule-garden/",  # tapes and small-run records
+     "feed": "https://foxydigitalis.zone/feed/", "title": r"^The Capsule Garden", "list": capsule_garden},
+
     {"id": "hard-wax", "name": "Hard Wax", "kind": "curator", "weight": 1.0, "genres": ["electronic"],
      "site": "https://hardwax.com/this-week/",  # the Berlin shop's new arrivals: techno, jungle, footwork, dubstep, dub techno
      "feed": "https://hardwax.com/feeds/news/",
@@ -670,7 +786,7 @@ SOURCES = [
      "feed": "https://beehy.pe/feed/", "parse": titled(r"^[^:]+: (?P<artist>.+?) – [“\"](?P<album>.+?)[”\"] (?:LP|EP)$")},
     {"id": "the-native", "name": "The NATIVE", "kind": "blog", "weight": 2.0, "genres": ["global"],
      "site": "https://thenativemag.com",
-     "feed": "https://thenativemag.com/category/reviews/feed/", "parse": native_review},  # the main feed rarely has reviews
+     "feed": "https://thenativemag.com/feed/", "parse": native_review},  # its reviews feed stopped in Oct 2025; they're in the main one
 ]
 
 SONG_SOURCES = [
@@ -686,6 +802,19 @@ SONG_SOURCES = [
     {"id": "stereogum-songs", "name": "Stereogum", "kind": "blog", "weight": 1.5,
      "site": "https://www.stereogum.com/category/music/",
      "feed": "https://www.stereogum.com/category/music/feed/", "parse": stereogum_song},
+    # Radio stations' own picks: a weekly playlist chosen by BBC 6 Music's team, and two public stations' Song of the Day.
+    {"id": "bbc-6music", "name": "BBC Radio 6 Music Playlist", "kind": "curator", "weight": 2.0,
+     "site": "https://www.bbc.co.uk/programmes/articles/5JDPyPdDGs3yCLdtPhGgWM7/bbc-radio-6-music-playlist",
+     "feed": "https://www.bbc.co.uk/programmes/articles/5JDPyPdDGs3yCLdtPhGgWM7/bbc-radio-6-music-playlist",
+     "listing": bbc_playlist, "parse": titled(r"^(?P<artist>.+?) - (?P<album>.+)$")},
+    {"id": "the-current", "name": "The Current Song of the Day", "kind": "curator", "weight": 2.0,
+     "site": "https://www.thecurrent.org/",
+     "feed": "https://feeds.publicradio.org/public_feeds/song-of-the-day/rss/rss",
+     "parse": titled(r"^(?P<artist>.+?) - (?P<album>.+)$")},
+    {"id": "kutx", "name": "KUTX Song of the Day", "kind": "curator", "weight": 1.5,
+     "site": "https://kutx.org/category/song-of-the-day/",
+     "feed": "https://kutx.org/category/song-of-the-day/feed/",
+     "parse": titled(r"^(?P<artist>[^:]+): [“\"](?P<album>[^”\"]+)[”\"]", skip=r"\[(?:KUTX )?live|live in studio|live at")},
     {"id": "raven-sings-the-blues", "name": "Raven Sings the Blues", "kind": "curator", "weight": 2.0, "genres": ["rock"],
      "site": "https://www.ravensingstheblues.com",
      "feed": "https://www.ravensingstheblues.com/feed/",
@@ -891,12 +1020,14 @@ def feed_items(xml_bytes):
         def numbered(m):
             character = html.unescape(m.group(0).decode())
             return f"&#{ord(character)};".encode() if len(character) == 1 else b""
-        root = ET.fromstring(re.sub(rb"&(?!(?:amp|lt|gt|quot|apos);)[A-Za-z][A-Za-z0-9]*;", numbered, xml_bytes))
+        xml_bytes = re.sub(rb"&(?!(?:amp|lt|gt|quot|apos);)[A-Za-z][A-Za-z0-9]*;", numbered, xml_bytes)
+        # and a bare "&" in an address (Toilet ov Hell's image links: "?fit=710%2C375&ssl=1") as "&amp;"
+        root = ET.fromstring(re.sub(rb"&(?!#?\w+;)", b"&amp;", xml_bytes))
     for element in root.iter():
         tag = element.tag.rsplit("}", 1)[-1]
         if tag not in ("item", "entry"):
             continue
-        item = {"title": "", "link": "", "date": None, "image": None, "description": "", "text": "", "categories": []}
+        item = {"title": "", "link": "", "date": None, "image": None, "description": "", "text": "", "html": "", "categories": []}
         for child in element:
             name = child.tag.rsplit("}", 1)[-1]
             if name == "category":
@@ -911,6 +1042,8 @@ def feed_items(xml_bytes):
                 item["description"] = re.sub(r"<[^>]+>", " ", html.unescape(child.text or ""))[:400]
                 # The same with its line breaks kept, for posts that list records one to a line.
                 item["text"] = re.sub(r"<[^>]+>", " ", re.sub(r"(?i)<br\s*/?>|</p>|</li>|</div>", "\n", html.unescape(child.text or "")))[:8000]
+            elif name == "encoded" and not item["html"]:  # content:encoded, the whole post, for posts that name records in headings
+                item["html"] = html.unescape(child.text or "")[:60000]
             elif name == "thumbnail" and child.attrib.get("url"):
                 item["image"] = child.attrib["url"]
         yield item
@@ -929,6 +1062,17 @@ def read_feed(address):
             raise RuntimeError("got a web page instead of a feed (the site may be turning this client away)")
         return list(feed_items(data.lstrip()))  # a few sites put a blank line before the XML
     except Exception as error:  # one broken feed shouldn't stop the others
+        return error
+
+
+def read_listing(address, listing):
+    """The items a web page lists (see `listing` in SOURCES), or the error that stopped it. A page, unlike a
+    feed, is only read where robots.txt allows."""
+    try:
+        if not allowed(address):
+            raise RuntimeError("robots.txt asks this job to keep out")
+        return listing(fetch(address, accept=PAGE_ACCEPT).decode(errors="replace"), address)
+    except Exception as error:
         return error
 
 
@@ -991,7 +1135,10 @@ def review_data(page, artist_pattern=None):
             except (KeyError, TypeError, ValueError, ZeroDivisionError):
                 pass
             elsewhere = re.search(artist_pattern, page) if artist_pattern else None
+            published = review.get("datePublished") or album.get("datePublished") or \
+                (re.search(r'"datePublished"\s*:\s*"([^"]+)"', page) or [None, None])[1]
             return {"album": html.unescape(album["name"]).strip(),
+                    "date": published,
                     "artist": html.unescape(by["name"] if isinstance(by, dict) and by.get("name")
                                             else elsewhere.group(1) if elsewhere else "").strip(),
                     "score": round(score, 3) if score is not None else None}
@@ -1032,9 +1179,12 @@ def blog_mentions(now, sources, pages=None):
     pages = {} if pages is None else pages
     budget = [MAX_PAGES]
     mentions, status = [], {}
-    addresses = list(dict.fromkeys(s["feed"] for s in sources))  # sources that share a feed ask for it once
+    addresses = list(dict.fromkeys(s["feed"] for s in sources if "listing" not in s))  # sources that share a feed ask for it once
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         feeds = dict(zip(addresses, pool.map(read_feed, addresses)))
+    for source in sources:
+        if "listing" in source:
+            feeds[source["feed"]] = read_listing(source["feed"], source["listing"])
     for source in sources:
         items = feeds[source["feed"]]
         if isinstance(items, Exception):
@@ -1045,9 +1195,12 @@ def blog_mentions(now, sources, pages=None):
         for item in items:
             if found >= source.get("top", len(items)):  # `top`: only the first few of a feed that's in order of merit
                 break
-            if not item["date"] or (now - item["date"]).days > LONG_WINDOW_DAYS:
+            undated = not item["date"] and "page" in source  # a listed review whose page says when it came out
+            if not undated and (not item["date"] or (now - item["date"]).days > LONG_WINDOW_DAYS):
                 continue
             if "category" in source and source["category"] not in item["categories"]:
+                continue
+            if "any_category" in source and not set(source["any_category"]) & set(item["categories"]):
                 continue
             if "title" in source and not re.search(source["title"], item["title"], re.I):
                 continue
@@ -1058,6 +1211,10 @@ def blog_mentions(now, sources, pages=None):
                 records = source["list"](item)
             elif "page" in source:
                 review = read_review(item, pages, now, budget, source["page"])
+                if review and undated:
+                    item = {**item, "date": parse_date(review.get("date") or "")}
+                    if not item["date"] or (now - item["date"]).days > LONG_WINDOW_DAYS:
+                        continue
                 factor = score_factor(review.get("score")) if review else 0
                 records = [(review["artist"], review["album"])] if factor else []
             else:
