@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepCutsUnearth bot · Deep Cuts</title><link rel="stylesheet" href="style.css"></head><body>
+<p><a href="./">Deep Cuts</a></p><h1>The DeepCutsUnearth bot</h1>
+<p>If <code>DeepCutsUnearth</code> showed up in your logs, that's us. It's the small script behind Unearth in the Deep Cuts app for iPhone and iPad, which points listeners to albums and songs that music writers, curators and radio stations are excited about right now.</p>
+<h2>What it reads</h2>
+<ul>
+<li>RSS feeds of music reviews and picks, a few times a day.</li>
+<li>A handful of web pages where a publication has no feed (a station's weekly playlist, a list of reviews), and the review pages they link to, each read once.</li>
+<li>Year-end album lists, in December.</li>
+</ul>
+<h2>What it keeps</h2>
+<p>Only the artist, the album or song title, the date, the source's name and a link back. Never the text of a review. The app shows the source and sends readers to the original.</p>
+<h2>How it behaves</h2>
+<ul>
+<li>It always says who it is: <code>DeepCutsUnearth/1.2 (+https://deepcuts.space/bot)</code>. It never pretends to be a browser.</li>
+<li>It follows robots.txt for every feed and page, and stays away from a site whose robots.txt it can't read.</li>
+<li>It doesn't get past paywalls, logins or bot checks.</li>
+<li>It waits between page requests and honours <code>Retry-After</code>.</li>
+<li>It runs from GitHub Actions' servers.</li>
+</ul>
+<h2>Turning it away, or letting it in</h2>
+<p>To keep it out, add this to your robots.txt:</p>
+<pre>User-agent: DeepCutsUnearth
+Disallow: /</pre>
+<p>If your firewall turns away cloud servers and you'd like Unearth to keep linking to you, you can allow requests whose User-Agent starts with <code>DeepCutsUnearth</code>.</p>
+<p>Questions, corrections or removals: <a href="mailto:nuusoul@proton.me">nuusoul@proton.me</a>.</p>
+</body></html>

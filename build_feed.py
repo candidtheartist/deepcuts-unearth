@@ -35,9 +35,11 @@ OUTPUT = os.path.join(HERE, "feed.json")
 # Mentions seen on earlier runs. Many blogs only keep their last ten posts in the feed, so without this
 # a review would drop out of Unearth a few days after it was written.
 MEMORY = os.path.join(HERE, "memory.json")
+HAND_PICKS = os.path.join(HERE, "hand_picks.json")
 # Who the job is and where to find out more, as sites ask of anything that reads them automatically. Firewalls are
 # quick to turn away a nameless reader coming from a cloud server, so the address has to lead somewhere real.
-USER_AGENT = "DeepCutsUnearth/1.1 (+https://github.com/candidtheartist/deepcuts-unearth)"
+# Who the job says it is. The page explains what it reads and how to turn it away; sites match on "DeepCutsUnearth".
+USER_AGENT = "DeepCutsUnearth/1.2 (+https://deepcuts.space/bot)"
 # What the job asks for: a feed reader that says it wants feeds is less likely to be taken for a scraper.
 FEED_ACCEPT = "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8"
 PAGE_ACCEPT = "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8"
@@ -1352,6 +1354,39 @@ def blog_mentions(now, sources, pages=None):
     return mentions, status
 
 
+def hand_picks(sources, now, path=None):
+    """Picks copied by hand into hand_picks.json from outlets that turn the job away: each a mention from that
+    outlet, weighed as its feed's would be, for as long as one read from its feed would count. Picks whose
+    outlet isn't one of `sources` (a song outlet's, when reading albums) are for the other list.
+    Returns the mentions and what was wrong with any pick that couldn't be used, so a typo never stops a build."""
+    try:
+        with open(path or HAND_PICKS, encoding="utf-8") as file:
+            picks = json.load(file).get("picks", [])
+    except FileNotFoundError:
+        return [], []
+    except ValueError as error:
+        return [], [f"hand_picks.json isn't valid JSON ({error})"]
+    weights = {s["id"]: s["weight"] for s in sources}
+    known = {s["id"] for s in SOURCES + SONG_SOURCES}
+    found, problems = [], []
+    for number, pick in enumerate(picks, 1):
+        if not isinstance(pick, dict):
+            problems.append(f"pick {number} isn't a {{…}} entry")
+            continue
+        text = str(pick.get("date", ""))
+        date = parse_date(text + "T12:00:00Z") if re.fullmatch(r"\d{4}-\d\d-\d\d", text) else None
+        if pick.get("source") not in known:
+            problems.append(f"pick {number}: no outlet with the id {pick.get('source')!r}")
+        elif not str(pick.get("artist", "")).strip() or not str(pick.get("title", "")).strip():
+            problems.append(f"pick {number}: needs an artist and a title")
+        elif not date:
+            problems.append(f"pick {number}: the date should read YYYY-MM-DD")
+        elif pick["source"] in weights and (now - date).days <= LONG_WINDOW_DAYS and date <= now + dt.timedelta(days=1):
+            found.append({"source": pick["source"], "artist": pick["artist"].strip(), "album": pick["title"].strip(),
+                          "url": pick.get("url"), "date": date, "image": None, "weight": weights[pick["source"]]})
+    return found, problems
+
+
 def remember(fresh, remembered, sources, now):
     """Adds mentions from earlier runs that have scrolled out of their feed but are still inside the window.
     A source that has been removed takes its old mentions with it; weights are today's."""
@@ -1920,6 +1955,10 @@ def build_list(kind, sources, now, apple_cache, status, memory, radio=()):
     mentions = remember(mentions, memory.get(kind, []), sources, now)
     memory[kind] = [{**m, "date": m["date"].strftime("%Y-%m-%dT%H:%M:%SZ"), "weight": None} for m in mentions]
     mentions += radio_mentions(radio)  # not remembered with the blogs' posts: radio is read fresh, a week at a time
+    by_hand, problems = hand_picks(sources, now)  # not remembered either: the file keeps them
+    status["hand-picks" if kind == "album" else "hand-picks-songs"] = \
+        f"{len(by_hand)} found" + (f"; skipped: {'; '.join(problems)}" if problems and kind == "album" else "")
+    mentions += by_hand
 
     log(f"Reading ListenBrainz {kind}s…")
     listener_key = "listenbrainz" if kind == "album" else "listenbrainz-songs"

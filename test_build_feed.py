@@ -851,3 +851,34 @@ class NewerSourceTests(unittest.TestCase):
             b.os.environ.pop("YOUTUBE_API_KEY", None)
             if key:
                 b.os.environ["YOUTUBE_API_KEY"] = key
+
+
+class HandPickTests(unittest.TestCase):
+    def picks(self, picks, kind_sources):
+        import tempfile, os
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as file:
+            file.write(picks if isinstance(picks, str) else json.dumps({"picks": picks}))
+        try:
+            return b.hand_picks(kind_sources, dt.datetime(2026, 12, 3, tzinfo=dt.timezone.utc), file.name)
+        finally:
+            os.unlink(file.name)
+
+    def test_a_hand_pick_counts_as_its_outlet(self):
+        picks = [
+            {"source": "treble-aotw", "artist": "Lily Seabird", "title": "Lightspheres", "date": "2026-11-28", "url": "https://www.treblezine.com/x/"},
+            {"source": "chorus-fm", "artist": "Band", "title": "Song", "date": "2026-11-28", "url": "https://chorus.fm/x/"},
+            {"source": "treble-aotw", "artist": "Old", "title": "Record", "date": "2026-08-01", "url": "https://www.treblezine.com/y/"},
+        ]
+        albums, problems = self.picks(picks, b.SOURCES)
+        self.assertEqual([(m["source"], m["artist"], m["album"], m["weight"]) for m in albums],
+                         [("treble-aotw", "Lily Seabird", "Lightspheres", 3.0)])
+        self.assertEqual(problems, [])
+        self.assertEqual([m["album"] for m in self.picks(picks, b.SONG_SOURCES)[0]], ["Song"])
+
+    def test_a_mistake_in_the_file_is_reported_not_fatal(self):
+        found, problems = self.picks([{"source": "nobody", "artist": "A", "title": "B", "date": "2026-11-28"},
+                                      {"source": "uncut", "artist": "", "title": "B", "date": "2026-11-28"},
+                                      {"source": "uncut", "artist": "A", "title": "B", "date": "28/11/2026"}], b.SOURCES)
+        self.assertEqual((found, len(problems)), ([], 3))
+        self.assertEqual(self.picks('{"picks": [ {"source": "uncut",, } ]}', b.SOURCES)[0], [])
+        self.assertIn("isn't valid JSON", self.picks('{"picks": [', b.SOURCES)[1][0])
