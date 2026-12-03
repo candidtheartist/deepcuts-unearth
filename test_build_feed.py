@@ -129,8 +129,6 @@ class NewSourceTests(unittest.TestCase):
             ("boomkat", "Olavi Louhivuori, Eivind Lønning & Kim Myhr - Nubes", ("Olavi Louhivuori, Eivind Lønning & Kim Myhr", "Nubes")),
             ("word-is-bond", "Jimmy B Fearless – ‘The Love is Real 2: Fortuna’ [Album Review]", ("Jimmy B Fearless", "The Love is Real 2: Fortuna")),
             ("inverted-audio-reviews", "Miles: Vault", ("Miles", "Vault")),
-            ("r-hiphopheads", "[FRESH ALBUM] Johnny Venus (of EARTHGANG) - The 11th Hour", ("Johnny Venus", "The 11th Hour")),
-            ("r-indieheads", "[FRESH ALBUM] Cameron Winter - Live at Carnegie Hall", ("Cameron Winter", "Live at Carnegie Hall")),
         ]
         for source, title, expected in cases:
             self.assertEqual(self.parse(source, title), expected, source)
@@ -161,7 +159,6 @@ class NewSourceTests(unittest.TestCase):
             ("mxdwn", "Live Review: The Linda Lindas at Brooklyn Steel"),
             ("our-culture", "8 New Songs Out Today to Listen To: @, Dummy, and More"),
             ("word-is-bond", "Top submissions  EP2 Oct 2026"),
-            ("r-indieheads", "[ALBUM DISCUSSION] Julia Jacklin - The Gem"),
         ]:
             self.assertIsNone(self.parse(source, title), title)
 
@@ -173,18 +170,20 @@ class NewSourceTests(unittest.TestCase):
 
     def test_sources_that_share_a_feed_ask_once_and_take_their_own_threads(self):
         now = dt.datetime(2026, 10, 13, tzinfo=dt.timezone.utc)
-        threads = [{"title": f"[FRESH ALBUM] {sub} Artist {i} - Album {i}", "link": f"https://x/{sub}/{i}", "date": now,
-                    "image": None, "description": "", "categories": [sub]}
-                   for i in range(20) for sub in ("hiphopheads", "indieheads")]
+        shared = "https://example.com/both.rss"
+        posts = [{"title": f"{cat} Artist {i} - Album {i}", "link": f"https://x/{cat}/{i}", "date": now,
+                  "image": None, "description": "", "categories": [cat]}
+                 for i in range(20) for cat in ("rap", "indie")]
+        sources = [{"id": f"s-{cat}", "name": cat, "kind": "blog", "weight": 1.0, "site": "https://example.com",
+                    "feed": shared, "category": cat, "top": 15, "parse": b.titled(b.DASH)} for cat in ("rap", "indie")]
         asked = []
-        real, b.read_feed = b.read_feed, lambda address: asked.append(address) or threads
+        real, b.read_feed = b.read_feed, lambda address: asked.append(address) or posts
         try:
-            reddit = [s for s in b.SOURCES if s["feed"] == b.REDDIT_FRESH]
-            mentions, status = b.blog_mentions(now, reddit)
+            mentions, status = b.blog_mentions(now, sources)
         finally:
             b.read_feed = real
-        self.assertEqual(asked, [b.REDDIT_FRESH])
-        self.assertEqual(status, {"r-hiphopheads": "15 found", "r-indieheads": "15 found"})  # `top`: the 15 most upvoted
+        self.assertEqual(asked, [shared])
+        self.assertEqual(status, {"s-rap": "15 found", "s-indie": "15 found"})  # `top`: the first 15
         self.assertTrue(all(m["artist"].startswith(m["source"][2:]) for m in mentions))
 
     def read(self, source_id, title, link, *tags):

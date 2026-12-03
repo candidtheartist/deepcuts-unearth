@@ -26,7 +26,7 @@ There are no accounts and no server: GitHub runs the job and hosts the file.
 | Pop | The Singles Jukebox, The Bias List (K-pop), Scandipop (all songs) |
 | Latin | none yet: the good outlets block feed readers or write headlines that don't name the record. Latin entries come from the general sources and Apple's genre. |
 | Radio | KEXP, KCRW (Eclectic 24 and the DJs' shows), triple j, NTS (picked and latest shows): what was played over the last week |
-| Listeners | ListenBrainz: albums and songs played well above their monthly average this week. Reddit: the week's 15 most upvoted "[FRESH ALBUM]" threads on r/hiphopheads and r/indieheads |
+| Listeners | ListenBrainz: albums and songs played well above their monthly average this week. |
 
 Only posts about one album or one song are used (a review, an "album of the day"): news,
 interviews, lists and round-ups are skipped. Most name the record in the headline ("Artist – Album"). Where the
@@ -125,8 +125,8 @@ so a review still counts after it has scrolled away (past 30 days, only an accla
 
 Change the numbers at the top of `build_feed.py`, or add a source to `SOURCES`: give it a `parse`
 (usually `titled(...)` with a pattern for its titles), and `genres` if it sticks to one kind of music.
-Two more things a source can say: `category` keeps only the items the feed files under that name (DIY's "Album Reviews",
-a subreddit), and `top` takes only the first few of a feed that's in order of merit. Sources with the same `feed` ask for it once.
+Two more things a source can say: `category` keeps only the items the feed files under that name (DIY's "Album Reviews"),
+and `top` takes only the first few of a feed that's in order of merit. Sources with the same `feed` ask for it once.
 
 ## Running it
 
