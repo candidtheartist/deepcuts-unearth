@@ -3600,7 +3600,13 @@
    "genre": "Alternative"
   },
   "casino|babykeem": {
-   "missAt": "2026-11-14T13:47:07Z"
+   "id": "1878399948",
+   "artist": "Baby Keem",
+   "album": "Ca$ino",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/86/97/c7/8697c7d8-2565-118e-b461-bfcc22193cfe/196874126554.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Hip-Hop/Rap",
+   "checked": true
   },
   "mascara|badgyal": {
    "id": "1876382588",
@@ -9077,6 +9083,51 @@
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9e/c6/db/9ec6db05-040b-4e63-c099-42406602a4e7/26UMGIM96852.rgb.jpg/600x600bb.jpg",
    "year": "2026",
    "genre": "Pop",
+   "checked": true
+  },
+  "burningsong|kalimalone": {
+   "id": "6790817376",
+   "artist": "Kali Malone",
+   "album": "Burning Song",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/57/a1/bc/57a1bc85-11d9-7e5f-a89d-3db4223c9080/67462.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Classical Crossover",
+   "checked": true
+  },
+  "alleyesonshiest|poohshiesty": {
+   "id": "6798859418",
+   "artist": "Pooh Shiesty",
+   "album": "All Eyes on Shiest",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/81/c5/0a/81c50ade-412c-9cde-2fc1-90864c8417ab/075679562494.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Hip-Hop/Rap",
+   "checked": true
+  },
+  "otonoma|midorihirano": {
+   "id": "1837277068",
+   "artist": "Midori Hirano",
+   "album": "Otonoma",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/0a/24/2c0a2415-1f37-c42c-161b-4cddada489b9/790377064360.png/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Ambient",
+   "checked": true
+  },
+  "westsidewhimsy|jheneaiko": {
+   "id": "6810781932",
+   "artist": "Jhené Aiko",
+   "album": "Westside Whimsy",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/5a/90/715a9057-5ed3-26e0-a706-0fc39b1a1a64/26UM1IM17018.rgb.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "R&B/Soul",
+   "checked": true
+  },
+  "prettygirlzruntheworld|loeshimmy": {
+   "id": "6813090961",
+   "artist": "Loe Shimmy",
+   "album": "Pretty Girlz Run The World",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4b/6b/fd/4b6bfd49-519f-1963-9b89-60f7646fabca/712132103879_cover.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Hip-Hop/Rap",
    "checked": true
   }
  },
@@ -40150,6 +40201,18 @@
    ],
    "how": "page",
    "at": "2026-12-04T11:33:10Z",
+   "version": 3
+  },
+  "https://laurasnapes.substack.com/p/2026": {
+   "entries": [],
+   "how": "robots.txt",
+   "at": "2026-12-04T21:27:19Z",
+   "version": 3
+  },
+  "https://www.instagram.com/reel/DgYwOQtRUIG/": {
+   "entries": [],
+   "how": "robots.txt",
+   "at": "2026-12-04T21:27:19Z",
    "version": 3
   }
  },
@@ -74537,6 +74600,473 @@
    "version": 2
   },
   "/2026/afi-awards-2026-television-programs-of-the-year": {
+   "skip": true,
+   "version": 2
+  },
+  "/2026/laura-snapes-10-albums-i-loved-in-2026": {
+   "outlet": "Laura Snapes",
+   "writer": null,
+   "title": "10 Albums I Loved in 2026",
+   "url": "https://laurasnapes.substack.com/p/2026",
+   "ranked": true,
+   "entries": [
+    [
+     1,
+     "Robyn",
+     "Sexistential"
+    ],
+    [
+     2,
+     "Gilla Band",
+     "Pugnello"
+    ],
+    [
+     3,
+     "Tinashe",
+     "Popstar"
+    ],
+    [
+     4,
+     "Charli XCX",
+     "Music, Fashion, Film"
+    ],
+    [
+     5,
+     "underscores",
+     "U"
+    ],
+    [
+     6,
+     "Olof Dreijer",
+     "Loud Bloom"
+    ],
+    [
+     7,
+     "Wendy Eisenberg",
+     "Wendy Eisenberg"
+    ],
+    [
+     8,
+     "Heavensouls",
+     "Westside Trapped"
+    ],
+    [
+     9,
+     "Grace Ives",
+     "Girlfriend"
+    ],
+    [
+     10,
+     "Hekt",
+     "Forever"
+    ]
+   ],
+   "version": 2
+  },
+  "/2026/complex-the-50-best-albums-of-2026": {
+   "outlet": "Complex",
+   "writer": null,
+   "title": "The 50 Best Albums of 2026",
+   "url": "https://www.complex.com/music/a/dimassanfiorenzo/best-albums-2026",
+   "ranked": true,
+   "entries": [
+    [
+     1,
+     "Drake",
+     "Iceman"
+    ],
+    [
+     2,
+     "Don Toliver",
+     "Octane"
+    ],
+    [
+     3,
+     "Pooh Shiesty",
+     "All Eyes on Shiest"
+    ],
+    [
+     4,
+     "J. Cole",
+     "The Fall-Off"
+    ],
+    [
+     5,
+     "Olivia Rodrigo",
+     "You Seem Pretty Sad for a Girl So in Love"
+    ],
+    [
+     6,
+     "Tinashe",
+     "Popstar"
+    ],
+    [
+     7,
+     "Erykah Badu & The Alchemist",
+     "Before the World Blows"
+    ],
+    [
+     8,
+     "Rylo Rodriguez",
+     "S.K.A.T.E."
+    ],
+    [
+     9,
+     "Karol G",
+     "No Me Arrepiento de Sentir Tanto"
+    ],
+    [
+     10,
+     "Baby Keem",
+     "Casino"
+    ],
+    [
+     11,
+     "Jhené Aiko",
+     "Westside Whimsy"
+    ],
+    [
+     12,
+     "Kehlani",
+     "Kehlani"
+    ],
+    [
+     13,
+     "underscores",
+     "U"
+    ],
+    [
+     14,
+     "Rod Wave",
+     "Don't Look Down"
+    ],
+    [
+     15,
+     "Isaiah Rashad",
+     "It's Been Awful"
+    ],
+    [
+     16,
+     "Ken Carson",
+     "Xperiment"
+    ],
+    [
+     17,
+     "Drake",
+     "Habibti (FOMO)"
+    ],
+    [
+     18,
+     "Steve Lacy",
+     "Oh Yeah?"
+    ],
+    [
+     19,
+     "Adéla",
+     "Prima"
+    ],
+    [
+     20,
+     "A$AP Rocky",
+     "Don't Be Dumb"
+    ],
+    [
+     21,
+     "Lucki",
+     "Drugs R Bad"
+    ],
+    [
+     22,
+     "Bossman Dlow",
+     "Chicken Talkin Bastard"
+    ],
+    [
+     23,
+     "Loe Shimmy",
+     "Pretty Girlz Run the World"
+    ],
+    [
+     24,
+     "Brent Faiyaz",
+     "Icon"
+    ],
+    [
+     25,
+     "Vince Staples",
+     "Cry Baby"
+    ],
+    [
+     26,
+     "Future",
+     "The Real Me"
+    ],
+    [
+     27,
+     "Ariana Grande",
+     "Petal"
+    ],
+    [
+     28,
+     "Pz'",
+     "No Turning Back"
+    ],
+    [
+     29,
+     "BabyChiefDoit",
+     "Rise Against My Broken Odds"
+    ],
+    [
+     30,
+     "Jordan Ward",
+     "Backward"
+    ],
+    [
+     31,
+     "Slayr",
+     "Half Blood (BloodLuxe)"
+    ],
+    [
+     32,
+     "Molly Santana",
+     "Black Punk"
+    ],
+    [
+     33,
+     "Action Bronson",
+     "Planet Frog"
+    ],
+    [
+     34,
+     "Charli XCX",
+     "Music, Fashion, Film"
+    ],
+    [
+     35,
+     "Nino Paid",
+     "Somewhere Over the Rainbow"
+    ],
+    [
+     36,
+     "Xaviersobased",
+     "Xavier"
+    ],
+    [
+     37,
+     "French Montana & Max B",
+     "Coke Wave 3.5: Narcos"
+    ],
+    [
+     38,
+     "Errol Holden",
+     "SUPREME MAGNETIC 3"
+    ],
+    [
+     39,
+     "Latto",
+     "Big Mama"
+    ],
+    [
+     40,
+     "YoungBoy Never Broke Again",
+     "Slime Cry"
+    ],
+    [
+     41,
+     "Tomorrow X Together",
+     "7th Year: A Moment of Stillness in the Thorns"
+    ],
+    [
+     42,
+     "Belly Gang Kushington",
+     "Good Dope Sell Itself"
+    ],
+    [
+     43,
+     "Ayra Starr",
+     "Starrgirl"
+    ],
+    [
+     44,
+     "2hollis",
+     "Pirouette"
+    ],
+    [
+     45,
+     "BTS",
+     "Arirang"
+    ],
+    [
+     46,
+     "Snoh Aalegra",
+     "Legendary Love"
+    ],
+    [
+     47,
+     "Your Old Droog",
+     "Bread & Butter"
+    ],
+    [
+     48,
+     "Kanye West",
+     "Bully"
+    ],
+    [
+     49,
+     "Karrahbooo",
+     "Not Da 2"
+    ],
+    [
+     50,
+     "Jack Harlow",
+     "Monica"
+    ]
+   ],
+   "version": 2
+  },
+  "/2026/tynan-delong-top-25-albums-of-2026": {
+   "outlet": "Tynan DeLong",
+   "writer": null,
+   "title": "Top 25 Albums of 2026",
+   "url": "https://www.instagram.com/reel/DgYwOQtRUIG/",
+   "ranked": true,
+   "entries": [
+    [
+     1,
+     "Wendy Eisenberg",
+     "Wendy Eisenberg"
+    ],
+    [
+     2,
+     "Tinashe",
+     "Popstar"
+    ],
+    [
+     3,
+     "Boards of Canada",
+     "Inferno"
+    ],
+    [
+     4,
+     "Mandy, Indiana",
+     "URGH"
+    ],
+    [
+     5,
+     "Kali Malone",
+     "Burning Song"
+    ],
+    [
+     6,
+     "Ana Roxanne",
+     "Poem 1"
+    ],
+    [
+     7,
+     "Olivia Rodrigo",
+     "You Seem Pretty Sad for a Girl So in Love"
+    ],
+    [
+     8,
+     "Dagmar Zuniga",
+     "in filth your mystery is kingdom / far smile peasant in yellow music"
+    ],
+    [
+     9,
+     "Midori Hirano",
+     "Otonoma"
+    ],
+    [
+     10,
+     "Cameron Winter",
+     "Live at Carnegie Hall"
+    ],
+    [
+     11,
+     "L'Rain",
+     "Fata Morgana"
+    ],
+    [
+     12,
+     "Kiss Facility",
+     "Khazna"
+    ],
+    [
+     13,
+     "Aldous Harding",
+     "Train on the Island"
+    ],
+    [
+     14,
+     "The Avalanches",
+     "No Bad Memories"
+    ],
+    [
+     15,
+     "The Field",
+     "Now You Exist"
+    ],
+    [
+     16,
+     "Kathryn Mohr",
+     "Carve"
+    ],
+    [
+     17,
+     "Panda Bear and Sonic Boom",
+     "A ? of When"
+    ],
+    [
+     18,
+     "underscores",
+     "U"
+    ],
+    [
+     19,
+     "Kacey Musgraves",
+     "Middle of Nowhere"
+    ],
+    [
+     20,
+     "Robber Robber",
+     "Two Wheels Move the Soul"
+    ],
+    [
+     21,
+     "Atlas Sound",
+     "Thanatos"
+    ],
+    [
+     22,
+     "Fine",
+     "Jazz Dreams"
+    ],
+    [
+     23,
+     "Lip Critic",
+     "Theft World"
+    ],
+    [
+     24,
+     "Armand Hammer",
+     "Snakes & Ladders"
+    ],
+    [
+     25,
+     "Isik Kural",
+     "Motorcycles and Cherry Wind"
+    ]
+   ],
+   "version": 2
+  },
+  "/2026/justin-chang-the-best-movies-of-2026": {
+   "skip": true,
+   "version": 2
+  },
+  "/2026/matt-singer-the-best-movies-of-2026": {
+   "skip": true,
+   "version": 2
+  },
+  "/2026/richard-brody-the-best-movies-of-2026": {
    "skip": true,
    "version": 2
   }
