@@ -1875,6 +1875,22 @@ def edition_rank(name, title):
     return 2 if have - asked else 0 if have == asked else 1
 
 
+def reissue(name):
+    """Whether Apple's name marks a new edition of an old record ("(Deluxe Edition)", "(Remastered 2026)") rather
+    than a new recording ("(Live at Carnegie Hall)")."""
+    return bool(re.search(r"[\(\[][^)\]]*\b(?:deluxe|remaster(?:ed)?|anniversary|expanded|bonus|reissue|special|collector'?s)\b",
+                          name, re.I))
+
+
+def recent(hit, name_field="collectionName"):
+    """Whether Apple dates a recording this year or last: the years the lists and the feed are about. A performer
+    who has recorded a work twice is on them for the new recording. A reissue is dated when it came out, not when
+    it was recorded, so it never counts as recent: a deluxe or remastered edition is left to the edition rules."""
+    year = (hit.get("releaseDate") or "")[:4]
+    return (year.isdigit() and int(year) >= dt.datetime.now(dt.timezone.utc).year - 1
+            and not reissue(hit.get(name_field, "")))
+
+
 def album_by_artist(artist, title):
     """An album found through its artist's page on Apple rather than by search: up to two artists of that name,
     and an album of theirs with the same title ("- EP" and "- Single" aside, a single only when nothing else fits)."""
@@ -1888,10 +1904,13 @@ def album_by_artist(artist, title):
         same = [a for a in albums if a.get("wrapperType") == "collection"
                 and (key("", re.sub(r" - (?:EP|Single)$", "", a.get("collectionName", ""))) == wanted
                      or same_work(title, a.get("collectionName", "")))]
-        # The title itself before a classical record Apple names its own way, then the plainest edition.
-        same.sort(key=lambda a: (a["collectionName"].endswith(" - Single"),
-                                 key("", re.sub(r" - (?:EP|Single)$", "", a["collectionName"])) != wanted,
-                                 edition_rank(a["collectionName"], title), len(a["collectionName"])))
+        # The title itself before a classical record Apple names its own way, then the plainest edition. Among
+        # the records named their own way, a recent recording comes before an older one of the same work.
+        def rank(a):
+            looser = key("", re.sub(r" - (?:EP|Single)$", "", a["collectionName"])) != wanted
+            return (a["collectionName"].endswith(" - Single"), looser, looser and not recent(a),
+                    edition_rank(a["collectionName"], title), len(a["collectionName"]))
+        same.sort(key=rank)
         if same:
             hit = same[0]
             return {"id": str(hit["collectionId"]), "artist": hit["artistName"], "album": hit["collectionName"],
@@ -2011,8 +2030,10 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
                                 & {key(n, "") for n in artist_names(hit["artistName"])} and same_work(title, hit[name_field]))):
                         # The same performers credited in another order, or a classical record Apple names its own
                         # way ("J. S. Bach: …" for "Bach: …", "Enescu & Mendelssohn" for "Mendelssohn, Enescu")
-                        # with at least one performer in common. The shortest name of those is the plainest edition.
-                        if found is None or (found.get("_near") and len(hit[name_field]) < len(found[name_field])):
+                        # with at least one performer in common. A recent recording of those comes before an older
+                        # one (see `recent`), and the shortest name is the plainest edition.
+                        if found is None or (found.get("_near") and (not recent(hit, name_field), len(hit[name_field]))
+                                             < (not recent(found, name_field), len(found[name_field]))):
                             found = {**hit, "_near": True}
                 else:  # Stereogum: "Artist Album" with no separator
                     squashed = re.sub(r"[^a-z0-9]", "", slugify(title))
