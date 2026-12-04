@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-03T21:41:50Z",
+ "generatedAt": "2026-12-04T01:13:51Z",
  "points": {
   "ranked": {
    "1": 10,
@@ -251,6 +251,14 @@
      "url": "https://www.stilllisteningmagazine.com/features/the-top-50-albums-of-2026",
      "ranked": true,
      "size": 50
+    },
+    {
+     "id": "the-classic-2026",
+     "outlet": "The Classic",
+     "title": "Year In Review – The Best Classical Music Albums, 2026",
+     "url": "https://theclassicreview.com/best-of/year-in-review-the-best-classical-music-albums-2026/",
+     "ranked": true,
+     "size": 11
     },
     {
      "id": "the-line-of-best-fit-2026",
@@ -3787,6 +3795,31 @@
      ]
     },
     {
+     "id": "2026:belceaquartet|quatuorebene",
+     "title": "Belcea Quartet",
+     "artist": "Quatuor Ébène",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 10,
+     "lists": 1,
+     "top10": 1,
+     "firsts": 1,
+     "placements": [
+      {
+       "list": "the-classic-2026",
+       "rank": 1
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=Quatuor+%C3%89b%C3%A8ne+Belcea+Quartet",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
+    },
+    {
      "id": "2026:collectedworksofdekbass|variousartists",
      "title": "The Collected Works of Dek Bass",
      "artist": "Various Artists",
@@ -4728,6 +4761,31 @@
      ],
      "elsewhere": {
       "url": "https://bandcamp.com/search?item_type=a&q=Picture+Eeeeeeee+%2F+Uuuuuuuu",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
+    },
+    {
+     "id": "2026:piano|yunchanlim",
+     "title": "Piano",
+     "artist": "Yunchan Lim",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 8,
+     "lists": 1,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-classic-2026",
+       "rank": 2
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=Yunchan+Lim+Piano",
       "site": "Bandcamp",
       "page": false,
       "tracks": []
@@ -6010,6 +6068,31 @@
      ]
     },
     {
+     "id": "2026:jakubhrusa|bambergersymphoniker",
+     "title": "Jakub Hrůša",
+     "artist": "Bamberger Symphoniker",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 6,
+     "lists": 1,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-classic-2026",
+       "rank": 3
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=Bamberger+Symphoniker+Jakub+Hr%C5%AF%C5%A1a",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
+    },
+    {
      "id": "2026:verbolgen|hulder",
      "title": "Verbolgen",
      "artist": "Hulder",
@@ -6598,6 +6681,31 @@
      ]
     },
     {
+     "id": "2026:piano|alexandermalofeev",
+     "title": "Piano",
+     "artist": "Alexander Malofeev",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 5,
+     "lists": 1,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-classic-2026",
+       "rank": 4
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=Alexander+Malofeev+Piano",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
+    },
+    {
      "id": "2026:breathstep|devonreximeetsjohntgast",
      "title": "Breathstep",
      "artist": "Devon Rexi meets John T. Gast",
@@ -6663,6 +6771,31 @@
        "rank": 4
       }
      ]
+    },
+    {
+     "id": "2026:piano|bruceliu",
+     "title": "Piano",
+     "artist": "Bruce Liu",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 5,
+     "lists": 1,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-classic-2026",
+       "rank": 5
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=Bruce+Liu+Piano",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
     },
     {
      "id": "2026:digitise|haai",
@@ -6791,6 +6924,31 @@
      ]
     },
     {
+     "id": "2026:gustavodudamel|losangelesphilharmonicorchestra",
+     "title": "Gustavo Dudamel",
+     "artist": "Los Angeles Philharmonic Orchestra",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 5,
+     "lists": 1,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-classic-2026",
+       "rank": 6
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=Los+Angeles+Philharmonic+Orchestra+Gustavo+Dudamel",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
+    },
+    {
      "id": "2026:carrythelight|peterframpton",
      "title": "Carry The Light",
      "artist": "Peter Frampton",
@@ -6898,6 +7056,31 @@
        "rank": 7
       }
      ]
+    },
+    {
+     "id": "2026:vladimirjurowski|londonphilharmonicorchestra",
+     "title": "Vladimir Jurowski",
+     "artist": "London Philharmonic Orchestra",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 5,
+     "lists": 1,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-classic-2026",
+       "rank": 7
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=London+Philharmonic+Orchestra+Vladimir+Jurowski",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
     },
     {
      "id": "2026:sigilsforsurvival|octoocta",
@@ -7067,6 +7250,31 @@
      ]
     },
     {
+     "id": "2026:bbcscottishsymphonyorchestrarumongamba|elizabethwatts",
+     "title": "BBC Scottish Symphony Orchestra, Rumon Gamba",
+     "artist": "Elizabeth Watts",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 5,
+     "lists": 1,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-classic-2026",
+       "rank": 8
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=Elizabeth+Watts+BBC+Scottish+Symphony+Orchestra%2C+Rumon+Gamba",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
+    },
+    {
      "id": "2026:processandreality|gunoutfit",
      "title": "Process and Reality",
      "artist": "Gun Outfit",
@@ -7214,6 +7422,31 @@
      ]
     },
     {
+     "id": "2026:raphaelpichon|pygmalion",
+     "title": "Raphaël Pichon",
+     "artist": "Pygmalion",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 5,
+     "lists": 1,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-classic-2026",
+       "rank": 9
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=Pygmalion+Rapha%C3%ABl+Pichon",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
+    },
+    {
      "id": "2026:tomodachigaimashita|troopersalute",
      "title": "Tomodachi ga Imashita",
      "artist": "Trooper Salute",
@@ -7258,6 +7491,31 @@
        "rank": 9
       }
      ]
+    },
+    {
+     "id": "2026:mezzosopranoantoniopappanopiano|aigulakhmetshina",
+     "title": "Mezzo-Soprano, Antonio Pappano, Piano",
+     "artist": "Aigul Akhmetshina",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 5,
+     "lists": 1,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-classic-2026",
+       "rank": 10
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=Aigul+Akhmetshina+Mezzo-Soprano%2C+Antonio+Pappano%2C+Piano",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
     },
     {
      "id": "2026:embracedforasecondaswedie|amandabergman",
@@ -9929,222 +10187,6 @@
       {
        "list": "louder-than-war-2026",
        "rank": 13
-      }
-     ]
-    },
-    {
-     "id": "2026:yourfavoritetoy|foofighters",
-     "title": "Your Favorite Toy",
-     "artist": "Foo Fighters",
-     "year": "2026",
-     "appleMusicID": "1877913489",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ab/4d/3d/ab4d3dcb-704e-4ab5-bbaf-dcfaf6163c1a/196874077870.jpg/600x600bb.jpg",
-     "genres": [
-      "rock"
-     ],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "ultimate-classic-rock-2026",
-       "rank": 13
-      }
-     ]
-    },
-    {
-     "id": "2026:descent|immolation",
-     "title": "Descent",
-     "artist": "Immolation",
-     "year": "2026",
-     "appleMusicID": "1861901597",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/b5/77/32b5779b-e30e-4bd2-3738-f2e83000cff4/cover.jpg/600x600bb.jpg",
-     "genres": [
-      "metal"
-     ],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "decibel-magazine-2026",
-       "rank": 13
-      }
-     ]
-    },
-    {
-     "id": "2026:nightchampion|koewetzel",
-     "title": "The Night Champion",
-     "artist": "Koe Wetzel",
-     "year": "2026",
-     "appleMusicID": "1895978438",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d2/af/d4/d2afd416-605f-013a-1302-95bf509a5a9b/196873905228.jpg/600x600bb.jpg",
-     "genres": [
-      "country"
-     ],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-los-angeles-times-mikael-wood-2026",
-       "rank": 13
-      }
-     ]
-    },
-    {
-     "id": "2026:allthejoysallthepains|mamer",
-     "title": "All the Joys, All the Pains",
-     "artist": "Mamer",
-     "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-wire-2026",
-       "rank": 13
-      }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Mamer+All+the+Joys%2C+All+the+Pains",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
-    },
-    {
-     "id": "2026:libertad|chuwi",
-     "title": "Libertad",
-     "artist": "Chuwi",
-     "year": "2026",
-     "appleMusicID": "6823264511",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/98/b4/78/98b478b0-bbaa-755e-118b-095f51077422/711641069614.jpg/600x600bb.jpg",
-     "genres": [],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "rolling-stone-2026",
-       "rank": 14
-      }
-     ]
-    },
-    {
-     "id": "2026:allthelightintheworld|colinstetsonbrighdechaimbeul",
-     "title": "All the light in the world",
-     "artist": "Colin Stetson & Brìghde Chaimbeul",
-     "year": "2026",
-     "appleMusicID": "6781061569",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/38/85/0c3885e4-ad77-e3d7-32ce-0d837ec28c72/cover.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "loud-and-quiet-2026",
-       "rank": 14
-      }
-     ]
-    },
-    {
-     "id": "2026:baurbentur|dewaalitgamelansalukat",
-     "title": "Baur Bentur",
-     "artist": "Dewa Alit & Gamelan Salukat",
-     "year": "2026",
-     "appleMusicID": "1895915608",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/67/f2/73/67f2735f-c18e-0148-64ef-d8515368d1a5/4250101496998_cover.jpg/600x600bb.jpg",
-     "genres": [
-      "electronic"
-     ],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-wire-2026",
-       "rank": 14
-      }
-     ]
-    },
-    {
-     "id": "2026:coronach|hellripper",
-     "title": "Coronach",
-     "artist": "Hellripper",
-     "year": "2026",
-     "appleMusicID": "1862521937",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/57/a5/1a57a522-08c7-83d1-0249-45318abe4ab1/196873559971.jpg/600x600bb.jpg",
-     "genres": [
-      "metal"
-     ],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "decibel-magazine-2026",
-       "rank": 14
-      }
-     ]
-    },
-    {
-     "id": "2026:asunflowergardenishardtofind|liim",
-     "title": "A SUNFLOWER GARDEN IS HARD TO FIND",
-     "artist": "LIIM",
-     "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "dazed-2026",
-       "rank": 14
-      }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=LIIM+A+SUNFLOWER+GARDEN+IS+HARD+TO+FIND",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
-    },
-    {
-     "id": "2026:outtanational|pigeon",
-     "title": "OUTTANATIONAL",
-     "artist": "Pigeon",
-     "year": "2026",
-     "appleMusicID": "1861617468",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/1c/f7/641cf7a2-6296-1eaa-94a3-92ec82510043/121398.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 3,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "rough-trade-2026",
-       "rank": 14
       }
      ]
     }
