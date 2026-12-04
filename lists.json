@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T21:27:19Z",
+ "generatedAt": "2026-12-04T23:11:52Z",
  "points": {
   "ranked": {
    "1": 10,
@@ -50,7 +50,7 @@
      "title": "The 50 Best Albums of 2026",
      "url": "https://www.complex.com/music/a/dimassanfiorenzo/best-albums-2026",
      "ranked": true,
-     "size": 50
+     "size": 54
     },
     {
      "id": "consequence-2026",
@@ -162,7 +162,7 @@
      "title": "Top 100 Albums of 2026",
      "url": "https://louderthanwar.com/louder-than-war-top-100-albums-of-the-year/",
      "ranked": true,
-     "size": 115
+     "size": 116
     },
     {
      "id": "loudwire-2026",
@@ -274,7 +274,7 @@
      "title": "The Top 50 Albums Of 2026",
      "url": "https://www.stilllisteningmagazine.com/features/the-top-50-albums-of-2026",
      "ranked": true,
-     "size": 50
+     "size": 53
     },
     {
      "id": "the-classic-2026",
@@ -4311,9 +4311,10 @@
       }
      ],
      "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=The+Collected+Works+of+Dek+Bass",
+      "url": "https://baalti.bandcamp.com/album/competition-sound-dek-bass-from-west-bengal-vol-1",
       "site": "Bandcamp",
-      "page": false,
+      "page": true,
+      "note": "RA's pick is a whole scene rather than one record. This is the compilation its write-up points to.",
       "tracks": []
      }
     },
@@ -5247,12 +5248,14 @@
     },
     {
      "id": "2026:eeeeeeeeuuuuuuuu|picture",
-     "title": "Eeeeeeee / Uuuuuuuu",
+     "title": "Eeeeeeee",
      "artist": "Picture",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6821958214",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/77/8a/64/778a6477-1748-ebba-02bf-180d2ef4eec6/8718723332293.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 8,
      "lists": 1,
      "top10": 1,
@@ -5262,13 +5265,7 @@
        "list": "resident-advisor-2026",
        "rank": 2
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Picture+Eeeeeeee+%2F+Uuuuuuuu",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:piano|yunchanlim",
@@ -7804,6 +7801,31 @@
      ]
     },
     {
+     "id": "2026:beforetheworldblows|erykahbadualchemist",
+     "title": "Before the World Blows",
+     "artist": "Erykah Badu & Alchemist",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 5,
+     "lists": 1,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "complex-2026",
+       "rank": 7
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=Erykah+Badu+%26+Alchemist+Before+the+World+Blows",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
+    },
+    {
      "id": "2026:vladimirjurowski|londonphilharmonicorchestra",
      "title": "Vladimir Jurowski",
      "artist": "London Philharmonic Orchestra",
@@ -8193,13 +8215,15 @@
      }
     },
     {
-     "id": "2026:tomodachigaimashita|troopersalute",
-     "title": "Tomodachi ga Imashita",
+     "id": "2026:友達かいました|troopersalute",
+     "title": "友達がいました",
      "artist": "Trooper Salute",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6768151401",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/80/66/76/806676af-84ea-1f93-c6f2-7e6ef41c637f/4580789766954.png/600x600bb.jpg",
+     "genres": [
+      "rock"
+     ],
      "points": 5,
      "lists": 1,
      "top10": 1,
@@ -8209,13 +8233,7 @@
        "list": "still-listening-2026",
        "rank": 9
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Trooper+Salute+Tomodachi+ga+Imashita",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:balancaepaixao|xavisphone",
@@ -9768,34 +9786,6 @@
        "rank": 59
       }
      ]
-    },
-    {
-     "id": "2026:ii|denzelcurrykennethblume",
-     "title": "ii",
-     "artist": "Denzel Curry & Kenneth Blume",
-     "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
-     "points": 4,
-     "lists": 2,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "still-listening-2026",
-       "rank": 23
-      },
-      {
-       "list": "shatter-the-standards-2026"
-      }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Denzel+Curry+%26+Kenneth+Blume+ii",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
     },
     {
      "id": "2026:massivechampion|getdownservices",
@@ -18111,7 +18101,7 @@
      "title": "2025 Albums of the Year",
      "url": "https://diymag.com/feature/diy-2025-albums-of-the-year",
      "ranked": true,
-     "size": 26
+     "size": 27
     },
     {
      "id": "dork-2025",
@@ -18320,7 +18310,7 @@
      "title": "Top 100 Albums of 2025",
      "url": "https://louderthanwar.com/louder-than-war-top-100-albums-of-2025/",
      "ranked": true,
-     "size": 111
+     "size": 113
     },
     {
      "id": "loudwire-2025",
@@ -18419,7 +18409,7 @@
      "title": "Best Albums of 2025",
      "url": "https://northerntransmissions.com/northern-transmissions-best-albums-of-2025/",
      "ranked": true,
-     "size": 50
+     "size": 52
     },
     {
      "id": "npr-2025",
@@ -34781,6 +34771,43 @@
      ]
     },
     {
+     "id": "2025:illalwaysloveyou|ethelcainwilloughbytucker",
+     "title": "I’ll Always Love You",
+     "artist": "Ethel Cain – Willoughby Tucker",
+     "year": "2025",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 10,
+     "lists": 4,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "spectrum-culture-2025",
+       "rank": 6
+      },
+      {
+       "list": "northern-transmissions-2025",
+       "rank": 16
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 38
+      },
+      {
+       "list": "clash-magazine-2025",
+       "rank": 48
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=Ethel+Cain+%E2%80%93+Willoughby+Tucker+I%E2%80%99ll+Always+Love+You",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
+    },
+    {
      "id": "2025:finallyoverit|summerwalker",
      "title": "Finally Over It",
      "artist": "Summer Walker",
@@ -37108,27 +37135,6 @@
      "placements": [
       {
        "list": "far-out-magazine-2025",
-       "rank": 2
-      }
-     ]
-    },
-    {
-     "id": "2025:outsideoverthere|earthball",
-     "title": "Outside Over There",
-     "artist": "Earth Ball",
-     "year": "2025",
-     "appleMusicID": "1839908251",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1a/b3/de/1ab3def0-aa8b-bef1-8134-58d42ffa0d7b/828887117518_cover.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 8,
-     "lists": 1,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-quietus-2025",
        "rank": 2
       }
      ]
