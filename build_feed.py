@@ -1888,8 +1888,10 @@ def album_by_artist(artist, title):
         same = [a for a in albums if a.get("wrapperType") == "collection"
                 and (key("", re.sub(r" - (?:EP|Single)$", "", a.get("collectionName", ""))) == wanted
                      or same_work(title, a.get("collectionName", "")))]
-        same.sort(key=lambda a: (a["collectionName"].endswith(" - Single"), edition_rank(a["collectionName"], title),
-                                 len(a["collectionName"])))
+        # The title itself before a classical record Apple names its own way, then the plainest edition.
+        same.sort(key=lambda a: (a["collectionName"].endswith(" - Single"),
+                                 key("", re.sub(r" - (?:EP|Single)$", "", a["collectionName"])) != wanted,
+                                 edition_rank(a["collectionName"], title), len(a["collectionName"])))
         if same:
             hit = same[0]
             return {"id": str(hit["collectionId"]), "artist": hit["artistName"], "album": hit["collectionName"],
