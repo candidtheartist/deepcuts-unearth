@@ -681,6 +681,49 @@ class RadioTests(unittest.TestCase):
         finally:
             b.fetch, b.time.sleep = real, real_sleep
 
+    def test_a_recent_recording_of_the_same_work_beats_an_older_one(self):
+        this_year = b.dt.datetime.now(b.dt.timezone.utc).year
+        older = {"wrapperType": "collection", "artistName": "Yunchan Lim", "collectionName": "J. S. Bach: Goldberg Variations",
+                 "collectionId": 2, "releaseDate": "2019-03-01"}
+        newer = {"wrapperType": "collection", "artistName": "Yunchan Lim",
+                 "collectionName": "J. S. Bach: Goldberg Variations (Live at Carnegie Hall)", "collectionId": 3,
+                 "releaseDate": f"{this_year}-02-06"}
+        exact = {"wrapperType": "collection", "artistName": "Yunchan Lim", "collectionName": "Bach: Goldberg Variations",
+                 "collectionId": 4, "releaseDate": "2015-01-01"}
+        answers = {"entity=musicArtist": {"results": [{"artistName": "Yunchan Lim", "artistId": 1}]},
+                   "lookup": {"results": [older, newer]}}
+        real, real_sleep = b.fetch, b.time.sleep
+        b.fetch = lambda url, **_: b.json.dumps(next(a for word, a in answers.items() if word in url))
+        b.time.sleep = lambda _: None
+        try:
+            # Through the artist's albums: the new recording, though its name is longer.
+            self.assertEqual(b.album_by_artist("Yunchan Lim", "Bach: Goldberg Variations")["id"], "3")
+            # The list's exact title still comes first, however old.
+            answers["lookup"] = {"results": [older, newer, exact]}
+            self.assertEqual(b.album_by_artist("Yunchan Lim", "Bach: Goldberg Variations")["id"], "4")
+            # Through search: the same.
+            answers = {"search": {"results": [older, newer]}}
+            self.assertEqual(b.apple_lookup("Yunchan Lim", "Bach: Goldberg Variations", {})["id"], "3")
+        finally:
+            b.fetch, b.time.sleep = real, real_sleep
+
+    def test_a_deluxe_edition_out_the_next_year_doesnt_beat_the_plain_record(self):
+        this_year = b.dt.datetime.now(b.dt.timezone.utc).year
+        plain = {"wrapperType": "collection", "artistName": "Yunchan Lim", "collectionName": "J. S. Bach: Goldberg Variations",
+                 "collectionId": 2, "releaseDate": f"{this_year - 1}-03-01"}
+        deluxe = {"wrapperType": "collection", "artistName": "Yunchan Lim",
+                  "collectionName": "J. S. Bach: Goldberg Variations (Deluxe)", "collectionId": 3,
+                  "releaseDate": f"{this_year}-02-06"}
+        answers = {"entity=musicArtist": {"results": [{"artistName": "Yunchan Lim", "artistId": 1}]},
+                   "lookup": {"results": [deluxe, plain]}}
+        real, real_sleep = b.fetch, b.time.sleep
+        b.fetch = lambda url, **_: b.json.dumps(next(a for word, a in answers.items() if word in url))
+        b.time.sleep = lambda _: None
+        try:
+            self.assertEqual(b.album_by_artist("Yunchan Lim", "Bach: Goldberg Variations")["id"], "2")
+        finally:
+            b.fetch, b.time.sleep = real, real_sleep
+
     def test_the_lead_artist_is_the_name_before_a_backing_band(self):
         self.assertEqual(b.lead_artist("Johnny Blue Skies & The Dark Clouds"), "Johnny Blue Skies")
         self.assertEqual(b.lead_artist("Avalon Emerson and the Charm"), "Avalon Emerson")
