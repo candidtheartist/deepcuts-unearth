@@ -1875,12 +1875,20 @@ def edition_rank(name, title):
     return 2 if have - asked else 0 if have == asked else 1
 
 
-def recent(hit):
-    """Whether Apple dates a record this year or last: the years the lists and the feed are about. A performer who
-    has recorded a work twice is on them for the new recording, while a deluxe edition of it out the next year is
-    still recent and is left to the edition rules."""
+def reissue(name):
+    """Whether Apple's name marks a new edition of an old record ("(Deluxe Edition)", "(Remastered 2026)") rather
+    than a new recording ("(Live at Carnegie Hall)")."""
+    return bool(re.search(r"[\(\[][^)\]]*\b(?:deluxe|remaster(?:ed)?|anniversary|expanded|bonus|reissue|special|collector'?s)\b",
+                          name, re.I))
+
+
+def recent(hit, name_field="collectionName"):
+    """Whether Apple dates a recording this year or last: the years the lists and the feed are about. A performer
+    who has recorded a work twice is on them for the new recording. A reissue is dated when it came out, not when
+    it was recorded, so it never counts as recent: a deluxe or remastered edition is left to the edition rules."""
     year = (hit.get("releaseDate") or "")[:4]
-    return year.isdigit() and int(year) >= dt.datetime.now(dt.timezone.utc).year - 1
+    return (year.isdigit() and int(year) >= dt.datetime.now(dt.timezone.utc).year - 1
+            and not reissue(hit.get(name_field, "")))
 
 
 def album_by_artist(artist, title):
@@ -2024,8 +2032,8 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
                         # way ("J. S. Bach: …" for "Bach: …", "Enescu & Mendelssohn" for "Mendelssohn, Enescu")
                         # with at least one performer in common. A recent recording of those comes before an older
                         # one (see `recent`), and the shortest name is the plainest edition.
-                        if found is None or (found.get("_near") and (not recent(hit), len(hit[name_field]))
-                                             < (not recent(found), len(found[name_field]))):
+                        if found is None or (found.get("_near") and (not recent(hit, name_field), len(hit[name_field]))
+                                             < (not recent(found, name_field), len(found[name_field]))):
                             found = {**hit, "_near": True}
                 else:  # Stereogum: "Artist Album" with no separator
                     squashed = re.sub(r"[^a-z0-9]", "", slugify(title))
