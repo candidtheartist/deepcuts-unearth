@@ -636,6 +636,35 @@ class RadioTests(unittest.TestCase):
         finally:
             b.fetch, b.time.sleep = real, real_sleep
 
+    def test_a_classical_record_apple_names_its_own_way(self):
+        self.assertTrue(b.same_work("Bach: Goldberg Variations", "J. S. Bach: Goldberg Variations (Live at Carnegie Hall, New York, 2025)"))
+        self.assertTrue(b.same_work("Mendelssohn, Enescu: Octets", "Enescu & Mendelssohn: Octets"))
+        self.assertFalse(b.same_work("Mahler: Symphony No. 9", "Mahler: Symphony No. 5"))
+        self.assertFalse(b.same_work("Octets", "Octets"))  # no composers: the plain match decides
+        hits = {"Goldberg": [
+                    {"artistName": "Yunchan Lim", "collectionName": "J. S. Bach: Goldberg Variations (Deluxe / Live at Carnegie Hall, New York, 2025)",
+                     "collectionId": 6831706961, "releaseDate": "2026-11-10", "primaryGenreName": "Classical"},
+                    {"artistName": "Yunchan Lim", "collectionName": "J. S. Bach: Goldberg Variations (Live at Carnegie Hall, New York, 2025)",
+                     "collectionId": 1844602145, "releaseDate": "2026-02-06", "primaryGenreName": "Classical"},
+                    {"artistName": "Someone Else", "collectionName": "Bach: Goldberg Variations", "collectionId": 9,
+                     "releaseDate": "2020-01-01", "primaryGenreName": "Classical"}],
+                "Octets": [
+                    {"artistName": "Belcea Quartet & Quatuor Ébène", "collectionName": "Enescu & Mendelssohn: Octets",
+                     "collectionId": 1852431459, "releaseDate": "2026-01-09", "primaryGenreName": "Classical"}]}
+
+        def fetch(url, **_):
+            if "entity=musicArtist" in url:
+                return b.json.dumps({"results": []})
+            return b.json.dumps({"results": next((h for word, h in hits.items() if word in url), [])})
+
+        real, real_sleep, b.fetch, b.time.sleep = b.fetch, b.time.sleep, fetch, lambda _: None
+        try:
+            self.assertEqual(b.apple_lookup("Yunchan Lim", "Bach: Goldberg Variations", {})["id"], "1844602145")
+            self.assertEqual(b.apple_lookup("Quatuor Ébène, Belcea Quartet", "Mendelssohn, Enescu: Octets", {})["id"], "1852431459")
+            self.assertIsNone(b.apple_lookup("Yunchan Lim", "Bach: Partitas", {}))
+        finally:
+            b.fetch, b.time.sleep = real, real_sleep
+
     def test_the_lead_artist_is_the_name_before_a_backing_band(self):
         self.assertEqual(b.lead_artist("Johnny Blue Skies & The Dark Clouds"), "Johnny Blue Skies")
         self.assertEqual(b.lead_artist("Avalon Emerson and the Charm"), "Avalon Emerson")

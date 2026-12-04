@@ -204,6 +204,24 @@ class LayoutTests(unittest.TestCase):
                         [("Big Thief", "Double Infinity"), ("billy woods", "GOLLIWOG"), ("Blood Orange", "Essex Honey"), ("CMAT", "Euro Country"), ("Tortoise", "Touch")])
         self.assertEqual(self.entries(vinyl)[0], (None, "Big Thief", "Double Infinity"))
 
+    def test_a_title_then_its_performers_labelled_by_the_page(self):
+        # The Classic Review's year-end page: the work as the heading, the performers (with their roles) under it.
+        classic = "".join(f'<div class="tcr-boty-num">0{n}</div><h2 class="tcr-boty-h2">{t}</h2>'
+                          f'<p class="tcr-boty-artists">{a}</p><blockquote>Words about it, with commas.</blockquote>'
+                          for n, t, a in [(1, "Mendelssohn, Enescu: Octets", "Quatuor Ébène, Belcea Quartet"),
+                                          (2, "Bach: Goldberg Variations", "Yunchan Lim, Piano"),
+                                          (3, "Martinů: The Symphonies", "Bamberger Symphoniker, Jakub Hrůša"),
+                                          (4, "“Forgotten Melodies”", "Alexander Malofeev, Piano"),
+                                          (5, "Mel Bonis: Orchestral Works", "Elizabeth Watts, BBC Scottish Symphony Orchestra, Rumon Gamba")])
+        classic += '<p>Get the latest reviews, guides, and recommendations delivered free to your inbox</p>'
+        self.assertEqual(self.entries(classic), [
+            (1, "Quatuor Ébène, Belcea Quartet", "Mendelssohn, Enescu: Octets"),
+            (2, "Yunchan Lim", "Bach: Goldberg Variations"),
+            (3, "Bamberger Symphoniker, Jakub Hrůša", "Martinů: The Symphonies"),
+            (4, "Alexander Malofeev", "Forgotten Melodies"),
+            (5, "Elizabeth Watts, BBC Scottish Symphony Orchestra, Rumon Gamba", "Mel Bonis: Orchestral Works")])
+        self.assertEqual(b.performers("Aigul Akhmetshina, Mezzo-Soprano, Antonio Pappano, Piano"), "Aigul Akhmetshina, Antonio Pappano")
+
     def test_bylines_and_dates_are_not_entries(self):
         for text in ("Chris Published – June 26, 2026", "Words: FLOOD Staff", "Photo: Ran Liwen", "Join our community – Join our community"):
             self.assertIsNone(b.entry(text), text)
@@ -349,6 +367,26 @@ class ElsewhereTests(unittest.TestCase):
         self.assertEqual(b.bandcamp_search("Various Artists", "The Collected Works of Dek Bass"),
                          "https://bandcamp.com/search?item_type=a&q=The+Collected+Works+of+Dek+Bass")
         self.assertEqual(b.bandcamp_search("⣎⡇ꉺლ༽இ", "Wingdings"), "https://bandcamp.com/search?item_type=a&q=Wingdings")
+
+
+
+class ElsewhereByHandTests(unittest.TestCase):
+    def test_a_link_copied_from_the_list_comes_before_musicbrainz(self):
+        import json, os, tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "elsewhere.json")
+            with open(path, "w") as f:
+                json.dump({"albums": [
+                    {"artist": "Various Artists", "title": "The Collected Works of Dek Bass", "site": "Bandcamp",
+                     "url": "https://baalti.bandcamp.com/album/competition-sound", "note": "A scene, not one record."},
+                    {"artist": "Nobody", "title": "Plain Web", "url": "http://not-https.example/x"}]}, f)
+            by_hand = b.elsewhere_by_hand(path)
+        self.assertEqual(list(by_hand), [feed.key("Various Artists", "The Collected Works of Dek Bass")])
+        albums = [{"artist": "Various Artists", "title": "The Collected Works of Dek Bass", "appleMusicID": None}]
+        b.add_elsewhere(albums, {}, b.dt.datetime.now(b.dt.timezone.utc), [0], by_hand=by_hand)
+        self.assertEqual(albums[0]["elsewhere"], {"url": "https://baalti.bandcamp.com/album/competition-sound",
+                                                  "site": "Bandcamp", "page": True, "note": "A scene, not one record.",
+                                                  "tracks": []})
 
 
 if __name__ == "__main__":
