@@ -640,6 +640,9 @@ class RadioTests(unittest.TestCase):
         self.assertTrue(b.same_work("Bach: Goldberg Variations", "J. S. Bach: Goldberg Variations (Live at Carnegie Hall, New York, 2025)"))
         self.assertTrue(b.same_work("Mendelssohn, Enescu: Octets", "Enescu & Mendelssohn: Octets"))
         self.assertFalse(b.same_work("Mahler: Symphony No. 9", "Mahler: Symphony No. 5"))
+        self.assertTrue(b.same_work("Bach: Johannes Passion", "J.S. Bach: Johannes-Passion, BWV 245"))
+        self.assertTrue(b.same_work("Mahler: Symphony No. 9", "Vladimir Jurowski conducts Mahler Symphony No. 9"))
+        self.assertFalse(b.same_work("Mahler: Symphony No. 1", "Vladimir Jurowski conducts Mahler Symphony No. 10"))
         self.assertFalse(b.same_work("Octets", "Octets"))  # no composers: the plain match decides
         hits = {"Goldberg": [
                     {"artistName": "Yunchan Lim", "collectionName": "J. S. Bach: Goldberg Variations (Deluxe / Live at Carnegie Hall, New York, 2025)",

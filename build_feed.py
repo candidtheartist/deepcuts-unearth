@@ -1906,8 +1906,29 @@ def composers_and_work(title):
     if not m:
         return None
     surnames = {slugify(name.split()[-1]) for name in re.split(r",|&|/|\band\b", m.group(1)) if name.split()}
-    work = key("", m.group(2)).rstrip("|")
+    work = key("", without_catalogue(m.group(2))).rstrip("|")
     return (surnames - {""}, work) if surnames - {""} and work else None
+
+
+# A catalogue number at the end of a work's name, which lists usually leave out: "Johannes-Passion, BWV 245",
+# "The Nutcracker, Op. 71, TH 14".
+CATALOGUE = r"(?:,\s*|\s+)(?:BWV|HWV|RV|Hob\.?|K\.|KV|D\.|Op\.|WoO|TH|S\.|L\.)\s*[\w.:/-]+.*$"
+
+
+def without_catalogue(work):
+    return re.sub(CATALOGUE, "", work, flags=re.I).strip()
+
+
+def names_work(title, name):
+    """Whether Apple's name, written without "Composer:" ("Vladimir Jurowski conducts Mahler Symphony No. 9"),
+    still names the list's composers and work as whole words."""
+    ours = composers_and_work(title)
+    if not ours:
+        return False
+    m = re.match(r"^\s*[^:]{2,80}:\s*(\S.*)$", title)
+    words = "-" + slugify(re.sub(r"[\(\[].*$", "", name)) + "-"
+    work = slugify(without_catalogue(m.group(1)))
+    return bool(work) and f"-{work}-" in words and all(f"-{c}-" in words for c in ours[0])
 
 
 def same_work(title, name):
@@ -1915,7 +1936,7 @@ def same_work(title, name):
     and however their first names are written, and the same work, an edition in brackets aside.
     "Bach: Goldberg Variations" is "J. S. Bach: Goldberg Variations (Live at Carnegie Hall, New York, 2025)"."""
     ours, theirs = composers_and_work(title), composers_and_work(name)
-    return bool(ours and theirs and ours == theirs)
+    return bool(ours and theirs and ours == theirs) or (bool(ours) and theirs is None and names_work(title, name))
 
 
 def same_performers(artist, credit):
@@ -1957,7 +1978,11 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
     if kind == "album" and artist and (work or len(artist_names(artist)) > 1):
         # A classical credit is often too long for the search to find anything ("Elizabeth Watts, BBC Scottish
         # Symphony Orchestra, Rumon Gamba Mel Bonis: Orchestral Works"): its first performer is tried as well.
+        # Orchestras go by many names ("Los Angeles Philharmonic Orchestra" is Apple's "Los Angeles Philharmonic"),
+        # so a classical record's last-named performer, usually the conductor, is tried after that.
         terms.append((artist_names(artist)[0], title))
+        if work:
+            terms.append((artist_names(artist)[-1], title))
     terms = list(dict.fromkeys(terms))
     result = None
     try:
