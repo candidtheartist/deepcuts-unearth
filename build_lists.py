@@ -35,6 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUTPUT = os.path.join(HERE, "lists.json")
 MEMORY = os.path.join(HERE, "lists_memory.json")
 MIDYEAR = os.path.join(HERE, "midyear_lists.json")
+ELSEWHERE_FILE = os.path.join(HERE, "elsewhere.json")
 INDEX = "https://www.yearendlists.com"
 
 # Album of the Year's points.
@@ -51,7 +52,7 @@ MAX_ELSEWHERE = 40         # albums Apple Music doesn't have that one run may lo
 ELSEWHERE_DAYS = 7         # a MusicBrainz answer (found or not) is trusted this long
 RETRY_DAYS = 3             # a page that couldn't be read is tried again after this long
 AGREEMENT = 0.6            # a publication's page has to find this share of the index's albums to be believed
-VERSION = 3                # bump when reading changes, so saved pages are read again
+VERSION = 4                # bump when reading changes, so saved pages are read again
 INDEX_VERSION = 2          # bump when reading the index's own list pages changes, so they're read again
 YEAR_END_FROM = 10         # this year's year-end lists replace its mid-year ones once there are this many
 SO_FAR_FROM = 3            # fewer mid-year lists than this isn't worth a page
@@ -88,6 +89,11 @@ LINE_BREAKS = r"(?i)<br\s*/?>|</(?:p|li|div|h[1-6]|figcaption|td)>"
 LOOSE_FORMS = (ENTRY_FORMS[2], ENTRY_FORMS[4], ENTRY_FORMS[6])
 # An artist's name as one heading and the album as the next, smaller one (The Vinyl Factory).
 HEADING_PAIR = re.compile(r"<h([2-4])\b[^>]*>(.*?)</h\1>\s*<h([3-5])\b[^>]*>(.*?)</h\3>", re.S | re.I)
+# A record's title as a heading and its performers in the element under it, labelled as such by the page's own class
+# ("<h2>Bach: Goldberg Variations</h2><p class="…-artists">Yunchan Lim</p>", The Classic Review). The order is the
+# page's own markup, not a guess, so these pairs win over any other reading.
+TITLE_THEN_ARTISTS = re.compile(r"<h([2-4])\b[^>]*>(.*?)</h\1>\s*<(p|div|span)\b[^>]*\bclass=\"[^\"]*\b(?:artists?|performers?)\b"
+                                r"[^\"]*\"[^>]*>(.*?)</\3>", re.S | re.I)
 TAIL = r"\s*(?:[\(\[][^\)\]]*[\)\]])?\s*$"  # "(Label)" or "[Label, 2025]"
 ENTRY_TAGS = ("h2", "h3", "h4", "strong", "b", "li", "p")
 # Headings that label something else ("Produced By: …", "Listen: …").
@@ -188,6 +194,15 @@ def list_entries(page):
     entry ("12. …") or in an element just before it (Pitchfork's "12." above each heading)."""
     body = re.sub(r"<(script|style|nav|footer|header)\b[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
     best = []
+    labelled = []
+    for m in TITLE_THEN_ARTISTS.finditer(body):
+        album, artist = text_of(m.group(2)).strip(feed.QUOTES + " "), text_of(m.group(4)).strip(feed.QUOTES + " ")
+        artist = performers(artist)
+        if artist and album and len(album) <= 120 and len(artist) <= 160:
+            before = re.findall(r">\s*(?:#|No\.?\s*)?(\d{1,3})\.?\s*<", body[max(0, m.start() - 600):m.start()])
+            labelled.append((int(before[-1]) if before else None, artist, album))
+    if len(labelled) >= MIN_ENTRIES:
+        return ranked_or_not(unique_entries(labelled))
     for tag in ENTRY_TAGS:
         found = []
         for m in re.finditer(rf"<{tag}\b[^>]*>(.*?)</{tag}>", body, re.S | re.I):
@@ -208,13 +223,35 @@ def list_entries(page):
              if int(m.group(3)) > int(m.group(1)) and plausible(text_of(m.group(2)), text_of(m.group(4)))]
     if len(pairs) > len(best):
         best = pairs
+    return ranked_or_not(unique_entries(best))
+
+
+# What classical credits put after a name ("Yunchan Lim, Piano", "Aigul Akhmetshina, Mezzo-Soprano"): a role, not
+# another performer, and never part of how Apple Music credits the record.
+ROLE = re.compile(r"(?i)^(?:(?:mezzo-?)?soprano|alto|contralto|counter-?tenor|tenor|baritone|bass-?baritone|bass|"
+                  r"piano(?:forte)?|fortepiano|harpsichord|organ|violin|viola|cello|double bass|guitar|lute|harp|flute|"
+                  r"oboe|clarinet|bassoon|horn|trumpet|trombone|percussion|conductor|director|"
+                  r"(?:piano|violin|cello|harpsichord) (?:and|&) (?:direction|conductor))$")
+
+
+def performers(credit):
+    """A classical credit without its roles: "Yunchan Lim, Piano" is Yunchan Lim, "Aigul Akhmetshina,
+    Mezzo-Soprano, Antonio Pappano, Piano" is Aigul Akhmetshina, Antonio Pappano."""
+    return ", ".join(name.strip() for name in credit.split(",") if name.strip() and not ROLE.match(name.strip()))
+
+
+def unique_entries(found):
     seen, unique = set(), []
-    for rank, artist, album in best:
+    for rank, artist, album in found:
         if feed.key(artist, album) not in seen:
             seen.add(feed.key(artist, album))
             unique.append((rank, artist, album))
+    return unique
+
+
+def ranked_or_not(unique):
+    """Ranks count only when nearly every entry has one and none repeats; otherwise the numbers were something else."""
     ranks = [rank for rank, _, _ in unique if rank is not None]
-    # Ranks count only when nearly every entry has one and none repeats; otherwise the numbers were something else.
     if len(ranks) < 0.8 * len(unique) or len(set(ranks)) != len(ranks):
         unique = [(None, artist, album) for _, artist, album in unique]
     return unique
@@ -693,10 +730,35 @@ def elsewhere(artist, title):
             "tracks": tracks[:60]}
 
 
-def add_elsewhere(albums, cache, now, budget):
+def elsewhere_by_hand(path=None):
+    """Where to find records Apple Music doesn't have, copied by hand into elsewhere.json from the list that picked
+    them (a list's own "Listen on Bandcamp" link, say): {key: {url, site, page, note?}}. Only Bandcamp album pages
+    and https addresses are kept."""
+    try:
+        with open(path or ELSEWHERE_FILE, encoding="utf-8") as file:
+            rows = json.load(file).get("albums", [])
+    except (OSError, ValueError):
+        return {}
+    found = {}
+    for row in rows:
+        url = row.get("url") or ""
+        if not (row.get("artist") and row.get("title") and url.startswith("https://") and not re.search(r"\s", url)):
+            continue
+        found[feed.key(row["artist"], row["title"])] = {
+            "url": url, "site": row.get("site") or site_of(url), "page": True,
+            **({"note": row["note"]} if row.get("note") else {})}
+    return found
+
+
+def add_elsewhere(albums, cache, now, budget, by_hand=None):
     """Fills in `elsewhere` (and a cover) for the albums Apple Music doesn't have, best placed first."""
+    by_hand = elsewhere_by_hand() if by_hand is None else by_hand
     for album in albums:
         if album.get("appleMusicID"):
+            continue
+        hand = by_hand.get(feed.key(album["artist"], album["title"]))
+        if hand:
+            album["elsewhere"] = {**hand, "tracks": []}
             continue
         k = feed.key(album["artist"], album["title"])
         held = cache.get(k)
@@ -751,16 +813,27 @@ def main():
         lists = gather(year, now, memory, budget, discovered, so_far)
         ranked = aggregate(lists)[:MAX_ALBUMS]
         albums = []
+        def lookup(artist, title):
+            cached = apple_cache.get(feed.key(artist, title))
+            if cached is None and lookups[0] <= 0:
+                return None
+            if cached is None:
+                lookups[0] -= 1
+            started = time.time()
+            apple = feed.apple_lookup(artist, title, apple_cache, "album")
+            if cached is None:
+                log(f"  looked up {artist} – {title}: {'found' if apple else 'not found'} ({time.time() - started:.0f}s)")
+            return apple
+
         for e in ranked:
-            apple = None
-            cached = apple_cache.get(e["key"])
-            if cached is not None or lookups[0] > 0:
-                if cached is None:
-                    lookups[0] -= 1
-                started = time.time()
-                apple = feed.apple_lookup(e["artist"], e["title"], apple_cache, "album")
-                if cached is None:
-                    log(f"  looked up {e['artist']} – {e['title']}: {'found' if apple else 'not found'} ({time.time() - started:.0f}s)")
+            apple = lookup(e["artist"], e["title"])
+            if not apple and " / " in e["title"]:
+                # Two records picked as one ("Eeeeeeee / Uuuuuuuu", Picture's pair of albums on RA's list): the
+                # first of them Apple Music has stands for the pick.
+                for part in [p.strip() for p in e["title"].split(" / ") if p.strip()]:
+                    apple = lookup(e["artist"], part)
+                    if apple:
+                        break
             albums.append({
                 "id": f"{year}:{e['key']}", "title": apple["album"] if apple else e["title"],
                 "artist": apple["artist"] if apple else e["artist"],

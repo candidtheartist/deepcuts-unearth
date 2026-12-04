@@ -1886,14 +1886,64 @@ def album_by_artist(artist, title):
         albums = json.loads(fetch(f"https://itunes.apple.com/lookup?id={found['artistId']}&entity=album&limit=200")).get("results", [])
         time.sleep(3.2)
         same = [a for a in albums if a.get("wrapperType") == "collection"
-                and key("", re.sub(r" - (?:EP|Single)$", "", a.get("collectionName", ""))) == wanted]
-        same.sort(key=lambda a: (a["collectionName"].endswith(" - Single"), edition_rank(a["collectionName"], title)))
+                and (key("", re.sub(r" - (?:EP|Single)$", "", a.get("collectionName", ""))) == wanted
+                     or same_work(title, a.get("collectionName", "")))]
+        same.sort(key=lambda a: (a["collectionName"].endswith(" - Single"), edition_rank(a["collectionName"], title),
+                                 len(a["collectionName"])))
         if same:
             hit = same[0]
             return {"id": str(hit["collectionId"]), "artist": hit["artistName"], "album": hit["collectionName"],
                     "artwork": hit.get("artworkUrl100", "").replace("100x100", "600x600"),
                     "year": (hit.get("releaseDate") or "")[:4], "genre": hit.get("primaryGenreName", "")}
     return None
+
+
+def composers_and_work(title):
+    """A classical record's title split the way it's written, "Composers: Work": the composers' surnames and the
+    work, or None for a title without a colon. "J. S. Bach" is Bach, "Mendelssohn, Enescu" and "Enescu &
+    Mendelssohn" are the same pair."""
+    m = re.match(r"^\s*([^:]{2,80}):\s*(\S.*)$", re.sub(r" - (?:EP|Single)$", "", title or ""))
+    if not m:
+        return None
+    surnames = {slugify(name.split()[-1]) for name in re.split(r",|&|/|\band\b", m.group(1)) if name.split()}
+    work = key("", without_catalogue(m.group(2))).rstrip("|")
+    return (surnames - {""}, work) if surnames - {""} and work else None
+
+
+# A catalogue number at the end of a work's name, which lists usually leave out: "Johannes-Passion, BWV 245",
+# "The Nutcracker, Op. 71, TH 14".
+CATALOGUE = r"(?:,\s*|\s+)(?:BWV|HWV|RV|Hob\.?|K\.|KV|D\.|Op\.|WoO|TH|S\.|L\.)\s*[\w.:/-]+.*$"
+
+
+def without_catalogue(work):
+    return re.sub(CATALOGUE, "", work, flags=re.I).strip()
+
+
+def names_work(title, name):
+    """Whether Apple's name, written without "Composer:" ("Vladimir Jurowski conducts Mahler Symphony No. 9"),
+    still names the list's composers and work as whole words."""
+    ours = composers_and_work(title)
+    if not ours:
+        return False
+    m = re.match(r"^\s*[^:]{2,80}:\s*(\S.*)$", title)
+    words = "-" + slugify(re.sub(r"[\(\[].*$", "", name)) + "-"
+    work = slugify(without_catalogue(m.group(1)))
+    return bool(work) and f"-{work}-" in words and all(f"-{c}-" in words for c in ours[0])
+
+
+def same_work(title, name):
+    """Whether Apple's name for a classical record is the title a list gave it: the same composers, in any order
+    and however their first names are written, and the same work, an edition in brackets aside.
+    "Bach: Goldberg Variations" is "J. S. Bach: Goldberg Variations (Live at Carnegie Hall, New York, 2025)"."""
+    ours, theirs = composers_and_work(title), composers_and_work(name)
+    return bool(ours and theirs and ours == theirs) or (bool(ours) and theirs is None and names_work(title, name))
+
+
+def same_performers(artist, credit):
+    """Whether two credits name the same performers, in any order: "Quatuor Ébène, Belcea Quartet" is Apple's
+    "Belcea Quartet & Quatuor Ébène"."""
+    ours = {key(n, "") for n in artist_names(artist)}
+    return len(ours) > 1 and ours == {key(n, "") for n in artist_names(credit)}
 
 
 def apple_lookup(artist, title, cache, kind="album", loose=False):
@@ -1923,10 +1973,21 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
     name_field, id_field = ("collectionName", "collectionId") if kind == "album" else ("trackName", "trackId")
     names = artist_names(artist) if loose else []
     credits = list(dict.fromkeys([artist] + ([names[0]] if len(names) > 1 else []) + [lead]))
+    terms = [(credit, title) for credit in credits]
+    work = composers_and_work(title) if kind == "album" and artist else None
+    if kind == "album" and artist and (work or len(artist_names(artist)) > 1):
+        # A classical credit is often too long for the search to find anything ("Elizabeth Watts, BBC Scottish
+        # Symphony Orchestra, Rumon Gamba Mel Bonis: Orchestral Works"): its first performer is tried as well.
+        # Orchestras go by many names ("Los Angeles Philharmonic Orchestra" is Apple's "Los Angeles Philharmonic"),
+        # so a classical record's last-named performer, usually the conductor, is tried after that.
+        terms.append((artist_names(artist)[0], title))
+        if work:
+            terms.append((artist_names(artist)[-1], title))
+    terms = list(dict.fromkeys(terms))
     result = None
     try:
-        for credit in credits:
-            term = urllib.parse.quote_plus(f"{credit} {title}".strip())
+        for credit, title_term in terms:
+            term = urllib.parse.quote_plus(f"{credit} {title_term}".strip())
             hits = json.loads(fetch(f"https://itunes.apple.com/search?media=music&entity={kind}&limit=5&term={term}")).get("results", [])
             time.sleep(3.2)  # Apple's search allows roughly 20 requests a minute
             found = None
@@ -1942,6 +2003,15 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
                     shared = {key(n, "") for n in names} & {key(n, "") for n in artist_names(hit["artistName"])}
                     if not found and shared and key("", hit[name_field]) == key("", title):
                         found = hit  # kept in case no later result matches exactly
+                    elif kind == "album" and (
+                            (same_performers(artist, hit["artistName"]) and key("", hit[name_field]) == key("", title))
+                            or (work and {key(n, "") for n in artist_names(artist)}
+                                & {key(n, "") for n in artist_names(hit["artistName"])} and same_work(title, hit[name_field]))):
+                        # The same performers credited in another order, or a classical record Apple names its own
+                        # way ("J. S. Bach: …" for "Bach: …", "Enescu & Mendelssohn" for "Mendelssohn, Enescu")
+                        # with at least one performer in common. The shortest name of those is the plainest edition.
+                        if found is None or (found.get("_near") and len(hit[name_field]) < len(found[name_field])):
+                            found = {**hit, "_near": True}
                 else:  # Stereogum: "Artist Album" with no separator
                     squashed = re.sub(r"[^a-z0-9]", "", slugify(title))
                     if squashed == re.sub(r"[^a-z0-9]", "", slugify(hit["artistName"] + " " + hit[name_field])):
