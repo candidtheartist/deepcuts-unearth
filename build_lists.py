@@ -732,8 +732,8 @@ def elsewhere(artist, title):
 
 def elsewhere_by_hand(path=None):
     """Where to find records Apple Music doesn't have, copied by hand into elsewhere.json from the list that picked
-    them (a list's own "Listen on Bandcamp" link, say): {key: {url, site, page, note?}}. Only Bandcamp album pages
-    and https addresses are kept."""
+    them (a list's own "Listen on Bandcamp" link, say): {key: {url, site, page, note?}}. Only https addresses are
+    kept."""
     try:
         with open(path or ELSEWHERE_FILE, encoding="utf-8") as file:
             rows = json.load(file).get("albums", [])

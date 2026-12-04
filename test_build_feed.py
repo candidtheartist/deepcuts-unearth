@@ -668,6 +668,19 @@ class RadioTests(unittest.TestCase):
         finally:
             b.fetch, b.time.sleep = real, real_sleep
 
+    def test_the_artists_own_album_of_that_title_beats_a_looser_classical_match(self):
+        answers = {"entity=musicArtist": {"results": [{"artistName": "Yunchan Lim", "artistId": 1}]},
+                   "lookup": {"results": [
+                       {"wrapperType": "collection", "artistName": "Yunchan Lim", "collectionName": "Bach: Goldberg Variations", "collectionId": 2},
+                       {"wrapperType": "collection", "artistName": "Yunchan Lim", "collectionName": "Bach: Goldberg Variations, BWV 988", "collectionId": 3}]}}
+        real, real_sleep = b.fetch, b.time.sleep
+        b.fetch = lambda url, **_: b.json.dumps(next(a for word, a in answers.items() if word in url))
+        b.time.sleep = lambda _: None
+        try:
+            self.assertEqual(b.album_by_artist("Yunchan Lim", "Bach: Goldberg Variations, BWV 988")["id"], "3")
+        finally:
+            b.fetch, b.time.sleep = real, real_sleep
+
     def test_the_lead_artist_is_the_name_before_a_backing_band(self):
         self.assertEqual(b.lead_artist("Johnny Blue Skies & The Dark Clouds"), "Johnny Blue Skies")
         self.assertEqual(b.lead_artist("Avalon Emerson and the Charm"), "Avalon Emerson")
