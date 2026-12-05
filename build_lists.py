@@ -530,6 +530,17 @@ def lists_in_feeds(years):
     return found
 
 
+def remember_discovered(memory, found, years):
+    """The lists found in the feeds this run and in earlier ones: a post drops out of its feed after a few days (or
+    the feed doesn't answer one run), and its list still counts. Lists for years no longer built are let go."""
+    kept = memory.setdefault("discovered", {})
+    for item in found:
+        kept[item["url"]] = item
+    for url in [u for u, item in kept.items() if item.get("year") not in years]:
+        del kept[url]
+    return list(kept.values())
+
+
 def outlet_key(name):
     """'The Guardian' and 'Guardian', 'Clash Magazine' and 'Clash' are one publication."""
     name = re.sub(r"(?i)^the\s+|\s+(?:magazine|mag|music|online)$", "", name.strip())
@@ -885,7 +896,7 @@ def main():
     budget, lookups, others = [MAX_PAGES], [MAX_LOOKUPS], [MAX_ELSEWHERE]
     elsewhere_cache = memory.setdefault("elsewhere", {})
     log("Looking for year-end and mid-year lists in the feeds…")
-    discovered = lists_in_feeds(set(years) | {now.year})
+    discovered = remember_discovered(memory, lists_in_feeds(set(years) | {now.year}), set(years) | {now.year})
 
     def build(year, so_far):
         log(f"Reading the {'mid-year ' if so_far else ''}lists of {year}…")
