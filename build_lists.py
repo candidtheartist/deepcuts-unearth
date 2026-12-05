@@ -52,7 +52,7 @@ MAX_ELSEWHERE = 40         # albums Apple Music doesn't have that one run may lo
 ELSEWHERE_DAYS = 7         # a MusicBrainz answer (found or not) is trusted this long
 RETRY_DAYS = 3             # a page that couldn't be read is tried again after this long
 AGREEMENT = 0.6            # a publication's page has to find this share of the index's albums to be believed
-VERSION = 4                # bump when reading changes, so saved pages are read again
+VERSION = 5                # bump when reading changes, so saved pages are read again
 INDEX_VERSION = 2          # bump when reading the index's own list pages changes, so they're read again
 YEAR_END_FROM = 10         # this year's year-end lists replace its mid-year ones once there are this many
 SO_FAR_FROM = 3            # fewer mid-year lists than this isn't worth a page
@@ -576,6 +576,16 @@ def yearend_lists(year):
         return []
 
 
+def kept_reading(saved, entries, how):
+    """What to keep after reading a page again: the new reading when it found a list, else the earlier one.
+    A page read well before and now behind a firewall keeps what it said then. A new reading that finds a list
+    wins even when it's shorter: a reader that has learned the page's layout drops lines it took for entries
+    before (The Classic Review's newsletter box read as an album)."""
+    if saved and len(entries or []) < MIN_ENTRIES and len(saved.get("entries") or []) > len(entries or []):
+        return saved["entries"], saved.get("how") or "page"
+    return entries, how
+
+
 def gather(year, now, memory, budget, discovered, so_far=False):
     """Every list for one year, each read once and kept in memory: [{id, outlet, title, url, ranked, entries, from}].
     `so_far`: the year's mid-year lists instead, from midyear_lists.json and the feeds (the index doesn't keep them)."""
@@ -633,10 +643,7 @@ def gather(year, now, memory, budget, discovered, so_far=False):
         if (saved is None or saved.get("version") != VERSION
                 or (not saved.get("entries") and tried and (now - tried).days >= RETRY_DAYS)):
             if can_read():
-                entries, how = read_original(item["url"], now)
-                if saved and len(saved.get("entries") or []) > len(entries or []):
-                    # A page read well before, now behind a firewall: what it said then still stands.
-                    entries, how = saved["entries"], saved.get("how") or "page"
+                entries, how = kept_reading(saved, *read_original(item["url"], now))
                 saved = pages[item["url"]] = {"entries": entries or [], "how": how, "at": stamp(now), "version": VERSION}
         page_entries = [tuple(e) for e in (saved or {}).get("entries", [])]
         index_entries = [tuple(e) for e in item.get("entries", [])]
