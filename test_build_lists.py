@@ -449,3 +449,22 @@ class BandcampCoverTests(unittest.TestCase):
         finally:
             feed.fetch, feed.allowed, b.time.sleep = real
 
+    def test_a_link_copied_by_hand_gets_its_bandcamp_cover_too(self):
+        page = b'<meta property="og:image" content="https://f4.bcbits.com/img/a111_5.jpg">'
+        asked = []
+        real = (feed.fetch, feed.allowed, b.time.sleep)
+        feed.fetch, feed.allowed, b.time.sleep = (lambda url, **_: asked.append(url) or page), (lambda url: True), (lambda _: None)
+        try:
+            now = b.dt.datetime.now(b.dt.timezone.utc)
+            by_hand = {feed.key("Various Artists", "Dek Bass"): {"url": "https://baalti.bandcamp.com/album/dek-bass",
+                                                                 "site": "Bandcamp", "page": True}}
+            cache = {}
+            for _ in range(2):
+                albums = [{"artist": "Various Artists", "title": "Dek Bass", "appleMusicID": None, "artworkURL": None}]
+                b.add_elsewhere(albums, cache, now, [5], by_hand=by_hand)
+                self.assertEqual(albums[0]["artworkURL"], "https://f4.bcbits.com/img/a111_5.jpg")
+            self.assertEqual(len(asked), 1)                                   # read once, then kept
+            self.assertNotIn(feed.key("Various Artists", "Dek Bass"), cache)  # MusicBrainz's own record is left alone
+        finally:
+            feed.fetch, feed.allowed, b.time.sleep = real
+

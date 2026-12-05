@@ -800,6 +800,14 @@ def add_elsewhere(albums, cache, now, budget, by_hand=None):
         hand = by_hand.get(feed.key(album["artist"], album["title"]))
         if hand:
             album["elsewhere"] = {**hand, "tracks": []}
+            if not album.get("artworkURL") and bandcamp_album(hand["url"]):
+                # The cover from the Bandcamp page copied by hand, read once and kept apart from MusicBrainz's answers.
+                kept = cache.setdefault("hand|" + feed.key(album["artist"], album["title"]), {})
+                if "bandcampCover" not in kept and budget[0] > 0:
+                    budget[0] -= 1
+                    kept["bandcampCover"] = bandcamp_cover(hand["url"])
+                if kept.get("bandcampCover"):
+                    album["artworkURL"] = kept["bandcampCover"]
             continue
         k = feed.key(album["artist"], album["title"])
         held = cache.get(k)
