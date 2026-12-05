@@ -789,6 +789,33 @@ def add_elsewhere(albums, cache, now, budget, by_hand=None):
                               "tracks": (found or {}).get("tracks", [])}
         if not album.get("artworkURL") and (found or {}).get("cover"):
             album["artworkURL"] = found["cover"]
+        page = album["elsewhere"]["url"] if album["elsewhere"]["page"] else None
+        if not album.get("artworkURL") and page and bandcamp_album(page) and held is not None:
+            # No cover in the Cover Art Archive: the one on the record's own Bandcamp page, read once and kept.
+            if "bandcampCover" not in held and budget[0] > 0:
+                budget[0] -= 1
+                held["bandcampCover"] = bandcamp_cover(page)
+            if held.get("bandcampCover"):
+                album["artworkURL"] = held["bandcampCover"]
+
+
+# The cover Bandcamp puts in an album page's link preview, on its own image server.
+BANDCAMP_COVER = re.compile(r'<meta\s+property="og:image"\s+content="(https://f\d+\.bcbits\.com/img/a\d+_\d+\.jpg)"')
+
+
+def bandcamp_cover(url):
+    """The cover from a record's Bandcamp album page (its og:image, 700 px), read the way the job reads any page:
+    as DeepCutsUnearth, where robots.txt allows (Bandcamp allows album pages). None when there's none to read."""
+    if not bandcamp_album(url) or not feed.allowed(url):
+        return None
+    try:
+        page = feed.fetch(url, accept=feed.PAGE_ACCEPT).decode(errors="replace")
+        time.sleep(1)
+    except Exception as error:
+        feed.log(f"  couldn't read the Bandcamp page {url}: {error}")
+        return None
+    m = BANDCAMP_COVER.search(page[:60000])
+    return m.group(1) if m else None
 
 
 def parse_date_safe(value):
@@ -828,12 +855,14 @@ def main():
         albums = []
         def lookup(artist, title):
             cached = apple_cache.get(feed.key(artist, title))
+            if cached is not None and "missAt" in cached and cached.get("v") != feed.MATCH_VERSION:
+                cached = None  # a miss from before matching last changed: asked again, out of this run's budget
             if cached is None and lookups[0] <= 0:
                 return None
             if cached is None:
                 lookups[0] -= 1
             started = time.time()
-            apple = feed.apple_lookup(artist, title, apple_cache, "album")
+            apple = feed.apple_lookup(artist, title, apple_cache, "album", fresh_misses=True)
             if cached is None:
                 log(f"  looked up {artist} – {title}: {'found' if apple else 'not found'} ({time.time() - started:.0f}s)")
             return apple

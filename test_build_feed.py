@@ -751,6 +751,39 @@ class RadioTests(unittest.TestCase):
         finally:
             b.fetch, b.time.sleep = real, real_sleep
 
+    def test_records_apple_credits_its_own_way(self):
+        self.assertEqual(b.credit_variants("Zoë Mc Pherson feat. Jay Mitta"), ["Zoë Mc Pherson"])
+        self.assertEqual(b.credit_variants("Tomeka Reid Quartet"), ["Tomeka Reid"])
+        self.assertEqual(b.credit_variants("Djrum"), [])
+        self.assertEqual(b.artist_names("Devon Rexi meets John T. Gast"), ["Devon Rexi", "John T. Gast"])
+        self.assertFalse(b.extra_edition("3OK (feat. Jay Mitta)", "3OK"))  # a guest isn't an edition
+        hits = {"Djrum": [{"artistName": "Djrum", "collectionName": "Psychic Video (DJ - Kicks) - Single", "collectionId": 1,
+                           "releaseDate": "2026-09-02", "primaryGenreName": "Electronic"},
+                          {"artistName": "Djrum", "collectionName": "DJ - Kicks: Djrum", "collectionId": 2,
+                           "releaseDate": "2026-10-16", "primaryGenreName": "Electronic"}],
+                "Mitta": [{"artistName": "Zoë Mc Pherson", "collectionName": "3OK (feat. Jay Mitta)", "collectionId": 3,
+                           "releaseDate": "2026-10-29", "primaryGenreName": "Electronic"}],
+                "Reid": [{"artistName": "Tomeka Reid", "collectionName": "dance! skip! hop! - EP", "collectionId": 4,
+                          "releaseDate": "2025-12-12", "primaryGenreName": "Jazz"},
+                         {"artistName": "Tomeka Reid", "collectionName": "dance! skip! hop! (feat. Jason Roebke, Mary Halvorson & Tomas Fujiwara)",
+                          "collectionId": 5, "releaseDate": "2026-02-13", "primaryGenreName": "Jazz"}]}
+
+        def fetch(url, **_):
+            if "entity=musicArtist" in url:
+                return b.json.dumps({"results": []})
+            return b.json.dumps({"results": next((h for word, h in hits.items() if word in url), [])})
+
+        real, real_sleep, b.fetch, b.time.sleep = b.fetch, b.time.sleep, fetch, lambda _: None
+        try:
+            self.assertEqual(b.apple_lookup("Djrum", "DJ-Kicks", {})["id"], "2")
+            self.assertEqual(b.apple_lookup("Zoë Mc Pherson feat. Jay Mitta", "3OK", {})["id"], "3")
+            self.assertEqual(b.apple_lookup("Tomeka Reid Quartet", "Dance! Skip! Hop!", {})["id"], "5")
+            old_miss = {b.key("Djrum", "DJ-Kicks"): {"missAt": b.dt.datetime.now(b.dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}}
+            self.assertIsNone(b.apple_lookup("Djrum", "DJ-Kicks", dict(old_miss)))                 # the feed trusts it
+            self.assertEqual(b.apple_lookup("Djrum", "DJ-Kicks", dict(old_miss), fresh_misses=True)["id"], "2")
+        finally:
+            b.fetch, b.time.sleep = real, real_sleep
+
     def test_the_lead_artist_is_the_name_before_a_backing_band(self):
         self.assertEqual(b.lead_artist("Johnny Blue Skies & The Dark Clouds"), "Johnny Blue Skies")
         self.assertEqual(b.lead_artist("Avalon Emerson and the Charm"), "Avalon Emerson")
