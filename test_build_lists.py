@@ -269,6 +269,14 @@ class ReadingTests(unittest.TestCase):
                          "/music/": feed.FetchError("403", 403)})
         self.assertEqual(got[:2], (5, "archive"))
 
+    def test_a_new_reading_that_finds_a_list_replaces_the_old_one(self):
+        old = {"entries": [[1, "Quatuor Ébène", "Belcea Quartet"]] * 10 + [[None, "Get the latest reviews", "guides"]], "how": "page"}
+        new = [(n, "Artist", f"Album {n}") for n in range(1, 11)]
+        self.assertEqual(b.kept_reading(old, new, "page"), (new, "page"))       # shorter, but a list: it stands
+        self.assertEqual(b.kept_reading(old, None, "firewall")[1], "page")     # turned away: the old reading stays
+        self.assertEqual(len(b.kept_reading(old, new[:2], "page")[0]), 11)     # two lines aren't a list
+        self.assertEqual(b.kept_reading(None, None, "firewall"), (None, "firewall"))
+
     def test_never_round_a_paywall_or_a_disallow(self):
         archive = b.json.dumps({"archived_snapshots": {"closest": {"available": True, "timestamp": "20260701000000"}}})
         answers = {"robots.txt": "", "archive.org/wayback": archive, "web.archive.org": self.LIST, "/culture/": feed.FetchError("403", 403)}
