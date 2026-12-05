@@ -1107,7 +1107,7 @@ def key(artist, album):
     return clean(album) + "|" + clean(artist)
 
 
-ARTIST_JOINS = r",|&|\bfeat(?:uring)?\b\.?|\bft\b\.?|\bvs\b\.?|\bx\b|\band\b"
+ARTIST_JOINS = r",|&|\bfeat(?:uring)?\b\.?|\bft\b\.?|\bvs\b\.?|\bx\b|\band\b|\bmeets\b"
 
 
 def artist_names(artist):
@@ -1862,8 +1862,10 @@ def extra_edition(name, title):
 
 
 def editions(s):
-    """The bracketed editions in a name, worded loosely: "(Deluxe)" and "[Deluxe Edition]" are the same one."""
+    """The bracketed editions in a name, worded loosely: "(Deluxe)" and "[Deluxe Edition]" are the same one.
+    A guest ("(feat. Jay Mitta)") isn't an edition: Apple puts guests in the title, lists put them with the artist."""
     found = re.findall(r"(?<!^)[\(\[]([^)\]]*)[\)\]]", re.sub(r" - (?:EP|Single)$", "", s))
+    found = [e for e in found if not re.match(r"(?i)\s*(?:feat(?:uring)?\b|ft\b|with\b)", e)]
     words = (re.sub(r"\b(?:edition|version|the)\b|[\W_]", "", e.lower()) for e in found)
     return {w for w in words if w}
 
@@ -1919,6 +1921,18 @@ def album_by_artist(artist, title):
     return None
 
 
+# What a group's name adds to its leader's: "Tomeka Reid Quartet" is often just "Tomeka Reid" on Apple Music.
+ENSEMBLE = r"\s+(?:quartet|quintet|sextet|septet|octet|trio|duo|ensemble|band|orchestra|group)$"
+
+
+def credit_variants(artist):
+    """Other ways Apple Music may credit the same record: without a guest ("Zoë Mc Pherson feat. Jay Mitta" is
+    "Zoë Mc Pherson", the guest in the title), and without "Quartet" or "Trio" after the leader's name."""
+    plain = re.split(r"(?i)\s+(?:feat(?:uring)?\.?|ft\.?)\s+", artist or "")[0].strip()
+    variants = [plain, re.sub(ENSEMBLE, "", plain, flags=re.I).strip()]
+    return [v for v in dict.fromkeys(variants) if v and v != artist and key(v, "") != "|"]
+
+
 def composers_and_work(title):
     """A classical record's title split the way it's written, "Composers: Work": the composers' surnames and the
     work, or None for a title without a colon. "J. S. Bach" is Bach, "Mendelssohn, Enescu" and "Enescu &
@@ -1967,7 +1981,12 @@ def same_performers(artist, credit):
     return len(ours) > 1 and ours == {key(n, "") for n in artist_names(credit)}
 
 
-def apple_lookup(artist, title, cache, kind="album", loose=False):
+# Bumped when matching learns new ways to find a record, so the Best of the Year job (`fresh_misses`) asks again about
+# records it couldn't find before, within its own budget of look-ups.
+MATCH_VERSION = 2
+
+
+def apple_lookup(artist, title, cache, kind="album", loose=False, fresh_misses=False):
     """Finds the album or song in Apple's public search. Returns None when there's no confident match.
 
     `loose` is for tracklists, which credit artists their own way ("A, B" for Apple's "B & A", or one
@@ -1976,7 +1995,10 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
     k = key(artist, title)
     # "A & The Band" is often just "A" on Apple Music: the lead's name is tried too, with the title still exact.
     lead = lead_artist(artist)
-    wanted = {k, key(lead, title)}
+    wanted = {k, key(lead, title)} | {key(v, title) for v in credit_variants(artist)}
+    if kind == "album" and artist:
+        # A series named first and the artist after ("DJ - Kicks: Djrum" for Djrum's "DJ-Kicks").
+        wanted.add(key(artist, f"{title} {artist}"))
     cache_key = k if kind == "album" else "song:" + k
     USED_LOOKUPS.add(cache_key)
     unsure = False  # the plain-record check couldn't be made
@@ -1989,6 +2011,7 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
         # A miss is trusted for two days, then tried again (new releases show up late).
         # A loose search doesn't trust a miss from a strict one.
         if ("missAt" in hit and (not loose or hit.get("loose")) and (lead == artist or hit.get("lead"))
+                and (not fresh_misses or hit.get("v") == MATCH_VERSION)
                 and (dt.datetime.now(dt.timezone.utc) - parse_date(hit["missAt"])).days < 2):
             return None
     name_field, id_field = ("collectionName", "collectionId") if kind == "album" else ("trackName", "trackId")
@@ -2065,7 +2088,7 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
         if not result and kind == "album" and artist:
             # Apple's search leaves out many recent albums ("Geese Getting Killed" finds nothing), but the artist's
             # own list of albums has them: find the artist, then the album among theirs.
-            for credit in dict.fromkeys([artist, lead]):
+            for credit in dict.fromkeys([artist, lead] + credit_variants(artist)):
                 result = album_by_artist(credit, title)
                 if result:
                     break
@@ -2077,7 +2100,8 @@ def apple_lookup(artist, title, cache, kind="album", loose=False):
     if result and not unsure:
         result["checked"] = True
     cache[cache_key] = result or {"missAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                                  **({"loose": True} if loose else {}), **({"lead": True} if lead != artist else {})}
+                                  **({"loose": True} if loose else {}), **({"lead": True} if lead != artist else {}),
+                                  "v": MATCH_VERSION}
     return result
 
 

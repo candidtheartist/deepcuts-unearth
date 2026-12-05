@@ -403,3 +403,31 @@ class ElsewhereByHandTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BandcampCoverTests(unittest.TestCase):
+    def test_a_bandcamp_page_gives_the_cover_the_cover_art_archive_lacks(self):
+        page = b'<head><meta property="og:image" content="https://f4.bcbits.com/img/a3086820908_5.jpg"></head>'
+        asked = []
+
+        def fetch(url, **_):
+            asked.append(url)
+            return page
+
+        real = (feed.fetch, feed.allowed, b.time.sleep)
+        feed.fetch, feed.allowed, b.time.sleep = fetch, (lambda url: True), (lambda _: None)
+        try:
+            now = b.dt.datetime.now(b.dt.timezone.utc)
+            cache = {feed.key("Zoë Mc Pherson", "3OK"): {"at": b.stamp(now), "found": {
+                "url": "https://svbkvlt.bandcamp.com/album/3ok", "site": "Bandcamp", "page": True, "tracks": []}}}
+            albums = [{"artist": "Zoë Mc Pherson", "title": "3OK", "appleMusicID": None, "artworkURL": None}]
+            b.add_elsewhere(albums, cache, now, [5], by_hand={})
+            self.assertEqual(albums[0]["artworkURL"], "https://f4.bcbits.com/img/a3086820908_5.jpg")
+            albums[0]["artworkURL"] = None
+            b.add_elsewhere(albums, cache, now, [5], by_hand={})            # kept: the page isn't read again
+            self.assertEqual(len(asked), 1)
+            self.assertEqual(albums[0]["artworkURL"], "https://f4.bcbits.com/img/a3086820908_5.jpg")
+            self.assertIsNone(b.bandcamp_cover("https://bandcamp.com/search?q=3OK"))   # only album pages
+        finally:
+            feed.fetch, feed.allowed, b.time.sleep = real
+
