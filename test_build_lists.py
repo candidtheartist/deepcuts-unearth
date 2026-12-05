@@ -92,6 +92,14 @@ class MergeTests(unittest.TestCase):
 
 
 class FindingListsTests(unittest.TestCase):
+    def test_a_list_found_in_a_feed_still_counts_once_the_post_leaves_the_feed(self):
+        memory = {}
+        post = {"url": "https://example.com/aoty-2026", "outlet": "Saving Country Music", "title": "Albums of 2026",
+                "year": 2026, "soFar": False}
+        self.assertEqual(b.remember_discovered(memory, [post], {2026}), [post])
+        self.assertEqual(b.remember_discovered(memory, [], {2026}), [post])     # gone from the feed, still counted
+        self.assertEqual(b.remember_discovered(memory, [], {2027}), [])         # a year no longer built is let go
+
     def test_which_headlines_are_year_end_album_lists(self):
         for title, year in [("The 50 Best Albums of 2025", 2025), ("Albums of the Year 2025", 2025),
                             ("2025 Albums of the Year", 2025), ("Our Favourite Albums of 2026", 2026),
