@@ -221,6 +221,10 @@ class LayoutTests(unittest.TestCase):
             (4, "Alexander Malofeev", "Forgotten Melodies"),
             (5, "Elizabeth Watts, BBC Scottish Symphony Orchestra, Rumon Gamba", "Mel Bonis: Orchestral Works")])
         self.assertEqual(b.performers("Aigul Akhmetshina, Mezzo-Soprano, Antonio Pappano, Piano"), "Aigul Akhmetshina, Antonio Pappano")
+        # A long credit of several performers still counts when the lists are added up.
+        lists = [{"id": "the-classic-2026", "entries": [(n, a, t) for n, a, t in self.entries(classic)]}]
+        self.assertIn("Mel Bonis: Orchestral Works", [e["title"] for e in b.aggregate(lists)])
+        self.assertFalse(b.plausible("Words by Someone Who Writes A Lot About Records", "Album"))
 
     def test_bylines_and_dates_are_not_entries(self):
         for text in ("Chris Published – June 26, 2026", "Words: FLOOD Staff", "Photo: Ran Liwen", "Join our community – Join our community"):
