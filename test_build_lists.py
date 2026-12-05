@@ -66,6 +66,24 @@ class MergeTests(unittest.TestCase):
         page = [(60, "Geese", "Getting Killed"), (58, "Rosalía", "LUX"), (56, "Blood Orange", "Essex Honey")]
         self.assertEqual([r for r, _, _ in b.merged(page, self.INDEX)], [1, 2, 3, 4])
 
+    def test_a_page_line_split_in_the_wrong_place_takes_the_indexs_names(self):
+        # The Line of Best Fit's "URGH by Mandy, Indiana", Louder Than War's "Sunn 0)))" with a zero, Complex's
+        # "& Alchemist" and "And" for "&": each is the index's album, not a second one under a name no one else uses.
+        index = self.INDEX + [(6, "Mandy, Indiana", "Urgh"), (7, "Sunn O)))", "Sunn O)))"),
+                              (8, "Erykah Badu & The Alchemist", "Before the World Blows"),
+                              (10, "Evil Blizzard", "Death Songs & Lullabies")]
+        page = self.INDEX + [(6, "URGH by Mandy", "Indiana"), (7, "Sunn 0)))", "Sunn 0)))"),
+                             (8, "Erykah Badu & Alchemist", "Before the World Blows"),
+                             (10, "Evil Blizzard", "Death Songs And Lullabies")]
+        self.assertEqual(b.merged(page, index), index)
+
+    def test_a_page_line_with_two_possible_twins_is_left_as_it_is(self):
+        index = self.INDEX + [(5, "Indiana", "Mandy"), (6, "Mandy", "Indiana")]
+        page = self.INDEX + [(6, "Mandy Indiana", "")]
+        self.assertIn((6, "Mandy Indiana", ""), b.merged(page, index))
+        self.assertTrue(b.same_words((1, "Rosalía", "Lux"), (1, "Rosalia", "LUX")))
+        self.assertFalse(b.same_words((1, "Sunn O)))", "Life Metal"), (1, "Sunn O)))", "Pyroclasts")))
+
     def test_a_page_has_to_find_most_of_the_indexs_albums(self):
         self.assertTrue(b.agrees(self.INDEX[:3], self.INDEX))
         self.assertFalse(b.agrees([(1, "Someone", "Else")] * 6, self.INDEX))

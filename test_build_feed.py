@@ -755,6 +755,8 @@ class RadioTests(unittest.TestCase):
         self.assertEqual(b.credit_variants("Zoë Mc Pherson feat. Jay Mitta"), ["Zoë Mc Pherson"])
         self.assertEqual(b.credit_variants("Tomeka Reid Quartet"), ["Tomeka Reid"])
         self.assertEqual(b.credit_variants("Djrum"), [])
+        self.assertEqual(b.credit_variants("Ca7riel y Paco Amoroso"), ["Ca7riel & Paco Amoroso"])
+        self.assertEqual(b.credit_variants("Jenny Hval"), [])   # a "y" inside a name stays
         self.assertEqual(b.artist_names("Devon Rexi meets John T. Gast"), ["Devon Rexi", "John T. Gast"])
         self.assertFalse(b.extra_edition("3OK (feat. Jay Mitta)", "3OK"))  # a guest isn't an edition
         hits = {"Djrum": [{"artistName": "Djrum", "collectionName": "Psychic Video (DJ - Kicks) - Single", "collectionId": 1,

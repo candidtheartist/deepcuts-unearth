@@ -1927,9 +1927,10 @@ ENSEMBLE = r"\s+(?:quartet|quintet|sextet|septet|octet|trio|duo|ensemble|band|or
 
 def credit_variants(artist):
     """Other ways Apple Music may credit the same record: without a guest ("Zoë Mc Pherson feat. Jay Mitta" is
-    "Zoë Mc Pherson", the guest in the title), and without "Quartet" or "Trio" after the leader's name."""
+    "Zoë Mc Pherson", the guest in the title), without "Quartet" or "Trio" after the leader's name, and with
+    Spanish "y" as "&" ("Ca7riel y Paco Amoroso" is "CA7RIEL & Paco Amoroso")."""
     plain = re.split(r"(?i)\s+(?:feat(?:uring)?\.?|ft\.?)\s+", artist or "")[0].strip()
-    variants = [plain, re.sub(ENSEMBLE, "", plain, flags=re.I).strip()]
+    variants = [plain, re.sub(ENSEMBLE, "", plain, flags=re.I).strip(), re.sub(r"\s+y\s+", " & ", plain)]
     return [v for v in dict.fromkeys(variants) if v and v != artist and key(v, "") != "|"]
 
 
