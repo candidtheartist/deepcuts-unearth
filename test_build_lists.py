@@ -66,6 +66,24 @@ class MergeTests(unittest.TestCase):
         page = [(60, "Geese", "Getting Killed"), (58, "Rosalía", "LUX"), (56, "Blood Orange", "Essex Honey")]
         self.assertEqual([r for r, _, _ in b.merged(page, self.INDEX)], [1, 2, 3, 4])
 
+    def test_a_page_line_split_in_the_wrong_place_takes_the_indexs_names(self):
+        # The Line of Best Fit's "URGH by Mandy, Indiana", Louder Than War's "Sunn 0)))" with a zero, Complex's
+        # "& Alchemist" and "And" for "&": each is the index's album, not a second one under a name no one else uses.
+        index = self.INDEX + [(6, "Mandy, Indiana", "Urgh"), (7, "Sunn O)))", "Sunn O)))"),
+                              (8, "Erykah Badu & The Alchemist", "Before the World Blows"),
+                              (10, "Evil Blizzard", "Death Songs & Lullabies")]
+        page = self.INDEX + [(6, "URGH by Mandy", "Indiana"), (7, "Sunn 0)))", "Sunn 0)))"),
+                             (8, "Erykah Badu & Alchemist", "Before the World Blows"),
+                             (10, "Evil Blizzard", "Death Songs And Lullabies")]
+        self.assertEqual(b.merged(page, index), index)
+
+    def test_a_page_line_with_two_possible_twins_is_left_as_it_is(self):
+        index = self.INDEX + [(5, "Indiana", "Mandy"), (6, "Mandy", "Indiana")]
+        page = self.INDEX + [(6, "Mandy Indiana", "")]
+        self.assertIn((6, "Mandy Indiana", ""), b.merged(page, index))
+        self.assertTrue(b.same_words((1, "Rosalía", "Lux"), (1, "Rosalia", "LUX")))
+        self.assertFalse(b.same_words((1, "Sunn O)))", "Life Metal"), (1, "Sunn O)))", "Pyroclasts")))
+
     def test_a_page_has_to_find_most_of_the_indexs_albums(self):
         self.assertTrue(b.agrees(self.INDEX[:3], self.INDEX))
         self.assertFalse(b.agrees([(1, "Someone", "Else")] * 6, self.INDEX))
@@ -428,6 +446,36 @@ class BandcampCoverTests(unittest.TestCase):
             self.assertEqual(len(asked), 1)
             self.assertEqual(albums[0]["artworkURL"], "https://f4.bcbits.com/img/a3086820908_5.jpg")
             self.assertIsNone(b.bandcamp_cover("https://bandcamp.com/search?q=3OK"))   # only album pages
+        finally:
+            feed.fetch, feed.allowed, b.time.sleep = real
+
+    def test_a_link_copied_by_hand_gets_its_bandcamp_cover_too(self):
+        page = b'<meta property="og:image" content="https://f4.bcbits.com/img/a111_5.jpg">'
+        asked = []
+        real = (feed.fetch, feed.allowed, b.time.sleep)
+        feed.fetch, feed.allowed, b.time.sleep = (lambda url, **_: asked.append(url) or page), (lambda url: True), (lambda _: None)
+        try:
+            now = b.dt.datetime.now(b.dt.timezone.utc)
+            by_hand = {feed.key("Various Artists", "Dek Bass"): {"url": "https://baalti.bandcamp.com/album/dek-bass",
+                                                                 "site": "Bandcamp", "page": True}}
+            cache = {}
+            for _ in range(2):
+                albums = [{"artist": "Various Artists", "title": "Dek Bass", "appleMusicID": None, "artworkURL": None}]
+                b.add_elsewhere(albums, cache, now, [5], by_hand=by_hand)
+                self.assertEqual(albums[0]["artworkURL"], "https://f4.bcbits.com/img/a111_5.jpg")
+            self.assertEqual(len(asked), 1)                                   # read once, then kept
+            self.assertNotIn(feed.key("Various Artists", "Dek Bass"), cache)  # MusicBrainz's own record is left alone
+            # A page that couldn't be read is asked again later, not given up on for good.
+            failed = {}
+            feed.fetch = lambda url, **_: (_ for _ in ()).throw(OSError("timed out"))
+            b.add_elsewhere([{"artist": "Various Artists", "title": "Dek Bass", "appleMusicID": None, "artworkURL": None}],
+                            failed, now, [5], by_hand=by_hand)
+            feed.fetch = lambda url, **_: page
+            later = [{"artist": "Various Artists", "title": "Dek Bass", "appleMusicID": None, "artworkURL": None}]
+            b.add_elsewhere(later, failed, now, [5], by_hand=by_hand)
+            self.assertIsNone(later[0]["artworkURL"])                         # not straight away
+            b.add_elsewhere(later, failed, now + b.dt.timedelta(days=b.ELSEWHERE_DAYS), [5], by_hand=by_hand)
+            self.assertEqual(later[0]["artworkURL"], "https://f4.bcbits.com/img/a111_5.jpg")
         finally:
             feed.fetch, feed.allowed, b.time.sleep = real
 

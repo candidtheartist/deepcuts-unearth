@@ -27,6 +27,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 
 import build_feed as feed
@@ -431,12 +432,39 @@ def merged(page_entries, index_entries):
     if not index_entries:
         return page_entries
     places = {feed.key(a, b): r for r, a, b in index_entries}
+    # A page line read with its names split in the wrong place ("URGH by Mandy, Indiana" as the artist "URGH by
+    # Mandy" and the album "Indiana") or spelt a little differently ("Sunn 0)))", "& Alchemist") is the index's
+    # album with the same words, when exactly one of those is left over: it takes the index's names, or the list
+    # would count the album twice, once under a name no one else uses.
+    given = {feed.key(a, b) for _, a, b in page_entries}
+    spare = [e for e in index_entries if feed.key(e[1], e[2]) not in given]
+    def twin(entry):
+        if feed.key(entry[1], entry[2]) in places:
+            return entry
+        same = [e for e in spare if same_words(e, entry)]
+        return (entry[0], same[0][1], same[0][2]) if len(same) == 1 else entry
+    page_entries = [twin(e) for e in page_entries]
     shared = [(r, places[feed.key(a, b)]) for r, a, b in page_entries if feed.key(a, b) in places]
     if any(r is not None for r, _, _ in index_entries) and sum(1 for ours, theirs in shared if ours == theirs) < 0.7 * len(shared):
         page_entries = [(places.get(feed.key(a, b)), a, b) for _, a, b in page_entries]
     ours = {feed.key(a, b) for _, a, b in page_entries}
     combined = page_entries + [e for e in index_entries if feed.key(e[1], e[2]) not in ours]
     return sorted(combined, key=lambda e: (e[0] is None, e[0] or 0)) if any(r is not None for r, _, _ in combined) else combined
+
+
+LINKING_WORDS = {"the", "and", "by", "y"}
+
+
+def same_words(one, other):
+    """Whether two (place, artist, album) lines name the same words, wherever the artist ends and the album starts:
+    "&", "+" and "and" are one, "the", "by" and Spanish "y" don't count, and a lone "0" is the letter."""
+    def words(entry):
+        text = "".join(c for c in unicodedata.normalize("NFKD", f"{entry[1]} {entry[2]}") if not unicodedata.combining(c))
+        text = text.lower().replace("&", " and ").replace("+", " and ")
+        found = ["o" if w == "0" else w for w in re.findall(r"[^\W_]+", text)]
+        return sorted(w for w in found if w not in LINKING_WORDS)
+    mine = words(one)
+    return bool(mine) and mine == words(other)
 
 
 def agrees(page_entries, index_entries):
@@ -772,6 +800,17 @@ def add_elsewhere(albums, cache, now, budget, by_hand=None):
         hand = by_hand.get(feed.key(album["artist"], album["title"]))
         if hand:
             album["elsewhere"] = {**hand, "tracks": []}
+            if not album.get("artworkURL") and bandcamp_album(hand["url"]):
+                # The cover from the Bandcamp page copied by hand, read once and kept apart from MusicBrainz's answers.
+                # A page that gave no cover (or couldn't be read) is asked again after ELSEWHERE_DAYS.
+                kept = cache.setdefault("hand|" + feed.key(album["artist"], album["title"]), {})
+                tried = parse_date_safe(kept.get("at"))
+                stale = not kept.get("bandcampCover") and (tried is None or (now - tried).days >= ELSEWHERE_DAYS)
+                if stale and budget[0] > 0:
+                    budget[0] -= 1
+                    kept.update(bandcampCover=bandcamp_cover(hand["url"]), at=stamp(now))
+                if kept.get("bandcampCover"):
+                    album["artworkURL"] = kept["bandcampCover"]
             continue
         k = feed.key(album["artist"], album["title"])
         held = cache.get(k)
