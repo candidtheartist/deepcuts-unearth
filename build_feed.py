@@ -1984,7 +1984,7 @@ def same_performers(artist, credit):
 
 # Bumped when matching learns new ways to find a record, so the Best of the Year job (`fresh_misses`) asks again about
 # records it couldn't find before, within its own budget of look-ups.
-MATCH_VERSION = 2
+MATCH_VERSION = 3
 
 
 def apple_lookup(artist, title, cache, kind="album", loose=False, fresh_misses=False):
