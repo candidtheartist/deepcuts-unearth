@@ -465,6 +465,17 @@ class BandcampCoverTests(unittest.TestCase):
                 self.assertEqual(albums[0]["artworkURL"], "https://f4.bcbits.com/img/a111_5.jpg")
             self.assertEqual(len(asked), 1)                                   # read once, then kept
             self.assertNotIn(feed.key("Various Artists", "Dek Bass"), cache)  # MusicBrainz's own record is left alone
+            # A page that couldn't be read is asked again later, not given up on for good.
+            failed = {}
+            feed.fetch = lambda url, **_: (_ for _ in ()).throw(OSError("timed out"))
+            b.add_elsewhere([{"artist": "Various Artists", "title": "Dek Bass", "appleMusicID": None, "artworkURL": None}],
+                            failed, now, [5], by_hand=by_hand)
+            feed.fetch = lambda url, **_: page
+            later = [{"artist": "Various Artists", "title": "Dek Bass", "appleMusicID": None, "artworkURL": None}]
+            b.add_elsewhere(later, failed, now, [5], by_hand=by_hand)
+            self.assertIsNone(later[0]["artworkURL"])                         # not straight away
+            b.add_elsewhere(later, failed, now + b.dt.timedelta(days=b.ELSEWHERE_DAYS), [5], by_hand=by_hand)
+            self.assertEqual(later[0]["artworkURL"], "https://f4.bcbits.com/img/a111_5.jpg")
         finally:
             feed.fetch, feed.allowed, b.time.sleep = real
 
