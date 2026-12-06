@@ -22,6 +22,7 @@ import shutil
 import string
 import subprocess
 import sys
+import tempfile
 import time
 import unicodedata
 import urllib.error
@@ -1041,14 +1042,25 @@ def fetch_via_relay(url, timeout, accept, original):
 
 def relay_once(address, timeout, accept, headers):
     """One request to the relay. Unlike `fetch_once` it keeps the relay's answer when it says no, so the log can say
-    why: the relay's own refusal (`X-Relay-Refused`: robots, challenge, not-listed) and what the site answered it."""
-    result = subprocess.run(
-        ["curl", "--silent", "--show-error", "--compressed", "--max-time", str(timeout), "--dump-header", "-",
-         "--user-agent", USER_AGENT, "--header", f"Accept: {accept}", "--header", "@-", address],
-        input="\n".join(headers).encode(), capture_output=True)  # the password goes in on stdin, never on the command line
-    if result.returncode != 0:
-        raise FetchError(result.stderr.decode(errors="replace").strip() or f"curl exit {result.returncode}")
-    return relay_answer(result.stdout)
+    why: the relay's own refusal (`X-Relay-Refused`: robots, challenge, not-listed) and what the site answered it.
+    It retries as `fetch_once` does. Headers and body go to files: curl adds each try's headers to the header file but
+    starts the body afresh, so the last block of headers belongs to the body that's kept."""
+    if not shutil.which("curl"):
+        return fetch_once(address, timeout, accept, headers)
+    with tempfile.TemporaryDirectory() as folder:
+        head_file, body_file = os.path.join(folder, "head"), os.path.join(folder, "body")
+        result = subprocess.run(
+            ["curl", "--silent", "--show-error", "--compressed", "--max-time", str(timeout),
+             "--retry", "2", "--retry-max-time", "60", "--dump-header", head_file, "--output", body_file,
+             "--user-agent", USER_AGENT, "--header", f"Accept: {accept}", "--header", "@-", address],
+            input="\n".join(headers).encode(), capture_output=True)  # the password goes in on stdin, never on the command line
+        if result.returncode != 0:
+            raise FetchError(result.stderr.decode(errors="replace").strip() or f"curl exit {result.returncode}")
+        with open(head_file, "rb") as file:
+            blocks = [block for block in file.read().split(b"\r\n\r\n") if block.strip()]
+        with open(body_file, "rb") as file:
+            body = file.read()
+    return relay_answer((blocks[-1] if blocks else b"") + b"\r\n\r\n" + body)
 
 
 def relay_answer(raw):
