@@ -1191,7 +1191,7 @@ class RelayTests(unittest.TestCase):
     """A 403 from GitHub's servers is asked again through the Cloudflare relay, when it's set up."""
 
     def setUp(self):
-        self.saved = b.fetch_direct, b.fetch_once, b.RELAY_URL, b.RELAY_TOKEN, dict(b.RELAYED)
+        self.saved = b.fetch_direct, b.relay_once, b.RELAY_URL, b.RELAY_TOKEN, dict(b.RELAYED)
         self.relay_asked = []
         b.RELAYED.clear()
 
@@ -1208,10 +1208,10 @@ class RelayTests(unittest.TestCase):
                 raise b.FetchError("The requested URL returned error: 403", 403)
             return b"relayed"
 
-        b.fetch_direct, b.fetch_once = direct, once
+        b.fetch_direct, b.relay_once = direct, once
 
     def tearDown(self):
-        b.fetch_direct, b.fetch_once, b.RELAY_URL, b.RELAY_TOKEN, saved = self.saved
+        b.fetch_direct, b.relay_once, b.RELAY_URL, b.RELAY_TOKEN, saved = self.saved
         b.RELAYED.clear()
         b.RELAYED.update(saved)
 
@@ -1228,7 +1228,7 @@ class RelayTests(unittest.TestCase):
         self.assertEqual(url, "https://relay.example/fetch?url=https%3A%2F%2Ffirstfloor.substack.com%2Ffeed")
         self.assertEqual(accept, b.FEED_ACCEPT)
         self.assertEqual(headers, ("Authorization: Bearer pw",))
-        self.assertEqual(b.RELAYED["firstfloor.substack.com"], {"ok": 1, "refused": 0})
+        self.assertEqual(b.RELAYED["firstfloor.substack.com"], {"ok": 1, "refused": 0, "why": []})
 
     def test_only_a_403_and_never_a_request_with_its_own_key(self):
         b.RELAY_URL, b.RELAY_TOKEN = "https://relay.example", "pw"
@@ -1261,7 +1261,8 @@ class RelayTests(unittest.TestCase):
         with self.assertRaises(b.FetchError) as caught:
             b.fetch("https://boomkat.com/new-releases.rss")
         self.assertEqual(caught.exception.status, 403)
-        self.assertEqual(b.RELAYED["boomkat.com"], {"ok": 0, "refused": 1})
+        self.assertEqual(b.RELAYED["boomkat.com"]["refused"], 1)
+        self.assertIn("/new-releases.rss", b.RELAYED["boomkat.com"]["why"][0])
 
     def test_robots_txt_goes_through_the_relay_too(self):
         b.RELAY_URL, b.RELAY_TOKEN = "https://relay.example", "pw"
@@ -1271,5 +1272,44 @@ class RelayTests(unittest.TestCase):
             self.assertTrue(b.allowed("https://firstfloor.substack.com/feed"))  # "relayed" is a robots.txt with no rules
             self.assertIn("robots.txt", self.relay_asked[0][0])
         finally:
+            b.ROBOTS.clear()
+            b.ROBOTS.update(saved)
+
+
+class RelayAnswerTests(unittest.TestCase):
+    """What the build makes of the relay's answer, so a refusal in the log says whose it was."""
+
+    def test_a_200_gives_the_body(self):
+        raw = b"HTTP/2 200\r\ncontent-type: application/rss+xml\r\nx-relay-status: 200\r\n\r\n<rss/>"
+        self.assertEqual(b.relay_answer(raw), b"<rss/>")
+
+    def test_a_refusal_says_whose_it_was(self):
+        cases = [
+            (b"HTTP/2 403\r\nx-relay-refused: robots\r\n\r\nrobots.txt asks this job to keep out\n", "relay answered 403 (robots)"),
+            (b"HTTP/2 403\r\nx-relay-status: 403\r\nx-relay-refused: challenge\r\n\r\nJust a moment",
+             "relay answered 403 (challenge), the site answered it 403"),
+            (b"HTTP/2 429\r\nx-relay-status: 429\r\n\r\nslow down", "relay answered 429, the site answered it 429"),
+            (b"HTTP/2 401\r\ncontent-type: text/plain\r\n\r\nNo.\n", "relay answered 401: No."),
+        ]
+        for raw, why in cases:
+            with self.assertRaises(b.FetchError) as caught:
+                b.relay_answer(raw)
+            self.assertEqual(str(caught.exception), why)
+            self.assertEqual(caught.exception.status, int(raw[7:10]))
+
+
+class RobotsReasonTests(unittest.TestCase):
+    def test_a_robots_txt_that_cant_be_read_says_so_rather_than_that_the_site_said_no(self):
+        real, saved = b.fetch, dict(b.ROBOTS)
+        b.ROBOTS.clear()
+        try:
+            b.fetch = lambda url, **k: (_ for _ in ()).throw(b.FetchError("returned error: 403", 403))
+            self.assertFalse(b.allowed("https://blocked.example/feed"))
+            self.assertIn("couldn't be read (403)", b.keep_out_reason("https://blocked.example/feed"))
+            b.fetch = lambda url, **k: b"User-agent: *\nDisallow: /\n"
+            self.assertFalse(b.allowed("https://closed.example/feed"))
+            self.assertEqual(b.keep_out_reason("https://closed.example/feed"), "robots.txt asks this job to keep out")
+        finally:
+            b.fetch = real
             b.ROBOTS.clear()
             b.ROBOTS.update(saved)

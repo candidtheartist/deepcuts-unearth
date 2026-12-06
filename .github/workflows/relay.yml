@@ -65,7 +65,7 @@ jobs:
             echo "::notice::Copy $address into the repository variable UNEARTH_RELAY_URL so the builds use the relay."
           fi
           sleep 10  # a new Worker can take a few seconds to answer everywhere
-          for url in https://firstfloor.substack.com/feed https://boomkat.com/new-releases.rss; do
+          for url in https://firstfloor.substack.com/robots.txt https://firstfloor.substack.com/feed https://boomkat.com/robots.txt https://boomkat.com/new-releases.rss; do
             code=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 60 \
               --header @- "$address/fetch?url=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$url")" \
               <<< "Authorization: Bearer $RELAY_TOKEN")
