@@ -22,6 +22,7 @@ import shutil
 import string
 import subprocess
 import sys
+import tempfile
 import time
 import unicodedata
 import urllib.error
@@ -1025,17 +1026,60 @@ def fetch(url, timeout=30, accept="*/*", headers=()):
 
 def fetch_via_relay(url, timeout, accept, original):
     site = urllib.parse.urlsplit(url).netloc
-    tally = RELAYED.setdefault(site, {"ok": 0, "refused": 0})
+    tally = RELAYED.setdefault(site, {"ok": 0, "refused": 0, "why": []})
     address = f"{RELAY_URL}/fetch?url={urllib.parse.quote(url, safe='')}"
     try:
-        data = fetch_once(address, timeout, accept, headers=(f"Authorization: Bearer {RELAY_TOKEN}",))
+        data = relay_once(address, timeout, accept, headers=(f"Authorization: Bearer {RELAY_TOKEN}",))
     except Exception as error:
         tally["refused"] += 1
+        tally["why"].append(f"{urllib.parse.urlsplit(url).path or '/'}: {error}")
         log(f"  relay couldn't read {url} either: {error}")
         raise original from error  # the site's own answer is the one that counts
     tally["ok"] += 1
     log(f"  read {url} through the relay")
     return data
+
+
+def relay_once(address, timeout, accept, headers):
+    """One request to the relay. Unlike `fetch_once` it keeps the relay's answer when it says no, so the log can say
+    why: the relay's own refusal (`X-Relay-Refused`: robots, challenge, not-listed) and what the site answered it.
+    It retries as `fetch_once` does. Headers and body go to files: curl adds each try's headers to the header file but
+    starts the body afresh, so the last block of headers belongs to the body that's kept."""
+    if not shutil.which("curl"):
+        return fetch_once(address, timeout, accept, headers)
+    with tempfile.TemporaryDirectory() as folder:
+        head_file, body_file = os.path.join(folder, "head"), os.path.join(folder, "body")
+        result = subprocess.run(
+            ["curl", "--silent", "--show-error", "--compressed", "--max-time", str(timeout),
+             "--retry", "2", "--retry-max-time", "60", "--dump-header", head_file, "--output", body_file,
+             "--user-agent", USER_AGENT, "--header", f"Accept: {accept}", "--header", "@-", address],
+            input="\n".join(headers).encode(), capture_output=True)  # the password goes in on stdin, never on the command line
+        if result.returncode != 0:
+            raise FetchError(result.stderr.decode(errors="replace").strip() or f"curl exit {result.returncode}")
+        with open(head_file, "rb") as file:
+            blocks = [block for block in file.read().split(b"\r\n\r\n") if block.strip()]
+        with open(body_file, "rb") as file:
+            body = file.read()
+    return relay_answer((blocks[-1] if blocks else b"") + b"\r\n\r\n" + body)
+
+
+def relay_answer(raw):
+    """The body of a relay answer (headers, a blank line, then the body), or a FetchError that says why it said no."""
+    head, _, body = raw.partition(b"\r\n\r\n")
+    lines = head.decode(errors="replace").split("\r\n")
+    status = int(re.search(r"\s(\d{3})", lines[0]).group(1)) if lines and re.search(r"\s(\d{3})", lines[0]) else 0
+    fields = {k.strip().lower(): v.strip() for k, _, v in (line.partition(":") for line in lines[1:])}
+    if 200 <= status < 300:
+        return body
+    refused, site_said = fields.get("x-relay-refused"), fields.get("x-relay-status")
+    why = f"relay answered {status}"
+    if refused:
+        why += f" ({refused})"
+    if site_said:
+        why += f", the site answered it {site_said}"
+    elif not refused:
+        why += f": {body[:80].decode(errors='replace').strip()}"
+    raise FetchError(why, status)
 
 
 def fetch_direct(url, timeout=30, accept="*/*", headers=()):
@@ -1198,7 +1242,7 @@ def read_feed(address):
     """The items in one feed, or the error that stopped it. A feed is read only where robots.txt allows, as a page is."""
     try:
         if not allowed(address):
-            raise RuntimeError("robots.txt asks this job to keep out")
+            raise RuntimeError(keep_out_reason(address))
         data = fetch(address, accept=FEED_ACCEPT)
         if data.lstrip()[:15].lower().startswith((b"<!doctype html", b"<html")):
             raise RuntimeError("got a web page instead of a feed (the site may be turning this client away)")
@@ -1212,7 +1256,7 @@ def read_listing(address, listing):
     robots.txt allows, as a feed is. A listing that needs an API key says so with `listing.headers`."""
     try:
         if not allowed(address):
-            raise RuntimeError("robots.txt asks this job to keep out")
+            raise RuntimeError(keep_out_reason(address))
         headers = listing.headers() if hasattr(listing, "headers") else ()
         if headers is None:
             raise RuntimeError("needs an API key (see README)")
@@ -1222,6 +1266,8 @@ def read_listing(address, listing):
 
 
 ROBOTS = {}
+# Why a site's robots.txt couldn't be read, for the status line: "keep out" alone hid whether the site said so.
+ROBOTS_WHY = {}
 
 
 class RobotsRules:
@@ -1277,6 +1323,11 @@ class RobotsRules:
         return best is None or best[1]
 
 
+def keep_out_reason(url):
+    parts = urllib.parse.urlsplit(url)
+    return ROBOTS_WHY.get(f"{parts.scheme}://{parts.netloc}", "robots.txt asks this job to keep out")
+
+
 def allowed(url):
     """Whether the site's robots.txt lets this job read the page, read the way RFC 9309 says: a site with no
     robots.txt (404, 410 or another 4xx) allows everything, one that refuses to show it (401, 403), asks the job to
@@ -1284,6 +1335,7 @@ def allowed(url):
     parts = urllib.parse.urlsplit(url)
     site = f"{parts.scheme}://{parts.netloc}"
     if site not in ROBOTS:
+        ROBOTS_WHY.pop(site, None)
         try:
             ROBOTS[site] = RobotsRules(fetch(site + "/robots.txt", accept="text/plain,*/*").decode(errors="replace").splitlines())
         except FetchError as error:
@@ -1292,8 +1344,10 @@ def allowed(url):
                 ROBOTS[site] = RobotsRules([])  # no robots.txt: nothing is off limits
             else:
                 ROBOTS[site] = None
-        except Exception:
+                ROBOTS_WHY[site] = f"robots.txt couldn't be read ({error.status or error}), so this job keeps out"
+        except Exception as error:
             ROBOTS[site] = None
+            ROBOTS_WHY[site] = f"robots.txt couldn't be read ({error}), so this job keeps out"
     return bool(ROBOTS[site]) and ROBOTS[site].can_fetch(USER_AGENT, url)
 
 
@@ -2360,6 +2414,8 @@ def main():
         print(f"  {source}: {result}")
     for site, tally in sorted(RELAYED.items()):
         print(f"  through the relay: {site}: {tally['ok']} read, {tally['refused']} turned away there too")
+        for why in tally.get("why", [])[:3]:
+            print(f"    {why}")
     for genre, name in dict((g, name) for g, name, _ in GENRES).items():
         print(f"  {name}: {sum(genre in a['genres'] for a in albums)} albums, {sum(genre in a['genres'] for a in songs)} songs")
     if not albums and not songs:
