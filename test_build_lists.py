@@ -84,6 +84,64 @@ class MergeTests(unittest.TestCase):
         self.assertTrue(b.same_words((1, "Rosalía", "Lux"), (1, "Rosalia", "LUX")))
         self.assertFalse(b.same_words((1, "Sunn O)))", "Life Metal"), (1, "Sunn O)))", "Pyroclasts")))
 
+    def test_the_index_giving_a_page_lines_record_another_credit_is_not_a_second_album(self):
+        # The Nation's page reads "Ted Hearne – Farming", the index has the full credit; Louder Than War's page misspells
+        # Charli XCX. Each is the page line's record: kept aside as its other name, not added as another album. Two
+        # records that only share a title are both kept.
+        index = self.INDEX + [(None, "Ted Hearne / The Crossing / Donald Nally", "Farming"), (99, "Charli XCX", "Music, Fashion, Film"),
+                              (None, "Bartees Strange", "Horror")]
+        page = self.INDEX + [(None, "Ted Hearne", "Farming"), (99, "Charlie XCX", "Music Fashion Film"), (14, "Mekons", "Horror")]
+        alternates = {}
+        got = b.merged(page, index, alternates)
+        self.assertEqual(sorted(got, key=str), sorted(page + [(None, "Bartees Strange", "Horror")], key=str))
+        self.assertEqual(alternates, {("Ted Hearne", "Farming"): ("Ted Hearne / The Crossing / Donald Nally", "Farming"),
+                                      ("Charlie XCX", "Music Fashion Film"): ("Charli XCX", "Music, Fashion, Film")})
+
+    def test_a_page_line_read_without_its_place_takes_the_index_rows(self):
+        # TIME's page reads "1.Wendy Eisenberg" with no place; the index has Wendy Eisenberg at #1. Folding the index's
+        # row into the line keeps the #1. BrooklynVegan's "Geese- Getting Killed / Cameron Winter" line keeps #3 the same way.
+        index = self.INDEX + [(1, "Wendy Eisenberg", "Wendy Eisenberg")]
+        page = self.INDEX + [(None, "1.Wendy Eisenberg", "Wendy Eisenberg")]
+        got = b.merged(page, index, {})
+        self.assertIn((1, "1.Wendy Eisenberg", "Wendy Eisenberg"), got)
+
+    def test_a_page_line_the_index_gives_under_its_own_name_is_not_another_rows_record(self):
+        # The index lists both, so they're two records: "The Men" and "Men I Trust" each with an album called "II".
+        index = self.INDEX + [(None, "The Men", "II"), (None, "Men I Trust", "II")]
+        page = self.INDEX + [(None, "The Men", "II")]
+        self.assertIn((None, "Men I Trust", "II"), b.merged(page, index, {}))
+
+    def test_a_record_one_list_gives_two_ways_counts_under_the_name_another_list_uses(self):
+        # Glide's page says "Slow Motion Cowboy", its index row and one other list "Slow Motion Cowboys": both lists
+        # count under the name the other list uses, not one each.
+        other = {"id": "other", "entries": [(None, "Slow Motion Cowboys", "Wolf of St. Elmo")] + [(None, f"A{i}", f"B{i}") for i in range(5)]}
+        glide = {"id": "glide", "from": "page", "entries": [(None, "Slow Motion Cowboy", "Wolf of St. Elmo")] + [(None, f"C{i}", f"D{i}") for i in range(5)],
+                 "trusted": {("Slow Motion Cowboys", "Wolf of St. Elmo")},
+                 "alternates": {("Slow Motion Cowboy", "Wolf of St. Elmo"): ("Slow Motion Cowboys", "Wolf of St. Elmo")}}
+        found = [e for e in b.aggregate([other, glide]) if e["title"] == "Wolf of St. Elmo"]
+        self.assertEqual([(e["artist"], e["lists"]) for e in found], [("Slow Motion Cowboys", 2)])
+
+    def test_a_tie_between_a_page_line_and_the_index_row_goes_to_the_index(self):
+        # TIME's page reads "1.Wendy Eisenberg" for the index's #1. With no other list to break the tie, the album
+        # takes the index's name, not the misread one (Apple Music wouldn't find "1.Wendy Eisenberg").
+        index = [(1, "Wendy Eisenberg", "Wendy Eisenberg")] + [(i, f"Artist {i}", f"Album {i}") for i in range(2, 7)]
+        page = [(None, "1.Wendy Eisenberg", "Wendy Eisenberg")] + index[1:]
+        alternates = {}
+        time_list = {"id": "time", "from": "page", "entries": b.merged(page, index, alternates),
+                     "trusted": {(a, t) for _, a, t in index}, "alternates": alternates}
+        found = [e for e in b.aggregate([time_list]) if e["title"] == "Wendy Eisenberg"]
+        self.assertEqual([(e["artist"], e["points"]) for e in found], [("Wendy Eisenberg", 10)])
+
+    def test_one_record_credited_two_ways(self):
+        same = lambda one, other: b.same_record((None, one, "Same Title"), (None, other, "Same Title"))
+        self.assertTrue(same("Robert Plant", "Robert Plant with Suzi Dian"))
+        self.assertTrue(same("Slikback", "Silkback"))
+        self.assertTrue(same("The Headcoatees", "Thee Headcoatees"))
+        self.assertTrue(same("PARTYNEXTDOOR & Drake", "PartyNextDoor and Drake"))
+        self.assertFalse(same("Mekons", "Bartees Strange"))
+        self.assertFalse(same("Ye", "Kanye West"))
+        self.assertFalse(b.same_record((None, "Robert Plant", "Saving Grace"), (None, "Robert Plant", "Band of Joy")))
+
     def test_a_page_has_to_find_most_of_the_indexs_albums(self):
         self.assertTrue(b.agrees(self.INDEX[:3], self.INDEX))
         self.assertFalse(b.agrees([(1, "Someone", "Else")] * 6, self.INDEX))
@@ -399,6 +457,21 @@ class AggregateTests(unittest.TestCase):
         self.assertEqual(counted("file"), ["Aquakultre", "By Storm"])
         self.assertEqual(counted("index"), ["Aquakultre", "By Storm"])
         self.assertEqual(counted("page"), [])
+
+    def test_the_index_rows_in_a_list_read_from_its_page_count_as_they_are(self):
+        # Still Listening's page is read and filled in from the index: its #6, By Storm, came from the index's copy.
+        page_list = {"id": "still-listening", "from": "page", "entries": [(6, "By Storm", "My Ghosts Go Ghost"), (7, "By Line", "Junk")],
+                     "trusted": {("By Storm", "My Ghosts Go Ghost")}}
+        self.assertEqual([e["artist"] for e in b.aggregate([page_list])], ["By Storm"])
+
+    def test_a_record_a_list_gives_under_two_credits_counts_once_under_the_one_others_use(self):
+        others = [{"id": f"x{i}", "entries": [(1, "Charli XCX", "Music, Fashion, Film"), (2, "Ted Hearne", "Farming")]} for i in range(2)]
+        page_list = {"id": "ltw", "from": "page", "entries": [(99, "Charlie XCX", "Music Fashion Film"), (None, "Ted Hearne", "Farming")],
+                     "trusted": {("Charli XCX", "Music, Fashion, Film"), ("Ted Hearne / The Crossing / Donald Nally", "Farming")},
+                     "alternates": {("Charlie XCX", "Music Fashion Film"): ("Charli XCX", "Music, Fashion, Film"),
+                                    ("Ted Hearne", "Farming"): ("Ted Hearne / The Crossing / Donald Nally", "Farming")}}
+        ranked = b.aggregate(others + [page_list])
+        self.assertEqual(sorted((e["artist"], e["lists"]) for e in ranked), [("Charli XCX", 3), ("Ted Hearne", 3)])
 
 
 class ElsewhereTests(unittest.TestCase):

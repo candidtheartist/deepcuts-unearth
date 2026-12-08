@@ -19,8 +19,10 @@ One list per publication: its staff list when it has one, otherwise the longest 
     python3 build_lists.py --verbose  # also prints what each list gave
 """
 
+import collections
 import concurrent.futures
 import datetime as dt
+import difflib
 import html
 import json
 import os
@@ -425,10 +427,13 @@ def read_index_list(path):
     return {"outlet": name, "writer": writer, "title": title, "url": url, "ranked": ranked, "entries": entries}
 
 
-def merged(page_entries, index_entries):
+def merged(page_entries, index_entries, alternates=None):
     """A publication's page, checked against the index's copy of the same list. The page's places stand when they
     match the index's; where they don't (a number on the page that wasn't the place) the index's are used, and
-    albums the page didn't give (a list split over several pages) come from the index."""
+    albums the page didn't give (a list split over several pages) come from the index.
+    An album the index gives under another credit than the page's line for it ("Ted Hearne" on the page, "Ted Hearne /
+    The Crossing / Donald Nally" in the index; "Charlie XCX" for "Charli XCX") is that line's record, not a second
+    one: it's left out, and `alternates`, when given, maps the page's (artist, album) to the index's."""
     if not index_entries:
         return page_entries
     places = {feed.key(a, b): r for r, a, b in index_entries}
@@ -448,7 +453,21 @@ def merged(page_entries, index_entries):
     if any(r is not None for r, _, _ in index_entries) and sum(1 for ours, theirs in shared if ours == theirs) < 0.7 * len(shared):
         page_entries = [(places.get(feed.key(a, b)), a, b) for _, a, b in page_entries]
     ours = {feed.key(a, b) for _, a, b in page_entries}
-    combined = page_entries + [e for e in index_entries if feed.key(e[1], e[2]) not in ours]
+    extra = []
+    for e in index_entries:
+        if feed.key(e[1], e[2]) in ours:
+            continue
+        # A page line the index gives under its own name is that record, not this one: the index lists both.
+        same = [i for i, p in enumerate(page_entries) if feed.key(p[1], p[2]) not in places and same_record(p, e)]
+        if len(same) == 1:
+            p = page_entries[same[0]]
+            if p[0] is None and e[0] is not None:
+                page_entries[same[0]] = (e[0], p[1], p[2])  # a line read without its place takes the index's
+            if alternates is not None:
+                alternates.setdefault((p[1], p[2]), (e[1], e[2]))
+        else:
+            extra.append(e)
+    combined = page_entries + extra
     return sorted(combined, key=lambda e: (e[0] is None, e[0] or 0)) if any(r is not None for r, _, _ in combined) else combined
 
 
@@ -465,6 +484,27 @@ def same_words(one, other):
         return sorted(w for w in found if w not in LINKING_WORDS)
     mine = words(one)
     return bool(mine) and mine == words(other)
+
+
+def credit_words(artist):
+    """An artist credit's words, as same_words reads them ("&" is "and"; "the", "and", "by" and "y" don't count)."""
+    text = "".join(c for c in unicodedata.normalize("NFKD", artist or "") if not unicodedata.combining(c))
+    text = text.lower().replace("&", " and ").replace("+", " and ")
+    return [w for w in re.findall(r"[^\W_]+", text) if w not in LINKING_WORDS]
+
+
+def same_record(one, other):
+    """Whether two (place, artist, album) lines of one list are one record credited two ways: the same title, and one
+    credit inside the other ("Robert Plant" and "Robert Plant with Suzi Dian") or a letter or two apart ("Slikback" and
+    "Silkback"). Two records that only share a title ("Horror" by Mekons and by Bartees Strange) aren't."""
+    if feed.key("", one[2]) != feed.key("", other[2]) or feed.key(one[1], one[2]) == feed.key(other[1], other[2]):
+        return False
+    mine, theirs = credit_words(one[1]), credit_words(other[1])
+    if not mine or not theirs:
+        return False
+    if set(mine) <= set(theirs) or set(theirs) <= set(mine):
+        return True
+    return difflib.SequenceMatcher(None, " ".join(mine), " ".join(theirs)).ratio() >= 0.85
 
 
 def agrees(page_entries, index_entries):
@@ -570,15 +610,29 @@ def one_per_outlet(lists):
 def aggregate(lists):
     """Albums by points, as Album of the Year's aggregate ranks them: points, then how many lists, then the best place."""
     albums, credits = {}, {}
+    # How many lists give each album, so a record one list gives under two credits counts under the one others use.
+    support = collections.Counter()
+    for item in lists:
+        alts = item.get("alternates") or {}
+        support.update({feed.key(feed.lead_artist(n[0]), n[1]) for _, a, b in item["entries"]
+                        for n in [(a, b)] + ([alts[(a, b)]] if (a, b) in alts else [])})
     for item in lists:
         size = len(item["entries"])
         # Only a page's own reading is checked again here. Albums copied by hand or taken from the index's list come
         # as an artist and an album already, and the page rules would throw real ones away: By Storm read as a
-        # byline ("By …"), Aquakultre's "1783" as a date.
+        # byline ("By …"), Aquakultre's "1783" as a date. That holds for the index's rows in a list read from its
+        # page too (`trusted`).
         checked = item.get("from") not in ("file", "index")
+        trusted, alternates = item.get("trusted") or set(), item.get("alternates") or {}
         for rank, artist, album in item["entries"]:
-            if checked and not plausible(artist, album, credit=True):
-                continue  # read before a rule that now keeps it out, and still held in memory
+            names = [(artist, album)] + ([alternates[(artist, album)]] if (artist, album) in alternates else [])
+            # read before a rule that now keeps it out, and still held in memory
+            names = [n for n in names if not checked or n in trusted or plausible(*n, credit=True)]
+            if not names:
+                continue
+            # A tie goes to the index's name: it was typed by a person, and the page's line is often the misread one
+            # ("1.Wendy Eisenberg", Louder Than War's "King Gizzard & The Lizard Wizzard").
+            artist, album = max(names, key=lambda n: (support[feed.key(feed.lead_artist(n[0]), n[1])], n in trusted))
             # "Avalon Emerson & The Charm" on one list and "Avalon Emerson" on another is one album.
             k = feed.key(feed.lead_artist(artist), album)
             entry = albums.setdefault(k, {"key": k, "artist": artist, "title": album, "points": 0, "lists": 0,
@@ -705,8 +759,9 @@ def gather(year, now, memory, budget, discovered, so_far=False):
                 saved = pages[item["url"]] = {"entries": entries or [], "how": how, "at": stamp(now), "version": VERSION}
         page_entries = [tuple(e) for e in (saved or {}).get("entries", [])]
         index_entries = [tuple(e) for e in item.get("entries", [])]
+        alternates = {}
         if len(page_entries) >= MIN_ENTRIES and agrees(page_entries, index_entries):
-            entries, source = merged(page_entries, index_entries), "page"
+            entries, source = merged(page_entries, index_entries, alternates), "page"
         elif len(index_entries) >= MIN_ENTRIES:
             entries, source = index_entries, "index"
         else:
@@ -715,7 +770,8 @@ def gather(year, now, memory, budget, discovered, so_far=False):
         result.append({"id": feed.slugify(f"{item['outlet']} {item.get('writer') or ''} {year}"), "outlet": item["outlet"],
                        "writer": item.get("writer"), "title": item["title"], "url": item["url"],
                        "ranked": any(r is not None for r, _, _ in entries), "entries": entries, "from": source,
-                       "standIn": page_address(item["url"]) in stand_ins})
+                       "standIn": page_address(item["url"]) in stand_ins,
+                       "trusted": {(a, b) for _, a, b in index_entries}, "alternates": alternates})
         log(f"  {year} {item['outlet']}{' (' + item['writer'] + ')' if item.get('writer') else ''}: {len(entries)} albums from the {source}")
     return one_per_outlet(result)
 
