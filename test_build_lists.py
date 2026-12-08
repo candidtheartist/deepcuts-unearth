@@ -97,6 +97,30 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(alternates, {("Ted Hearne", "Farming"): ("Ted Hearne / The Crossing / Donald Nally", "Farming"),
                                       ("Charlie XCX", "Music Fashion Film"): ("Charli XCX", "Music, Fashion, Film")})
 
+    def test_a_page_line_read_without_its_place_takes_the_index_rows(self):
+        # TIME's page reads "1.Wendy Eisenberg" with no place; the index has Wendy Eisenberg at #1. Folding the index's
+        # row into the line keeps the #1. BrooklynVegan's "Geese- Getting Killed / Cameron Winter" line keeps #3 the same way.
+        index = self.INDEX + [(1, "Wendy Eisenberg", "Wendy Eisenberg")]
+        page = self.INDEX + [(None, "1.Wendy Eisenberg", "Wendy Eisenberg")]
+        got = b.merged(page, index, {})
+        self.assertIn((1, "1.Wendy Eisenberg", "Wendy Eisenberg"), got)
+
+    def test_a_page_line_the_index_gives_under_its_own_name_is_not_another_rows_record(self):
+        # The index lists both, so they're two records: "The Men" and "Men I Trust" each with an album called "II".
+        index = self.INDEX + [(None, "The Men", "II"), (None, "Men I Trust", "II")]
+        page = self.INDEX + [(None, "The Men", "II")]
+        self.assertIn((None, "Men I Trust", "II"), b.merged(page, index, {}))
+
+    def test_a_record_one_list_gives_two_ways_counts_under_the_name_another_list_uses(self):
+        # Glide's page says "Slow Motion Cowboy", its index row and one other list "Slow Motion Cowboys": both lists
+        # count under the name the other list uses, not one each.
+        other = {"id": "other", "entries": [(None, "Slow Motion Cowboys", "Wolf of St. Elmo")] + [(None, f"A{i}", f"B{i}") for i in range(5)]}
+        glide = {"id": "glide", "from": "page", "entries": [(None, "Slow Motion Cowboy", "Wolf of St. Elmo")] + [(None, f"C{i}", f"D{i}") for i in range(5)],
+                 "trusted": {("Slow Motion Cowboys", "Wolf of St. Elmo")},
+                 "alternates": {("Slow Motion Cowboy", "Wolf of St. Elmo"): ("Slow Motion Cowboys", "Wolf of St. Elmo")}}
+        found = [e for e in b.aggregate([other, glide]) if e["title"] == "Wolf of St. Elmo"]
+        self.assertEqual([(e["artist"], e["lists"]) for e in found], [("Slow Motion Cowboys", 2)])
+
     def test_one_record_credited_two_ways(self):
         same = lambda one, other: b.same_record((None, one, "Same Title"), (None, other, "Same Title"))
         self.assertTrue(same("Robert Plant", "Robert Plant with Suzi Dian"))

@@ -457,10 +457,14 @@ def merged(page_entries, index_entries, alternates=None):
     for e in index_entries:
         if feed.key(e[1], e[2]) in ours:
             continue
-        same = [p for p in page_entries if same_record(p, e)]
+        # A page line the index gives under its own name is that record, not this one: the index lists both.
+        same = [i for i, p in enumerate(page_entries) if feed.key(p[1], p[2]) not in places and same_record(p, e)]
         if len(same) == 1:
+            p = page_entries[same[0]]
+            if p[0] is None and e[0] is not None:
+                page_entries[same[0]] = (e[0], p[1], p[2])  # a line read without its place takes the index's
             if alternates is not None:
-                alternates.setdefault((same[0][1], same[0][2]), (e[1], e[2]))
+                alternates.setdefault((p[1], p[2]), (e[1], e[2]))
         else:
             extra.append(e)
     combined = page_entries + extra
@@ -607,7 +611,11 @@ def aggregate(lists):
     """Albums by points, as Album of the Year's aggregate ranks them: points, then how many lists, then the best place."""
     albums, credits = {}, {}
     # How many lists give each album, so a record one list gives under two credits counts under the one others use.
-    support = collections.Counter(feed.key(feed.lead_artist(a), b) for item in lists for _, a, b in item["entries"])
+    support = collections.Counter()
+    for item in lists:
+        alts = item.get("alternates") or {}
+        support.update({feed.key(feed.lead_artist(n[0]), n[1]) for _, a, b in item["entries"]
+                        for n in [(a, b)] + ([alts[(a, b)]] if (a, b) in alts else [])})
     for item in lists:
         size = len(item["entries"])
         # Only a page's own reading is checked again here. Albums copied by hand or taken from the index's list come
