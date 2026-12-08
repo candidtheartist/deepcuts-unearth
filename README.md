@@ -296,7 +296,10 @@ Where the lists come from:
   well as staff lists, and critics of no publication (Robert Christgau) under their own name. Book, film and prize
   pages (Mercury, Polaris) that its music pages point to are left out. Pages read before a change to this are read
   again once (`INDEX_VERSION`).
-- One list per publication: its staff list, or when it has none the longest one of its writers made.
+- One list per publication: its staff list, or when it has none the longest one of its writers made. A list kept
+  by hand can be marked `"standIn": true` to count only until the publication has another: The Needle Drop's
+  writers' Top 30 for 2026 counts until Anthony Fantano's own Top 50 comes out (the list Album of the Year counts),
+  then his takes its place. It stays a stand-in by its address, so it still gives way if the index carries it too.
 - Many publications sit behind Cloudflare, which shows GitHub's servers a "checking your browser" page instead
   of the list. Where that happens the job asks the site's WordPress API for the same post (an official, public
   part of WordPress sites), and then the Internet Archive's copy of the page. Never for a page robots.txt keeps
@@ -309,7 +312,11 @@ page, marked `"soFar": true` in `lists.json`. The index doesn't keep mid-year li
 `midyear_lists.json` (outlet and address; add one there). Where the readers get a page wrong (SPIN puts the album
 before the artist, Rough Trade's headings are its staff's names), the albums can be copied into the file as
 `"entries": [[place or null, artist, album], …]`, and the page isn't read. The feeds add any "so far" posts they carry. Once ten
-of the year's year-end lists can be read, the full year takes the "so far" page's place.
+of the year's year-end lists can be read, the full year takes the "so far" page's place. Year-end lists the index
+doesn't carry go in the same file under `"yearEnd"`, by year, always with their albums copied in (Bleep, The Needle
+Drop's writers' list). Albums copied by hand or taken from the index's own list aren't checked again by the rules
+that keep page furniture out (a byline, a date), which would drop real ones: By Storm reads as a byline, Aquakultre's
+"1783" as a date.
 
 Lists credit a backing band their own way ("Avalon Emerson & The Charm" on one, "Avalon Emerson" on another, and
 often just the lead on Apple Music), so albums are added up by the lead's name (`lead_artist`: only a band starting

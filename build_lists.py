@@ -548,15 +548,16 @@ def outlet_key(name):
 
 
 def one_per_outlet(lists):
-    """A publication's staff list when it has one, otherwise the longest one of its writers made."""
+    """A publication's staff list when it has one, otherwise the longest one of its writers made. A list marked as a
+    stand-in (`standIn` in midyear_lists.json: The Needle Drop's writers' list, until Anthony Fantano's own Top 50
+    is out) gives way to any other list of the same publication. A tie keeps the list that came first."""
+    def preference(item):
+        return (not item.get("standIn"), not item.get("writer"), len(item["entries"]))
     chosen = {}
     for item in lists:
         k = outlet_key(item["outlet"])
         held = chosen.get(k)
-        better = (held is None
-                  or (held.get("writer") and not item.get("writer"))
-                  or (bool(held.get("writer")) == bool(item.get("writer")) and len(item["entries"]) > len(held["entries"])))
-        if better:
+        if held is None or preference(item) > preference(held):
             chosen[k] = item
     return list(chosen.values())
 
@@ -571,8 +572,12 @@ def aggregate(lists):
     albums, credits = {}, {}
     for item in lists:
         size = len(item["entries"])
+        # Only a page's own reading is checked again here. Albums copied by hand or taken from the index's list come
+        # as an artist and an album already, and the page rules would throw real ones away: By Storm read as a
+        # byline ("By …"), Aquakultre's "1783" as a date.
+        checked = item.get("from") not in ("file", "index")
         for rank, artist, album in item["entries"]:
-            if not plausible(artist, album, credit=True):
+            if checked and not plausible(artist, album, credit=True):
                 continue  # read before a rule that now keeps it out, and still held in memory
             # "Avalon Emerson & The Charm" on one list and "Avalon Emerson" on another is one album.
             k = feed.key(feed.lead_artist(artist), album)
@@ -614,11 +619,17 @@ def midyear_lists(year):
 
 def yearend_lists(year):
     """Year-end lists kept by hand in midyear_lists.json under "yearEnd" (a page the index doesn't carry and the
-    readers get wrong): [{outlet, url, title?, entries}], the albums copied from the page."""
+    readers get wrong): [{outlet, url, title?, standIn?, entries}], the albums copied from the page."""
     try:
         return json.load(open(MIDYEAR)).get("yearEnd", {}).get(str(year), [])
     except (OSError, ValueError):
         return []
+
+
+def page_address(url):
+    """A list's address as two copies of it can differ: "https://www.x.com/list/" and "http://x.com/list" are one page."""
+    parts = urllib.parse.urlsplit(url.strip())
+    return parts.netloc.lower().removeprefix("www.") + parts.path.rstrip("/")
 
 
 def kept_reading(saved, entries, how):
@@ -673,6 +684,8 @@ def gather(year, now, memory, budget, discovered, so_far=False):
     known = {l["url"] for l in lists}
     lists += [{"outlet": d["outlet"], "title": d["title"], "url": d["url"], "ranked": None, "entries": [], "writer": None}
               for d in discovered if d["year"] == year and d.get("soFar", False) == so_far and d["url"] not in known]
+    # A stand-in stays one by its address, so it still gives way when the index or a feed carries the same page.
+    stand_ins = set() if so_far else {page_address(m["url"]) for m in yearend_lists(year) if m.get("standIn")}
 
     result = []
     for item in lists:
@@ -680,7 +693,7 @@ def gather(year, now, memory, budget, discovered, so_far=False):
             entries = [tuple(e) for e in item["entries"]]
             result.append({"id": feed.slugify(f"{item['outlet']} {year}"), "outlet": item["outlet"], "writer": None,
                            "title": item["title"], "url": item["url"], "ranked": any(r is not None for r, _, _ in entries),
-                           "entries": entries, "from": "file"})
+                           "entries": entries, "from": "file", "standIn": page_address(item["url"]) in stand_ins})
             log(f"  {year} {item['outlet']}: {len(entries)} albums from midyear_lists.json")
             continue
         saved = pages.get(item["url"])
@@ -701,7 +714,8 @@ def gather(year, now, memory, budget, discovered, so_far=False):
             continue
         result.append({"id": feed.slugify(f"{item['outlet']} {item.get('writer') or ''} {year}"), "outlet": item["outlet"],
                        "writer": item.get("writer"), "title": item["title"], "url": item["url"],
-                       "ranked": any(r is not None for r, _, _ in entries), "entries": entries, "from": source})
+                       "ranked": any(r is not None for r, _, _ in entries), "entries": entries, "from": source,
+                       "standIn": page_address(item["url"]) in stand_ins})
         log(f"  {year} {item['outlet']}{' (' + item['writer'] + ')' if item.get('writer') else ''}: {len(entries)} albums from the {source}")
     return one_per_outlet(result)
 

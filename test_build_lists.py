@@ -148,6 +148,52 @@ class FindingListsTests(unittest.TestCase):
         self.assertEqual(sorted((c["outlet"], c["writer"], len(c["entries"])) for c in chosen),
                          [("NPR Music", None, 50), ("The Guardian", None, 50), ("Uproxx", "Steven Hyden", 40)])
 
+    def test_a_stand_in_gives_way_to_the_publications_other_list(self):
+        def made(writer, size, stand_in=False):
+            return {"outlet": "The Needle Drop", "writer": writer, "standIn": stand_in,
+                    "entries": [(None, f"a{i}", f"b{i}") for i in range(size)]}
+        writers, fantano = made(None, 30, stand_in=True), made("Anthony Fantano", 50)
+        self.assertEqual(b.one_per_outlet([writers]), [writers])
+        self.assertEqual(b.one_per_outlet([writers, fantano]), [fantano])
+        self.assertEqual(b.one_per_outlet([fantano, writers]), [fantano])
+        # Without the mark, the staff list wins as it always has.
+        self.assertEqual(b.one_per_outlet([made(None, 30), fantano])[0]["writer"], None)
+
+    def test_a_stand_in_stays_one_when_the_index_carries_its_page(self):
+        writers = [[r, f"Artist {r}", f"Album {r}"] for r in range(1, 31)]
+        index = {"/2026/tnd-writers": {"outlet": "The Needle Drop", "writer": None, "title": "The TND Writers' Top 30",
+                                       "url": "https://www.theneedledrop.com/the-tnd-writers-top-30-albums-of-2026",
+                                       "ranked": True, "entries": writers, "version": b.INDEX_VERSION},
+                 "/2026/fantano": {"outlet": "The Needle Drop", "writer": "Anthony Fantano", "title": "Top 50 Albums of 2026",
+                                   "url": "https://www.youtube.com/watch?v=x", "ranked": True, "version": b.INDEX_VERSION,
+                                   "entries": [[r, f"Artist {r + 100}", f"Album {r + 100}"] for r in range(1, 51)]}}
+        by_hand = [{"outlet": "The Needle Drop", "url": "https://theneedledrop.com/the-tnd-writers-top-30-albums-of-2026/",
+                    "standIn": True, "entries": writers}]
+        real_index, real_by_hand = b.index_years_lists, b.yearend_lists
+        b.yearend_lists = lambda year: by_hand
+        now = b.dt.datetime(2026, 12, 20, tzinfo=b.dt.timezone.utc)
+        try:
+            b.index_years_lists = lambda year: [{"index": "/2026/tnd-writers"}]
+            alone = b.gather(2026, now, {"index": dict(index)}, [0], [])
+            b.index_years_lists = lambda year: [{"index": "/2026/tnd-writers"}, {"index": "/2026/fantano"}]
+            both = b.gather(2026, now, {"index": dict(index)}, [0], [])
+        finally:
+            b.index_years_lists, b.yearend_lists = real_index, real_by_hand
+        self.assertEqual([(g["writer"], len(g["entries"])) for g in alone], [(None, 30)])
+        self.assertEqual([(g["writer"], len(g["entries"])) for g in both], [("Anthony Fantano", 50)])
+
+    def test_the_hand_kept_year_end_lists(self):
+        lists = b.yearend_lists(2026)
+        self.assertTrue(any(l["outlet"] == "The Needle Drop" and l.get("standIn") for l in lists))
+        for l in lists:
+            self.assertTrue(l["outlet"] and l["url"].startswith("https://"), l)
+            self.assertGreaterEqual(len(l["entries"]), b.MIN_ENTRIES, l["outlet"])
+            places = [e[0] for e in l["entries"] if e[0] is not None]
+            self.assertEqual(len(places), len(set(places)), l["outlet"])
+            for e in l["entries"]:
+                self.assertEqual(len(e), 3, e)
+                self.assertTrue(e[1] and e[2], e)
+
     def test_the_index_list_page(self):
         page = """<a href="/category/2025-albums">2025 Albums</a><h2>Ann Powers: NPR: Top 10 Albums of 2025</h2>
             <p><a href="/list_publishers/npr-1"><em>NPR</em></a>: <a href="https://www.npr.org/best" class="post_title">Top 10 Albums of 2025</a></p>
@@ -344,6 +390,15 @@ class AggregateTests(unittest.TestCase):
                                   ("Avalon Emerson & The Charm", "Written into Changes"): 3,
                                   ("Avalon Emerson", "Something Else"): 1,
                                   ("Simon & Garfunkel", "Bookends"): 1, ("Simon", "Bookends"): 1})
+
+    def test_only_a_pages_own_reading_is_checked_again(self):
+        # "By Storm" reads like a byline and "1783" like a date. Off a page they're dropped, as a stale reading may hold
+        # such lines; copied by hand or from the index's list they're an artist and an album, and count.
+        entries = [(9, "By Storm", "My Ghosts Go Ghost"), (12, "Aquakultre", "1783")]
+        counted = lambda source: sorted(e["artist"] for e in b.aggregate([{"id": "x", "from": source, "entries": entries}]))
+        self.assertEqual(counted("file"), ["Aquakultre", "By Storm"])
+        self.assertEqual(counted("index"), ["Aquakultre", "By Storm"])
+        self.assertEqual(counted("page"), [])
 
 
 class ElsewhereTests(unittest.TestCase):

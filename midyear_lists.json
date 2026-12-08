@@ -1,5 +1,5 @@
 {
- "_about": "Mid-year 'best albums so far' lists, for Best of the Year's '… so far' view until the year-end lists arrive. The index (yearendlists.com) doesn't keep these, so they're listed here by hand; the feeds add any others they carry. One entry per list: outlet and the address of the list itself. A list whose page the readers get wrong can also carry its albums, copied from the page by hand: \"entries\": [[place or null, artist, album], …]; the page is then not read.",
+ "_about": "Mid-year 'best albums so far' lists, for Best of the Year's '… so far' view until the year-end lists arrive. The index (yearendlists.com) doesn't keep these, so they're listed here by hand; the feeds add any others they carry. One entry per list: outlet and the address of the list itself. A list whose page the readers get wrong can also carry its albums, copied from the page by hand: \"entries\": [[place or null, artist, album], …]; the page is then not read. \"yearEnd\" holds year-end lists the index doesn't carry, by year, always with their albums; one marked \"standIn\": true counts only until its publication has another list (The Needle Drop's writers' Top 30, until Anthony Fantano's own Top 50).",
  "2026": [
   {"outlet": "Rolling Stone", "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-2026-so-far-1235569912/"},
   {"outlet": "Billboard", "url": "https://www.billboard.com/lists/best-albums-2026-so-far/"},
@@ -460,6 +460,38 @@
       [null, "Alva Noto & Ryuichi Sakamoto", "12 Conversations"],
       [null, "Jon Hassell", "Music Is Invisible (Pentimento Volume Three)"],
       [null, "Mandy, Indiana", "URGH"]
+   ]},
+   {"outlet": "The Needle Drop", "title": "The TND Writers' Top 30 Albums of 2026", "url": "https://theneedledrop.com/the-tnd-writers-top-30-albums-of-2026/", "standIn": true, "entries": [
+      [30, "Nine Inch Nails & Boys Noize", "Nine Inch Noize"],
+      [29, "Wendy Eisenberg", "Wendy Eisenberg"],
+      [28, "Michael Kiwanuka", "FUDGE"],
+      [27, "AZ Chike", "No Rest for the Wicked"],
+      [26, "Bill Callahan", "My Days of 58"],
+      [25, "Marina Herlop", "Dja Dja"],
+      [24, "Nia Archives", "Emotional Junglist"],
+      [23, "Converge", "Love Is Not Enough"],
+      [22, "L'Rain", "fata morgana"],
+      [21, "Fine", "Jazz dreams"],
+      [20, "Joyce Manor", "I Used to Go to This Bar"],
+      [19, "Greg Freeman", "All Set the Bone"],
+      [18, "Madonna", "Confessions II"],
+      [17, "The Avalanches", "No Bad Memories"],
+      [16, "Grace Ives", "Girlfriend"],
+      [15, "Boards of Canada", "Inferno"],
+      [14, "@", "Autosmile"],
+      [13, "Feeble Little Horse", "bitknot"],
+      [12, "Denzel Curry & Kenneth Blume", "ii"],
+      [11, "Wishy", "Nature's Pill"],
+      [10, "Slayyyter", "Wor$t Girl in America"],
+      [9, "By Storm", "My Ghosts Go Ghost"],
+      [8, "James Blake", "Trying Times"],
+      [7, "Kelela", "new avatar"],
+      [6, "Cameron Winter", "Live at Carnegie Hall"],
+      [5, "Olivia Rodrigo", "you seem pretty sad for a girl so in love"],
+      [4, "Phoebe Bridgers", "Lost Weekend"],
+      [3, "Charli XCX", "Music, Fashion, Film"],
+      [2, "Tinashe", "Popstar"],
+      [1, "underscores", "U"]
    ]}
   ]
  }
