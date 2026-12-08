@@ -316,7 +316,11 @@ of the year's year-end lists can be read, the full year takes the "so far" page'
 doesn't carry go in the same file under `"yearEnd"`, by year, always with their albums copied in (Bleep, The Needle
 Drop's writers' list). Albums copied by hand or taken from the index's own list aren't checked again by the rules
 that keep page furniture out (a byline, a date), which would drop real ones: By Storm reads as a byline, Aquakultre's
-"1783" as a date.
+"1783" as a date. The same goes for the index's rows in a list read from its own page (Still Listening's #6, By Storm).
+When the index gives a page line's record under another credit ("Ted Hearne" on The Nation's page, "Ted Hearne / The
+Crossing / Donald Nally" in the index; Louder Than War's "Charlie XCX"), it isn't added as a second album
+(`same_record`: the same title, and one credit inside the other or a letter or two apart). The line keeps the other
+name beside it, and counts under whichever of the two more lists use.
 
 Lists credit a backing band their own way ("Avalon Emerson & The Charm" on one, "Avalon Emerson" on another, and
 often just the lead on Apple Music), so albums are added up by the lead's name (`lead_artist`: only a band starting
