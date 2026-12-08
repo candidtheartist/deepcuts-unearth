@@ -121,6 +121,17 @@ class MergeTests(unittest.TestCase):
         found = [e for e in b.aggregate([other, glide]) if e["title"] == "Wolf of St. Elmo"]
         self.assertEqual([(e["artist"], e["lists"]) for e in found], [("Slow Motion Cowboys", 2)])
 
+    def test_a_tie_between_a_page_line_and_the_index_row_goes_to_the_index(self):
+        # TIME's page reads "1.Wendy Eisenberg" for the index's #1. With no other list to break the tie, the album
+        # takes the index's name, not the misread one (Apple Music wouldn't find "1.Wendy Eisenberg").
+        index = [(1, "Wendy Eisenberg", "Wendy Eisenberg")] + [(i, f"Artist {i}", f"Album {i}") for i in range(2, 7)]
+        page = [(None, "1.Wendy Eisenberg", "Wendy Eisenberg")] + index[1:]
+        alternates = {}
+        time_list = {"id": "time", "from": "page", "entries": b.merged(page, index, alternates),
+                     "trusted": {(a, t) for _, a, t in index}, "alternates": alternates}
+        found = [e for e in b.aggregate([time_list]) if e["title"] == "Wendy Eisenberg"]
+        self.assertEqual([(e["artist"], e["points"]) for e in found], [("Wendy Eisenberg", 10)])
+
     def test_one_record_credited_two_ways(self):
         same = lambda one, other: b.same_record((None, one, "Same Title"), (None, other, "Same Title"))
         self.assertTrue(same("Robert Plant", "Robert Plant with Suzi Dian"))

@@ -630,7 +630,9 @@ def aggregate(lists):
             names = [n for n in names if not checked or n in trusted or plausible(*n, credit=True)]
             if not names:
                 continue
-            artist, album = max(names, key=lambda n: support[feed.key(feed.lead_artist(n[0]), n[1])])  # a tie: the page's
+            # A tie goes to the index's name: it was typed by a person, and the page's line is often the misread one
+            # ("1.Wendy Eisenberg", Louder Than War's "King Gizzard & The Lizard Wizzard").
+            artist, album = max(names, key=lambda n: (support[feed.key(feed.lead_artist(n[0]), n[1])], n in trusted))
             # "Avalon Emerson & The Charm" on one list and "Avalon Emerson" on another is one album.
             k = feed.key(feed.lead_artist(artist), album)
             entry = albums.setdefault(k, {"key": k, "artist": artist, "title": album, "points": 0, "lists": 0,
