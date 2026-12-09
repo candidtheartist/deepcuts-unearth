@@ -1,9 +1,9 @@
 :root{--fg:#1d1d1f;--bg:#fff;--mute:#6e6e73;--card:#f5f5f7;--acc:#ff2d55;--line:#e5e5ea;--logo:#357a45}
 :root[data-theme="dark"]{color-scheme:dark;--fg:#f5f5f7;--bg:#0b0b0d;--mute:#a1a1a6;--card:#1b1b1f;--line:#2c2c30;--logo:#86c991}
-/* Cover: the app with page backgrounds set to Song, in the colors of the album playing in the screenshots (Rejoicer: pink, with green art). Light or dark as the device is set */
-:root[data-theme="cover"]{color-scheme:light;--fg:#2a1020;--bg:#f7e3ee;--mute:#76495f;--card:#f0d0e2;--acc:#a02f6c;--line:#e8c2d7;--logo:#2b6b3b;--wash:#f0c8de}
-@media(prefers-color-scheme:dark){:root[data-theme="cover"]{color-scheme:dark;--fg:#fbeef5;--bg:#1f1019;--mute:#c8a1b6;--card:#321c29;--acc:#f28dc7;--line:#4a2c3c;--logo:#8fd49b;--wash:#4a2738}}
-:root[data-theme="cover"] body{background:linear-gradient(var(--wash),var(--bg) 36rem) no-repeat,var(--bg)}
+/* Cover, the look the site opens in: the app with page backgrounds set to Song, in the colors of the album playing in the screenshots (Rejoicer: pink, with green art). Light or dark as the device is set. It applies whenever data-theme is not light or dark, so without JavaScript too */
+:root:not([data-theme="light"]):not([data-theme="dark"]){color-scheme:light;--fg:#2a1020;--bg:#f7e3ee;--mute:#76495f;--card:#f0d0e2;--acc:#a02f6c;--line:#e8c2d7;--logo:#2b6b3b;--wash:#f0c8de}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){color-scheme:dark;--fg:#fbeef5;--bg:#1f1019;--mute:#c8a1b6;--card:#321c29;--acc:#f28dc7;--line:#4a2c3c;--logo:#8fd49b;--wash:#4a2738}}
+:root:not([data-theme="light"]):not([data-theme="dark"]) body{background:linear-gradient(var(--wash),var(--bg) 36rem) no-repeat,var(--bg)}
 :root{color-scheme:light}
 *{box-sizing:border-box}
 body.home{max-width:none;margin:0;padding:0;font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:var(--bg);color:var(--fg)}
@@ -124,8 +124,8 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .nav span{display:flex;align-items:center}
 .theme{margin-left:1.2rem;width:2.1rem;height:2.1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);display:inline-grid;place-items:center;cursor:pointer;padding:0}
 .theme svg{width:1.05rem;height:1.05rem}.theme .sun,.theme .drop{display:none}
-/* The button shows where it goes next: light → dark → Cover → light */
-:root[data-theme="dark"] .theme .drop,:root[data-theme="cover"] .theme .sun{display:block}:root[data-theme="dark"] .theme .moon,:root[data-theme="cover"] .theme .moon{display:none}
+/* The button shows where it goes next: Cover → light → dark → Cover */
+:root[data-theme="dark"] .theme .drop,:root:not([data-theme="light"]):not([data-theme="dark"]) .theme .sun{display:block}:root[data-theme="dark"] .theme .moon,:root:not([data-theme="light"]):not([data-theme="dark"]) .theme .moon{display:none}
 .devices{grid-template-columns:1fr}
 .duo-stage{display:grid;grid-template-columns:1.421fr .704fr .687fr;gap:clamp(.8rem,2.2vw,2rem);align-items:end}
 .dv p{margin:.7rem 0 0;font-size:.85rem;color:var(--mute);text-align:center}
@@ -199,8 +199,8 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08),0
 background:radial-gradient(34% 42% at 30% 55%,#ff2d55,transparent 70%),radial-gradient(30% 40% at 72% 45%,#ff9500,transparent 70%),radial-gradient(34% 40% at 52% 80%,#5e5ce6,transparent 70%);
 animation:aura 16s ease-in-out infinite alternate}
 :root[data-theme="dark"] .collage::before{opacity:.42}
-:root[data-theme="cover"] .collage::before{background:radial-gradient(34% 42% at 30% 55%,#ff5ca8,transparent 70%),radial-gradient(30% 40% at 72% 45%,#4fb56a,transparent 70%),radial-gradient(34% 40% at 52% 80%,#c2408f,transparent 70%)}
-@media(prefers-color-scheme:dark){:root[data-theme="cover"] .collage::before{opacity:.42}:root[data-theme="cover"] a.card:hover{box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}}
+:root:not([data-theme="light"]):not([data-theme="dark"]) .collage::before{background:radial-gradient(34% 42% at 30% 55%,#ff5ca8,transparent 70%),radial-gradient(30% 40% at 72% 45%,#4fb56a,transparent 70%),radial-gradient(34% 40% at 52% 80%,#c2408f,transparent 70%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) .collage::before{opacity:.42}:root:not([data-theme="light"]):not([data-theme="dark"]) a.card:hover{box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}}
 @keyframes aura{0%{transform:translate3d(-2%,0,0) scale(1)}50%{transform:translate3d(2%,-2%,0) scale(1.06)}100%{transform:translate3d(-1%,2%,0) scale(.98)}}
 /* Bands rise into place as you reach them (theme.js adds .reveal; nothing hides without it) */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
