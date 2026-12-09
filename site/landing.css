@@ -1,5 +1,9 @@
-:root{--fg:#1d1d1f;--bg:#fff;--mute:#6e6e73;--card:#f5f5f7;--acc:#ff2d55;--line:#e5e5ea}
-:root[data-theme="dark"]{color-scheme:dark;--fg:#f5f5f7;--bg:#0b0b0d;--mute:#a1a1a6;--card:#1b1b1f;--line:#2c2c30}
+:root{--fg:#1d1d1f;--bg:#fff;--mute:#6e6e73;--card:#f5f5f7;--acc:#ff2d55;--line:#e5e5ea;--logo:#357a45}
+:root[data-theme="dark"]{color-scheme:dark;--fg:#f5f5f7;--bg:#0b0b0d;--mute:#a1a1a6;--card:#1b1b1f;--line:#2c2c30;--logo:#86c991}
+/* Cover: the app with page backgrounds set to Song, in the colors of the album playing in the screenshots (Rejoicer: pink, with green art). Light or dark as the device is set */
+:root[data-theme="cover"]{color-scheme:light;--fg:#2a1020;--bg:#f7e3ee;--mute:#76495f;--card:#f0d0e2;--acc:#a02f6c;--line:#e8c2d7;--logo:#2b6b3b;--wash:#f0c8de}
+@media(prefers-color-scheme:dark){:root[data-theme="cover"]{color-scheme:dark;--fg:#fbeef5;--bg:#1f1019;--mute:#c8a1b6;--card:#321c29;--acc:#f28dc7;--line:#4a2c3c;--logo:#8fd49b;--wash:#4a2738}}
+:root[data-theme="cover"] body{background:linear-gradient(var(--wash),var(--bg) 36rem) no-repeat,var(--bg)}
 :root{color-scheme:light}
 *{box-sizing:border-box}
 body.home{max-width:none;margin:0;padding:0;font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:var(--bg);color:var(--fg)}
@@ -44,7 +48,7 @@ footer a{color:var(--mute)}
 .nav a[aria-current]{color:var(--fg);font-weight:600}
 .intro{text-align:center;padding:3rem 0 1rem;max-width:40rem;margin:0 auto}
 .intro h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1;font-weight:900;letter-spacing:-.04em;margin:0 0 1rem}
-.intro h1 em{font-style:normal;color:var(--acc)}
+.intro h1 em{font-style:normal;color:var(--logo)}
 .intro .lead{margin:0 auto 1.5rem}
 .intro.page{padding-bottom:2.5rem}
 .collage{position:relative;height:clamp(22rem,52vw,36rem);margin:2.5rem auto 3rem;max-width:56rem}
@@ -119,8 +123,9 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .features .wrap>section>*{will-change:transform,opacity}
 .nav span{display:flex;align-items:center}
 .theme{margin-left:1.2rem;width:2.1rem;height:2.1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);display:inline-grid;place-items:center;cursor:pointer;padding:0}
-.theme svg{width:1.05rem;height:1.05rem}.theme .sun{display:none}
-:root[data-theme="dark"] .theme .sun{display:block}:root[data-theme="dark"] .theme .moon{display:none}
+.theme svg{width:1.05rem;height:1.05rem}.theme .sun,.theme .drop{display:none}
+/* The button shows where it goes next: light → dark → Cover → light */
+:root[data-theme="dark"] .theme .drop,:root[data-theme="cover"] .theme .sun{display:block}:root[data-theme="dark"] .theme .moon,:root[data-theme="cover"] .theme .moon{display:none}
 .devices{grid-template-columns:1fr}
 .duo-stage{display:grid;grid-template-columns:1.421fr .704fr .687fr;gap:clamp(.8rem,2.2vw,2rem);align-items:end}
 .dv p{margin:.7rem 0 0;font-size:.85rem;color:var(--mute);text-align:center}
@@ -194,6 +199,8 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08),0
 background:radial-gradient(34% 42% at 30% 55%,#ff2d55,transparent 70%),radial-gradient(30% 40% at 72% 45%,#ff9500,transparent 70%),radial-gradient(34% 40% at 52% 80%,#5e5ce6,transparent 70%);
 animation:aura 16s ease-in-out infinite alternate}
 :root[data-theme="dark"] .collage::before{opacity:.42}
+:root[data-theme="cover"] .collage::before{background:radial-gradient(34% 42% at 30% 55%,#ff5ca8,transparent 70%),radial-gradient(30% 40% at 72% 45%,#4fb56a,transparent 70%),radial-gradient(34% 40% at 52% 80%,#c2408f,transparent 70%)}
+@media(prefers-color-scheme:dark){:root[data-theme="cover"] .collage::before{opacity:.42}:root[data-theme="cover"] a.card:hover{box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}}
 @keyframes aura{0%{transform:translate3d(-2%,0,0) scale(1)}50%{transform:translate3d(2%,-2%,0) scale(1.06)}100%{transform:translate3d(-1%,2%,0) scale(.98)}}
 /* Bands rise into place as you reach them (theme.js adds .reveal; nothing hides without it) */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -234,15 +241,20 @@ html:has(body.home:not(.features)),body.home:not(.features){overflow-x:clip}
 .features .shot .phone{width:min(clamp(15rem,14vw,30rem),calc((100vh - 4rem)/2.173))}
 .features .trio .phone{width:min(clamp(13rem,13vw,27rem),calc((100vh - 4rem)/2.173))}
 }
-/* Features › Your colors: three real Shuffle screens, each in the colors of the album that's playing */
-.tint-shots{margin-top:1.8rem}
-/* Sideways Features page: the words and cards on the left, the three phones beside them, both centered in the height */
+/* Features › Your colors: real screens in the colors of the album that's playing. First one album on four tabs, then Shuffle with three other albums */
+.tint-group{margin:1.8rem 0 0}
+.tint-group figcaption{margin:.8rem auto 0;max-width:36rem;text-align:center;font-size:.85rem;color:var(--mute)}
+.quad .phone{width:min(11.5rem,23%)}.tint-shots .phone{width:min(11.5rem,31%)}
+@media(max-width:760px){.quad{flex-wrap:wrap}.quad .phone{width:44%}}
+/* Sideways Features page: the words and cards on the left, the two groups of phones beside them, all centered in the height */
 @media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
-.features #colors{width:max-content;display:grid;grid-template-columns:50rem auto;grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:5rem;align-items:start}
+.features #colors{width:max-content;display:grid;grid-template-columns:50rem auto auto;grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:5rem;align-items:start}
 .features #colors>.tag{grid-row:2}.features #colors>h2{grid-row:3}.features #colors>.sub{grid-row:4}.features #colors>.swatches{grid-row:5}.features #colors>.mini{grid-row:6}
 .features #colors>*{grid-column:1}
-.features #colors>.tint-shots{grid-column:2;grid-row:1/-1;align-self:center;margin:0}
-.features #colors .tint-shots .phone{width:min(22rem,calc((100vh - 13rem)/2.173))}
+.features #colors>.tint-group{grid-row:1/-1;align-self:center;margin:0}
+.features #colors>.tint-app{grid-column:2}.features #colors>.tint-shots{grid-column:3}
+.features #colors .tint-group .phone{width:min(22rem,calc((100vh - 16rem)/2.173))}
 .features #colors .mini{grid-template-columns:repeat(3,1fr)}
+.features #colors::before{inset:0}
 }
-@media (min-aspect-ratio:22/10) and (min-width:2600px) and (min-height:780px){.features #colors{grid-template-columns:62rem auto}}
+@media (min-aspect-ratio:22/10) and (min-width:2600px) and (min-height:780px){.features #colors{grid-template-columns:62rem auto auto}}
