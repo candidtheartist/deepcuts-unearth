@@ -216,10 +216,12 @@ background:radial-gradient(60% 70% at 18% 20%,color-mix(in srgb,var(--tint) 26%,
 .swatches button{position:relative}
 .swatches button:focus-visible:not([aria-pressed="true"]){outline:none}
 .swatches button:focus-visible::after{content:"";position:absolute;left:22%;right:22%;bottom:-.6rem;height:3px;border-radius:3px;background:var(--fg)}
+/* High contrast (Windows forced colors) would blank the swatches and the focus bar, so they keep their own colors there, with the ring and the bar in the system's text color */
+@media (forced-colors:active){.swatches button{forced-color-adjust:none}.swatches button[aria-pressed="true"]{outline-color:CanvasText}.swatches button:focus-visible::after{background:CanvasText}}
 /* The colors band rises in like the others (its own transition would otherwise replace the reveal's) */
 .tint-demo.reveal{transition:--tint 1.2s ease,opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-/* Printing shows every band, even ones not scrolled to yet, and keeps the screenshots together on one page without the glow (split across a page, Chrome drew them a page late, over the cards) */
-@media print{.reveal{opacity:1!important;transform:none!important;transition:none!important}.collage{break-before:page;break-inside:avoid}.collage::before{content:none}}
+/* Printing shows every band, even ones not scrolled to yet, and keeps the screenshots together on one page without the glow (split across a page, Chrome drew them a page late, over the cards). The icon tiles keep their color, or their white symbols vanish on paper */
+@media print{.reveal{opacity:1!important;transform:none!important;transition:none!important}.collage{break-before:page;break-inside:avoid}.collage::before{content:none}.ic,.swatches button{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (prefers-reduced-motion:reduce){.collage::before{animation:none}.reveal{opacity:1;transform:none;transition:none}.tint-demo{transition:none}a.card,a.card:hover,.swatches button,.swatches button:hover{transition:none;transform:none}}
 html:has(body.home:not(.features)),body.home:not(.features){overflow-x:clip}
 @media(max-width:760px){.collage::before{inset:4% 0 8%;filter:blur(36px)}}
