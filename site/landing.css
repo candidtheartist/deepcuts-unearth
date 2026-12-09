@@ -159,6 +159,72 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .features #discover p.sub.wide{max-width:64rem}
 .features .trio .phone{width:min(22rem,calc((100vh - 25rem)/2.173))}
 }
+/* Privacy and Support: the site's look for pages of words */
+.doc .intro.page{padding-bottom:2rem}
+.doc .intro .note{margin:-.4rem 0 1.1rem}
+.doc .intro .lead{max-width:36rem;font-size:1.15rem}
+.doc-body{max-width:54rem;margin:0 auto 2rem}
+.doc-sec{display:grid;grid-template-columns:15rem 1fr;gap:2.5rem;padding:2rem 0;border-top:1px solid var(--line)}
+.doc-sec h2{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0}
+.doc-sec p,.doc-sec ul{margin:0 0 .9rem;color:var(--mute)}.doc-sec>div>:last-child{margin-bottom:0}
+.doc-sec ul{padding-left:1.1rem}.doc-sec li{margin:0 0 .6rem}.doc-sec li:last-child{margin:0}
+.doc-sec b{color:var(--fg);font-weight:600}
+.doc-sec a{color:var(--acc);font-weight:600;text-decoration:none}.doc-sec a:hover{text-decoration:underline}
+.doc-sec.doc-key{background:var(--card);border-top:0;border-radius:1.2rem;padding:1.6rem 1.8rem;margin-bottom:1rem;grid-template-columns:13.3rem 1fr}
+.doc-sec.doc-key p{color:var(--fg)}
+.doc-sec.doc-key+.doc-sec{border-top:0}
+@media(max-width:760px){.doc-sec,.doc-sec.doc-key{grid-template-columns:1fr;gap:.7rem}.doc-sec.doc-key{padding:1.3rem 1.2rem}.doc .intro .lead{font-size:1.1rem}}
+/* ---- A little more polish (Dec 9) ---- */
+/* The app's icon in the top bar and over the home page's title */
+.nav a.brand{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}
+.nav a.brand img{width:1.6rem;height:1.6rem;border-radius:22.37%;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.intro .app-icon{display:block;width:5.5rem;height:5.5rem;margin:0 auto 1.4rem;border-radius:22.37%;box-shadow:0 14px 34px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
+@media(max-width:480px){.nav a{margin-left:.8rem;font-size:.88rem}.nav a.brand img{display:none}.theme{margin-left:.8rem}.intro .app-icon{width:4.6rem;height:4.6rem}}
+/* Feature icons: small tiles in the colors the app uses for each part */
+.ic{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:.75rem;margin-bottom:.8rem;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--ic) 78%,#fff),var(--ic));box-shadow:0 4px 12px color-mix(in srgb,var(--ic) 35%,transparent)}
+.ic svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic-resurface{--ic:#ff2d55}.ic-unheard{--ic:#5e5ce6}.ic-shuffle{--ic:#ff9500}.ic-discover{--ic:#32ade6}.ic-bestof{--ic:#e8a400}.ic-player{--ic:#bf5af2}.ic-search{--ic:#0a84ff}.ic-devices{--ic:#636366}.ic-account{--ic:#34c759}.ic-tracking{--ic:#30b0c7}.ic-device{--ic:#8e8e93}
+.ic-colors{--ic:#ff2d55;background:conic-gradient(from 200deg,#ff2d55,#ff9500,#ffd60a,#34c759,#0a84ff,#bf5af2,#ff2d55)}
+a.card{transition:transform .2s ease,box-shadow .2s ease}
+a.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08),0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent)}
+:root[data-theme="dark"] a.card:hover{box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}
+/* Home: a soft glow of album colors behind the screenshots */
+.collage{isolation:isolate}
+.collage::before{content:"";position:absolute;inset:-6% -12% 4%;z-index:-1;pointer-events:none;filter:blur(48px);opacity:.55;
+background:radial-gradient(34% 42% at 30% 55%,#ff2d55,transparent 70%),radial-gradient(30% 40% at 72% 45%,#ff9500,transparent 70%),radial-gradient(34% 40% at 52% 80%,#5e5ce6,transparent 70%);
+animation:aura 16s ease-in-out infinite alternate}
+:root[data-theme="dark"] .collage::before{opacity:.42}
+@keyframes aura{0%{transform:translate3d(-2%,0,0) scale(1)}50%{transform:translate3d(2%,-2%,0) scale(1.06)}100%{transform:translate3d(-1%,2%,0) scale(.98)}}
+/* Bands rise into place as you reach them (theme.js adds .reveal; nothing hides without it) */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* Features › Your colors: a wash in the "playing" color, with glass cards that take it on */
+@property --tint{syntax:"<color>";inherits:true;initial-value:#ff2d55}
+.tint-demo{position:relative;isolation:isolate;--tint:#ff2d55;transition:--tint 1.2s ease}
+.tint-demo::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;
+background:radial-gradient(60% 70% at 18% 20%,color-mix(in srgb,var(--tint) 26%,transparent),transparent 70%),radial-gradient(55% 70% at 85% 85%,color-mix(in srgb,var(--tint) 18%,transparent),transparent 70%)}
+.tint-demo .tag{color:color-mix(in srgb,var(--tint) 70%,var(--fg))}
+.tint-demo .card p{color:color-mix(in srgb,var(--mute) 80%,var(--fg))}
+.tint-demo .card{background:color-mix(in srgb,var(--tint) 9%,color-mix(in srgb,var(--card) 70%,transparent));border:1px solid color-mix(in srgb,var(--tint) 22%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.tint-demo .card h3::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--tint);margin-right:.5rem;vertical-align:.08em}
+.swatches{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1.3rem 0 0}
+.swatches span{font-size:.85rem;color:var(--mute);margin-right:.3rem}
+.swatches button{width:2.1rem;height:2.1rem;border-radius:.55rem;border:0;padding:0;cursor:pointer;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 2px 8px color-mix(in srgb,var(--c) 40%,transparent);transition:transform .15s}
+.swatches button:hover{transform:translateY(-2px)}
+.swatches button[aria-pressed="true"]{outline:2px solid var(--fg);outline-offset:3px}
+/* The ring marks the chosen color; a bar under a swatch marks keyboard focus, so the two never look alike */
+.swatches button{position:relative}
+.swatches button:focus-visible:not([aria-pressed="true"]){outline:none}
+.swatches button:focus-visible::after{content:"";position:absolute;left:22%;right:22%;bottom:-.6rem;height:3px;border-radius:3px;background:var(--fg)}
+/* High contrast (Windows forced colors) would blank the swatches and the focus bar, so they keep their own colors there, with the ring and the bar in the system's text color */
+@media (forced-colors:active){.swatches button{forced-color-adjust:none}.swatches button[aria-pressed="true"]{outline-color:CanvasText}.swatches button:focus-visible::after{background:CanvasText}}
+/* The colors band rises in like the others (its own transition would otherwise replace the reveal's) */
+.tint-demo.reveal{transition:--tint 1.2s ease,opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+/* Printing shows every band, even ones not scrolled to yet, and keeps the screenshots together on one page without the glow (split across a page, Chrome drew them a page late, over the cards). The icon tiles keep their color, or their white symbols vanish on paper */
+@media print{.reveal{opacity:1!important;transform:none!important;transition:none!important}.collage{break-before:page;break-inside:avoid}.collage::before{content:none}.ic,.swatches button{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (prefers-reduced-motion:reduce){.collage::before{animation:none}.reveal{opacity:1;transform:none;transition:none}.tint-demo{transition:none}a.card,a.card:hover,.swatches button,.swatches button:hover{transition:none;transform:none}}
+html:has(body.home:not(.features)),body.home:not(.features){overflow-x:clip}
+@media(max-width:760px){.collage::before{inset:4% 0 8%;filter:blur(36px)}}
 /* Sideways Features page on a short window: headings follow the height as well as the width, so a wide but short window doesn't wrap them onto extra lines and push the words under the bar */
 @media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
 .features .band h2{font-size:clamp(2.8rem,min(2.6vw,6.4vh),4.4rem)}
