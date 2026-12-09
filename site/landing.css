@@ -159,3 +159,18 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .features #discover p.sub.wide{max-width:64rem}
 .features .trio .phone{width:min(22rem,calc((100vh - 25rem)/2.173))}
 }
+/* Privacy and Support: the site's look for pages of words */
+.doc .intro.page{padding-bottom:2rem}
+.doc .intro .note{margin:-.4rem 0 1.1rem}
+.doc .intro .lead{max-width:36rem;font-size:1.15rem}
+.doc-body{max-width:54rem;margin:0 auto 2rem}
+.doc-sec{display:grid;grid-template-columns:15rem 1fr;gap:2.5rem;padding:2rem 0;border-top:1px solid var(--line)}
+.doc-sec h2{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0}
+.doc-sec p,.doc-sec ul{margin:0 0 .9rem;color:var(--mute)}.doc-sec>div>:last-child{margin-bottom:0}
+.doc-sec ul{padding-left:1.1rem}.doc-sec li{margin:0 0 .6rem}.doc-sec li:last-child{margin:0}
+.doc-sec b{color:var(--fg);font-weight:600}
+.doc-sec a{color:var(--acc);font-weight:600;text-decoration:none}.doc-sec a:hover{text-decoration:underline}
+.doc-sec.doc-key{background:var(--card);border-top:0;border-radius:1.2rem;padding:1.6rem 1.8rem;margin-bottom:1rem;grid-template-columns:13.3rem 1fr}
+.doc-sec.doc-key p{color:var(--fg)}
+.doc-sec.doc-key+.doc-sec{border-top:0}
+@media(max-width:760px){.doc-sec,.doc-sec.doc-key{grid-template-columns:1fr;gap:.7rem}.doc-sec.doc-key{padding:1.3rem 1.2rem}.doc .intro .lead{font-size:1.1rem}}
