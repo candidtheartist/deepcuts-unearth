@@ -18,7 +18,7 @@ body.home{max-width:none;margin:0;padding:0;font:17px/1.55 -apple-system,BlinkMa
 .soon{display:inline-block;padding:.65rem 1.1rem;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:600;font-size:.95rem}
 .note{color:var(--mute);font-size:.85rem;margin-top:.8rem}
 .phone{border-radius:12.5%/5.75%;overflow:hidden;background:#111;box-shadow:0 0 0 3px #2a2a2e,0 20px 50px rgba(0,0,0,.25);max-width:100%}
-.phone img{display:block;width:100%;height:auto}
+.phone img{display:block;width:100%;height:auto}.phone picture{display:block}
 .hero .phone{width:min(17rem,100%);justify-self:center;transform:rotate(2deg)}
 .band{padding:3.5rem 0;border-top:1px solid var(--line)}
 .band h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:0 0 .6rem}
