@@ -21,3 +21,13 @@
     apply(t);
   });
 })();
+
+// Bands below the first screen rise into place as they come into view. Skipped with Reduce Motion, and on the
+// sideways Features page, which has its own movement.
+(function(){
+  if(!window.IntersectionObserver||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var wrap=document.querySelector(".wrap");
+  if(document.body.classList.contains("features")&&wrap&&getComputedStyle(wrap).overflowX==="auto")return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.08});
+  document.querySelectorAll(".wrap>section.band").forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add("reveal");io.observe(el)});
+})();
