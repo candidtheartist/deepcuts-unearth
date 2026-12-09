@@ -234,15 +234,20 @@ html:has(body.home:not(.features)),body.home:not(.features){overflow-x:clip}
 .features .shot .phone{width:min(clamp(15rem,14vw,30rem),calc((100vh - 4rem)/2.173))}
 .features .trio .phone{width:min(clamp(13rem,13vw,27rem),calc((100vh - 4rem)/2.173))}
 }
-/* Features › Your colors: three real Shuffle screens, each in the colors of the album that's playing */
-.tint-shots{margin-top:1.8rem}
-/* Sideways Features page: the words and cards on the left, the three phones beside them, both centered in the height */
+/* Features › Your colors: real screens in the colors of the album that's playing. First one album on four tabs, then Shuffle with three other albums */
+.tint-group{margin:1.8rem 0 0}
+.tint-group figcaption{margin:.8rem auto 0;max-width:36rem;text-align:center;font-size:.85rem;color:var(--mute)}
+.quad .phone{width:min(11.5rem,23%)}.tint-shots .phone{width:min(11.5rem,31%)}
+@media(max-width:760px){.quad{flex-wrap:wrap}.quad .phone{width:44%}}
+/* Sideways Features page: the words and cards on the left, the two groups of phones beside them, all centered in the height */
 @media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
-.features #colors{width:max-content;display:grid;grid-template-columns:50rem auto;grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:5rem;align-items:start}
+.features #colors{width:max-content;display:grid;grid-template-columns:50rem auto auto;grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:5rem;align-items:start}
 .features #colors>.tag{grid-row:2}.features #colors>h2{grid-row:3}.features #colors>.sub{grid-row:4}.features #colors>.swatches{grid-row:5}.features #colors>.mini{grid-row:6}
 .features #colors>*{grid-column:1}
-.features #colors>.tint-shots{grid-column:2;grid-row:1/-1;align-self:center;margin:0}
-.features #colors .tint-shots .phone{width:min(22rem,calc((100vh - 13rem)/2.173))}
+.features #colors>.tint-group{grid-row:1/-1;align-self:center;margin:0}
+.features #colors>.tint-app{grid-column:2}.features #colors>.tint-shots{grid-column:3}
+.features #colors .tint-group .phone{width:min(22rem,calc((100vh - 16rem)/2.173))}
 .features #colors .mini{grid-template-columns:repeat(3,1fr)}
+.features #colors::before{inset:0}
 }
-@media (min-aspect-ratio:22/10) and (min-width:2600px) and (min-height:780px){.features #colors{grid-template-columns:62rem auto}}
+@media (min-aspect-ratio:22/10) and (min-width:2600px) and (min-height:780px){.features #colors{grid-template-columns:62rem auto auto}}

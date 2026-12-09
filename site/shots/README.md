@@ -6,6 +6,7 @@ Nothing else needs to change if the shape is similar.
 - `resurface unheard shuffle discover foryou labels library bestof-list car`: real iPhone 16 Pro Max screenshots of the final 1.0 build (Dec 9), Plain page backgrounds, one set in Light and one in Dark, from Cosmo. Shrunk from 1320x2868 (2868x1320 for `car`, the Shuffle car layout on a phone on its side).
 - `player`: the full player, a real screenshot from Dec 8 (Song info button, history line, colors from the album). The player takes the song's colors in Light and Dark alike, so the same file is in both folders. Replace both with a newer one if there is one.
 - `colors-ember colors-cobalt colors-violet`: Features › Your colors, the Shuffle page taking its colors from three different albums (Dec 9, light and dark).
+- `pink-resurface pink-unheard pink-discover pink-library`: Features › Your colors, one album (Rejoicer, A Traveling Light) playing with Song page backgrounds and every tab in its pink (Dec 9, light and dark). The dark Discover one had the Dynamic Island showing; it was painted out.
 - `bestof`: crop of the Best of 2026 card from Discover (no longer on the page).
 - iPhone Duo, under Everywhere, one set per tab (resurface, unheard, shuffle, discover, library), dark:
   - `duo-<tab>`: folded, outer screen.
