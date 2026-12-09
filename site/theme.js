@@ -1,10 +1,23 @@
-// Light or dark for the site, and the matching app screenshots.
+// Light, dark or Cover for the site, and the matching app screenshots. The button goes light → dark → Cover.
+// Cover is the app with its page backgrounds set to Song: everything in the colors of the album that's playing
+// (Rejoicer's pink and green), light or dark as the device is set.
 // To add a light-mode screenshot, put it in shots/light/ with the same name and list it here.
 (function(){
-  var LIGHT=["resurface","unheard","shuffle","discover","foryou","labels","library","player","bestof","bestof-list","car","duo-resurface","duo-unheard","duo-shuffle","duo-discover","duo-library","duo-open-resurface","duo-open-unheard","duo-open-shuffle","duo-open-discover","duo-open-library","duo-up-resurface","duo-up-unheard","duo-up-discover","duo-up-library","colors-ember","colors-cobalt","colors-violet","pink-resurface","pink-unheard","pink-discover","pink-library"];
-  var root=document.documentElement,btn=document.querySelector(".theme");
-  function path(n,t){return (t==="light"&&LIGHT.indexOf(n)>=0?"shots/light/":"shots/")+n+".jpg"}
-  window.dcShotPath=function(n){return path(n,root.dataset.theme==="dark"?"dark":"light")};
+  var LIGHT=["resurface","unheard","shuffle","discover","foryou","labels","library","player","bestof","bestof-list","car","duo-resurface","duo-unheard","duo-shuffle","duo-discover","duo-library","duo-open-resurface","duo-open-unheard","duo-open-shuffle","duo-open-discover","duo-open-library","duo-up-resurface","duo-up-unheard","duo-up-discover","duo-up-library","colors-ember","colors-cobalt","colors-violet","pink-resurface","pink-unheard","pink-discover","pink-library","pink-foryou","pink-labels","pink-bestof-list","pink-player","pink-shuffle","pink-car"];
+  // In Cover, these screens show their pink version. pink-shuffle has no dark one yet, so dark Cover keeps the plain Shuffle.
+  var COVER={resurface:"pink-resurface",unheard:"pink-unheard",shuffle:"pink-shuffle",discover:"pink-discover",foryou:"pink-foryou",labels:"pink-labels",library:"pink-library",player:"pink-player","bestof-list":"pink-bestof-list",car:"pink-car"};
+  var NO_DARK=["pink-shuffle"];
+  var NEXT={light:"dark",dark:"cover",cover:"light"};
+  var LABEL={light:"Switch to dark mode",dark:"Switch to Cover colors",cover:"Switch to light mode"};
+  var root=document.documentElement,btn=document.querySelector(".theme"),night=matchMedia("(prefers-color-scheme:dark)");
+  function shade(t){return t==="cover"?(night.matches?"dark":"light"):t}
+  function path(n,t){
+    var s=shade(t);
+    if(t==="cover"&&COVER[n]&&!(s==="dark"&&NO_DARK.indexOf(COVER[n])>=0))n=COVER[n];
+    return (s==="light"&&LIGHT.indexOf(n)>=0?"shots/light/":"shots/")+n+".jpg";
+  }
+  function current(){var t=root.dataset.theme;return t==="dark"||t==="cover"?t:"light"}
+  window.dcShotPath=function(n){return path(n,current())};
   function apply(t){
     root.dataset.theme=t;
     document.querySelectorAll("img[data-shot]").forEach(function(img){
@@ -12,14 +25,17 @@
       var p=path(n,t)+(v?"?"+v:"");
       if(img.getAttribute("src")!==p)img.setAttribute("src",p);
     });
-    if(btn)btn.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode");
+    if(btn)btn.setAttribute("aria-label",LABEL[t]);
   }
-  apply(root.dataset.theme==="dark"?"dark":"light");
+  apply(current());
   if(btn)btn.addEventListener("click",function(){
-    var t=root.dataset.theme==="dark"?"light":"dark";
+    var t=NEXT[current()];
     try{localStorage.setItem("dc-theme",t)}catch(e){}
     apply(t);
   });
+  // Cover follows the device between light and dark
+  function follow(){if(current()==="cover")apply("cover")}
+  if(night.addEventListener)night.addEventListener("change",follow);else if(night.addListener)night.addListener(follow);
 })();
 
 // Bands below the first screen rise into place as they come into view. Skipped with Reduce Motion, and on the
