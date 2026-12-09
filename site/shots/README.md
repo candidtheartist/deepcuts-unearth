@@ -3,10 +3,10 @@
 `index.html` shows these files. To swap one, replace it with a file of the same name (JPEG, about 700 px wide, the whole screenshot including the status bar, from an iPhone 16 Pro Max or similar; the page rounds the corners to match).
 Nothing else needs to change if the shape is similar.
 
-- `resurface unheard shuffle discover foryou labels library player`: real iPhone screenshots. The light `shuffle` is the Dec 7 one with the mirror Time Lens and Song colors (a timer in the Dynamic Island and the volume pill at the left edge painted out); the rest are from Dec 2.
-- `car`: iPhone on its side (Shuffle car layout), wide.
+- `resurface unheard shuffle discover foryou labels library bestof-list car`: real iPhone 16 Pro Max screenshots of the final 1.0 build (Dec 9), Plain page backgrounds, one set in Light and one in Dark, from Cosmo. Shrunk from 1320x2868 (2868x1320 for `car`, the Shuffle car layout on a phone on its side).
+- `player`: the full player, a real screenshot from Dec 8 (Song info button, history line, colors from the album). The player takes the song's colors in Light and Dark alike, so the same file is in both folders. Replace both with a newer one if there is one.
+- `colors-ember colors-cobalt colors-violet`: Features › Your colors, the Shuffle page taking its colors from three different albums (Dec 9, light and dark).
 - `bestof`: crop of the Best of 2026 card from Discover (no longer on the page).
-- `bestof-list`: the Best of 2026 ranking (light and dark).
 - iPhone Duo, under Everywhere, one set per tab (resurface, unheard, shuffle, discover, library), dark:
   - `duo-<tab>`: folded, outer screen.
   - `duo-open-<tab>`: opened out sideways (2048x1441 shrunk to 1200x844).
