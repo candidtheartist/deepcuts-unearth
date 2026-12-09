@@ -154,3 +154,8 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 @media (min-aspect-ratio:22/10) and (min-width:1700px){
 .features #little-things .lt-groups{display:grid;grid-template-columns:repeat(2,max-content);column-gap:3.5rem}
 }
+/* Sideways Features page: Discover's longer words take a wider line and its three phones a little less height, so the section fits under the bar */
+@media (min-aspect-ratio:22/10) and (min-width:1700px){
+.features #discover p.sub.wide{max-width:64rem}
+.features .trio .phone{width:min(22rem,calc((100vh - 25rem)/2.173))}
+}

@@ -3,7 +3,7 @@
 `index.html` shows these files. To swap one, replace it with a file of the same name (JPEG, about 700 px wide, the whole screenshot including the status bar, from an iPhone 16 Pro Max or similar; the page rounds the corners to match).
 Nothing else needs to change if the shape is similar.
 
-- `resurface unheard shuffle discover foryou labels library player`: real iPhone screenshots. The light `shuffle` is the Dec 7 one with the mirror Time Lens and Song colors (a timer in the Dynamic Island painted out); the rest are from Dec 2.
+- `resurface unheard shuffle discover foryou labels library player`: real iPhone screenshots. The light `shuffle` is the Dec 7 one with the mirror Time Lens and Song colors (a timer in the Dynamic Island and the volume pill at the left edge painted out); the rest are from Dec 2.
 - `car`: iPhone on its side (Shuffle car layout), wide.
 - `bestof`: crop of the Best of 2026 card from Discover (no longer on the page).
 - `bestof-list`: the Best of 2026 ranking (light and dark).
