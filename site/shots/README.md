@@ -7,7 +7,7 @@ Nothing else needs to change if the shape is similar.
 - `player`: the full player, a real screenshot from Dec 8 (Song info button, history line, colors from the album), with the location arrow painted out of the status bar. The player takes the song's colors in Light and Dark alike, so the same file is in both folders. Replace both with a newer one if there is one.
 - `colors-ember colors-cobalt colors-violet`: Features › Your colors, the Shuffle page taking its colors from three different albums (Dec 9, light and dark).
 - `pink-resurface pink-unheard pink-discover pink-library`: Features › Your colors, one album (Rejoicer, A Traveling Light) playing with Song page backgrounds and every tab in its pink (Dec 9, light and dark). The dark Discover one had the Dynamic Island showing; it was painted out.
-- `pink-foryou pink-labels pink-bestof-list pink-player pink-shuffle pink-car`: the rest of that pink set (Dec 9, light and dark; `pink-shuffle` is light only so far), shown only in the Cover look. The location arrow was painted out of the light For You and both players.
+- `pink-foryou pink-labels pink-bestof-list pink-player pink-shuffle pink-car`: the rest of that pink set (Dec 9, light and dark), shown only in the Cover look. `pink-player` is one retake (the player takes the song's colors in Light and Dark alike, so the same file is in both folders). The location arrow was painted out of the light For You and the dark Shuffle.
 - `bestof`: crop of the Best of 2026 card from Discover (no longer on the page).
 - iPhone Duo, under Everywhere, one set per tab (resurface, unheard, shuffle, discover, library), dark:
   - `duo-<tab>`: folded, outer screen.
@@ -25,5 +25,5 @@ dark one in both modes.
 
 Cover is the app with page backgrounds set to Song: the site turns the pink of the album in the `pink-` shots,
 light or dark as the device is set, and each screen listed in `COVER` in `theme.js` shows its `pink-` version
-instead (light from `shots/light/`, dark from here). A `pink-` shot with no dark version is listed in `NO_DARK`,
-and dark Cover shows the plain dark screenshot there. Duo, iPad and the Your colors shots stay as they are.
+instead (light from `shots/light/`, dark from here). Every `pink-` shot needs both versions. Duo, iPad and the
+Your colors shots stay as they are.

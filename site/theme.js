@@ -4,16 +4,15 @@
 // To add a light-mode screenshot, put it in shots/light/ with the same name and list it here.
 (function(){
   var LIGHT=["resurface","unheard","shuffle","discover","foryou","labels","library","player","bestof","bestof-list","car","duo-resurface","duo-unheard","duo-shuffle","duo-discover","duo-library","duo-open-resurface","duo-open-unheard","duo-open-shuffle","duo-open-discover","duo-open-library","duo-up-resurface","duo-up-unheard","duo-up-discover","duo-up-library","colors-ember","colors-cobalt","colors-violet","pink-resurface","pink-unheard","pink-discover","pink-library","pink-foryou","pink-labels","pink-bestof-list","pink-player","pink-shuffle","pink-car"];
-  // In Cover, these screens show their pink version. pink-shuffle has no dark one yet, so dark Cover keeps the plain Shuffle.
+  // In Cover, these screens show their pink version (light from shots/light/, dark from shots/).
   var COVER={resurface:"pink-resurface",unheard:"pink-unheard",shuffle:"pink-shuffle",discover:"pink-discover",foryou:"pink-foryou",labels:"pink-labels",library:"pink-library",player:"pink-player","bestof-list":"pink-bestof-list",car:"pink-car"};
-  var NO_DARK=["pink-shuffle"];
   var NEXT={light:"dark",dark:"cover",cover:"light"};
   var LABEL={light:"Switch to dark mode",dark:"Switch to Cover colors",cover:"Switch to light mode"};
   var root=document.documentElement,btn=document.querySelector(".theme"),night=matchMedia("(prefers-color-scheme:dark)");
   function shade(t){return t==="cover"?(night.matches?"dark":"light"):t}
   function path(n,t){
     var s=shade(t);
-    if(t==="cover"&&COVER[n]&&!(s==="dark"&&NO_DARK.indexOf(COVER[n])>=0))n=COVER[n];
+    if(t==="cover"&&COVER[n])n=COVER[n];
     return (s==="light"&&LIGHT.indexOf(n)>=0?"shots/light/":"shots/")+n+".jpg";
   }
   function current(){var t=root.dataset.theme;return t==="dark"||t==="cover"?t:"light"}
