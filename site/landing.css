@@ -87,8 +87,8 @@ h3.group{font-size:1.15rem;margin:2rem 0 .8rem}
 .features .mini .card p{font-size:1.05rem}
 }
 html:has(body.features){overflow-x:clip}.features{overflow-x:clip}
-/* Experiment: on 21:9 and wider windows the Features page scrolls sideways */
-@media (min-aspect-ratio:22/10) and (min-width:1700px){
+/* Experiment: on 21:9 and wider windows the Features page scrolls sideways. Only from 780 px tall: below that the sections can't fit their words under the bar, so a short window keeps the normal page. The scripts in features.html use the same query. */
+@media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
 html:has(body.features),body.features{height:100%;overflow:hidden}
 .features .wrap{max-width:none;height:100vh;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;padding:0;scrollbar-width:thin;overscroll-behavior-x:contain}
 .features .nav{position:fixed;top:0;left:0;right:0;padding:1.1rem 3rem;z-index:10;background:linear-gradient(var(--bg),transparent)}
@@ -111,7 +111,7 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .features .wrap>footer{width:80vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:4rem}
 }
 /* Sideways mode: features drift in as they arrive */
-@media (min-aspect-ratio:22/10) and (min-width:1700px){
+@media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
 .features .wrap>section{border-left-color:transparent;box-shadow:inset 1px 0 0 color-mix(in srgb,var(--line) 60%,transparent)}
 .features .wrap>.intro{box-shadow:none}
 .features .progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:11}
@@ -133,7 +133,7 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .devices figure.duo figcaption{text-align:center;max-width:40rem;margin:0 auto}
 .devices figure.ipad{max-width:24rem;margin:2.5rem auto 0}
 @media(max-width:760px){.duo-stage{grid-template-columns:.704fr .687fr}.dv.wide{grid-column:1/-1}}
-@media (min-aspect-ratio:22/10) and (min-width:1700px){
+@media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
 .features #everywhere{width:auto}
 .features .devices{display:flex;align-items:flex-end;gap:3rem}
 .features .devices figure.duo{flex:0 0 auto}
@@ -151,11 +151,15 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .mini.spaced{margin-top:1.5rem}
 .devices figure.ipad figcaption{text-align:center}
 /* Sideways Features page: the four groups of little things sit two by two, so they fit the height */
-@media (min-aspect-ratio:22/10) and (min-width:1700px){
+@media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
 .features #little-things .lt-groups{display:grid;grid-template-columns:repeat(2,max-content);column-gap:3.5rem}
 }
 /* Sideways Features page: Discover's longer words take a wider line and its three phones a little less height, so the section fits under the bar */
-@media (min-aspect-ratio:22/10) and (min-width:1700px){
+@media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
 .features #discover p.sub.wide{max-width:64rem}
 .features .trio .phone{width:min(22rem,calc((100vh - 25rem)/2.173))}
+}
+/* Sideways Features page on a short window: headings follow the height as well as the width, so a wide but short window doesn't wrap them onto extra lines and push the words under the bar */
+@media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
+.features .band h2{font-size:clamp(2.8rem,min(2.6vw,6.4vh),4.4rem)}
 }
