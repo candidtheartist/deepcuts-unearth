@@ -143,3 +143,14 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .features .devices figure.ipad{margin:0;max-width:none}
 .features .devices figure.ipad img{max-height:calc(100vh - 27rem)}
 }
+/* 1.0: a line under the home page's cards, and a short band of words */
+.also{color:var(--mute);font-size:.95rem;margin:1.2rem 0 0;max-width:46rem}
+.band p.sub{color:var(--mute);max-width:38rem;margin:.3rem 0 0}
+@media(max-width:760px){.glance .card:last-child:nth-child(odd){grid-column:1/-1}}
+.band p.sub.wide{max-width:42rem}
+.mini.spaced{margin-top:1.5rem}
+.devices figure.ipad figcaption{text-align:center}
+/* Sideways Features page: the four groups of little things sit two by two, so they fit the height */
+@media (min-aspect-ratio:22/10) and (min-width:1700px){
+.features #little-things .lt-groups{display:grid;grid-template-columns:repeat(2,max-content);column-gap:3.5rem}
+}
