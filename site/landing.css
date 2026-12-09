@@ -229,3 +229,8 @@ html:has(body.home:not(.features)),body.home:not(.features){overflow-x:clip}
 @media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
 .features .band h2{font-size:clamp(2.8rem,min(2.6vw,6.4vh),4.4rem)}
 }
+/* A wide but short window keeps the normal Features page (the sideways one needs 780 px): there the screenshots also follow the height, so a whole phone fits on screen */
+@media (min-aspect-ratio:22/10) and (min-width:1700px) and (max-height:779.98px){
+.features .shot .phone{width:min(clamp(15rem,14vw,30rem),calc((100vh - 4rem)/2.173))}
+.features .trio .phone{width:min(clamp(13rem,13vw,27rem),calc((100vh - 4rem)/2.173))}
+}
