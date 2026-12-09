@@ -203,7 +203,8 @@ animation:aura 16s ease-in-out infinite alternate}
 .tint-demo{position:relative;isolation:isolate;--tint:#ff2d55;transition:--tint 1.2s ease}
 .tint-demo::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;
 background:radial-gradient(60% 70% at 18% 20%,color-mix(in srgb,var(--tint) 26%,transparent),transparent 70%),radial-gradient(55% 70% at 85% 85%,color-mix(in srgb,var(--tint) 18%,transparent),transparent 70%)}
-.tint-demo .tag{color:var(--tint)}
+.tint-demo .tag{color:color-mix(in srgb,var(--tint) 70%,var(--fg))}
+.tint-demo .card p{color:color-mix(in srgb,var(--mute) 80%,var(--fg))}
 .tint-demo .card{background:color-mix(in srgb,var(--tint) 9%,color-mix(in srgb,var(--card) 70%,transparent));border:1px solid color-mix(in srgb,var(--tint) 22%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
 .tint-demo .card h3::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--tint);margin-right:.5rem;vertical-align:.08em}
 .swatches{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1.3rem 0 0}
@@ -211,6 +212,16 @@ background:radial-gradient(60% 70% at 18% 20%,color-mix(in srgb,var(--tint) 26%,
 .swatches button{width:2.1rem;height:2.1rem;border-radius:.55rem;border:0;padding:0;cursor:pointer;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 2px 8px color-mix(in srgb,var(--c) 40%,transparent);transition:transform .15s}
 .swatches button:hover{transform:translateY(-2px)}
 .swatches button[aria-pressed="true"]{outline:2px solid var(--fg);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.collage::before{animation:none}.reveal{opacity:1;transform:none;transition:none}.tint-demo{transition:none}a.card,a.card:hover{transition:none;transform:none}}
+/* The ring marks the chosen color; a bar under a swatch marks keyboard focus, so the two never look alike */
+.swatches button{position:relative}
+.swatches button:focus-visible:not([aria-pressed="true"]){outline:none}
+.swatches button:focus-visible::after{content:"";position:absolute;left:22%;right:22%;bottom:-.6rem;height:3px;border-radius:3px;background:var(--fg)}
+/* High contrast (Windows forced colors) would blank the swatches and the focus bar, so they keep their own colors there, with the ring and the bar in the system's text color */
+@media (forced-colors:active){.swatches button{forced-color-adjust:none}.swatches button[aria-pressed="true"]{outline-color:CanvasText}.swatches button:focus-visible::after{background:CanvasText}}
+/* The colors band rises in like the others (its own transition would otherwise replace the reveal's) */
+.tint-demo.reveal{transition:--tint 1.2s ease,opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+/* Printing shows every band, even ones not scrolled to yet, and keeps the screenshots together on one page without the glow (split across a page, Chrome drew them a page late, over the cards). The icon tiles keep their color, or their white symbols vanish on paper */
+@media print{.reveal{opacity:1!important;transform:none!important;transition:none!important}.collage{break-before:page;break-inside:avoid}.collage::before{content:none}.ic,.swatches button{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (prefers-reduced-motion:reduce){.collage::before{animation:none}.reveal{opacity:1;transform:none;transition:none}.tint-demo{transition:none}a.card,a.card:hover,.swatches button,.swatches button:hover{transition:none;transform:none}}
 html:has(body.home:not(.features)),body.home:not(.features){overflow-x:clip}
 @media(max-width:760px){.collage::before{inset:4% 0 8%;filter:blur(36px)}}
