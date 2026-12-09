@@ -12,18 +12,27 @@
   var LABEL={light:"Switch to dark mode",dark:"Switch to Cover colors",cover:"Switch to light mode"};
   var root=document.documentElement,btn=document.querySelector(".theme"),night=matchMedia("(prefers-color-scheme:dark)");
   function shade(t){return t==="cover"?(night.matches?"dark":"light"):t}
-  function path(n,t){
-    var s=shade(t);
+  // the file for screen n in look t, in shade s (light or dark)
+  function file(n,t,s){
     if(t==="cover"&&COVER[n])n=COVER[n];
     return (s==="light"&&LIGHT.indexOf(n)>=0?"shots/light/":"shots/")+n+".jpg";
   }
+  function path(n,t){return file(n,t,shade(t))}
   function current(){var t=root.dataset.theme;return t==="dark"||t==="light"?t:"cover"}
   window.dcShotPath=function(n){return path(n,current())};
   function apply(t){
     root.dataset.theme=t;
     document.querySelectorAll("img[data-shot]").forEach(function(img){
-      var n=img.getAttribute("data-shot"),v=(img.getAttribute("src").split("?")[1]||"");
-      var p=path(n,t)+(v?"?"+v:"");
+      var n=img.getAttribute("data-shot"),q=img.getAttribute("src").split("?")[1],v=q?"?"+q:"";
+      // The home page's phones sit in a <picture> whose dark-device source the browser picks before this runs,
+      // so a first visit on a dark device never shows the light shots. In Cover the picture keeps choosing by the
+      // device; in light or dark both name the same file.
+      var src=img.parentNode.tagName==="PICTURE"?img.parentNode.querySelector("source"):null;
+      if(src){
+        var d=file(n,t,t==="cover"?"dark":t)+v;
+        if(src.getAttribute("srcset")!==d)src.setAttribute("srcset",d);
+      }
+      var p=(src?file(n,t,t==="cover"?"light":t):path(n,t))+v;
       if(img.getAttribute("src")!==p)img.setAttribute("src",p);
     });
     if(btn)btn.setAttribute("aria-label",LABEL[t]);
