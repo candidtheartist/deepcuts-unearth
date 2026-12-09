@@ -18,12 +18,14 @@ Nothing else needs to change if the shape is similar.
 
 ## Light, dark and Cover
 
-The site opens in light mode and has a button in the top bar that goes light → dark → Cover. Files in this
-folder are the dark-mode screenshots. Light-mode ones go in `shots/light/` under the same name, and their names
+The site opens in Cover (Cosmo's choice, Dec 9) and has a button in the top bar that goes Cover → light → dark;
+a choice made there is kept for the next visit. Files in this folder are the dark-mode screenshots. Light-mode ones go in `shots/light/` under the same name, and their names
 must be added to the `LIGHT` list at the top of `site/theme.js`. A screenshot with no light version shows the
 dark one in both modes.
 
 Cover is the app with page backgrounds set to Song: the site turns the pink of the album in the `pink-` shots,
 light or dark as the device is set, and each screen listed in `COVER` in `theme.js` shows its `pink-` version
-instead (light from `shots/light/`, dark from here). Every `pink-` shot needs both versions. Duo, iPad and the
+instead (light from `shots/light/`, dark from here). Every `pink-` shot needs both versions. The pages' `src`
+attributes name the light Cover file for each slot, so the site opens in Cover without JavaScript too: when you add
+a screenshot, point its `src` at that file. Duo, iPad and the
 Your colors shots stay as they are.

@@ -1,6 +1,8 @@
-// Light, dark or Cover for the site, and the matching app screenshots. The button goes light → dark → Cover.
-// Cover is the app with its page backgrounds set to Song: everything in the colors of the album that's playing
-// (Rejoicer's pink and green), light or dark as the device is set.
+// Cover, light or dark for the site, and the matching app screenshots. The site opens in Cover (Cosmo's choice);
+// the button goes Cover → light → dark → Cover, and a choice made there is kept. Cover is the app with its page
+// backgrounds set to Song: everything in the colors of the album that's playing (Rejoicer's pink and green),
+// light or dark as the device is set. The pages' img src already name the light Cover shots, so the site opens
+// in Cover without JavaScript too.
 // To add a light-mode screenshot, put it in shots/light/ with the same name and list it here.
 (function(){
   var LIGHT=["resurface","unheard","shuffle","discover","foryou","labels","library","player","bestof","bestof-list","car","duo-resurface","duo-unheard","duo-shuffle","duo-discover","duo-library","duo-open-resurface","duo-open-unheard","duo-open-shuffle","duo-open-discover","duo-open-library","duo-up-resurface","duo-up-unheard","duo-up-discover","duo-up-library","colors-ember","colors-cobalt","colors-violet","pink-resurface","pink-unheard","pink-discover","pink-library","pink-foryou","pink-labels","pink-bestof-list","pink-player","pink-shuffle","pink-car"];
@@ -15,7 +17,7 @@
     if(t==="cover"&&COVER[n])n=COVER[n];
     return (s==="light"&&LIGHT.indexOf(n)>=0?"shots/light/":"shots/")+n+".jpg";
   }
-  function current(){var t=root.dataset.theme;return t==="dark"||t==="cover"?t:"light"}
+  function current(){var t=root.dataset.theme;return t==="dark"||t==="light"?t:"cover"}
   window.dcShotPath=function(n){return path(n,current())};
   function apply(t){
     root.dataset.theme=t;
