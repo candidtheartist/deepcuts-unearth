@@ -1,6 +1,6 @@
 // Cover, light or dark for the site, and the matching app screenshots. The site opens in Cover (Cosmo's choice);
 // the button goes Cover → light → dark → Cover, and a choice made there is kept. Cover is the app with its page
-// backgrounds set to Song: everything in the colors of the album that's playing (Rejoicer's pink and green),
+// backgrounds set to Song: everything in the colors of the song that's playing (the pink and green of Rejoicer's California Space Craft),
 // light or dark as the device is set. The pages' img src already name the light Cover shots, so the site opens
 // in Cover without JavaScript too.
 // To add a light-mode screenshot, put it in shots/light/ with the same name and list it here.
@@ -20,24 +20,38 @@
   function path(n,t){return file(n,t,shade(t))}
   function current(){var t=root.dataset.theme;return t==="dark"||t==="light"?t:"cover"}
   window.dcShotPath=function(n){return path(n,current())};
-  function apply(t){
+  // A saved light or dark look: the pages name the Cover shots, so landing.css keeps each screenshot hidden until
+  // it is marked data-on. The first pass marks the ones that already show the right file, and the rest once their
+  // own file has loaded, so the Cover shots never show first. Later passes (the button, the device) mark at once.
+  function shown(img){img.setAttribute("data-on","")}
+  function apply(t,first){
     root.dataset.theme=t;
     document.querySelectorAll("img[data-shot]").forEach(function(img){
-      var n=img.getAttribute("data-shot"),q=img.getAttribute("src").split("?")[1],v=q?"?"+q:"";
-      // The home page's phones sit in a <picture> whose dark-device source the browser picks before this runs,
-      // so a first visit on a dark device never shows the light shots. In Cover the picture keeps choosing by the
-      // device; in light or dark both name the same file.
+      var n=img.getAttribute("data-shot"),q=img.getAttribute("src").split("?")[1],v=q?"?"+q:"",moved=false;
+      // The phones sit in a <picture> whose dark-device source the browser picks before this runs, so a first
+      // visit on a dark device never shows the light shots. In Cover the picture keeps choosing by the device;
+      // in light or dark both name the same file.
       var src=img.parentNode.tagName==="PICTURE"?img.parentNode.querySelector("source"):null;
       if(src){
         var d=file(n,t,t==="cover"?"dark":t)+v;
-        if(src.getAttribute("srcset")!==d)src.setAttribute("srcset",d);
+        if(src.getAttribute("srcset")!==d){src.setAttribute("srcset",d);moved=true}
       }
       var p=(src?file(n,t,t==="cover"?"light":t):path(n,t))+v;
-      if(img.getAttribute("src")!==p)img.setAttribute("src",p);
+      if(img.getAttribute("src")!==p){img.setAttribute("src",p);moved=true}
+      if(img.hasAttribute("data-on"))return;
+      if(!(first&&moved)){shown(img);return}
+      // a Cover shot that finished just before this ran can still fire its load: wait for this file's own
+      var want=p.split("?")[0];
+      function done(e){
+        if(e.type==="load"&&img.currentSrc.split("?")[0].slice(-want.length)!==want)return;
+        img.removeEventListener("load",done);img.removeEventListener("error",done);shown(img);
+      }
+      img.addEventListener("load",done);img.addEventListener("error",done);
     });
     if(btn)btn.setAttribute("aria-label",LABEL[t]);
   }
-  apply(current());
+  root.setAttribute("data-js","");
+  apply(current(),true);
   if(btn)btn.addEventListener("click",function(){
     var t=NEXT[current()];
     try{localStorage.setItem("dc-theme",t)}catch(e){}
