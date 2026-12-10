@@ -1,6 +1,6 @@
 :root{--fg:#1d1d1f;--bg:#fff;--mute:#6e6e73;--card:#f5f5f7;--acc:#ff2d55;--line:#e5e5ea;--logo:#357a45}
 :root[data-theme="dark"]{color-scheme:dark;--fg:#f5f5f7;--bg:#0b0b0d;--mute:#a1a1a6;--card:#1b1b1f;--line:#2c2c30;--logo:#86c991}
-/* Cover, the look the site opens in: the app with page backgrounds set to Song, in the colors of the album playing in the screenshots (Rejoicer: pink, with green art). Light or dark as the device is set. It applies whenever data-theme is not light or dark, so without JavaScript too */
+/* Cover, the look the site opens in: the app with page backgrounds set to Song, in the colors of the song playing in the screenshots (A Traveling Light, from Rejoicer's California Space Craft: a pink cover with green art). Light or dark as the device is set. It applies whenever data-theme is not light or dark, so without JavaScript too */
 :root:not([data-theme="light"]):not([data-theme="dark"]){color-scheme:light;--fg:#2a1020;--bg:#f7e3ee;--mute:#76495f;--card:#f0d0e2;--acc:#a02f6c;--line:#e8c2d7;--logo:#2b6b3b;--wash:#f0c8de}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){color-scheme:dark;--fg:#fbeef5;--bg:#1f1019;--mute:#c8a1b6;--card:#321c29;--acc:#f28dc7;--line:#4a2c3c;--logo:#8fd49b;--wash:#4a2738}}
 :root:not([data-theme="light"]):not([data-theme="dark"]) body{background:linear-gradient(var(--wash),var(--bg) 36rem) no-repeat,var(--bg)}
@@ -124,6 +124,11 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .nav span{display:flex;align-items:center}
 .theme{margin-left:1.2rem;width:2.1rem;height:2.1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);display:inline-grid;place-items:center;cursor:pointer;padding:0}
 .theme svg{width:1.05rem;height:1.05rem}.theme .sun,.theme .drop{display:none}
+/* With a saved light or dark look, a screenshot stays hidden until theme.js has given it its own file (data-on), so
+   the Cover shots the pages name never show first. If theme.js hasn't started (data-js) after 4 s, they show anyway */
+:root[data-theme="light"] img[data-shot]:not([data-on]),:root[data-theme="dark"] img[data-shot]:not([data-on]){visibility:hidden}
+:root[data-theme="light"]:not([data-js]) img[data-shot]:not([data-on]),:root[data-theme="dark"]:not([data-js]) img[data-shot]:not([data-on]){animation:dc-show 0s 4s forwards}
+@keyframes dc-show{to{visibility:visible}}
 /* The button shows where it goes next: Cover → light → dark → Cover */
 :root[data-theme="dark"] .theme .drop,:root:not([data-theme="light"]):not([data-theme="dark"]) .theme .sun{display:block}:root[data-theme="dark"] .theme .moon,:root:not([data-theme="light"]):not([data-theme="dark"]) .theme .moon{display:none}
 .devices{grid-template-columns:1fr}
@@ -227,8 +232,8 @@ background:radial-gradient(60% 70% at 18% 20%,color-mix(in srgb,var(--tint) 26%,
 @media (forced-colors:active){.swatches button{forced-color-adjust:none}.swatches button[aria-pressed="true"]{outline-color:CanvasText}.swatches button:focus-visible::after{background:CanvasText}}
 /* The colors band rises in like the others (its own transition would otherwise replace the reveal's) */
 .tint-demo.reveal{transition:--tint 1.2s ease,opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-/* Printing shows every band, even ones not scrolled to yet, and keeps the screenshots together on one page without the glow (split across a page, Chrome drew them a page late, over the cards). The icon tiles keep their color, or their white symbols vanish on paper */
-@media print{.reveal{opacity:1!important;transform:none!important;transition:none!important}.phone{break-inside:avoid}.collage{break-before:page;break-inside:avoid}.collage::before{content:none}.ic,.swatches button{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Printing shows every band, even ones not scrolled to yet, keeps each card, figure and the footer whole, each section tag and group heading with what follows it, and keeps the screenshots together on one page without the glow (split across a page, Chrome drew them a page late, over the cards). Features' glow behind each screenshot is left out too: on paper it covered the end of every line beside it. Phones get a plain frame there, as their ring of shadow showed at the foot of the page before. The icon tiles keep their color, or their white symbols vanish on paper */
+@media print{.reveal{opacity:1!important;transform:none!important;transition:none!important}.phone,.card,figure,footer{break-inside:avoid}.lt-group>h3,.tag{break-after:avoid}.collage{break-before:page;break-inside:avoid}.collage::before,.features .shot::before{content:none}.phone,.dv .scr{box-shadow:none;border:2px solid #2a2a2e}.ic,.swatches button{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (prefers-reduced-motion:reduce){.collage::before{animation:none}.reveal{opacity:1;transform:none;transition:none}.tint-demo{transition:none}a.card,a.card:hover,.swatches button,.swatches button:hover{transition:none;transform:none}}
 html:has(body.home:not(.features)),body.home:not(.features){overflow-x:clip}
 @media(max-width:760px){.collage::before{inset:4% 0 8%;filter:blur(36px)}}
@@ -245,7 +250,8 @@ html:has(body.home:not(.features)),body.home:not(.features){overflow-x:clip}
 .tint-group{margin:1.8rem 0 0}
 .tint-group figcaption{margin:.8rem auto 0;max-width:36rem;text-align:center;font-size:.85rem;color:var(--mute)}
 .quad .phone{width:min(11.5rem,23%)}.tint-shots .phone{width:min(11.5rem,31%)}
-@media(max-width:760px){.quad{flex-wrap:wrap}.quad .phone{width:44%}}
+/* Narrow: the four tabs go two by two, each as wide as a Shuffle phone below them (31% of the same width, or a third of it less the gaps when three of those would not fit) */
+@media(max-width:760px){.quad{display:grid;grid-template-columns:repeat(2,min(11.5rem,31%,(100% - 2.4rem)/3));justify-content:center}.quad .phone{width:auto}}
 /* Sideways Features page: the words and cards on the left, the two groups of phones beside them, all centered in the height */
 @media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
 .features #colors{width:max-content;display:grid;grid-template-columns:50rem auto auto;grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:5rem;align-items:start}
