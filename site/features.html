@@ -110,4 +110,4 @@ new IntersectionObserver(function(es){clearInterval(timer);if(!user&&es[0].isInt
 function pick(i){cur=i;sec.style.setProperty("--tint",bs[i].dataset.c);bs.forEach(function(b,j){b.setAttribute("aria-pressed",j==i?"true":"false")})}
 bs.forEach(function(b,i){b.addEventListener("click",function(){clearInterval(timer);timer=-1;pick(i)})});
 if(matchMedia("(prefers-reduced-motion:reduce)").matches||!window.IntersectionObserver)return;
-new IntersectionObserver(function(es){if(timer<0)return;clearInterval(timer);timer=0;if(es[0].isIntersecting)timer=setInterval(function(){pick((cur+1)%bs.length)},3200)},{threshold:.3}).observe(sec)})()</script><script src="theme.js?v=202612100200"></script></body></html>
+new IntersectionObserver(function(es){if(timer<0)return;clearInterval(timer);timer=0;if(es[0].isIntersecting)timer=setInterval(function(){pick((cur+1)%bs.length)},3200)},{threshold:.3}).observe(sec)})()</script><script src="theme.js?v=202612100300"></script></body></html>

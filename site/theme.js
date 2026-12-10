@@ -32,17 +32,19 @@
       // visit on a dark device never shows the light shots. In Cover the picture keeps choosing by the device;
       // in light or dark both name the same file.
       var src=img.parentNode.tagName==="PICTURE"?img.parentNode.querySelector("source"):null;
+      // moved: the file this device shows changes (a dark device shows the source's, a light one the img's)
       if(src){
         var d=file(n,t,t==="cover"?"dark":t)+v;
-        if(src.getAttribute("srcset")!==d){src.setAttribute("srcset",d);moved=true}
+        if(src.getAttribute("srcset")!==d){src.setAttribute("srcset",d);if(night.matches)moved=true}
       }
       var p=(src?file(n,t,t==="cover"?"light":t):path(n,t))+v;
-      if(img.getAttribute("src")!==p){img.setAttribute("src",p);moved=true}
+      if(img.getAttribute("src")!==p){img.setAttribute("src",p);if(!src||!night.matches)moved=true}
       if(img.hasAttribute("data-on"))return;
       if(!(first&&moved)){shown(img);return}
-      // a Cover shot that finished just before this ran can still fire its load: wait for this file's own
-      var want=p.split("?")[0];
+      // a Cover shot that finished just before this ran can still fire its load: wait for the file the shot names
+      // now, this one or a newer one (the Duo tabs can move on before the first file has loaded)
       function done(e){
+        var want=img.getAttribute("src").split("?")[0];
         if(e.type==="load"&&img.currentSrc.split("?")[0].slice(-want.length)!==want)return;
         img.removeEventListener("load",done);img.removeEventListener("error",done);shown(img);
       }
@@ -50,8 +52,11 @@
     });
     if(btn)btn.setAttribute("aria-label",LABEL[t]);
   }
+  // If this runs so late that landing.css has already shown the shots (after 4 s), they stay showing and their own
+  // files replace the Cover ones as they load, rather than going blank again
+  var late=current()!=="cover"&&[].some.call(document.querySelectorAll("img[data-shot]"),function(i){return getComputedStyle(i).visibility==="visible"});
   root.setAttribute("data-js","");
-  apply(current(),true);
+  apply(current(),!late);
   if(btn)btn.addEventListener("click",function(){
     var t=NEXT[current()];
     try{localStorage.setItem("dc-theme",t)}catch(e){}
