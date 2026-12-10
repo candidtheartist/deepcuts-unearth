@@ -162,7 +162,11 @@ class FindingListsTests(unittest.TestCase):
         for title, year in [("The 50 Best Albums of 2025", 2025), ("Albums of the Year 2025", 2025),
                             ("2025 Albums of the Year", 2025), ("Our Favourite Albums of 2026", 2026),
                             ("The Best Albums of 2026 So Far", None), ("The 25 Best Songs of 2025", None),
-                            ("The Best Albums of September 2026", None), ("The 100 Best Albums of All Time", None)]:
+                            ("The Best Albums of September 2026", None), ("The 100 Best Albums of All Time", None),
+                            ("The 100 More Best Rap Albums of 2026 (Honorable Mentions)", None),
+                            ("The Best Albums of 2026: Bubbling Under", None), ("Other Notable Albums of 2026", None),
+                            ("Vote For Your Favorite Albums of 2026", None),
+                            ("Vote for Your Favorite Roots Music Albums of 2026 in ND's Reader Poll", None)]:
             self.assertEqual(b.year_of_list(title), year, title)
 
     def test_which_headlines_are_mid_year_album_lists(self):
@@ -197,25 +201,68 @@ class FindingListsTests(unittest.TestCase):
                                                      "Pitchfork Best New Music", "PopMatters Picks", "Rolling Stone")],
                          ["NPR", "The Guardian", "Pitchfork", "PopMatters", "Rolling Stone"])
 
-    def test_one_list_per_publication(self):
+    def test_one_vote_per_publication(self):
         def made(outlet, writer, size):
             return {"outlet": outlet, "writer": writer, "entries": [(None, f"a{i}", f"b{i}") for i in range(size)]}
-        chosen = b.one_per_outlet([made("NPR", "Ann Powers", 10), made("NPR Music", None, 50), made("NPR", "Nate Chinen", 10),
-                                   made("Uproxx", "Steven Hyden", 40), made("Uproxx", "Ian Cohen", 25),
-                                   made("The Guardian", None, 50), made("Guardian", None, 20)])
-        self.assertEqual(sorted((c["outlet"], c["writer"], len(c["entries"])) for c in chosen),
-                         [("NPR Music", None, 50), ("The Guardian", None, 50), ("Uproxx", "Steven Hyden", 40)])
+        chosen = b.votes([made("NPR", "Ann Powers", 10), made("NPR Music", None, 50), made("NPR", "Nate Chinen", 10),
+                          made("Uproxx", "Steven Hyden", 40), made("Uproxx", "Ian Cohen", 25), made("Uproxx", "Ian Cohen", 10),
+                          made("The Guardian", None, 50), made("Guardian", None, 20),
+                          made("Variety", "Chris Willman", 22), made("Variety", "Jem Aswad", 17), made("Variety", "Steven J. Horowitz", 15)])
+        self.assertEqual(sorted((c["outlet"], c["writer"] or "", len(c["entries"]), round(c["share"], 3)) for c in chosen),
+                         [("NPR Music", "", 50, 1.0), ("The Guardian", "", 50, 1.0),
+                          ("Uproxx", "Ian Cohen", 25, 0.5), ("Uproxx", "Steven Hyden", 40, 0.5),
+                          ("Variety", "Chris Willman", 22, 0.333), ("Variety", "Jem Aswad", 17, 0.333),
+                          ("Variety", "Steven J. Horowitz", 15, 0.333)])
 
     def test_a_stand_in_gives_way_to_the_publications_other_list(self):
         def made(writer, size, stand_in=False):
             return {"outlet": "The Needle Drop", "writer": writer, "standIn": stand_in,
                     "entries": [(None, f"a{i}", f"b{i}") for i in range(size)]}
         writers, fantano = made(None, 30, stand_in=True), made("Anthony Fantano", 50)
-        self.assertEqual(b.one_per_outlet([writers]), [writers])
-        self.assertEqual(b.one_per_outlet([writers, fantano]), [fantano])
-        self.assertEqual(b.one_per_outlet([fantano, writers]), [fantano])
+        cast = lambda lists: [(g["writer"], len(g["entries"]), g["share"]) for g in b.votes(lists)]
+        self.assertEqual(cast([writers]), [(None, 30, 1.0)])
+        self.assertEqual(cast([writers, fantano]), [("Anthony Fantano", 50, 1.0)])
+        self.assertEqual(cast([fantano, writers]), [("Anthony Fantano", 50, 1.0)])
         # Without the mark, the staff list wins as it always has.
-        self.assertEqual(b.one_per_outlet([made(None, 30), fantano])[0]["writer"], None)
+        self.assertEqual(cast([made(None, 30), fantano]), [(None, 30, 1.0)])
+
+    def test_a_critics_own_list_is_left_out_and_critics_on_one_page_use_the_indexs_copies(self):
+        def critic(name, url, solo=False):
+            return {"outlet": name if solo else "Variety", "writer": None if solo else name, "title": "The Best Albums of 2026",
+                    "url": url, "ranked": True, "solo": solo, "version": b.INDEX_VERSION,
+                    "entries": [[r, f"{name} Artist {r}", f"Album {r}"] for r in range(1, 11)]}
+        page = "https://variety.com/lists/best-albums-2026/"
+        index = {"/2026/willman": critic("Chris Willman", page), "/2026/aswad": critic("Jem Aswad", page),
+                 "/2026/terry": critic("Josh Terry", "https://www.noexpectations.fyi/p/the-100-best", solo=True)}
+        # The page read once holds both critics' albums: neither critic's list is that reading.
+        memory = {"index": index, "pages": {page: {"entries": [[None, f"Mixed {i}", f"Album {i}"] for i in range(30)],
+                                                   "how": "page", "at": "2026-12-08T00:00:00Z", "version": b.VERSION}}}
+        real_index, real_by_hand = b.index_years_lists, b.yearend_lists
+        b.index_years_lists = lambda year: [{"index": p} for p in index]
+        b.yearend_lists = lambda year: []
+        try:
+            got = b.gather(2026, b.dt.datetime(2026, 12, 10, tzinfo=b.dt.timezone.utc), memory, [0], [])
+        finally:
+            b.index_years_lists, b.yearend_lists = real_index, real_by_hand
+        self.assertEqual(sorted((g["writer"], g["from"], g["entries"][0][1], g["share"]) for g in got),
+                         [("Chris Willman", "index", "Chris Willman Artist 1", 0.5), ("Jem Aswad", "index", "Jem Aswad Artist 1", 0.5)])
+
+    def test_an_index_page_read_by_an_older_reader_is_read_again_a_few_a_run(self):
+        old = {f"/2026/list-{i}": {"outlet": f"Outlet {i}", "writer": None, "title": "Best Albums of 2026", "url": f"https://x{i}.com/",
+                                   "ranked": False, "entries": [], "version": b.INDEX_VERSION - 1} for i in range(b.INDEX_REFRESH + 5)}
+        old["/2026/a-film-list"] = {"skip": True, "version": b.INDEX_VERSION - 1}
+        memory, read = {"index": dict(old), "pages": {}}, []
+        real = b.index_years_lists, b.read_index_list, b.yearend_lists, b.read_original
+        b.index_years_lists = lambda year: [{"index": p} for p in old]
+        b.read_index_list = lambda path: read.append(path) or None
+        b.yearend_lists = lambda year: []
+        b.read_original = lambda url, now: ([], "no list found")
+        try:
+            b.gather(2026, b.dt.datetime(2026, 12, 10, tzinfo=b.dt.timezone.utc), memory, [100], [])
+        finally:
+            b.index_years_lists, b.read_index_list, b.yearend_lists, b.read_original = real
+        self.assertEqual(len(read), b.INDEX_REFRESH)
+        self.assertNotIn("/2026/a-film-list", read)
 
     def test_a_stand_in_stays_one_when_the_index_carries_its_page(self):
         writers = [[r, f"Artist {r}", f"Album {r}"] for r in range(1, 31)]
@@ -264,7 +311,18 @@ class FindingListsTests(unittest.TestCase):
         finally:
             feed.fetch, b.time.sleep = real
         self.assertEqual(got, {"outlet": "NPR", "writer": "Ann Powers", "title": "Top 10 Albums of 2025", "url": "https://www.npr.org/best",
-                               "ranked": True, "entries": [(1, "Geese", "Getting Killed"), (2, "Rosalía", "Lux")]})
+                               "ranked": True, "entries": [(1, "Geese", "Getting Killed"), (2, "Rosalía", "Lux")], "solo": False})
+
+    def test_honourable_mentions_on_the_index_are_in_no_place(self):
+        page = """<a href="/category/2026-albums">x</a><h2>Jon Caramanica: New York Times: Best Albums of 2026</h2>
+            <p><a href="/list_authors/jon-caramanica-b">Jon Caramanica</a>: <a href="https://www.nytimes.com/best" class="post_title">Best Albums of 2026</a>, as published by <a href="/list_publishers/new-york-times-f"><em>The New York Times</em></a></p>
+            <ol><li value="1"><div class="album-artist"><a>Tiffany Day</a></div><div class="album-title"><a>Halo</a></div></li>
+            <li value="2"><div class="album-artist"><a>Zach Bryan</a></div><div class="album-title"><a>With Heaven on Top</a></div></li></ol>
+            <h3>Honorable mentions</h3><ul><li value="1"><div class="album-artist"><a>Erykah Badu &amp; The Alchemist</a></div><div class="album-title"><a>Before the World Blows</a></div></li></ul>
+            <h3 id="trending">Trending Lists</h3><ul><li class="post-list-item"><a class="post-list-link" href="/2026/x">Something</a></li></ul>"""
+        got = self.read("/2026/jon-caramanica-best-albums-of-2026", page)
+        self.assertEqual((got["ranked"], got["entries"]), (True, [(1, "Tiffany Day", "Halo"), (2, "Zach Bryan", "With Heaven on Top"),
+                                                                  (None, "Erykah Badu & The Alchemist", "Before the World Blows")]))
 
     def read(self, path, page):
         real = feed.fetch, b.time.sleep
@@ -287,13 +345,13 @@ class FindingListsTests(unittest.TestCase):
         page = """<a href="/category/2025-albums">x</a><h2>Anthony Fantano: The Needle Drop: Top 50 Albums of 2025</h2>
             <p><a href="/list_authors/anthony-fantano-5">Anthony Fantano</a>: <a href="https://www.youtube.com/watch?v=x" class="post_title">Top 50 Albums of 2025</a>, as posted on his YouTube channel, <a href="/list_programs/the-needle-drop-e"><em>The Needle Drop</em></a></p>""" + self.ENTRIES
         got = self.read("/2025/anthony-fantano-top-50-albums-of-2025", page)
-        self.assertEqual((got["outlet"], got["writer"]), ("The Needle Drop", "Anthony Fantano"))
+        self.assertEqual((got["outlet"], got["writer"], got["solo"]), ("The Needle Drop", "Anthony Fantano", False))
 
     def test_a_critic_of_no_publication(self):
         page = """<a href="/category/2025-albums">x</a><h2>Robert Christgau: Dean&#39;s List 2025</h2>
             <p><a href="/list_authors/robert-christgau-a">Robert Christgau</a>: <a href="https://robertchristgau.substack.com/p/deans-list-2025" class="post_title">Dean&#39;s List 2025</a></p>""" + self.ENTRIES
         got = self.read("/2025/robert-christgau-dean-s-list-2025", page)
-        self.assertEqual((got["outlet"], got["writer"], got["title"]), ("Robert Christgau", None, "Dean's List 2025"))
+        self.assertEqual((got["outlet"], got["writer"], got["title"], got["solo"]), ("Robert Christgau", None, "Dean's List 2025", True))
 
     def test_books_and_prizes_are_not_album_lists(self):
         books = """<a href="/category/2025-books">2025 Books</a><a href="/category/2025-albums.rss">rss</a><h2>The Center for Fiction: 2025 First Novel Prize</h2>
@@ -422,7 +480,51 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(self.read({"robots.txt": "", "/music/": feed.FetchError("402", 402)})[:2], (0, "paywall"))
 
 
+class BelievableTests(unittest.TestCase):
+    def test_how_many_albums_a_title_says(self):
+        self.assertEqual([b.title_size(t) for t in ("We Have The Power – The Top 25 Power And Power-Related Albums Of 2026",
+                                                     "Alex Neilson’s Top 10 Albums of 2026 (Folk, Jazz, Experimental)",
+                                                     "The 150 Best Albums of 2026", "25 Best Rock + Metal Albums of 2026",
+                                                     "Albums of the Year 2026", "2026 Saving Country Music Album of the Year Nominees",
+                                                     "The Thirteen Best Albums of 2026")],
+                         [25, 10, 150, 25, None, None, None])
+
+    def test_a_reading_far_longer_than_its_title_is_not_the_list(self):
+        lines = lambda n, ranked=False: [((i + 1) if ranked else None, f"Artist {i}", f"Album {i}") for i in range(n)]
+        self.assertEqual(b.believable(lines(245), "The Top 25 Power Albums Of 2026"), [])
+        self.assertEqual(b.believable(lines(16), "Top 10 Albums of 2026"), [])
+        self.assertEqual(len(b.believable(lines(11), "The 10 Best Americana Albums of 2026")), 11)
+        self.assertEqual(len(b.believable(lines(82), "The 80 Best Albums of 2026")), 82)
+        self.assertEqual(len(b.believable(lines(300), "Albums of the Year 2026")), 300)
+        # A numbered list that runs on (its honourable mentions read as more places) keeps its places up to the count.
+        self.assertEqual(len(b.believable(lines(40, ranked=True), "The 20 Best Albums of 2026")), 20)
+
+    def test_one_name_on_most_lines_is_not_a_list(self):
+        junk = [(None, "Try", f"Track {i}") for i in range(9)] + [(None, f"Artist {i}", f"Album {i}") for i in range(3)]
+        self.assertEqual(b.believable(junk, "Glenn Kimpton’s Top 10 Albums of 2026"), [])
+        various = [(None, "Various Artists", f"Comp {i}") for i in range(6)] + [(None, "Artist", "Album")]
+        self.assertEqual(len(b.believable(various, "Best Compilations")), 7)
+
+
 class AggregateTests(unittest.TestCase):
+    def test_a_publications_critics_share_its_vote(self):
+        lists = [{"id": "nyt-a", "share": 0.5, "entries": [(1, "Tiffany Day", "Halo"), (4, "Tinashe", "Popstar")]},
+                 {"id": "nyt-b", "share": 0.5, "entries": [(1, "Phoebe Bridgers", "Lost Weekend"), (4, "Tinashe", "Popstar")]},
+                 {"id": "staff", "entries": [(5, "Tiffany Day", "Halo")]}]
+        ranked = b.aggregate(lists)
+        # Tinashe is 5 + 5 halved; Tiffany Day 10 halved + 5; Phoebe Bridgers 10 halved.
+        self.assertEqual([(e["artist"], e["score"], e["points"], e["lists"]) for e in ranked],
+                         [("Tiffany Day", 10.0, 10, 2), ("Tinashe", 5.0, 5, 2), ("Phoebe Bridgers", 5.0, 5, 1)])
+        third = b.aggregate([{"id": f"v{i}", "share": 1 / 3, "entries": [(2, "Madonna", "Confessions II")]} for i in range(2)])
+        self.assertEqual((third[0]["points"], round(third[0]["score"], 2)), (5, 5.33))
+
+    def test_an_honourable_mention_on_a_numbered_list_is_below_its_last_place(self):
+        numbered = {"id": "nyt", "entries": [(1, "Tiffany Day", "Halo"), (2, "Zach Bryan", "With Heaven on Top"),
+                                             (None, "Erykah Badu & The Alchemist", "Before the World Blows")]}
+        unnumbered = {"id": "ap", "entries": [(None, "Erykah Badu & The Alchemist", "Before the World Blows"), (None, "A", "B")]}
+        self.assertEqual({e["artist"]: e["points"] for e in b.aggregate([numbered])}["Erykah Badu & The Alchemist"], 1)
+        self.assertEqual({e["artist"]: e["points"] for e in b.aggregate([unnumbered])}["Erykah Badu & The Alchemist"], 5)
+
     def test_albums_by_points_then_lists_then_best_place(self):
         lists = [
             {"id": "a", "entries": [(1, "Geese", "Getting Killed"), (2, "Rosalía", "Lux"), (3, "Dijon", "Baby")]},

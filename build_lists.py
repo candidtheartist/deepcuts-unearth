@@ -3,9 +3,9 @@
 added up the way Album of the Year's aggregate does it.
 
 Each publication's list gives an album points for where it placed it: 10 for #1, 8 for #2, 6 for #3, 5 for the
-rest of the top 10, 3 for the top 25 and 1 below that. A list in no particular order gives every album on it the
-same: 5 when it has 10 albums or fewer, 3 when it has 25 or fewer, 1 when it's longer. An album's score is its
-points from every list, and the page ranks albums by it.
+rest of the top 10, 3 for the top 25 and 1 below that (honourable mentions too). A list in no particular order gives
+every album on it the same: 5 when it has 10 albums or fewer, 3 when it has 25 or fewer, 1 when it's longer. An
+album's score is its points from every list, and the page ranks albums by it.
 
 Where the lists come from:
 - yearendlists.com keeps an index of the year's notable lists, each with a link to the publication's own page.
@@ -13,7 +13,8 @@ Where the lists come from:
   copy of a list is used only when the page can't be read or doesn't agree with it.
 - The feeds the Unearth job reads (build_feed.SOURCES) are searched for "best albums of the year" posts, so a
   list counts the day it's published, before the index has it.
-One list per publication: its staff list when it has one, otherwise the longest list one of its writers made.
+One vote per publication: its staff list when it has one, otherwise its critics' lists, which share the vote (two
+critics count half a list each). A critic's own list, for no publication, isn't counted.
 
     python3 build_lists.py            # writes lists.json and lists_memory.json next to this file
     python3 build_lists.py --verbose  # also prints what each list gave
@@ -56,7 +57,8 @@ ELSEWHERE_DAYS = 7         # a MusicBrainz answer (found or not) is trusted this
 RETRY_DAYS = 3             # a page that couldn't be read is tried again after this long
 AGREEMENT = 0.6            # a publication's page has to find this share of the index's albums to be believed
 VERSION = 5                # bump when reading changes, so saved pages are read again
-INDEX_VERSION = 2          # bump when reading the index's own list pages changes, so they're read again
+INDEX_VERSION = 3          # bump when reading the index's own list pages changes, so they're read again
+INDEX_REFRESH = 30         # index pages one run may read again after INDEX_VERSION changes, per year
 YEAR_END_FROM = 10         # this year's year-end lists replace its mid-year ones once there are this many
 SO_FAR_FROM = 3            # fewer mid-year lists than this isn't worth a page
 
@@ -64,7 +66,9 @@ YEAR_END = re.compile(r"\b(?:best|top|favou?rite|essential)\b[^:|]*\balbums?\b[^
                       r"|\balbums? of (?:the year )?(20\d\d)\b|\b(20\d\d)\b[^:|]*\balbums? of the year\b", re.I)
 NOT_YEAR_END = re.compile(r"so far|mid-?year|first half|half-?way|\bsongs?\b|\btracks?\b|singles|reissues?|of all time|"
                           r"decade|ranked|most anticipated|upcoming|\bmonth\b|\bweek\b|january|february|march|april|may\b|"
-                          r"june|july|august|september|october", re.I)
+                          r"june|july|august|september|october|"
+                          # Not the list: its honourable mentions, the runners-up, a readers' poll and its ballot.
+                          r"honou?rable mentions?|bubbling under|other notable|\bvote\b|\breaders?\b|\bpoll\b", re.I)
 
 # "The 50 Best Albums of 2026 (So Far)", "Mid-Year Report: Best Albums of 2026".
 SO_FAR = re.compile(r"so far|mid-?year|first half|half-?way", re.I)
@@ -400,13 +404,13 @@ def read_index_list(path):
         return None
     kind, name = before[-1][0], text_of(before[-1][1])
     url, title = html.unescape(title_link.group(1)), text_of(title_link.group(2))
-    writer = None
+    writer, solo = None, False
     if kind == "authors":
         writer = name
         if after:
             name = text_of(after[0][1])
         else:
-            writer = None  # their own list, under their own name
+            writer, solo = None, True  # their own list, under their own name: a newsletter, a blog, a personal page
     else:
         # Older pages put a writer's list under the publication and gave the writer only in the heading:
         # "Writer: Publication: Title".
@@ -416,15 +420,19 @@ def read_index_list(path):
     if re.search(r"(?i)\b(?:books?|films?|movies?|tv|television|podcasts?|poems?|poetry|songs?|tracks?|singles?|shows?|"
                  r"awards?|prizes?|shortlist|longlist)\b", title):
         return None  # the index's music section has the odd list of something else, and prizes aren't year-end lists
-    ranked = bool(re.search(r"<ol\b", page))
+    # The list itself is an <ol> when it's numbered. Honourable mentions follow it as a <ul> whose items carry values
+    # from 1 again ("<h3>Honorable mentions</h3><ul><li value="1">"): they're on the list, but in no place on it.
     entries = []
-    for li in re.findall(r"<li\b([^>]*)>(.*?)</li>", page, re.S):
-        artist = re.search(r'class="album-artist"[^>]*>(.*?)</div>', li[1], re.S)
-        album = re.search(r'class="album-title"[^>]*>(.*?)</div>', li[1], re.S)
-        if artist and album:
-            value = re.search(r'value="(\d+)"', li[0])
-            entries.append((int(value.group(1)) if ranked and value else None, text_of(artist.group(1)), text_of(album.group(1))))
-    return {"outlet": name, "writer": writer, "title": title, "url": url, "ranked": ranked, "entries": entries}
+    for tag, items in re.findall(r"<(ol|ul)\b[^>]*>(.*?)</\1>", page, re.S):
+        for li in re.findall(r"<li\b([^>]*)>(.*?)</li>", items, re.S):
+            artist = re.search(r'class="album-artist"[^>]*>(.*?)</div>', li[1], re.S)
+            album = re.search(r'class="album-title"[^>]*>(.*?)</div>', li[1], re.S)
+            if artist and album:
+                value = re.search(r'value="(\d+)"', li[0])
+                rank = int(value.group(1)) if tag == "ol" and value else None
+                entries.append((rank, text_of(artist.group(1)), text_of(album.group(1))))
+    ranked = any(rank is not None for rank, _, _ in entries)
+    return {"outlet": name, "writer": writer, "title": title, "url": url, "ranked": ranked, "entries": entries, "solo": solo}
 
 
 def merged(page_entries, index_entries, alternates=None):
@@ -516,6 +524,29 @@ def agrees(page_entries, index_entries):
     return len(theirs & ours) >= AGREEMENT * len(theirs)
 
 
+def title_size(title):
+    """How many albums a list's title says it has: 25 for "The Top 25 Power And Power-Related Albums Of 2026", 10 for
+    "Alex Neilson's Top 10 Albums of 2026". None when it doesn't say ("Albums of the Year 2026")."""
+    found = re.search(r"(?<![\d.])(\d{1,3})(?![\d.])(?=\D*?\b(?:albums?|records|lps)\b)", title or "", re.I)
+    return int(found.group(1)) if found else None
+
+
+def believable(entries, title):
+    """A page's reading, or [] when it can't be the list: far more lines than the title says it has (Last Rites' top
+    25 read as 245 lines, the comments and sidebar with it), or one name on most of its lines (a player's "Try" button
+    read as an artist). A numbered reading that runs on past the title's count keeps its places up to it."""
+    size = title_size(title)
+    if size and len(entries) > size + max(5, size // 4):
+        placed = [e for e in entries if e[0] is not None and e[0] <= size]
+        entries = placed if len(placed) >= 0.8 * size else []
+    names = collections.Counter(feed.key(a, "") for _, a, _ in entries)
+    if len(entries) >= MIN_ENTRIES and names:
+        name, count = names.most_common(1)[0]
+        if count > len(entries) / 2 and name.lstrip("|") not in feed.NOBODY:
+            return []
+    return entries
+
+
 # ---------------------------------------------------------------------------------------------
 # Finding the year's lists
 # ---------------------------------------------------------------------------------------------
@@ -576,7 +607,11 @@ def remember_discovered(memory, found, years):
     kept = memory.setdefault("discovered", {})
     for item in found:
         kept[item["url"]] = item
-    for url in [u for u, item in kept.items() if item.get("year") not in years]:
+    # Lists for years no longer built are let go, and so are posts the headline rules no longer take for a list.
+    def still_one(item):
+        title = item.get("title") or ""
+        return (year_of_midyear_list(title) if item.get("soFar") else year_of_list(title)) == item.get("year")
+    for url in [u for u, item in kept.items() if item.get("year") not in years or not still_one(item)]:
         del kept[url]
     return list(kept.values())
 
@@ -587,19 +622,33 @@ def outlet_key(name):
     return feed.slugify(name)
 
 
-def one_per_outlet(lists):
-    """A publication's staff list when it has one, otherwise the longest one of its writers made. A list marked as a
-    stand-in (`standIn` in midyear_lists.json: The Needle Drop's writers' list, until Anthony Fantano's own Top 50
-    is out) gives way to any other list of the same publication. A tie keeps the list that came first."""
-    def preference(item):
-        return (not item.get("standIn"), not item.get("writer"), len(item["entries"]))
-    chosen = {}
+def votes(lists):
+    """Each publication's vote, as the lists that cast it, each with its `share` of the vote.
+
+    A publication's staff list when it has one: the longest, if it has several, and it's the whole vote. Otherwise its
+    critics' lists share the vote: the New York Times' two critics count half a list each, Variety's three a third,
+    so every critic's picks count and no publication outvotes another (Album of the Year counts each critic as a whole
+    list). A critic with two lists there keeps the longer. A list marked as a stand-in (`standIn` in midyear_lists.json:
+    The Needle Drop's writers' list, until Anthony Fantano's own Top 50 is out) gives way to any other list of the same
+    publication. A tie keeps the list that came first."""
+    by_outlet = {}
     for item in lists:
-        k = outlet_key(item["outlet"])
-        held = chosen.get(k)
-        if held is None or preference(item) > preference(held):
-            chosen[k] = item
-    return list(chosen.values())
+        by_outlet.setdefault(outlet_key(item["outlet"]), []).append(item)
+    chosen = []
+    for group in by_outlet.values():
+        group = [g for g in group if not g.get("standIn")] or group
+        staff = [g for g in group if not g.get("writer")]
+        if staff:
+            casting = [max(staff, key=lambda g: len(g["entries"]))]  # max keeps the first of a tie
+        else:
+            critics = {}
+            for g in group:
+                held = critics.get(g["writer"])
+                if held is None or len(g["entries"]) > len(held["entries"]):
+                    critics[g["writer"]] = g
+            casting = list(critics.values())
+        chosen += [{**g, "share": 1 / len(casting)} for g in casting]
+    return chosen
 
 
 # ---------------------------------------------------------------------------------------------
@@ -608,7 +657,8 @@ def one_per_outlet(lists):
 
 
 def aggregate(lists):
-    """Albums by points, as Album of the Year's aggregate ranks them: points, then how many lists, then the best place."""
+    """Albums by points, as Album of the Year's aggregate ranks them: points, then how many lists, then the best place.
+    A list counts at its `share` of a vote (a publication's critics share one, see `votes`)."""
     albums, credits = {}, {}
     # How many lists give each album, so a record one list gives under two credits counts under the one others use.
     support = collections.Counter()
@@ -617,7 +667,9 @@ def aggregate(lists):
         support.update({feed.key(feed.lead_artist(n[0]), n[1]) for _, a, b in item["entries"]
                         for n in [(a, b)] + ([alts[(a, b)]] if (a, b) in alts else [])})
     for item in lists:
-        size = len(item["entries"])
+        size, share = len(item["entries"]), item.get("share", 1)
+        # A line in no place on a numbered list (its honourable mentions) is below its last place: "other".
+        numbered = any(r is not None for r, _, _ in item["entries"])
         # Only a page's own reading is checked again here. Albums copied by hand or taken from the index's list come
         # as an artist and an album already, and the page rules would throw real ones away: By Storm read as a
         # byline ("By …"), Aquakultre's "1783" as a date. That holds for the index's rows in a list read from its
@@ -635,12 +687,12 @@ def aggregate(lists):
             artist, album = max(names, key=lambda n: (support[feed.key(feed.lead_artist(n[0]), n[1])], n in trusted))
             # "Avalon Emerson & The Charm" on one list and "Avalon Emerson" on another is one album.
             k = feed.key(feed.lead_artist(artist), album)
-            entry = albums.setdefault(k, {"key": k, "artist": artist, "title": album, "points": 0, "lists": 0,
+            entry = albums.setdefault(k, {"key": k, "artist": artist, "title": album, "score": 0.0, "lists": 0,
                                           "top10": 0, "firsts": 0, "placements": []})
             credits.setdefault(k, []).append(artist)
             if any(p["list"] == item["id"] for p in entry["placements"]):
                 continue
-            entry["points"] += points(rank, size)
+            entry["score"] += share * (RANKED_OTHER if rank is None and numbered else points(rank, size))
             entry["lists"] += 1
             entry["top10"] += 1 if rank is not None and rank <= 10 else 0
             entry["firsts"] += 1 if rank == 1 else 0
@@ -649,9 +701,11 @@ def aggregate(lists):
         # The credit most lists use (the first of those that tie), so the lookup and the page go by the usual one.
         named = credits[k]
         entry["artist"] = max(dict.fromkeys(named), key=named.count)
+        # Shown as a whole number (half up); ranked by the exact score, so a half point still counts.
+        entry["points"] = int(entry["score"] + 0.5 + 1e-9)
     def order(e):
         best = min([p["rank"] for p in e["placements"] if "rank" in p] or [999])
-        return (-e["points"], -e["lists"], best, e["artist"].lower())
+        return (-round(e["score"], 6), -e["lists"], best, e["artist"].lower())
     ranked = sorted(albums.values(), key=order)
     for e in ranked:
         e["placements"].sort(key=lambda p: (p.get("rank", 999), p["list"]))
@@ -708,11 +762,15 @@ def gather(year, now, memory, budget, discovered, so_far=False):
         budget[0] -= 1
         return True
 
-    lists = []
+    lists, refreshed = [], 0
     for found in ([] if so_far else index_years_lists(year)):
         path = found["index"]
         held = index.get(path)
-        if (held is None or held.get("version") != INDEX_VERSION) and can_read():
+        # A list the index page was read for by an older reader is read again, a few a run, so the new ones keep
+        # most of the budget. Pages it skipped (books, films) stay skipped.
+        stale = held is not None and held.get("version") != INDEX_VERSION and not held.get("skip")
+        if (held is None or (stale and refreshed < INDEX_REFRESH)) and can_read():
+            refreshed += 1 if stale else 0
             try:
                 index[path] = {**(read_index_list(path) or {"skip": True}), "version": INDEX_VERSION}
             except Exception as error:
@@ -721,7 +779,16 @@ def gather(year, now, memory, budget, discovered, so_far=False):
         item = index.get(path)
         if not item or item.get("skip") or not item.get("url"):
             continue
+        if item.get("solo"):
+            # A critic's own list, for no publication (a newsletter, a personal page). Album of the Year leaves these
+            # out, and Acclaimed Music rules them out too: the page is the publications' lists.
+            log(f"  {year} {item['outlet']}: a critic's own list, left out")
+            continue
         lists.append({**item, "index": path})
+    # Several critics' lists on one page (Variety's three, the New York Times' two): a reading of the page holds all of
+    # them at once, so each critic's list is the index's copy of it.
+    addresses = collections.Counter(page_address(l["url"]) for l in lists)
+    shared_pages = {a for a, n in addresses.items() if n > 1}
     if so_far:
         # A list whose page the readers get wrong can carry its albums in the file ("entries"), copied from the
         # page by hand. Those are used as they are, and the page isn't read.
@@ -750,22 +817,26 @@ def gather(year, now, memory, budget, discovered, so_far=False):
                            "entries": entries, "from": "file", "standIn": page_address(item["url"]) in stand_ins})
             log(f"  {year} {item['outlet']}: {len(entries)} albums from midyear_lists.json")
             continue
-        saved = pages.get(item["url"])
-        tried = feed.parse_date(saved.get("at")) if saved else None
-        if (saved is None or saved.get("version") != VERSION
-                or (not saved.get("entries") and tried and (now - tried).days >= RETRY_DAYS)):
-            if can_read():
-                entries, how = kept_reading(saved, *read_original(item["url"], now))
-                saved = pages[item["url"]] = {"entries": entries or [], "how": how, "at": stamp(now), "version": VERSION}
-        page_entries = [tuple(e) for e in (saved or {}).get("entries", [])]
         index_entries = [tuple(e) for e in item.get("entries", [])]
+        if page_address(item["url"]) in shared_pages and len(index_entries) >= MIN_ENTRIES:
+            saved = None
+        else:
+            saved = pages.get(item["url"])
+            tried = feed.parse_date(saved.get("at")) if saved else None
+            if (saved is None or saved.get("version") != VERSION
+                    or (not saved.get("entries") and tried and (now - tried).days >= RETRY_DAYS)):
+                if can_read():
+                    entries, how = kept_reading(saved, *read_original(item["url"], now))
+                    saved = pages[item["url"]] = {"entries": entries or [], "how": how, "at": stamp(now), "version": VERSION}
+        page_entries = believable([tuple(e) for e in (saved or {}).get("entries", [])], item["title"])
         alternates = {}
         if len(page_entries) >= MIN_ENTRIES and agrees(page_entries, index_entries):
             entries, source = merged(page_entries, index_entries, alternates), "page"
         elif len(index_entries) >= MIN_ENTRIES:
             entries, source = index_entries, "index"
         else:
-            log(f"  {year} {item['outlet']}: nothing readable ({(saved or {}).get('how') or 'not read yet'})")
+            why = "not believable" if (saved or {}).get("entries") and not page_entries else (saved or {}).get("how")
+            log(f"  {year} {item['outlet']}: nothing readable ({why or 'not read yet'})")
             continue
         result.append({"id": feed.slugify(f"{item['outlet']} {item.get('writer') or ''} {year}"), "outlet": item["outlet"],
                        "writer": item.get("writer"), "title": item["title"], "url": item["url"],
@@ -773,7 +844,7 @@ def gather(year, now, memory, budget, discovered, so_far=False):
                        "standIn": page_address(item["url"]) in stand_ins,
                        "trusted": {(a, b) for _, a, b in index_entries}, "alternates": alternates})
         log(f"  {year} {item['outlet']}{' (' + item['writer'] + ')' if item.get('writer') else ''}: {len(entries)} albums from the {source}")
-    return one_per_outlet(result)
+    return votes(result)
 
 
 
@@ -1013,7 +1084,8 @@ def main():
         return {
             "year": year, **({"soFar": True} if so_far else {}),
             "lists": [{"id": l["id"], "outlet": l["outlet"], **({"writer": l["writer"]} if l.get("writer") else {}),
-                       "title": l["title"], "url": l["url"], "ranked": l["ranked"], "size": len(l["entries"])}
+                       "title": l["title"], "url": l["url"], "ranked": l["ranked"], "size": len(l["entries"]),
+                       **({"share": round(l["share"], 4)} if l.get("share", 1) < 1 else {})}
                       for l in sorted(lists, key=lambda l: l["outlet"].lower())],
             "albums": albums,
         }
