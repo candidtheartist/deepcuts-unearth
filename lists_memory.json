@@ -9830,6 +9830,15 @@
    "year": "2026",
    "genre": "Alternative",
    "checked": true
+  },
+  "bloodofyourempire|president": {
+   "id": "6769905842",
+   "artist": "PRESIDENT",
+   "album": "Blood Of Your Empire",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/8d/60/508d606b-88a2-7def-5dd3-e5a37f38326f/075679576392.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Rock",
+   "checked": true
   }
  },
  "pages": {
@@ -50142,57 +50151,58 @@
      "HEROINA"
     ],
     [
-     1,
+     null,
      "rusowsky",
      "DAISY"
     ],
     [
-     2,
+     null,
      "Jessie Murph",
      "Sex Hysteria"
     ],
     [
-     3,
+     null,
      "Tyler, The Creator",
      "Don't Tap the Glass"
     ],
     [
-     4,
+     null,
      "PinkPantheress",
      "Fancy That"
     ],
     [
-     5,
+     null,
      "Sault",
      "10"
     ],
     [
-     6,
+     null,
      "Giveon",
      "Beloved"
     ],
     [
-     7,
+     null,
      "Noah Cyrus",
      "I Want My Loved Ones to Go with Me"
     ],
     [
-     8,
+     null,
      "Kali Uchis",
      "Sincerely"
     ],
     [
-     9,
+     null,
      "Ethel Cain",
      "Willoughby Tucker, I'll Always Love You"
     ],
     [
-     10,
+     null,
      "Young Miko",
      "Do Not Disturb"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/thania-garcia-the-best-albums-of-2025": {
    "outlet": "Variety",
@@ -50313,7 +50323,8 @@
      "Split Apex"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/independent-the-20-best-albums-of-2025": {
    "outlet": "The Independent",
@@ -50340,7 +50351,7 @@
     [
      4,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ],
     [
      5,
@@ -50423,7 +50434,8 @@
      "Never Enough"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/anthony-fantano-top-50-albums-of-2025": {
    "outlet": "The Needle Drop",
@@ -50610,7 +50622,7 @@
     [
      36,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ],
     [
      37,
@@ -50683,62 +50695,63 @@
      "Live Laugh Love"
     ],
     [
-     1,
+     null,
      "Hayley Williams",
      "Ego Death at a Bachelorette Party"
     ],
     [
-     2,
+     null,
      "Jim Legxacy",
      "Black British Music"
     ],
     [
-     3,
+     null,
      "redveil",
      "sankofa"
     ],
     [
-     4,
+     null,
      "Rosalía",
      "Lux"
     ],
     [
-     5,
+     null,
      "Billy Woods",
      "Golliwog"
     ],
     [
-     6,
+     null,
      "Anna von Hausswolff",
      "Iconoclasts"
     ],
     [
-     7,
+     null,
      "Sudan Archives",
      "The BPM"
     ],
     [
-     8,
-     "PinkPantheress",
-     "Fancy That"
-    ],
-    [
-     8,
+     null,
      "Wednesday",
      "Bleeds"
     ],
     [
-     9,
+     null,
+     "PinkPantheress",
+     "Fancy That"
+    ],
+    [
+     null,
      "Dijon",
      "Baby"
     ],
     [
-     11,
+     null,
      "clipping.",
      "Dead Channel Sky"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/zara-wiley-best-albums-of-2025": {
    "outlet": "Zara Wiley",
@@ -50800,7 +50813,7 @@
     [
      11,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ],
     [
      12,
@@ -50873,7 +50886,8 @@
      "Send a Prayer My Way"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/callie-ahlgrim-the-best-albums-of-2025": {
    "outlet": "Business Insider",
@@ -50890,7 +50904,7 @@
     [
      2,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ],
     [
      3,
@@ -50983,7 +50997,8 @@
      "Ur an Angel I’m Just Particles"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/guardian-the-50-best-albums-of-2025": {
    "outlet": "The Guardian",
@@ -51030,7 +51045,7 @@
     [
      8,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ],
     [
      9,
@@ -51243,7 +51258,8 @@
      "The Passionate Ones"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/brooklyn-vegan-top-55-albums-of-2025": {
    "outlet": "Brooklyn Vegan",
@@ -51543,7 +51559,8 @@
      "Again"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/magnet-top-30-albums-of-2025": {
    "outlet": "Magnet Magazine",
@@ -51708,7 +51725,8 @@
      "More"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/the-alternative-50-best-albums-of-2025": {
    "outlet": "The Alternative",
@@ -51968,7 +51986,8 @@
      "Addison"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/atwood-magazine-the-best-albums-of-2025": {
    "outlet": "Atwood Magazine",
@@ -52278,7 +52297,8 @@
      "Do Not Disturb"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/god-is-in-the-tv-albums-of-the-year-2025": {
    "outlet": "God Is In The TV",
@@ -52538,7 +52558,8 @@
      "Panic Shack"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/far-out-the-50-best-albums-of-2025": {
    "outlet": "Far Out Magazine",
@@ -52798,7 +52819,8 @@
      "The Bad Fire"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/northern-transmissions-best-albums-of-2025": {
    "outlet": "Northern Transmissions",
@@ -53058,7 +53080,8 @@
      "Eusexua"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/vogue-the-45-best-albums-of-2025": {
    "outlet": "Vogue",
@@ -53080,7 +53103,7 @@
     [
      null,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ],
     [
      null,
@@ -53288,7 +53311,8 @@
      "Jonatan"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/still-listening-the-top-50-albums-of-2025": {
    "outlet": "Still Listening",
@@ -53548,7 +53572,8 @@
      "Anything Can Be A Hammer"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/beats-per-minute-top-50-albums-of-2025": {
    "outlet": "Beats Per Minute",
@@ -53710,7 +53735,7 @@
     [
      31,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ],
     [
      32,
@@ -53808,7 +53833,8 @@
      "Blurrr"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/diy-2025-albums-of-the-year": {
    "outlet": "DIY Magazine",
@@ -53918,7 +53944,8 @@
      "Who Let the Dogs Out"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/dennis-cooper-favorite-music-of-2025": {
    "outlet": "Dennis Cooper",
@@ -54043,7 +54070,8 @@
      "Live 2019: A Map of Books"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/mxdwn-top-40-best-albums-of-2025": {
    "outlet": "mxdwn",
@@ -54253,7 +54281,8 @@
      "Overdriver"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/huffpost-the-best-albums-of-2025": {
    "outlet": "HuffPost",
@@ -54270,7 +54299,7 @@
     [
      null,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ],
     [
      null,
@@ -54338,7 +54367,8 @@
      "everything is a lot."
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/sunday-times-the-25-best-albums-of-2025": {
    "outlet": "The Sunday Times",
@@ -54473,7 +54503,8 @@
      "The Art of Loving"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/steven-hyden-favorite-albums-of-2025": {
    "outlet": "Uproxx",
@@ -54613,7 +54644,8 @@
      "Disquiet"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/spencer-kornhaber-the-best-albums-of-2025": {
    "outlet": "The Atlantic",
@@ -54673,7 +54705,8 @@
      "Pirouette"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/essence-the-best-albums-of-2025": {
    "outlet": "Essence",
@@ -54733,7 +54766,8 @@
      "Black Star"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/fire-note-the-fire-note-blazing-top-50-albums-of-2025": {
    "outlet": "The Fire Note",
@@ -54993,7 +55027,8 @@
      "Cotton Crown"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/alternative-press-50-best-albums-of-2025": {
    "outlet": "Alternative Press Magazine",
@@ -55253,7 +55288,8 @@
      "Star"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/slant-the-50-best-albums-of-2025": {
    "outlet": "Slant Magazine",
@@ -70402,7 +70438,8 @@
      "I'm Nice Now"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/mark-richardson-the-best-music-of-2025": {
    "outlet": "The Wall Street Journal",
@@ -70515,7 +70552,7 @@
     ],
     [
      8,
-     "Johnny Blue Skies",
+     "Johnny Blue Skies & the Dark Clouds",
      "Mutiny After Midnight"
     ],
     [
@@ -70561,7 +70598,7 @@
     [
      17,
      "Lee \"Scratch\" Perry and Mouse on Mars",
-     "Spatial, No Problem"
+     "Spatial, No Problem."
     ],
     [
      18,
@@ -70879,7 +70916,8 @@
      "Here Because of Hope"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/tim-riley-favourite-albums-of-2025": {
    "outlet": "Tim Riley",
@@ -71526,7 +71564,7 @@
     ],
     [
      57,
-     "Mike D 5D",
+     "Mike D",
      "Thank You"
     ],
     [
@@ -71620,7 +71658,8 @@
      "Who's Keeping Time?"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/kasey-gelsomino-top-10-albums-of-2025": {
    "outlet": "Kasey Gelsomino",
@@ -71920,7 +71959,8 @@
      "Memories of Fire"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/rough-trade-albums-of-the-year-2026": {
    "outlet": "Rough Trade",
@@ -72430,7 +72470,8 @@
      "Modern Moonlight"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/the-baillie-gifford-prize-for-non-fiction-2026-award": {
    "skip": true,
@@ -72494,7 +72535,8 @@
      "Animaru"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2026/chicago-public-library-top-10-favorite-books-of-2026": {
    "skip": true,
@@ -72687,7 +72729,8 @@
      "BLISS"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/carl-wilkinson-best-literary-nonfiction-of-2026": {
    "skip": true,
@@ -72874,7 +72917,8 @@
      "Kiss the Beast"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/time-out-the-29-best-albums-of-2026": {
    "outlet": "Time Out",
@@ -73029,7 +73073,8 @@
      "Piss in the Wind"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/new-york-times-100-notable-books-of-2026": {
    "skip": true,
@@ -73147,7 +73192,8 @@
      "Xavier"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/economist-the-best-books-of-2026": {
    "skip": true,
@@ -73495,7 +73541,8 @@
      "Beauty Land"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/popmatters-the-80-best-albums-of-2026": {
    "outlet": "PopMatters",
@@ -73915,7 +73962,8 @@
      "All Thieves, Vol. 1"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/exclaim-50-best-albums-of-2026": {
    "outlet": "Exclaim",
@@ -74180,7 +74228,8 @@
      "Ö"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/loud-and-quiet-albums-of-the-year-2026": {
    "outlet": "Loud And Quiet",
@@ -74385,7 +74434,8 @@
      "One Trip"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/glide-20-best-albums-of-2026": {
    "outlet": "Glide Magazine",
@@ -74595,7 +74645,8 @@
      "Future Soul"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/ap-top-albums-of-2026": {
    "outlet": "Associated Press",
@@ -74655,7 +74706,8 @@
      "Cry Baby"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/joe-donnelly-top-10-albums-of-2026": {
    "outlet": "Joe Donnelly",
@@ -74715,7 +74767,8 @@
      "Blue Morpho"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2026/mother-jones-the-books-we-loved-most-in-2026": {
    "skip": true,
@@ -74979,7 +75032,8 @@
      "you were so close"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/crack-magazine-the-top-50-albums-of-2026": {
    "outlet": "Crack Magazine",
@@ -75239,7 +75293,8 @@
      "Confessions II"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/the-line-of-best-fit-the-best-albums-of-2026": {
    "outlet": "The Line of Best Fit",
@@ -75499,7 +75554,8 @@
      "Gnawing at the Cord"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/stereogum-the-50-best-albums-of-2026": {
    "outlet": "Stereogum",
@@ -75759,7 +75815,8 @@
      "My Heart Is a Room With No Cameras in It"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/consequence-the-50-best-albums-of-2026": {
    "outlet": "Consequence",
@@ -76019,7 +76076,8 @@
      "Frozen Charlotte"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/pitchfork-the-50-best-albums-of-2026": {
    "outlet": "Pitchfork",
@@ -76279,7 +76337,8 @@
      "Bitknot"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/the-wire-top-50-albums-of-2026": {
    "outlet": "The Wire",
@@ -77050,7 +77109,8 @@
      "Sour"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/new-york-times-10-best-books-of-2026": {
    "skip": true,
@@ -77568,7 +77628,8 @@
      "Mosca"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/ultimate-classic-rock-top-20-rock-albums-of-2026": {
    "outlet": "Ultimate Classic Rock",
@@ -77678,7 +77739,8 @@
      "Indigo Park"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/mikael-wood-the-20-best-albums-of-2026": {
    "outlet": "The Los Angeles Times",
@@ -77788,7 +77850,8 @@
      "The Girl of Your Dreams"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/sight-sound-poll-the-50-best-films-of-2026": {
    "skip": true,
@@ -77859,7 +77922,8 @@
      "Popstar"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/our-culture-the-100-best-albums-of-2026": {
    "outlet": "Our Culture",
@@ -78622,7 +78686,7 @@
     [
      null,
      "Mandy, Indiana",
-     "URGH"
+     "Urgh"
     ],
     [
      null,
@@ -78880,7 +78944,8 @@
      "youbet"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2026/dazed-the-20-best-films-of-2026": {
    "skip": true,
@@ -80891,7 +80956,8 @@
      "Through the Wall"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/laura-miller-the-10-best-books-of-2026": {
    "skip": true,
