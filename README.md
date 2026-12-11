@@ -332,7 +332,8 @@ Midnight (OG Sequence)" streams nothing, its "(Extended Edition)" does), or a re
 under a new id. The app can't play the first of each, so both jobs end with `playable_editions`: every matched album
 is checked against Apple's tracks (`isStreamable`, eight albums to a look-up, each again after a week), and one that
 doesn't stream moves to an edition of the same record, by the same artist, that does. Only the same title counts, never
-a single or another recording of it (live, instrumental, remixed, sped up: `recordings`), and a record none of whose
+a single or another recording of it (live, instrumental, remixed, sped up: `recordings`; two live albums of one title
+are two recordings unless their brackets say the same: `same_recording`), and a record none of whose
 editions streams stays as it was. Every page moves, the kept mid-year ones too. What Apple said is kept under `streams`
 in `lists_memory.json` and `memory.json`; a run makes at most 120 such look-ups. When the week's re-asking uses up a
 run's look-ups, an album moved before stays moved until a later run has looked for its editions again.

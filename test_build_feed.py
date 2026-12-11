@@ -1537,3 +1537,61 @@ class StreamingEditionTests(unittest.TestCase):
         self.assertEqual(b.playable_editions([self.page(), other], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
         self.assertFalse([url for url in self.asked if "entity=musicArtist" in url])
         self.assertNotIn("instead", seen["1888640227"])
+
+    # A mark says what kind of other recording a record is; two of a kind are still two recordings unless their
+    # brackets say the same thing, edition words aside.
+    def test_two_recordings_of_one_kind_are_still_two(self):
+        for name, title in (("Mutiny After Midnight (Extended Edition)", "Mutiny After Midnight (OG Sequence)"),
+                            ("Blue (Live in Paris) [Deluxe Edition]", "Blue (Live in Paris)"),
+                            ("Blue [Live in Paris]", "Blue (Live in Paris)"),
+                            ("Blue (Live in Paris - Deluxe Edition)", "Blue (Live in Paris)"),
+                            ("Blue (Live) [Remastered]", "Blue (Live)"),
+                            ("The 1976 Live Recordings (volume 3)", "The 1976 Live Recordings (Volume 3)"),
+                            ("Fragments: The Bootleg Series, Vol. 17 (Deluxe Edition)", "Fragments: The Bootleg Series, Vol. 17"),
+                            ("Pat Garrett & Billy the Kid (Remastered) [Soundtrack from the Motion Picture]",
+                             "Pat Garrett & Billy the Kid (Soundtrack from the Motion Picture)")):
+            self.assertTrue(b.same_recording(name, title), name)
+        for name, title in (("Blue (Live at Wembley)", "Blue (Live in Paris)"),
+                            ("Challengers (Original Score)", "Challengers (Original Motion Picture Soundtrack)"),
+                            ("IamwhatIam (Tensal Remix)", "IAMWHATIAM (Remixes)"),
+                            ("Blue (Sped Up)", "Blue (Slowed + Reverb)"),
+                            ("Blue (Live)", "Blue"), ("Blue (Instrumentals)", "Blue")):
+            self.assertFalse(b.same_recording(name, title), name)
+
+    def test_other_recordings_named_in_other_ways(self):
+        for name, marks in (("Ao Vivo No Rio (Ao Vivo)", {"live"}), ("Sol (En Vivo)", {"live"}),
+                            ("Sol (En Directo)", {"live"}), ("Moscas no Xadrez (Acústica)", {"acoustic"}),
+                            ("Sol (Acústico)", {"acoustic"}), ("Sol (Instrumentales)", {"instrumental"}),
+                            ("Everybody Scream (Chamber Version)", {"acoustic"}), ("Fearless (Taylor's Version)", {"demo"}),
+                            ("Fearless (Taylor’s Version)", {"demo"}),
+                            ("We Were Born To Feel Everything (Side B)", {"part side b"}),
+                            ("Music Is Invisible (Pentimento Volume Three)", {"part three"})):
+            self.assertEqual(b.recordings(name), marks, name)
+        for name in ("Heavy Nova (Bonus Tracks Version)", "Dylan (Deluxe Version)", "Music, Fashion, Film (B-Sides Edition)",
+                     "Inside (Deluxe)"):
+            self.assertEqual(b.recordings(name), set(), name)
+
+    def test_a_catalog_full_of_other_recordings_cant_crowd_out_the_edition_that_streams(self):
+        others = ["Live", "Sped Up", "Slowed", "Instrumentals", "Acapellas", "Clean", "Remixes", "Demos", "Acoustic"]
+        self.artist_albums = ([self.collection(1888640227, "Mutiny After Midnight (OG Sequence)")]
+                              + [self.collection(100 + n, f"Mutiny After Midnight ({o})") for n, o in enumerate(others)]
+                              + [self.collection(6767688274, "Mutiny After Midnight (Extended Edition)")])
+        self.streams.update({str(100 + n): True for n in range(len(others))})
+        album = self.page()
+        self.assertEqual(b.playable_editions([album], {}, self.NOW, [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual(album["appleMusicID"], "6767688274")
+        # The one look-up of which editions stream asked about the Extended Edition.
+        self.assertTrue(any("entity=song" in url and "6767688274" in url for url in self.asked))
+
+    def test_a_live_album_never_moves_to_another_concert(self):
+        self.artist_albums = [self.collection(31, "Hurricane (Live in Paris)"), self.collection(32, "Hurricane (Live at Wembley)")]
+        self.streams.update({"31": False, "32": True})
+        album = self.page("31", "Hurricane (Live in Paris)")
+        self.assertEqual(b.playable_editions([album], {}, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
+        self.assertEqual(album["appleMusicID"], "31")
+        # The same concert in another edition is taken.
+        self.artist_albums.append(self.collection(33, "Hurricane (Live in Paris) [Deluxe Edition]"))
+        self.streams["33"] = True
+        album = self.page("31", "Hurricane (Live in Paris)")
+        self.assertEqual(b.playable_editions([album], {}, self.NOW, [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual(album["appleMusicID"], "33")
