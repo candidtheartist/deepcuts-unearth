@@ -327,6 +327,14 @@ often just the lead on Apple Music), so albums are added up by the lead's name (
 "the", "his", "her" or "their" comes off, so "Simon & Garfunkel" stays whole), and an Apple look-up that misses with
 the full credit tries the lead alone, the title still exact. The same look-up serves the feed.
 
+Apple Music can have a record twice: one edition it only sells and one it streams (Johnny Blue Skies' "Mutiny After
+Midnight (OG Sequence)" streams nothing, its "(Extended Edition)" does), or a record it took down and put out again
+under a new id. The app can't play the first of each, so both jobs end with `playable_editions`: every matched album
+is checked against Apple's tracks (`isStreamable`, eight albums to a look-up, each again after a week), and one that
+doesn't stream moves to an edition of the same record, by the same artist, that does. Only the same title counts, never
+a single, and a record none of whose editions streams stays as it was. Every page moves, the kept mid-year ones too.
+What Apple said is kept under `streams` in `lists_memory.json` and `memory.json`; a run makes at most 120 such look-ups.
+
 Last year's lists are kept up to the end of February; this year's are added from November. Pages are read once and
 kept in `lists_memory.json`; a run reads at most 150 new pages and makes 200 new Apple look-ups. `.github/workflows/lists.yml`
 runs it twice a day. Bump `VERSION` when the reading changes, so saved pages are read again.

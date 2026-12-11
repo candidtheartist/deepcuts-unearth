@@ -1313,3 +1313,127 @@ class RobotsReasonTests(unittest.TestCase):
             b.fetch = real
             b.ROBOTS.clear()
             b.ROBOTS.update(saved)
+
+
+class StreamingEditionTests(unittest.TestCase):
+    """Apple Music can have a record as an edition it only sells and one it streams: the one that streams is taken."""
+    NOW = dt.datetime(2026, 12, 11, 22, tzinfo=dt.timezone.utc)
+
+    @staticmethod
+    def collection(i, name, artist="Johnny Blue Skies"):
+        return {"wrapperType": "collection", "collectionId": i, "collectionName": name, "artistName": artist,
+                "artworkUrl100": f"https://art/{i}/100x100bb.jpg", "releaseDate": "2026-04-01", "primaryGenreName": "Rock"}
+
+    def setUp(self):
+        self.real = b.fetch, b.time.sleep
+        b.time.sleep = lambda _: None
+        self.asked = []
+        # Apple's answers: the artist, their albums, and each album's tracks (whether they stream).
+        self.artist_albums = [self.collection(1888640227, "Mutiny After Midnight (OG Sequence)"),
+                              self.collection(6767688274, "Mutiny After Midnight (Extended Edition)"),
+                              self.collection(1888041684, "Passage Du Desir")]
+        self.streams = {"1888640227": False, "6767688274": True, "1888041684": True, "42": True}
+
+        def fetch(url, **_):
+            self.asked.append(url)
+            if "entity=musicArtist" in url:
+                return json.dumps({"results": [{"artistName": "Johnny Blue Skies", "artistId": 1680254358}]})
+            if "entity=album" in url:
+                return json.dumps({"results": [{"wrapperType": "artist"}] + self.artist_albums})
+            if "entity=song" in url:
+                ids = url.split("id=")[1].split(",")
+                return json.dumps({"results": [r for i in ids if i in self.streams for r in (
+                    {"wrapperType": "collection", "collectionId": int(i)},
+                    {"wrapperType": "track", "collectionId": int(i), "isStreamable": self.streams[i]})]})
+            raise AssertionError(url)
+        b.fetch = fetch
+
+    def tearDown(self):
+        b.fetch, b.time.sleep = self.real
+
+    def page(self, i="1888640227", title="Mutiny After Midnight (OG Sequence)", artist="Johnny Blue Skies"):
+        return {"appleMusicID": i, "title": title, "artist": artist, "artworkURL": "https://art/old.jpg", "year": "2026"}
+
+    def test_the_artists_albums_put_an_edition_that_streams_first_only_when_asked(self):
+        self.assertEqual(b.album_by_artist("Johnny Blue Skies", "Mutiny After Midnight")["id"], "1888640227")
+        self.assertNotIn("streams", b.album_by_artist("Johnny Blue Skies", "Mutiny After Midnight"))
+        hit = b.album_by_artist("Johnny Blue Skies", "Mutiny After Midnight", prefer_streaming=True)
+        self.assertEqual((hit["id"], hit["streams"]), ("6767688274", True))
+        # A single of that name that streams never beats the album, and nothing streaming says so.
+        self.artist_albums[1] = self.collection(6767688274, "Mutiny After Midnight - Single")
+        hit = b.album_by_artist("Johnny Blue Skies", "Mutiny After Midnight", prefer_streaming=True)
+        self.assertEqual((hit["id"], hit["streams"]), ("1888640227", False))
+
+    def test_an_album_apple_only_sells_moves_to_the_edition_it_streams_on_every_page(self):
+        year_end, mid_year, other = self.page(), self.page(), self.page("1888041684", "Passage Du Desir")
+        seen = {}
+        self.assertEqual(b.playable_editions([year_end, mid_year, other], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 2)
+        for album in (year_end, mid_year):
+            self.assertEqual((album["appleMusicID"], album["title"], album["artist"], album["artworkURL"], album["year"]),
+                             ("6767688274", "Mutiny After Midnight (Extended Edition)", "Johnny Blue Skies",
+                              "https://art/6767688274/600x600bb.jpg", "2026"))
+        self.assertEqual(other["appleMusicID"], "1888041684")
+        self.assertEqual(seen["1888640227"]["instead"]["id"], "6767688274")
+        self.assertTrue(seen["1888041684"]["streams"])
+        # The next run, the same day: nothing is asked again, and the match still moves.
+        self.asked.clear()
+        again = self.page()
+        self.assertEqual(b.playable_editions([again], seen, self.NOW + dt.timedelta(hours=4), [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual((again["appleMusicID"], self.asked), ("6767688274", []))
+        self.assertEqual(list(seen), ["1888640227"])  # what the output no longer holds is forgotten
+        # A week on, Apple is asked again: now it streams the OG Sequence too, so that stays.
+        self.streams["1888640227"] = True
+        later = self.page()
+        self.assertEqual(b.playable_editions([later], seen, self.NOW + dt.timedelta(days=7), [b.MAX_STREAM_CHECKS]), 0)
+        self.assertEqual(later["appleMusicID"], "1888640227")
+
+    def test_a_record_apple_put_out_again_under_a_new_id_moves_to_it(self):
+        self.artist_albums = [self.collection(42, "Highway to Hell", "Star Moles")]
+        gone = self.page("6802447505", "Highway to Hell", "Star Moles")  # not in Apple's answer at all
+        b.fetch, fetch = (lambda url, **k: json.dumps({"results": [{"artistName": "Star Moles", "artistId": 7}]})
+                          if "entity=musicArtist" in url else fetch(url, **k)), b.fetch
+        self.assertEqual(b.playable_editions([gone], {}, self.NOW, [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual((gone["appleMusicID"], gone["title"]), ("42", "Highway to Hell"))
+
+    def test_nothing_moves_when_no_edition_streams_or_only_a_single_or_another_record_does(self):
+        for others, streams in (([], False), ([self.collection(5, "Mutiny After Midnight - Single")], True),
+                                ([self.collection(5, "Mutiny")], True),
+                                ([self.collection(5, "Mutiny After Midnight (Clean)")], False)):
+            self.artist_albums = [self.collection(1888640227, "Mutiny After Midnight (OG Sequence)")] + others
+            self.streams["5"] = streams
+            album, seen = self.page(), {}
+            b.playable_editions([album], seen, self.NOW, [b.MAX_STREAM_CHECKS])
+            self.assertEqual(album["appleMusicID"], "1888640227", others)
+            self.assertIsNone(seen["1888640227"]["instead"])
+
+    def test_the_budget_and_a_throttled_answer_leave_the_rest_for_the_next_run(self):
+        album, seen = self.page(), {}
+        self.assertEqual(b.playable_editions([album], seen, self.NOW, [0]), 0)
+        self.assertEqual((seen, self.asked), ({}, []))
+        # Enough to learn it doesn't stream, not enough to look for another edition: that waits.
+        self.assertEqual(b.playable_editions([album], seen, self.NOW, [2]), 0)
+        self.assertNotIn("instead", seen["1888640227"])
+        b.fetch, fetch = (lambda url, **k: (_ for _ in ()).throw(b.FetchError("returned error: 403", 403))
+                          if "entity=musicArtist" in url else fetch(url, **k)), b.fetch
+        self.assertEqual(b.playable_editions([album], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
+        self.assertNotIn("instead", seen["1888640227"])
+        b.fetch = fetch
+        self.assertEqual(b.playable_editions([album], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual(album["appleMusicID"], "6767688274")
+
+    def test_a_look_up_apple_keeps_turning_away_goes_last_and_is_settled_after_three_tries(self):
+        stuck, fine = self.page("6826282530", "A Féreg Pusztulása", "Vér"), self.page()
+        self.streams["6826282530"] = False
+        real = b.fetch
+        b.fetch = lambda url, **k: ((_ for _ in ()).throw(b.FetchError("returned error: 403", 403))
+                                    if "entity=musicArtist" in url and "V%C3%A9r" in url else real(url, **k))
+        seen = {}
+        b.playable_editions([stuck, fine], seen, self.NOW, [b.MAX_STREAM_CHECKS])  # Vér's look-up fails: the run stops
+        self.assertEqual((seen["6826282530"]["failed"], fine["appleMusicID"]), (1, "1888640227"))
+        b.playable_editions([stuck, fine], seen, self.NOW, [b.MAX_STREAM_CHECKS])  # Vér waits: Mutiny goes first
+        self.assertEqual((seen["6826282530"]["failed"], fine["appleMusicID"]), (2, "6767688274"))
+        b.playable_editions([stuck, self.page()], seen, self.NOW, [b.MAX_STREAM_CHECKS])
+        self.assertEqual((seen["6826282530"]["failed"], seen["6826282530"]["instead"]), (3, None))
+        self.asked.clear()
+        b.playable_editions([stuck, self.page()], seen, self.NOW, [b.MAX_STREAM_CHECKS])
+        self.assertEqual(self.asked, [])  # settled until the week is up
