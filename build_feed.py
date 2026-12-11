@@ -1975,11 +1975,14 @@ def album_by_artist(artist, title, prefer_streaming=False):
         if same and prefer_streaming:
             # Streaming comes after the title itself and before which edition: it never lifts a single or a
             # classical record named its own way above the title, only one edition of it above another. Nor does it
-            # lift another recording of the record ("(Live)", "(Sped Up)") above an edition of the same one.
+            # lift another recording of the record ("(Live)", "(Sped Up)") above an edition of the same one. Editions
+            # of the same recording are the ones asked about, so a catalog with many "(Live)" or "(Instrumental)"
+            # records of one title can't crowd the edition that streams out of the look-up.
+            def preferred(a):
+                return a["collectionName"].endswith(" - Single"), looser(a), not same_recording(a["collectionName"], title)
+            same.sort(key=preferred)
             streams = streaming([a["collectionId"] for a in same[:STREAM_BATCH]])
-            same.sort(key=lambda a: (a["collectionName"].endswith(" - Single"), looser(a),
-                                     recordings(a["collectionName"]) != recordings(title),
-                                     not streams.get(str(a["collectionId"]), False)))
+            same.sort(key=lambda a: (*preferred(a), not streams.get(str(a["collectionId"]), False)))
         if same:
             hit = same[0]
             return {"id": str(hit["collectionId"]), "artist": hit["artistName"], "album": hit["collectionName"],
@@ -2002,20 +2005,28 @@ MAX_STREAM_CHECKS = 120
 # title (Che Noir's "No Validation (Instrumentals)", Dylan's "The 1976 Live Recordings (Volume 1)" to "(Volume 3)").
 # Wider than it has to be on purpose: a word wrongly here only leaves an album where it was.
 OTHER_RECORDINGS = {
-    "live": r"\blive\b|\bunplugged\b|\bin concert\b",
-    "instrumental": r"\binstrumentals?\b|\bkaraoke\b|\ba[ -]?cappella\b|\bacapella\b",
+    "live": r"\blive\b|\bunplugged\b|\bin concert\b|\ben concert\b|\bao vivo\b|\ben vivo\b|\bdal vivo\b|\ben directo\b"
+            r"|\ben concierto\b",
+    "instrumental": r"\binstrumental(?:e?s)?\b|\binstrumentais\b|\bkaraoke\b|\ba[ -]?cappellas?\b|\bacapellas?\b",
     "remix": r"\bremix(?:es|ed)?\b|\brework(?:s|ed)?\b|\bre-?imagined\b|\bredux\b|\bdub\b|\bversions\b|\bmix(?:ed)?\b",
-    "acoustic": r"\bacoustic\b|\bstripped\b|\bpiano\b|\borchestral\b|\bsymphonic\b",
-    "demo": r"\bdemos?\b|\bsessions?\b|\brehearsals?\b|\bre-?recorded\b|\balternate\b|\balternative\b|\b(?:out)?takes\b",
+    "acoustic": r"\bacoustic\b|\bac[uú]stic[oa]s?\b|\bacoustique\b|\bakusti(?:k|sch)\b|\bstripped\b|\bpiano\b"
+                r"|\borchestral\b|\bsymphonic\b|\bchamber\b",
+    "demo": r"\bdemos?\b|\bsessions?\b|\brehearsals?\b|\bre-?recorded\b|['’]s version\b|\balternate\b|\balternative\b"
+            r"|\b(?:out)?takes\b",
     "spoken": r"\bcommentary\b|\btrack[ -]by[ -]track\b|\binterviews?\b",
     "speed": r"\bsped[ -]?up\b|\bslowed\b|\breverb\b|\bnightcore\b|\bchopped\b|\bscrewed\b",
     "soundtrack": r"\bsoundtrack\b|\bscore\b",
     "clean": r"\bclean\b|\bedited\b|\bcensored\b",
     "excerpt": r"\bsampler\b|\bhighlights\b|\bexcerpts?\b|\bselections?\b",
 }
-# Which part of a record in parts: "(Volume 2)", "Vol. 17", "Pt. 2", "(III)", "(IV + V)".
-PART = r"\b(?:vol(?:ume)?|part|pt|chapter|act|book|disc|cd)\.?\s*(\d+|[ivx]+)\b"
+# Which part of a record in parts: "(Volume 2)", "Vol. 17", "Pt. 2", "(Volume Three)", "(III)", "(IV + V)", "(Side B)".
+PART = (r"\b(?:vol(?:ume)?|part|pt|chapter|act|book|disc|cd)\.?\s*"
+        r"(\d+|[ivx]+|one|two|three|four|five|six|seven|eight|nine|ten)\b|\bside\s*([ab12])\b")
 PARTS_ONLY = r"[\(\[]\s*((?:\d{1,2}|[ivx]+)(?:\s*(?:\+|&|,|and)\s*(?:\d{1,2}|[ivx]+))*)\s*[\)\]]"
+# Words in a bracket that name an edition rather than what was recorded, left out when two brackets are compared:
+# "(Live in Paris)" and "(Live in Paris - Deluxe Edition)" are one recording.
+EDITION_WORDS = (r"\b(?:the|deluxe|super|edition|version|expanded|remaster(?:ed)?|anniversary|bonus|tracks?|complete"
+                 r"|special|collector'?s|reissue|explicit)\b")
 
 
 def recordings(name):
@@ -2025,9 +2036,24 @@ def recordings(name):
     tail = re.search(r"(?<!^)[\(\[].*$", re.sub(r" - (?:EP|Single)$", "", name or ""))
     words = tail.group(0).lower() if tail else ""
     marks = {mark for mark, pattern in OTHER_RECORDINGS.items() if re.search(pattern, words)}
-    marks |= {"part " + n for n in re.findall(PART, words)}
+    marks |= {"part " + (n or "side " + side) for n, side in re.findall(PART, words)}
     marks |= {"part " + re.sub(r"\s+", "", n) for n in re.findall(PARTS_ONLY, words)}
     return marks
+
+
+def same_recording(name, title):
+    """Whether Apple's record `name` is the recording `title` is, in another edition: the same `recordings` marks, and
+    each bracket that marks one worded the same, edition words aside. "(Live in Paris)" and "(Live in Paris) [Deluxe]"
+    are one recording; "(Live in Paris)" and "(Live at Wembley)", or "(Original Score)" and "(Original Motion Picture
+    Soundtrack)", are two, though `recordings` marks each pair alike."""
+    def marked(s):
+        tail = re.search(r"(?<!^)[\(\[].*$", re.sub(r" - (?:EP|Single)$", "", s or ""))
+        found = set()
+        for group in re.findall(r"[\(\[]([^()\[\]]*)", tail.group(0).lower() if tail else ""):
+            if recordings(f"x ({group})"):
+                found.add(re.sub(r"[\W_]", "", re.sub(EDITION_WORDS, "", unicodedata.normalize("NFKD", group))))
+        return found
+    return recordings(name) == recordings(title) and marked(name) == marked(title)
 
 
 def streaming(ids):
@@ -2108,7 +2134,7 @@ def playable_editions(albums, seen, now, budget):
                 break
             if (hit and hit["id"] != i and hit.get("streams") and not hit["album"].endswith(" - Single")
                     and key("", re.sub(r" - EP$", "", hit["album"])) == key("", title)
-                    and recordings(hit["album"]) == recordings(title)):
+                    and same_recording(hit["album"], title)):
                 instead = {k: hit[k] for k in ("id", "artist", "album", "artwork")}
                 log(f"  {album['artist']} – {album['title']} doesn't stream: {hit['album']} ({hit['id']}) does")
                 break
