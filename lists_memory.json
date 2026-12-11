@@ -2130,7 +2130,8 @@
    "genre": "Hard Rock"
   },
   "41longfieldstreetlate80s|kieranhebdenwilliamtyler": {
-   "missAt": "2026-11-09T16:36:48Z"
+   "missAt": "2026-12-10T23:58:13Z",
+   "v": 3
   },
   "allthatisover|sprints": {
    "id": "1817080432",
@@ -5743,7 +5744,8 @@
    "genre": "Punk"
   },
   "egotrip|johnmichelanthonyjames": {
-   "missAt": "2026-11-29T15:41:18Z"
+   "missAt": "2026-12-10T23:57:43Z",
+   "v": 3
   },
   "ruby|jennie": {
    "id": "1800280826",
@@ -7369,7 +7371,13 @@
    "genre": "Alternative"
   },
   "defacethecurrency|messtheticsandjamesbrandonlewis": {
-   "missAt": "2026-11-30T18:17:19Z"
+   "id": "1861987393",
+   "artist": "The Messthetics & James Brandon Lewis",
+   "album": "Deface The Currency",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/50/92/1950928e-030c-5499-9a3a-7d820392fb02/25UM1IM96684.rgb.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Jazz",
+   "checked": true
   },
   "whacksmuseum|tierrawhack": {
    "id": "6779443177",
@@ -9606,6 +9614,221 @@
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bc/ed/62/bced628e-b00f-0f38-5f1a-3ec2173efb46/075679551832.jpg/600x600bb.jpg",
    "year": "2026",
    "genre": "R&B/Soul",
+   "checked": true
+  },
+  "lana|sza": {
+   "missAt": "2026-12-10T23:57:56Z",
+   "v": 3
+  },
+  "equusasinus|menitrust": {
+   "id": "1800499449",
+   "artist": "Men I Trust",
+   "album": "Equus Asinus",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1f/be/9d/1fbe9d63-8626-02bf-2ad5-66c04e148934/artwork.jpg/600x600bb.jpg",
+   "year": "2025",
+   "genre": "Folk",
+   "checked": true
+  },
+  "racingmountpleasant|racingmountpleasant": {
+   "id": "1825816559",
+   "artist": "Racing Mount Pleasant",
+   "album": "Racing Mount Pleasant",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/2d/4b/b92d4b0b-d8d8-fdee-b14b-2a9de71e1b2d/198704605284_Cover.jpg/600x600bb.jpg",
+   "year": "2025",
+   "genre": "Alternative",
+   "checked": true
+  },
+  "basedonthebestseller|sloan": {
+   "id": "1812083382",
+   "artist": "Sloan",
+   "album": "Based on the Best Seller",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6b/b9/3c/6bb93ce1-9b20-cf03-4303-37cf102b8318/114557.jpg/600x600bb.jpg",
+   "year": "2025",
+   "genre": "Alternative",
+   "checked": true
+  },
+  "cowards|squid": {
+   "id": "1774397756",
+   "artist": "Squid",
+   "album": "Cowards",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/28/07/8c/28078ced-1f95-4d77-fc50-46d9fc58e5c3/5056818800184.png/600x600bb.jpg",
+   "year": "2025",
+   "genre": "Alternative",
+   "checked": true
+  },
+  "worldisstillhereandsoarewe|mclusky": {
+   "id": "1891486024",
+   "artist": "Mclusky",
+   "album": "the world is still here and so are we",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fa/61/9c/fa619ca2-d341-091f-dfc1-47e530ec8ded/64894.jpg/600x600bb.jpg",
+   "year": "2025",
+   "genre": "Alternative",
+   "checked": true
+  },
+  "dollaraday|charleycrockett": {
+   "id": "1822919638",
+   "artist": "Charley Crockett",
+   "album": "Dollar A Day",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bf/68/d0/bf68d0a0-47c6-bc51-229a-cd3348c9436a/25UMGIM80364.rgb.jpg/600x600bb.jpg",
+   "year": "2025",
+   "genre": "Country",
+   "checked": true
+  },
+  "huntingseason|homeiswhere": {
+   "id": "1796453027",
+   "artist": "Home Is Where",
+   "album": "Hunting Season",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/70/b3/fe/70b3febb-6358-0d42-41cb-ad591831edab/8721253731702.png/600x600bb.jpg",
+   "year": "2025",
+   "genre": "Alternative",
+   "checked": true
+  },
+  "weareunpeople|unpeople": {
+   "id": "6769767715",
+   "artist": "unpeople",
+   "album": "we are unpeople",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/75/56/57755686-ea03-396c-cf02-ead790e55328/cover.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Hard Rock",
+   "checked": true
+  },
+  "nobodyscomingtosaveyou|gurriers": {
+   "id": "1893977679",
+   "artist": "Gurriers",
+   "album": "Nobody's Coming To Save You",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6b/53/d6/6b53d6fa-0cfd-4984-e8aa-ecb160a813c9/5400863209650_cover.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Indie Rock",
+   "checked": true
+  },
+  "loseyourself|entershikari": {
+   "id": "1884061344",
+   "artist": "Enter Shikari",
+   "album": "Lose Your Self",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/e3/1f/bee31fe8-906a-2c59-c973-d104605e63ae/822166003912_cover.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Hard Rock",
+   "checked": true
+  },
+  "youregonnaneedalittlemusic|yardact": {
+   "id": "1893300776",
+   "artist": "Yard Act",
+   "album": "You're Gonna Need A Little Music",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ae/21/f0/ae21f024-6b69-3d56-aa68-ec3fb686f5ac/26UMGIM33741.rgb.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Alternative",
+   "checked": true
+  },
+  "thrasher|brandonflowers": {
+   "id": "6781078037",
+   "artist": "Brandon Flowers",
+   "album": "THRASHER",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0e/fe/f8/0efef8b0-439f-c70c-e2f1-1035b87b9c93/26UMGIM69978.rgb.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Alternative",
+   "checked": true
+  },
+  "nightmaretripping|donbroco": {
+   "id": "1870746243",
+   "artist": "Don Broco",
+   "album": "Nightmare Tripping",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f0/e9/3e/f0e93e3a-3e4f-a174-1e40-bca54da87356/25CRGIM50449.rgb.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Hard Rock",
+   "checked": true
+  },
+  "putasmileonforme|keo": {
+   "id": "6771393752",
+   "artist": "Keo",
+   "album": "Put A Smile On For Me",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/67/cb/ee/67cbee6f-8851-9cf5-9f78-57c05e51b074/26UMGIM62402.rgb.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Alternative",
+   "checked": true
+  },
+  "nuzamrock|sampathegreat": {
+   "id": "6800037021",
+   "artist": "Sampa the Great",
+   "album": "Nu Zamrock",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4b/16/d7/4b16d7ca-dbe3-9598-a82e-7a5f4d21d5f1/26CRGIM55873.rgb.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Hip-Hop",
+   "checked": true
+  },
+  "fishingisnotaboutfishing|rubygill": {
+   "id": "6798479464",
+   "artist": "Ruby Gill",
+   "album": "Fishing is not about fishing",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ef/b7/a5/efb7a577-7374-c628-f147-4d52efa79af3/5064022107807_cover.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Folk",
+   "checked": true
+  },
+  "tanzneid|electriccallboy": {
+   "id": "1890191303",
+   "artist": "Electric Callboy",
+   "album": "TANZNEID",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/66/91/36/66913614-1f7d-2e14-0d76-64c7998156cb/196872955576.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Metal",
+   "checked": true
+  },
+  "ingrieforinhope|bigbrave": {
+   "id": "1878833851",
+   "artist": "Big Brave",
+   "album": "In Grief or in Hope",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/75/c6/62/75c662d1-2868-9414-5ae3-ad9d0c74968d/790377065367.png/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Hard Rock",
+   "checked": true
+  },
+  "clochsclai|traphaidin": {
+   "id": "6781755804",
+   "artist": "Trá Pháidín",
+   "album": "Cloch 's Claí",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/32/1b/31321ba2-9a23-a961-8b3b-9603d6864307/5037300007670.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Alternative",
+   "checked": true
+  },
+  "ijsland2|abelsef": {
+   "missAt": "2026-12-11T00:01:25Z",
+   "v": 3
+  },
+  "decades|motionlessinwhite": {
+   "id": "1896071360",
+   "artist": "Motionless In White",
+   "album": "Decades",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ec/c5/45/ecc54584-3fd6-446b-66f5-5eae301a3ea6/075679578396.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Metal",
+   "checked": true
+  },
+  "inlightofrecentevents|eddycurrentsuppressionring": {
+   "id": "6772982377",
+   "artist": "Eddy Current Suppression Ring",
+   "album": "In Light of Recent Events",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/e7/98/92e798b1-20d6-bbf7-52d9-00b327bb9afe/447754.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Rock",
+   "checked": true
+  },
+  "cowardice|marmozets": {
+   "id": "1862943496",
+   "artist": "Marmozets",
+   "album": "CO.WAR.DICE.",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e3/da/92/e3da92d7-34cc-281c-a698-0fac2dc99004/067003184250.png/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Rock",
+   "checked": true
+  },
+  "straydogs|nothingbutthieves": {
+   "id": "6772182868",
+   "artist": "Nothing But Thieves",
+   "album": "Stray Dogs",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1a/4e/b9/1a4eb90b-e7a3-e79a-a133-0be9324213db/196874245224.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Alternative",
    "checked": true
   }
  },
@@ -43046,7 +43269,7 @@
   "https://www.kcrw.com/pages/music-best-of-2026": {
    "entries": [],
    "how": "firewall",
-   "at": "2026-12-07T22:44:27Z",
+   "at": "2026-12-10T23:56:37Z",
    "version": 5
   },
   "https://icareifyoulisten.com/2026/12/our-top-contemporary-classical-experimental-albums-of-2026/": {
@@ -44339,7 +44562,8 @@
      "Longing for Triumph, Reeking of Tragedy"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/robert-christgau-dean-s-list-2025": {
    "outlet": "Robert Christgau",
@@ -44654,7 +44878,8 @@
      "Fuck U Skrillex You Think Ur Andy Warhol but Ur Not!!"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/hanif-abdurraqib-115-favorite-albums-of-2025": {
    "outlet": "Hanif Abdurraqib",
@@ -45254,7 +45479,8 @@
      "Alex"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/emilie-hanskamp-top-albums-of-2025": {
    "outlet": "Emilie Hanskamp",
@@ -45389,7 +45615,8 @@
      "Switcheroo"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/obscure-sound-best-albums-of-2025": {
    "outlet": "Obscure Sound",
@@ -45649,7 +45876,8 @@
      "End of the Middle"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/spectrum-culture-top-20-albums-of-2025": {
    "outlet": "Spectrum Culture",
@@ -45759,7 +45987,8 @@
      "Michelangelo Dying"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/clash-albums-of-the-year-2025": {
    "outlet": "Clash Magazine",
@@ -45966,7 +46195,7 @@
     [
      39,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ],
     [
      40,
@@ -46074,7 +46303,8 @@
      "Hopefully!"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/under-the-radar-top-100-albums-of-2025": {
    "outlet": "Under the Radar",
@@ -46584,97 +46814,98 @@
      "Neighborhood Gods Unlimited"
     ],
     [
-     1,
+     null,
      "Bar Italia",
      "Some Like It Hot"
     ],
     [
-     2,
+     null,
      "Natalie Bergman",
      "My Home Is Not in This World"
     ],
     [
-     3,
+     null,
      "Bon Iver",
      "Sable, Fable"
     ],
     [
-     4,
+     null,
      "Benjamin Booker",
      "Lower"
     ],
     [
-     5,
+     null,
      "Indigo De Souza",
      "Precipice"
     ],
     [
-     6,
+     null,
      "Garbage",
      "Let All That We Imagine Be the Light"
     ],
     [
-     7,
+     null,
      "Jenny Hval",
      "Iris Silver Mist"
     ],
     [
-     8,
+     null,
      "Lambrini Girls",
      "Who Let the Dogs Out"
     ],
     [
-     9,
+     null,
      "Jamie Lidell & Luke Schneider",
      "A Companion For The Spaces Between Dreams"
     ],
     [
-     10,
+     null,
      "Meric Long & The Dodos",
      "Kablooey"
     ],
     [
-     11,
+     null,
      "The Mary Onettes",
      "SWORN"
     ],
     [
-     12,
+     null,
      "Cass McCombs",
      "Interior Live Oak"
     ],
     [
-     13,
+     null,
      "Gruff Rhys",
      "Dim Probs"
     ],
     [
-     14,
+     null,
      "Tame Impala",
      "Deadbeat"
     ],
     [
-     15,
+     null,
      "Tune-Yards",
      "Better Dreaming"
     ],
     [
-     16,
+     null,
      "Tunng",
      "Love You All Over Again"
     ],
     [
-     17,
+     null,
      "Westerman",
      "A Jackal's Wedding"
     ],
     [
-     18,
+     null,
      "Youth Lagoon",
      "Rarely Do I Dream"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/grace-robins-somerville-favorite-albums-of-2025": {
    "outlet": "Grace Robins-Somerville",
@@ -46735,7 +46966,7 @@
     ],
     [
      11,
-     "bassvictim",
+     "Bassvictim",
      "Forever"
     ],
     [
@@ -46809,7 +47040,8 @@
      "Hunting Season"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/hazel-cills-10-favorite-new-albums-of-2025": {
    "outlet": "Hazel Cills",
@@ -46869,7 +47101,8 @@
      "Fancy That"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/clemence-poles-farhang-top-ten-albums-of-2025": {
    "outlet": "Clémence Polès Farhang",
@@ -47024,7 +47257,8 @@
      "Private Music"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/brad-luen-45-favorite-albums-of-my-2025": {
    "outlet": "Brad Luen",
@@ -47185,7 +47419,7 @@
     ],
     [
      31,
-     "skaiwater",
+     "Skaiwater",
      "#gigi"
     ],
     [
@@ -47259,7 +47493,8 @@
      "The Kurt Weill Album"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/josh-terry-the-100-best-albums-of-2025": {
    "outlet": "Josh Terry",
@@ -47769,7 +48004,8 @@
      "Evaporating"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/kelsie-herzog-my-favorite-albums-of-2025": {
    "outlet": "The Yellow Button",
@@ -47974,7 +48210,8 @@
      "Getting Killed"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/tone-glow-favorite-albums-of-2025": {
    "outlet": "Tone Glow",
@@ -48016,7 +48253,7 @@
     [
      null,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ],
     [
      null,
@@ -48154,7 +48391,8 @@
      "Diamond Grove"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/new-statesman-albums-of-the-year-2025": {
    "outlet": "New Statesman",
@@ -48211,10 +48449,11 @@
     [
      null,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/passerby-best-albums-of-2025": {
    "outlet": "Passerby",
@@ -48241,7 +48480,7 @@
     [
      4,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ],
     [
      5,
@@ -48249,32 +48488,33 @@
      "Addison"
     ],
     [
-     1,
+     null,
      "Florence and the Machine",
      "Everybody Scream"
     ],
     [
-     2,
+     null,
      "Geese",
      "Getting Killed"
     ],
     [
-     3,
+     null,
      "Moin",
      "Belly Up"
     ],
     [
-     4,
+     null,
      "Sabrina Carpenter",
      "Man's Best Friend"
     ],
     [
-     5,
+     null,
      "Tame Impala",
      "Deadbeat"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/dan-deluca-best-pop-music-albums-of-2025": {
    "outlet": "The Philadelphia Inquirer",
@@ -48334,57 +48574,58 @@
      "Sounds Like..."
     ],
     [
-     1,
+     null,
      "Lily Allen",
      "West End Girl"
     ],
     [
-     2,
+     null,
      "Alex G",
      "Headlights"
     ],
     [
-     3,
+     null,
      "The Belair Lip Bombs",
      "Again"
     ],
     [
-     4,
+     null,
      "Hannah Cohen",
      "Earthstar Mountain"
     ],
     [
-     5,
+     null,
      "Ryan Davis & the Roadhouse Band",
      "New Threats from the Soul"
     ],
     [
-     6,
+     null,
      "Mekons",
      "Horror"
     ],
     [
-     7,
+     null,
      "Snocaps",
      "Snocaps"
     ],
     [
-     8,
+     null,
      "They Are Gutting a Body of Water",
      "Lotto"
     ],
     [
-     9,
+     null,
      "Jeff Tweedy",
      "Twilight Override"
     ],
     [
-     10,
+     null,
      "Hayley Williams",
      "Ego Death at a Bachelorette Party"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/jordan-cronk-top-30-albums-of-2025": {
    "outlet": "Jordan Cronk",
@@ -48544,7 +48785,8 @@
      "It's a Beautiful Place"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/vinyl-factory-our-favourite-albums-of-2025": {
    "outlet": "Vinyl Factory",
@@ -48654,7 +48896,8 @@
      "Malik"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/ian-cohen-the-best-emo-albums-of-2025": {
    "outlet": "Uproxx",
@@ -48714,7 +48957,8 @@
      "Hornet Disaster"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/kitty-empire-10-best-albums-of-2025": {
    "outlet": "The Observer",
@@ -48774,7 +49018,8 @@
      "Lux"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/wilco-favorite-albums-of-2025": {
    "outlet": "Wilco",
@@ -49249,7 +49494,8 @@
      "Loft"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/boston-globe-our-30-best-albums-of-2025": {
    "outlet": "The Boston Globe",
@@ -49404,7 +49650,8 @@
      "When I Write the Song"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/sight-sound-poll-the-50-best-films-of-2025": {
    "skip": true
@@ -49521,7 +49768,8 @@
      "Talulah's Tape"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/a-closer-listen-the-top-20-albums-of-2025": {
    "outlet": "A Closer Listen",
@@ -49631,7 +49879,8 @@
      "Disiniblud"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/chris-willman-the-best-albums-of-2025": {
    "outlet": "Variety",
@@ -49691,57 +49940,58 @@
      "Moisturizer"
     ],
     [
-     1,
+     null,
      "Sabrina Carpenter",
      "Man's Best Friend"
     ],
     [
-     2,
+     null,
      "Elton John and Brandi Carlile",
      "Who Believes in Angels?"
     ],
     [
-     3,
+     null,
      "Lucius",
      "Lucius"
     ],
     [
-     4,
+     null,
      "Tyler Childers",
      "Snipe Hunter"
     ],
     [
-     5,
+     null,
      "I’m With Her",
      "Wild and Clear and Blue"
     ],
     [
-     6,
+     null,
      "Haim",
      "I Quit"
     ],
     [
-     7,
+     null,
      "Amber Mark",
      "Pretty Idea"
     ],
     [
-     8,
+     null,
      "Little Simz",
      "Lotus"
     ],
     [
-     9,
+     null,
      "Lola Young",
      "I'm Only F**king Myself"
     ],
     [
-     10,
+     null,
      "Sparks",
      "MAD!"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/steven-j-horowitz-the-best-albums-of-2025": {
    "outlet": "Variety",
@@ -49801,42 +50051,43 @@
      "So Close to What"
     ],
     [
-     1,
+     null,
      "PinkPantheress",
      "Fancy That"
     ],
     [
-     2,
+     null,
      "Madison McFerrin",
      "Scorpio"
     ],
     [
-     3,
+     null,
      "Rose Gray",
      "Louder, Please"
     ],
     [
-     4,
+     null,
      "Larry June / 2 Chainz / The Alchemist",
      "Life Is Beautiful"
     ],
     [
-     5,
+     null,
      "Freddie Gibbs & The Alchemist",
      "Alfredo 2"
     ],
     [
-     6,
+     null,
      "Oklou",
      "Choke Enough"
     ],
     [
-     7,
+     null,
      "Coco Jones",
      "Why Not More?"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/jem-aswad-the-best-albums-of-2025": {
    "outlet": "Variety",
@@ -49953,7 +50204,7 @@
     [
      1,
      "Bad Bunny",
-     "DeBÍ TiRAR MáS FOToS"
+     "Debí Tirar Más Fotos"
     ],
     [
      2,
@@ -50001,7 +50252,8 @@
      "Fancy That"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/jennifer-lucy-allan-the-best-of-2025": {
    "outlet": "The Quietus",
@@ -70832,7 +71084,8 @@
      "Just Biber"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2025/mike-hale-best-international-tv-shows-of-2025": {
    "skip": true
@@ -76286,7 +76539,8 @@
      "Un Jazz"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/louder-than-war-top-100-albums-of-2026": {
    "outlet": "Louder Than War",
@@ -77722,7 +77976,7 @@
     [
      22,
      "Mandy, Indiana",
-     "URGH"
+     "Urgh"
     ],
     [
      23,
@@ -78115,7 +78369,8 @@
      "Confessions II"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/josh-terry-the-100-best-albums-of-2026": {
    "outlet": "Josh Terry",
@@ -78725,7 +78980,8 @@
      "Forever"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2026/complex-the-50-best-albums-of-2026": {
    "outlet": "Complex",
@@ -78985,7 +79241,8 @@
      "Monica"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/tynan-delong-top-25-albums-of-2026": {
    "outlet": "Tynan DeLong",
@@ -79012,7 +79269,7 @@
     [
      4,
      "Mandy, Indiana",
-     "URGH"
+     "Urgh"
     ],
     [
      5,
@@ -79120,7 +79377,8 @@
      "Motorcycles and Cherry Wind"
     ]
    ],
-   "version": 2
+   "solo": true,
+   "version": 3
   },
   "/2026/justin-chang-the-best-movies-of-2026": {
    "skip": true,
@@ -79253,7 +79511,7 @@
     ],
     [
      23,
-     "Denzel Curry & Kenny Beats",
+     "Denzel Curry & Kenneth Blume",
      "II"
     ],
     [
@@ -79392,7 +79650,8 @@
      "Vol. II"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/jenn-pelly-the-10-best-albums-of-2026": {
    "outlet": "Time Magazine",
@@ -79452,7 +79711,8 @@
      "Play Me"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/guy-lodge-the-best-movies-of-2026": {
    "skip": true,
@@ -79744,7 +80004,8 @@
      "Laughter in Summer"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/the-skinny-albums-of-2026": {
    "outlet": "The Skinny",
@@ -79804,7 +80065,8 @@
      "Music, Fashion, Film"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/carl-wilson-the-20-best-albums-of-2026": {
    "outlet": "Slate",
@@ -79934,7 +80196,8 @@
      "U"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/nicholas-quah-the-best-tv-shows-of-2026": {
    "skip": true,
@@ -80052,7 +80315,8 @@
      "Nothing's About to Happen to Me"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/craig-jenkins-the-best-albums-of-2026": {
    "outlet": "New York Magazine",
@@ -80112,117 +80376,118 @@
      "Theft World"
     ],
     [
-     1,
+     null,
      "Godflesh",
      "Decay"
     ],
     [
-     2,
+     null,
      "Chat Pile",
      "Who Loves the Sun"
     ],
     [
-     3,
+     null,
      "Alabama Shakes",
      "I Must Be Dreaming"
     ],
     [
-     4,
+     null,
      "Mario Kart Band",
      "Mario Kart World"
     ],
     [
-     5,
+     null,
      "L'Rain",
      "Fata Morgana"
     ],
     [
-     6,
+     null,
      "Phoebe Bridgers",
      "Lost Weekend"
     ],
     [
-     7,
+     null,
      "Arca",
      "XXXXX"
     ],
     [
-     8,
+     null,
      "Charli XCX",
      "Music, Fashion, Film"
     ],
     [
-     9,
+     null,
      "Steve Lacy",
      "Oh Yeah?"
     ],
     [
-     10,
+     null,
      "Syd",
      "Beard"
     ],
     [
-     11,
+     null,
      "Madonna",
      "Confessions II"
     ],
     [
-     12,
+     null,
      "Lee \"Scratch\" Perry and Mouse on Mars",
      "Spatial, No Problem."
     ],
     [
-     13,
+     null,
      "Elder",
      "Through Zero"
     ],
     [
-     14,
+     null,
      "Ella Langley",
      "Dandelion"
     ],
     [
-     15,
+     null,
      "Sunn O)))",
      "Sunn O)))"
     ],
     [
-     16,
+     null,
      "Mach-Hommy",
      "5786 AM: Easy Listen"
     ],
     [
-     17,
+     null,
      "Slayyyter",
      "Worst Girl in America"
     ],
     [
-     18,
+     null,
      "Heavensouls",
      "Westside Trapped"
     ],
     [
-     19,
+     null,
      "Yebba",
      "Jean"
     ],
     [
-     20,
+     null,
      "GENA",
      "The Pleasure Is Yours"
     ],
     [
-     21,
+     null,
      "Jill Scott",
      "To Whom This May Concern"
     ],
     [
-     22,
+     null,
      "Roc Marciano",
      "656"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/aramide-tinubu-the-best-tv-shows-of-2026": {
    "skip": true,
@@ -80555,7 +80820,8 @@
      "Nothing's About to Happen to Me"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2025/harper-s-bazaar-the-12-best-albums-of-2025": {
    "outlet": "Harper’s Bazaar",
@@ -80704,7 +80970,8 @@
      "The Fall-Off"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/npr-music-the-26-best-albums-of-2026": {
    "outlet": "NPR Music",
@@ -80844,7 +81111,8 @@
      "An Undying Love for a Burning World"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/quietus-albums-of-the-year-2026": {
    "outlet": "The Quietus",
@@ -81354,7 +81622,8 @@
      "Diet of Worms"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/treble-the-50-best-albums-of-2026": {
    "outlet": "Treble",
@@ -81629,7 +81898,8 @@
      "Cantu of the Sower"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/dana-stevens-the-10-best-movies-of-2026": {
    "skip": true,
@@ -81893,7 +82163,8 @@
      "The Romantic"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/kcrw-the-26-best-albums-of-2026": {
    "outlet": "KCRW",
@@ -82033,7 +82304,8 @@
      "The Greatest Album of All Time"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/little-white-lies-the-30-best-films-of-2026": {
    "skip": true,
@@ -82305,7 +82577,8 @@
      "Emotional Junglist"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/david-sims-the-10-best-movies-of-2026": {
    "skip": true,
@@ -82398,7 +82671,8 @@
      "The Pleasure Is Yours"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/jem-aswad-the-best-albums-of-2026": {
    "outlet": "Variety",
@@ -82453,47 +82727,48 @@
      "Legendary Love"
     ],
     [
-     1,
+     null,
      "Danielle Ponder",
      "Everything Has Changed"
     ],
     [
-     2,
+     null,
      "Absolutely",
      "Paracosm"
     ],
     [
-     3,
+     null,
      "Ariana Grande",
      "Petal"
     ],
     [
-     4,
+     null,
      "Charli XCX",
      "Music, Fashion, Film"
     ],
     [
-     5,
+     null,
      "Nick Hakim",
      "I Can See"
     ],
     [
-     6,
+     null,
      "James Blake",
      "Trying Times"
     ],
     [
-     7,
+     null,
      "Danny L Harle",
      "Cerulean"
     ],
     [
-     8,
+     null,
      "Sunn O)))",
      "Sunn O)))"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/steven-j-horowitz-the-best-albums-of-2026": {
    "outlet": "Variety",
@@ -82553,32 +82828,33 @@
      "She's the Best"
     ],
     [
-     1,
+     null,
      "Kim Petras",
      "Detour"
     ],
     [
-     2,
+     null,
      "Slayyyter",
      "Worst Girl in America"
     ],
     [
-     3,
+     null,
      "Olivia Rodrigo",
      "You Seem Pretty Sad for a Girl So in Love"
     ],
     [
-     4,
+     null,
      "Adéla",
      "Prima"
     ],
     [
-     5,
+     null,
      "Brent Faiyaz",
      "Icon"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/chris-willman-the-best-albums-of-2026": {
    "outlet": "Variety",
@@ -82638,67 +82914,68 @@
      "The Womack Sisters"
     ],
     [
-     1,
+     null,
      "Jack White",
      "Frozen Charlotte"
     ],
     [
-     2,
+     null,
      "Mitski",
      "Nothing's About to Happen to Me"
     ],
     [
-     3,
+     null,
      "Ella Langley",
      "Dandelion"
     ],
     [
-     4,
+     null,
      "U2",
      "Carnaval de Luz"
     ],
     [
-     5,
+     null,
      "Slayyyter",
      "Worst Girl in America"
     ],
     [
-     5,
+     null,
      "Slayyyter",
      "Worst Man in America"
     ],
     [
-     6,
+     null,
      "Tinashe",
      "Popstar"
     ],
     [
-     7,
+     null,
      "Noah Kahan",
      "The Great Divide"
     ],
     [
-     8,
+     null,
      "Tift Merritt",
      "Sugar"
     ],
     [
-     9,
+     null,
      "Kaitlin Butts",
      "Hello, Honky Tonk"
     ],
     [
-     10,
+     null,
      "Chris Pierce",
      "Songs for the Heavy Hearted"
     ],
     [
-     11,
+     null,
      "Maggie Rose",
      "Half Moon"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/the-ringer-the-best-tv-shows-of-2026": {
    "skip": true,
@@ -82970,7 +83247,8 @@
      "Traditional Noise"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/rogerebert-com-the-ten-best-films-of-2026": {
    "skip": true,
@@ -83034,32 +83312,33 @@
      "Emotional Junglist"
     ],
     [
-     1,
+     null,
      "Lex Walton",
      "Ultimate Love Forever"
     ],
     [
-     2,
+     null,
      "Kelela",
      "New Avatar"
     ],
     [
-     3,
+     null,
      "Olivia Rodrigo",
      "You Seem Pretty Sad for a Girl So in Love"
     ],
     [
-     4,
+     null,
      "Oso Oso",
      "An Exchange of Information"
     ],
     [
-     5,
+     null,
      "Feeble Little Horse",
      "Bitknot"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/allmusic-best-albums-of-2026": {
    "outlet": "AllMusic",
@@ -83569,7 +83848,8 @@
      "Eyes Full"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/daniel-fienberg-best-tv-shows-of-2026": {
    "skip": true,
@@ -83845,7 +84125,8 @@
      "Whack's Museum"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/lucy-feldman-the-10-best-nonfiction-books-of-2026": {
    "skip": true,
@@ -83942,32 +84223,33 @@
      "Highway to Hell"
     ],
     [
-     1,
+     null,
      "Fine",
      "Jazz Dreams"
     ],
     [
-     2,
+     null,
      "Kacey Musgraves",
      "Middle of Nowhere"
     ],
     [
-     3,
+     null,
      "L'Rain",
      "Fata Morgana"
     ],
     [
-     4,
+     null,
      "Erykah Badu & The Alchemist",
      "Before the World Blows"
     ],
     [
-     5,
+     null,
      "The Tubs",
      "Hard Life"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/jon-caramanica-best-albums-of-2026": {
    "outlet": "The New York Times",
@@ -84037,57 +84319,58 @@
      "U"
     ],
     [
-     1,
+     null,
      "Erykah Badu & The Alchemist",
      "Before the World Blows"
     ],
     [
-     2,
+     null,
      "BTS",
      "Arirang"
     ],
     [
-     3,
+     null,
      "The Femcels",
      "I Have to Get Hotter"
     ],
     [
-     4,
+     null,
      "Fred Again.. & Latin Mafia",
      "9 Months & 50 Hours"
     ],
     [
-     5,
+     null,
      "Grace Ives",
      "Girlfriend"
     ],
     [
-     6,
+     null,
      "Karol G",
      "No Me Arrepiento de Sentir Tanto"
     ],
     [
-     7,
+     null,
      "Kacey Musgraves",
      "Middle of Nowhere"
     ],
     [
-     8,
+     null,
      "nomi.",
      "this wolf may cry"
     ],
     [
-     9,
+     null,
      "Carly Pearce",
      "Honest Woman"
     ],
     [
-     10,
+     null,
      "Slayyyter",
      "Worst Girl in America"
     ]
    ],
-   "version": 2
+   "solo": false,
+   "version": 3
   },
   "/2026/adam-nayman-the-best-movies-of-2026": {
    "skip": true,
@@ -84096,6 +84379,14 @@
   "/2026/inverse-the-25-best-movies-of-2026": {
    "skip": true,
    "version": 2
+  },
+  "/2026/film-stage-top-50-films-of-2026": {
+   "skip": true,
+   "version": 3
+  },
+  "/2026/inverse-the-25-best-tv-shows-of-2026": {
+   "skip": true,
+   "version": 3
   }
  },
  "elsewhere": {
@@ -85905,6 +86196,144 @@
      }
     ]
    }
+  },
+  "egotrip|johnmichelanthonyjames": {
+   "at": "2026-12-10T23:56:37Z",
+   "found": {
+    "url": "https://bandcamp.com/search?item_type=a&q=John+Michel+%26+Anthony+James+Egotrip",
+    "site": "Bandcamp",
+    "page": false,
+    "cover": "https://coverartarchive.org/release/9c86091a-32b1-4b79-b2a4-d2f5d97b8326/front-500",
+    "tracks": [
+     {
+      "title": "Don't Save Me",
+      "length": 259
+     },
+     {
+      "title": "Going Down",
+      "length": 211
+     },
+     {
+      "title": "TAKE NO MORE",
+      "length": 201
+     },
+     {
+      "title": "ONEWAY",
+      "length": 200
+     },
+     {
+      "title": "Egotrip",
+      "length": 145
+     },
+     {
+      "title": "PREACHER!",
+      "length": 193
+     },
+     {
+      "title": "THE KEYS (Interlude pt. 1)",
+      "length": 68
+     },
+     {
+      "title": "Confrontation",
+      "length": 235
+     },
+     {
+      "title": "NOBODY",
+      "length": 285
+     },
+     {
+      "title": "Admit My Guilt (Interlude pt. 2)",
+      "length": 96
+     },
+     {
+      "title": "world's end",
+      "length": 182
+     },
+     {
+      "title": "Sunday Morning, Genesis.",
+      "length": 158
+     }
+    ]
+   }
+  },
+  "lana|sza": {
+   "at": "2026-12-10T23:56:37Z",
+   "found": null
+  },
+  "41longfieldstreetlate80s|kieranhebdenwilliamtyler": {
+   "at": "2026-12-10T23:56:37Z",
+   "found": null
+  },
+  "ijsland2|abelsef": {
+   "at": "2026-12-10T23:56:37Z",
+   "found": {
+    "url": "https://bandcamp.com/search?item_type=a&q=Abel+%26+Sef+IJsland+2",
+    "site": "Bandcamp",
+    "page": false,
+    "cover": "https://coverartarchive.org/release/86d15fe2-047e-4f59-8b7b-e4aabfaade78/front-500",
+    "tracks": [
+     {
+      "title": "HETE TAKE",
+      "length": 172
+     },
+     {
+      "title": "TIJDSGEEST",
+      "length": 199
+     },
+     {
+      "title": "DON’T BELIEVE DE KRANT",
+      "length": 218
+     },
+     {
+      "title": "OSAMA BIN LADEN",
+      "length": 188
+     },
+     {
+      "title": "ROLLEN MET DIE KOP",
+      "length": 164
+     },
+     {
+      "title": "BOEKE",
+      "length": 156
+     },
+     {
+      "title": "UITVERKOOP",
+      "length": 161
+     },
+     {
+      "title": "VIVIENNE",
+      "length": 151
+     },
+     {
+      "title": "HET ERGSTE MOET NOG KOMEN",
+      "length": 206
+     },
+     {
+      "title": "我爱你",
+      "length": 130
+     },
+     {
+      "title": "OPBOTS",
+      "length": 167
+     },
+     {
+      "title": "LIKKEN A/D LAARS",
+      "length": 173
+     },
+     {
+      "title": "KAASBLOK",
+      "length": 139
+     },
+     {
+      "title": "GEEN GEZICHT",
+      "length": 193
+     },
+     {
+      "title": "EEN STABIEL CONFLICT",
+      "length": 309
+     }
+    ]
+   }
   }
  },
  "discovered": {
@@ -85922,25 +86351,11 @@
    "year": 2026,
    "soFar": true
   },
-  "https://www.npr.org/2025/12/19/nx-s1-5648329/listener-poll-your-favorite-albums-of-2025": {
-   "url": "https://www.npr.org/2025/12/19/nx-s1-5648329/listener-poll-your-favorite-albums-of-2025",
-   "outlet": "NPR",
-   "title": "Listener Poll: Your Favorite Albums of 2025",
-   "year": 2025,
-   "soFar": false
-  },
   "https://www.npr.org/2025/12/12/nx-s1-5641074/the-best-albums-of-2025": {
    "url": "https://www.npr.org/2025/12/12/nx-s1-5641074/the-best-albums-of-2025",
    "outlet": "NPR",
    "title": "The Best Albums of 2025",
    "year": 2025,
-   "soFar": false
-  },
-  "https://www.noripcord.com/the-best-albums-of-2026-bubbling-under/": {
-   "url": "https://www.noripcord.com/the-best-albums-of-2026-bubbling-under/",
-   "outlet": "No Ripcord",
-   "title": "The Best Albums of 2026: Bubbling Under",
-   "year": 2026,
    "soFar": false
   },
   "https://savingcountrymusic.com/2026-saving-country-music-album-of-the-year-nominees/?utm_source=rss&utm_medium=rss&utm_campaign=2026-saving-country-music-album-of-the-year-nominees": {
@@ -85957,24 +86372,10 @@
    "year": 2026,
    "soFar": false
   },
-  "https://nodepression.org/vote-for-your-favorite-roots-music-albums-of-2026-in-nds-reader-poll/": {
-   "url": "https://nodepression.org/vote-for-your-favorite-roots-music-albums-of-2026-in-nds-reader-poll/",
-   "outlet": "No Depression",
-   "title": "Vote for Your Favorite Roots Music Albums of 2026 in ND's Reader Poll",
-   "year": 2026,
-   "soFar": false
-  },
   "https://yourlastrites.com/2026/12/04/we-have-the-power-the-top-25-power-and-power-related-albums-of-2026/": {
    "url": "https://yourlastrites.com/2026/12/04/we-have-the-power-the-top-25-power-and-power-related-albums-of-2026/",
    "outlet": "Last Rites",
    "title": "We Have The Power – The Top 25 Power And Power-Related Albums Of 2026",
-   "year": 2026,
-   "soFar": false
-  },
-  "https://www.shatterthestandards.com/p/the-100-more-best-rap-albums-of-2026": {
-   "url": "https://www.shatterthestandards.com/p/the-100-more-best-rap-albums-of-2026",
-   "outlet": "Shatter the Standards",
-   "title": "The 100 More Best Rap Albums of 2026 (Honorable Mentions)",
    "year": 2026,
    "soFar": false
   },
@@ -86062,20 +86463,6 @@
    "year": 2026,
    "soFar": false
   },
-  "https://americanahighways.org/2026/12/07/vote-for-your-favorite-albums-of-2026/": {
-   "url": "https://americanahighways.org/2026/12/07/vote-for-your-favorite-albums-of-2026/",
-   "outlet": "Americana Highways",
-   "title": "Vote For Your Favorite Albums of 2026",
-   "year": 2026,
-   "soFar": false
-  },
-  "https://americanahighways.org/2026/12/07/vote-for-your-favorite-albums-of-november-december-2026/": {
-   "url": "https://americanahighways.org/2026/12/07/vote-for-your-favorite-albums-of-november-december-2026/",
-   "outlet": "Americana Highways",
-   "title": "Vote For Your Favorite Albums of November & December 2026",
-   "year": 2026,
-   "soFar": false
-  },
   "https://icareifyoulisten.com/2026/12/our-top-contemporary-classical-experimental-albums-of-2026/": {
    "url": "https://icareifyoulisten.com/2026/12/our-top-contemporary-classical-experimental-albums-of-2026/",
    "outlet": "I Care If You Listen",
@@ -86083,24 +86470,10 @@
    "year": 2026,
    "soFar": false
   },
-  "https://daily.bandcamp.com/best-of-2026/other-notable-albums-of-2026": {
-   "url": "https://daily.bandcamp.com/best-of-2026/other-notable-albums-of-2026",
-   "outlet": "Bandcamp Daily",
-   "title": "Other Notable Albums of 2026",
-   "year": 2026,
-   "soFar": false
-  },
   "https://klofmag.com/2026/12/thomas-blakes-top-10-albums-of-2026-folk-to-experimental/": {
    "url": "https://klofmag.com/2026/12/thomas-blakes-top-10-albums-of-2026-folk-to-experimental/",
    "outlet": "KLOF Mag",
    "title": "Thomas Blake’s Top 10 Albums of 2026 (Folk to Experimental)",
-   "year": 2026,
-   "soFar": false
-  },
-  "https://americanahighways.org/2026/12/08/vote-for-your-favorite-albums-of-2026/": {
-   "url": "https://americanahighways.org/2026/12/08/vote-for-your-favorite-albums-of-2026/",
-   "outlet": "Americana Highways",
-   "title": "Vote For Your Favorite Albums of 2026",
    "year": 2026,
    "soFar": false
   },
@@ -86143,13 +86516,6 @@
    "url": "https://www.npr.org/2026/12/10/nx-s1-6071570/the-late-set-the-best-jazz-albums-of-2026",
    "outlet": "NPR",
    "title": "The Late Set: The best jazz albums of 2026",
-   "year": 2026,
-   "soFar": false
-  },
-  "https://americanahighways.org/2026/12/10/vote-for-your-favorite-albums-of-2026/": {
-   "url": "https://americanahighways.org/2026/12/10/vote-for-your-favorite-albums-of-2026/",
-   "outlet": "Americana Highways",
-   "title": "Vote For Your Favorite Albums of 2026",
    "year": 2026,
    "soFar": false
   }
