@@ -157,8 +157,15 @@ class Logos(unittest.TestCase):
 class WriteUps(unittest.TestCase):
     def test_the_article_is_the_english_wikipedia_one(self):
         self.assertEqual(article({"sitelinks": {"enwiki": {"site": "enwiki", "title": "Warp Records"}}}), "Warp Records")
+        self.assertEqual(article({"sitelinks": {"enwiki": {"site": "enwiki", "title": "Warp Records", "badges": []}}}), "Warp Records")
         self.assertIsNone(article({"sitelinks": {}}))
         self.assertIsNone(article({}))
+
+    def test_a_link_wikidata_marks_as_a_redirect_isnt_the_labels_article(self):
+        # Backwoodz Studioz's link goes to a page that redirects to billy woods; Monkeytown's to Modeselektor.
+        for badge in ("Q70894304", "Q70893996"):
+            entity = {"sitelinks": {"enwiki": {"site": "enwiki", "title": "Backwoodz Studioz", "badges": [badge]}}}
+            self.assertIsNone(article(entity))
 
     def test_a_short_opening_is_kept_whole_with_its_paragraphs_apart(self):
         text = "Warp Records is a British independent record label founded in Sheffield in 1989.\nWarp began as a record shop in 1987.\n"
@@ -191,7 +198,19 @@ class WriteUps(unittest.TestCase):
                   "redirects": [{"from": "Warp (record label)", "to": "Warp Records"}],
                   "pages": {"1": {"title": "Warp Records", "extract": "Warp."}, "2": {"title": "4AD", "extract": "4AD."},
                             "-1": {"title": "Nothing Here", "missing": ""}}}
-        self.assertEqual(extracts(["warp (record label)", "4AD", "Nothing Here"], answer), {"warp (record label)": "Warp.", "4AD": "4AD."})
+        self.assertEqual(extracts(["warp (record label)", "4AD", "Nothing Here"], answer, by_hand={"warp (record label)"}),
+                         {"warp (record label)": "Warp.", "4AD": "4AD."})
+
+    def test_a_redirect_is_followed_only_for_an_article_named_by_hand(self):
+        answer = {"redirects": [{"from": "Backwoodz Studioz", "to": "Billy Woods"}],
+                  "pages": {"1": {"title": "Billy Woods", "extract": "Billy Woods is a rapper."}, "2": {"title": "4AD", "extract": "4AD."}}}
+        # From Wikidata: the page is about the founder, not the label.
+        self.assertEqual(extracts(["Backwoodz Studioz", "4AD"], answer), {"4AD": "4AD."})
+        # Named by hand in labels_list.json: someone checked it's the right article.
+        self.assertEqual(extracts(["Backwoodz Studioz"], answer, by_hand={"Backwoodz Studioz"}), {"Backwoodz Studioz": "Billy Woods is a rapper."})
+        # Only tidying the title ("warp records" to "Warp Records") isn't a redirect.
+        tidied = {"normalized": [{"from": "warp records", "to": "Warp records"}], "pages": {"1": {"title": "Warp records", "extract": "Warp."}}}
+        self.assertEqual(extracts(["warp records"], tidied), {"warp records": "Warp."})
 
 
 class BestKnown(unittest.TestCase):

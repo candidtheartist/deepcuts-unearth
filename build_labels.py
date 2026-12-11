@@ -21,6 +21,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -49,6 +50,13 @@ LOGO_WIDTH = 330
 # Where a label's write-up comes from (the opening of its English Wikipedia article), and about how long it's kept.
 WIKIPEDIA = "https://en.wikipedia.org/w/api.php"
 ABOUT_LENGTH = 700
+# Wikimedia's own rules for bots (mediawiki.org, API:Etiquette): one request at a time, and step back while their
+# databases are behind by more than this many seconds (they answer "maxlag" and ask to be tried again in a moment).
+MAXLAG = 5
+# Wikidata's marks on a link to a Wikipedia page that only redirects somewhere else. A label with no article of its
+# own is often linked to one that sends readers to its founder's or its band's (Backwoodz Studioz goes to billy woods):
+# that's not a write-up of the label.
+REDIRECT_BADGES = {"Q70893996", "Q70894304"}
 # Where a record's popularity comes from: how many times ListenBrainz's listeners have played it.
 POPULARITY = "https://api.listenbrainz.org/1/popularity/release-group"
 # How many of a label's best-known records are kept, how many of them one artist can have,
@@ -206,8 +214,24 @@ def logo_url(file):
 
 
 def article(entity):
-    """The title of the label's English Wikipedia article ("Warp Records"), or None."""
-    return (((entity.get("sitelinks") or {}).get("enwiki") or {}).get("title")) or None
+    """The title of the label's English Wikipedia article ("Warp Records"), or None. A link Wikidata marks as going
+    to a redirect doesn't count: the label has no article of its own."""
+    link = (entity.get("sitelinks") or {}).get("enwiki") or {}
+    if REDIRECT_BADGES & set(link.get("badges") or []):
+        return None
+    return link.get("title") or None
+
+
+def wiki(api, params):
+    """One answer from a Wikimedia API (Wikipedia's or Wikidata's), asked the way their rules for bots say: with
+    `maxlag`, waiting a little and asking once more when they say their databases are behind."""
+    query = urllib.parse.urlencode({**params, "maxlag": MAXLAG})
+    for attempt in range(3):
+        answer = json.loads(fetch(api + "?" + query))
+        if (answer.get("error") or {}).get("code") != "maxlag":
+            return answer
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError("Wikimedia's databases are behind; asked again later")
 
 
 def about(text, most=ABOUT_LENGTH):
@@ -242,36 +266,42 @@ def article_url(title):
     return "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))
 
 
-def openings(titles):
-    """The opening of each of these Wikipedia articles, as plain text, by the title asked for."""
-    found = {}
+def openings(titles, by_hand=frozenset()):
+    """The opening of each of these Wikipedia articles, as plain text, by the title asked for, and the titles
+    Wikipedia answered for (a title it answered for with no text has no write-up any more). Only a title named by
+    hand (`by_hand`) may be a redirect: one from Wikidata that redirects isn't the label's own article."""
+    found, answered = {}, set()
     for start in range(0, len(titles), 20):
         batch = titles[start:start + 20]
-        query = urllib.parse.urlencode({"action": "query", "prop": "extracts", "exintro": 1, "explaintext": 1, "exlimit": 20,
-                                        "redirects": 1, "format": "json", "titles": "|".join(batch)})
         try:
-            answer = json.loads(fetch(WIKIPEDIA + "?" + query)).get("query", {})
+            answer = wiki(WIKIPEDIA, {"action": "query", "prop": "extracts", "exintro": 1, "explaintext": 1, "exlimit": 20,
+                                      "redirects": 1, "format": "json", "titles": "|".join(batch)}).get("query", {})
         except Exception as error:
             log(f"  Wikipedia: {error}")
             continue
-        found.update(extracts(batch, answer))
+        found.update(extracts(batch, answer, by_hand))
+        if answer.get("pages"):
+            answered.update(batch)
         time.sleep(0.5)
-    return found
+    return found, answered
 
 
-def extracts(titles, answer):
+def extracts(titles, answer, by_hand=frozenset()):
     """Wikipedia answers under the article's own title, which isn't always the one asked for:
-    it tidies titles ("normalized") and follows redirects. This files each answer under what was asked."""
-    moved = {}
-    for step in ("normalized", "redirects"):
-        for change in answer.get(step, []):
-            moved[change["from"]] = change["to"]
+    it tidies titles ("normalized") and follows redirects. This files each answer under what was asked.
+    A redirect is followed only for a title named by hand: Wikidata can link a label with no article of its own
+    to a page that redirects to its founder's or its band's, which isn't about the label."""
+    tidied = {change["from"]: change["to"] for change in answer.get("normalized", [])}
+    redirected = {change["from"]: change["to"] for change in answer.get("redirects", [])}
     by_title = {page.get("title"): page.get("extract") for page in (answer.get("pages") or {}).values()}
     found = {}
     for title in titles:
-        now = title
-        for _ in range(3):
-            now = moved.get(now, now)
+        now = tidied.get(title, title)
+        if now in redirected:
+            if title not in by_hand:
+                continue
+            for _ in range(3):
+                now = redirected.get(now, now)
         if by_title.get(now):
             found[title] = by_title[now]
     return found
@@ -303,10 +333,9 @@ def add_wikidata(out, labels, kept):
     articles = {}
     for start in range(0, len(wanted), 50):
         batch = wanted[start:start + 50]
-        query = urllib.parse.urlencode({"action": "wbgetentities", "props": "claims|sitelinks", "sitefilter": "enwiki", "format": "json",
-                                        "ids": "|".join(entry["wikidata"] for entry in batch)})
         try:
-            entities = json.loads(fetch(WIKIDATA + "?" + query)).get("entities", {})
+            entities = wiki(WIKIDATA, {"action": "wbgetentities", "props": "claims|sitelinks", "sitefilter": "enwiki", "format": "json",
+                                       "ids": "|".join(entry["wikidata"] for entry in batch)}).get("entities", {})
         except Exception as error:
             log(f"  Wikidata: {error}")
             continue
@@ -324,15 +353,21 @@ def add_wikidata(out, labels, kept):
                 entry.pop("aboutURL", None)
     # An article named by hand in labels_list.json ("wikipedia") wins: MusicBrainz sometimes links a label to a
     # Wikidata entry with no article of its own (RCA's points at "RCA Records Label").
+    named = set()
     for label in labels:
         if label.get("wikipedia") and label.get("mbid"):
             articles[label["mbid"]] = label["wikipedia"]
-    texts = openings(sorted(set(articles.values())))
+            named.add(label["wikipedia"])
+    texts, answered = openings(sorted(set(articles.values())), named)
     for entry in out:
         title = articles.get(entry["mbid"])
         text = about(texts.get(title)) if title else None
         if text:
             entry["about"], entry["aboutURL"] = text, article_url(title)
+        elif title in answered:
+            # Wikipedia answered, and there's nothing worth showing (the article went, or now redirects elsewhere).
+            entry.pop("about", None)
+            entry.pop("aboutURL", None)
         if entry["mbid"] in by_hand:
             entry["logo"] = by_hand[entry["mbid"]]
     log(f'{sum(1 for entry in out if entry.get("logo"))} logos, {sum(1 for entry in out if entry.get("about"))} write-ups')
@@ -367,12 +402,35 @@ def listens(groups):
     counts = {}
     for start in range(0, len(groups), 400):
         body = json.dumps({"release_group_mbids": groups[start:start + 400]}).encode()
-        request = urllib.request.Request(POPULARITY, data=body, headers={"User-Agent": build_feed.USER_AGENT, "Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=60) as response:
-            for row in json.loads(response.read()):
-                counts[row["release_group_mbid"]] = row.get("total_listen_count") or 0
+        for row in json.loads(listenbrainz(body)):
+            counts[row["release_group_mbid"]] = row.get("total_listen_count") or 0
         time.sleep(PAUSE)
     return counts
+
+
+def listenbrainz(body):
+    """One answer from ListenBrainz's popularity API. It says how many more requests it takes before it wants a
+    rest (X-RateLimit-Remaining) and how long that rest is (X-RateLimit-Reset-In): this waits it out, and asks
+    once more after a 429 ("too many"), as its documentation asks."""
+    for attempt in range(2):
+        request = urllib.request.Request(POPULARITY, data=body, headers={"User-Agent": build_feed.USER_AGENT, "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                if response.headers.get("X-RateLimit-Remaining") == "0":
+                    time.sleep(rest(response.headers))
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if error.code != 429 or attempt:
+                raise
+            time.sleep(rest(error.headers))
+
+
+def rest(headers):
+    """How long ListenBrainz asks to be left alone, in seconds (at most a minute)."""
+    try:
+        return min(60, int(headers.get("X-RateLimit-Reset-In") or headers.get("Retry-After") or 10) + 1)
+    except ValueError:
+        return 10
 
 
 def best_known(releases, counts, most=POPULAR_MOST, per_artist=POPULAR_PER_ARTIST):

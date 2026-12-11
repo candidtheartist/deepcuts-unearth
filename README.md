@@ -273,7 +273,12 @@ Wikidata's logo image, written to `labels.json` as the address of a picture on W
 the opening of the label's English Wikipedia article (`"about"`, with the article's address as `"aboutURL"`: the
 text is Wikipedia's, CC BY-SA, and the app links back to it). About half have a logo. To give a label one by hand,
 add `"logo": "https://…"` to its entry in `labels_list.json`; to point one at its article, add `"wikipedia": "Article title"`
-(MusicBrainz sometimes links a label to a Wikidata entry that has no article of its own).
+(MusicBrainz sometimes links a label to a Wikidata entry that has no article of its own). A Wikidata link to a page that
+only redirects (Backwoodz Studioz's goes to billy woods, Monkeytown's to Modeselektor) gets no write-up: that page is about
+the founder or the band, not the label. A title named by hand may redirect, since someone checked it. Check that a hand-named
+article is the same label, not one with a similar name (`10k` is MIKE's label, not 10K Projects). Wikipedia and Wikidata
+are asked one request at a time, half a second apart, with `maxlag` as Wikimedia's rules for bots ask; when they turn the
+job away (a 429 on GitHub's shared servers), every label keeps yesterday's logo and write-up.
 
 A label with no page on Apple Music also gets its best-known albums (`"popular"`, most played first): its albums
 from MusicBrainz (all of them for a small label, a few hundred from each stretch of years for a big one), ranked

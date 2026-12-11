@@ -8,15 +8,18 @@
 <li>RSS feeds of music reviews and picks, a few times a day.</li>
 <li>A handful of web pages where a publication has no feed (a station's weekly playlist, a list of reviews), and the review pages they link to, each read once.</li>
 <li>Year-end album lists, in December.</li>
+<li>Open music databases, through the APIs they offer, once a day: MusicBrainz and ListenBrainz for record labels' releases and best-known albums, Wikidata and Wikipedia for a label's logo and a few lines about it.</li>
 </ul>
 <h2>What it keeps</h2>
 <p>Only the artist, the album or song title, the date, the source's name and a link back. Never the text of a review. The app shows the source and sends readers to the original.</p>
+<p>For a record label, it also keeps the opening lines of the label's Wikipedia article, which Wikipedia's writers share under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> licence. The app shows them as "From Wikipedia", with a link to the article.</p>
 <h2>How it behaves</h2>
 <ul>
 <li>It always says who it is: <code>DeepCutsUnearth/1.2 (+https://deepcuts.space/bot)</code>. It never pretends to be a browser.</li>
 <li>It follows robots.txt for every feed and page, and stays away from a site whose robots.txt it can't read.</li>
 <li>It doesn't get past paywalls, logins or bot checks.</li>
 <li>It waits between page requests and honours <code>Retry-After</code>.</li>
+<li>It asks the music databases one request at a time, as each asks bots to (Wikipedia's and Wikidata's with <code>maxlag</code>, MusicBrainz's once a second), and waits out their rate limits.</li>
 <li>It runs from GitHub Actions' servers. A few sites that turn away all of GitHub's servers but welcome this bot elsewhere are asked once more from Cloudflare's, by the same bot under the same rules; if that's turned away too, it leaves the site alone.</li>
 </ul>
 <h2>Turning it away, or letting it in</h2>
