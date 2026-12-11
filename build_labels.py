@@ -46,6 +46,9 @@ ENDINGS = {"records", "record", "recordings", "recording", "recs", "music", "inc
 # Where a label's logo is looked up, and how wide the picture the app shows is asked for.
 WIKIDATA = "https://www.wikidata.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/wiki/Special:FilePath/"
+# Where a logo's licence is looked up. Only logos Commons says need no credit (public domain, CC0) are kept: the app
+# shows a logo with no author or licence beside it, which a CC BY-SA logo would need.
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 LOGO_WIDTH = 330
 # Where a label's write-up comes from (the opening of its English Wikipedia article), and about how long it's kept.
 WIKIPEDIA = "https://en.wikipedia.org/w/api.php"
@@ -222,24 +225,49 @@ def article(entity):
     return link.get("title") or None
 
 
+# Set when Wikimedia turns the job away (429 "too many requests", or 503): nothing more is asked of it this run, and
+# every label keeps yesterday's logo and write-up. Its limits are shared by all its sites, so this covers Wikidata too.
+WIKIMEDIA_REFUSED = []
+
+
+class Lagged(RuntimeError):
+    """A Wikimedia site said, on every try, that it's behind by more than MAXLAG seconds. Wikidata counts its query
+    service's lag too (a minute behind there is a second here), which can stay high for hours: the job stops asking
+    that site for the rest of the run, and every label keeps what it had."""
+
+
 def wiki(api, params):
-    """One answer from a Wikimedia API (Wikipedia's or Wikidata's), asked the way their rules for bots say: with
-    `maxlag`, waiting a little and asking once more when they say their databases are behind."""
+    """One answer from a Wikimedia API (Wikipedia's or Wikidata's), asked the way their rules for bots say
+    (wikitech.wikimedia.org/wiki/Robot_policy, mediawiki.org API:Etiquette): with `maxlag`, waiting a little and asking
+    once more when they say their databases are behind; waiting 5 seconds after an answer that took more than one; and,
+    once they say "too many requests", not asking again this run (curl has already waited out their Retry-After)."""
+    if WIKIMEDIA_REFUSED:
+        raise RuntimeError(WIKIMEDIA_REFUSED[0])
     query = urllib.parse.urlencode({**params, "maxlag": MAXLAG})
     for attempt in range(3):
-        answer = json.loads(fetch(api + "?" + query))
+        started = time.monotonic()
+        try:
+            answer = json.loads(build_feed.fetch_once(api + "?" + query))
+        except build_feed.FetchError as error:
+            if error.status in (429, 503):
+                WIKIMEDIA_REFUSED.append(f"Wikimedia turned the job away ({error.status}); every label keeps what it had")
+            raise
+        if time.monotonic() - started > 1:
+            time.sleep(5)
         if (answer.get("error") or {}).get("code") != "maxlag":
             return answer
         time.sleep(5 * (attempt + 1))
-    raise RuntimeError("Wikimedia's databases are behind; asked again later")
+    raise Lagged(f'{urllib.parse.urlsplit(api).hostname} is behind ({answer["error"].get("info", "maxlag")}); asked again next run')
 
 
 def about(text, most=ABOUT_LENGTH):
     """The opening of a Wikipedia article, cut to about `most` characters at the end of a sentence.
     Paragraphs are kept apart by a blank line. None when there's nothing worth showing."""
     # Wikipedia's plain text leaves the brackets of a pronunciation behind with a gap where the symbols were:
-    # "Arista Records ( ARR-ist-ə) is…". Those go, and so do brackets left empty.
-    text = re.sub(r"\s*\(\s+[^()]*\)|\s*\(\s*\)", "", text or "")
+    # "Arista Records ( ARR-ist-ə) is…", "Anjunabeats (, an-JOO-nə-beets) is…". Those go, and so do brackets left
+    # empty, and the gap a footnote leaves before a full stop ("…and Jaco Pastorius .").
+    text = re.sub(r"\s*\(\s+[^()]*\)|\s*\(\s*[,;][^()]*\)|\s*\(\s*\)", "", text or "")
+    text = re.sub(r" +([.,;:])(?=\s|$)", r"\1", text)
     paragraphs = [" ".join(p.split()) for p in text.split("\n")]
     paragraphs = [p for p in paragraphs if p]
     kept, length = [], 0
@@ -278,6 +306,8 @@ def openings(titles, by_hand=frozenset()):
                                       "redirects": 1, "format": "json", "titles": "|".join(batch)}).get("query", {})
         except Exception as error:
             log(f"  Wikipedia: {error}")
+            if WIKIMEDIA_REFUSED or isinstance(error, Lagged):
+                break
             continue
         found.update(extracts(batch, answer, by_hand))
         if answer.get("pages"):
@@ -307,17 +337,49 @@ def extracts(titles, answer, by_hand=frozenset()):
     return found
 
 
+def free_files(files):
+    """Of these Commons files ("Warp Records logo.svg"), the ones Commons says can be shown with no credit: public
+    domain or CC0 (its `AttributionRequired` is "false"). None when Commons couldn't be asked."""
+    free = set()
+    for start in range(0, len(files), 50):
+        batch = files[start:start + 50]
+        try:
+            answer = wiki(COMMONS_API, {"action": "query", "prop": "imageinfo", "iiprop": "extmetadata",
+                                        "iiextmetadatafilter": "AttributionRequired|LicenseShortName", "format": "json",
+                                        "titles": "|".join("File:" + file for file in batch)}).get("query", {})
+        except Exception as error:
+            log(f"  Commons: {error}")
+            return None
+        free |= unrestricted(batch, answer)
+        time.sleep(0.5)
+    return free
+
+
+def unrestricted(files, answer):
+    """The files in one Commons answer that need no credit, by the name asked for (Commons tidies names: "File:" in front,
+    a capital first letter, spaces for underscores)."""
+    tidied = {change["from"]: change["to"] for change in answer.get("normalized", [])}
+    needs = {}
+    for page in (answer.get("pages") or {}).values():
+        metadata = ((page.get("imageinfo") or [{}])[0].get("extmetadata") or {})
+        needs[page.get("title")] = (metadata.get("AttributionRequired") or {}).get("value")
+    return {file for file in files if needs.get(tidied.get("File:" + file, "File:" + file)) == "false"}
+
+
 def add_wikidata(out, labels, kept):
-    """Gives each label its logo and a short write-up, when Wikidata and Wikipedia have them. The app shows the
-    logo only for a label with no picture on Apple Music, and the write-up only when Apple Music has none.
-    A logo or an article set by hand in labels_list.json wins. The Wikidata id is looked up once and kept in labels.json;
-    the rest is asked for each day, since logos and articles get added and rewritten.
+    """Gives each label a short write-up, and each label Apple Music has no page for its logo, when Wikidata and
+    Wikipedia have them. The app shows the write-up only when Apple Music has no description. A label with a page
+    gets no logo (unless one is set by hand): the app shows a logo in place of Apple Music's own picture wherever the
+    copy of the label it has carries none, and doesn't then go and ask Apple Music for the picture (`LabelStore.wantPicture`).
+    A logo or an article set by hand in labels_list.json wins. The Wikidata id is looked up once and kept in labels.json,
+    and so is the title of the article Wikidata links (`article`): the write-up is read from Wikipedia each day even when
+    Wikidata is behind. Logos and titles are asked of Wikidata each day it answers, since they get added and replaced.
     A label that can't be asked about keeps what it had."""
     by_hand = {label.get("mbid"): label["logo"] for label in labels if label.get("logo")}
     wanted = []
     for entry in out:
         before = kept.get(entry["mbid"]) or {}
-        for field in ("logo", "about", "aboutURL"):
+        for field in ("logo", "about", "aboutURL", "article"):
             if before.get(field):
                 entry[field] = before[field]
         if "wikidata" in before:
@@ -330,7 +392,7 @@ def add_wikidata(out, labels, kept):
                 continue
         if entry["wikidata"]:
             wanted.append(entry)
-    articles = {}
+    files = {}
     for start in range(0, len(wanted), 50):
         batch = wanted[start:start + 50]
         try:
@@ -338,38 +400,58 @@ def add_wikidata(out, labels, kept):
                                        "ids": "|".join(entry["wikidata"] for entry in batch)}).get("entities", {})
         except Exception as error:
             log(f"  Wikidata: {error}")
+            if WIKIMEDIA_REFUSED or isinstance(error, Lagged):
+                break
             continue
         for entry in batch:
             entity = entities.get(entry["wikidata"]) or {}
             file = logo_file(entity)
-            if file:
-                entry["logo"] = logo_url(file)
+            if file and not entry.get("appleMusicID"):
+                files[entry["mbid"]] = file
             else:
                 entry.pop("logo", None)
             if article(entity):
-                articles[entry["mbid"]] = article(entity)
+                entry["article"] = article(entity)
             else:
-                entry.pop("about", None)
-                entry.pop("aboutURL", None)
+                for field in ("article", "about", "aboutURL"):
+                    entry.pop(field, None)
+    # A logo is kept only when Commons says it needs no credit. If Commons can't be asked, each label keeps the logo it had.
+    free = free_files(sorted(set(files.values()))) if files else set()
+    if free is not None:
+        for entry in out:
+            if entry["mbid"] in files:
+                if files[entry["mbid"]] in free:
+                    entry["logo"] = logo_url(files[entry["mbid"]])
+                else:
+                    entry.pop("logo", None)
+    articles = {entry["mbid"]: entry["article"] for entry in out if entry.get("article")}
     # An article named by hand in labels_list.json ("wikipedia") wins: MusicBrainz sometimes links a label to a
-    # Wikidata entry with no article of its own (RCA's points at "RCA Records Label").
-    named = set()
+    # Wikidata entry with no article of its own (RCA's points at "RCA Records Label"). An empty one ("wikipedia": "")
+    # means no write-up: the article Wikidata links is about something else (LSO Live's is the orchestra's).
+    named, none = set(), set()
     for label in labels:
-        if label.get("wikipedia") and label.get("mbid"):
-            articles[label["mbid"]] = label["wikipedia"]
-            named.add(label["wikipedia"])
+        if "wikipedia" in label and label.get("mbid"):
+            if label["wikipedia"]:
+                articles[label["mbid"]] = label["wikipedia"]
+                named.add(label["wikipedia"])
+            else:
+                articles.pop(label["mbid"], None)
+                none.add(label["mbid"])
     texts, answered = openings(sorted(set(articles.values())), named)
     for entry in out:
         title = articles.get(entry["mbid"])
         text = about(texts.get(title)) if title else None
         if text:
             entry["about"], entry["aboutURL"] = text, article_url(title)
-        elif title in answered:
-            # Wikipedia answered, and there's nothing worth showing (the article went, or now redirects elsewhere).
+        elif title in answered or entry["mbid"] in none:
+            # Wikipedia answered, and there's nothing worth showing (the article went, or now redirects elsewhere),
+            # or the write-up was switched off by hand.
             entry.pop("about", None)
             entry.pop("aboutURL", None)
         if entry["mbid"] in by_hand:
             entry["logo"] = by_hand[entry["mbid"]]
+        elif entry.get("appleMusicID"):
+            entry.pop("logo", None)
     log(f'{sum(1 for entry in out if entry.get("logo"))} logos, {sum(1 for entry in out if entry.get("about"))} write-ups')
 
 
