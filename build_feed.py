@@ -1947,9 +1947,11 @@ def recent(hit, name_field="collectionName"):
             and not reissue(hit.get(name_field, "")))
 
 
-def album_by_artist(artist, title):
+def album_by_artist(artist, title, prefer_streaming=False):
     """An album found through its artist's page on Apple rather than by search: up to two artists of that name,
-    and an album of theirs with the same title ("- EP" and "- Single" aside, a single only when nothing else fits)."""
+    and an album of theirs with the same title ("- EP" and "- Single" aside, a single only when nothing else fits).
+    With `prefer_streaming`, an edition Apple Music streams comes before one it only sells (see `streaming`), and
+    the answer says whether the album it settles on streams."""
     term = urllib.parse.quote_plus(artist)
     artists = json.loads(fetch(f"https://itunes.apple.com/search?media=music&entity=musicArtist&limit=5&term={term}")).get("results", [])
     time.sleep(3.2)
@@ -1962,17 +1964,123 @@ def album_by_artist(artist, title):
                      or same_work(title, a.get("collectionName", "")))]
         # The title itself before a classical record Apple names its own way, then the plainest edition. Among
         # the records named their own way, a recent recording comes before an older one of the same work.
+        def looser(a):
+            return key("", re.sub(r" - (?:EP|Single)$", "", a["collectionName"])) != wanted
+
         def rank(a):
-            looser = key("", re.sub(r" - (?:EP|Single)$", "", a["collectionName"])) != wanted
-            return (a["collectionName"].endswith(" - Single"), looser, looser and not recent(a),
+            return (a["collectionName"].endswith(" - Single"), looser(a), looser(a) and not recent(a),
                     edition_rank(a["collectionName"], title), len(a["collectionName"]))
         same.sort(key=rank)
+        streams = {}
+        if same and prefer_streaming:
+            # Streaming comes after the title itself and before which edition: it never lifts a single or a
+            # classical record named its own way above the title, only one edition of it above another.
+            streams = streaming([a["collectionId"] for a in same[:STREAM_BATCH]])
+            same.sort(key=lambda a: (a["collectionName"].endswith(" - Single"), looser(a),
+                                     not streams.get(str(a["collectionId"]), False)))
         if same:
             hit = same[0]
             return {"id": str(hit["collectionId"]), "artist": hit["artistName"], "album": hit["collectionName"],
                     "artwork": hit.get("artworkUrl100", "").replace("100x100", "600x600"),
-                    "year": (hit.get("releaseDate") or "")[:4], "genre": hit.get("primaryGenreName", "")}
+                    "year": (hit.get("releaseDate") or "")[:4], "genre": hit.get("primaryGenreName", ""),
+                    **({"streams": streams.get(str(hit["collectionId"]), False)} if prefer_streaming else {})}
     return None
+
+
+# Apple Music can have a record twice, one edition it only sells and one it streams, and the app can't play the first.
+# Matched albums are checked for that this many to a look-up, each again after a week (Apple takes records down and
+# puts them out again under a new id), and one run makes at most `MAX_STREAM_CHECKS` look-ups for it.
+STREAM_BATCH = 8
+STREAM_RECHECK_DAYS = 7
+MAX_STREAM_CHECKS = 120
+
+
+def streaming(ids):
+    """Which of these Apple Music albums it streams, asked in one look-up of their tracks: True for an album with at
+    least one track Apple Music streams, False for one it only sells, or no longer has. Johnny Blue Skies' "Mutiny After
+    Midnight (OG Sequence)" is on sale but streams nothing; its "(Extended Edition)" is the one that plays."""
+    ids = [str(i) for i in ids][:STREAM_BATCH]
+    answer = json.loads(fetch("https://itunes.apple.com/lookup?entity=song&limit=200&id=" + ",".join(ids)))
+    time.sleep(3.2)
+    streams = dict.fromkeys(ids, False)
+    for track in answer.get("results", []):
+        if track.get("wrapperType") == "track" and track.get("isStreamable") and str(track.get("collectionId")) in streams:
+            streams[str(track["collectionId"])] = True
+    return streams
+
+
+def playable_editions(albums, seen, now, budget):
+    """Moves every album matched to an edition Apple Music doesn't stream to one of the same record, by the same artist,
+    that it does: "Mutiny After Midnight (OG Sequence)" to "Mutiny After Midnight (Extended Edition)", or a record Apple
+    took down and put out again under a new id (Nova Twins' "Parasites & Butterflies") to the new one. Only an album
+    with the same title is taken, never a single, and a record none of whose editions streams is left as it was.
+
+    `albums` are the output's entries (title, artist and appleMusicID are Apple's), changed in place. `seen` remembers
+    what Apple said about each id ("streams", "at", and "instead": the edition that streams, or None when there's none),
+    kept between runs and asked again after `STREAM_RECHECK_DAYS`. `budget` caps the look-ups ([number], as the jobs'
+    other budgets are): what it doesn't reach is checked on a later run. Returns how many albums were moved."""
+    today = now.strftime("%Y-%m-%d")
+
+    def fresh(i):
+        when = parse_date((seen.get(i) or {}).get("at", "") + "T00:00:00Z")
+        return when is not None and (now - when).days < STREAM_RECHECK_DAYS
+
+    ids = list(dict.fromkeys(a["appleMusicID"] for a in albums if a.get("appleMusicID")))
+    stale = [i for i in ids if not fresh(i)]
+    for start in range(0, len(stale), STREAM_BATCH):
+        if budget[0] <= 0:
+            break
+        budget[0] -= 1
+        batch = stale[start:start + STREAM_BATCH]
+        try:
+            answer = streaming(batch)
+        except Exception as error:
+            log(f"  streaming check failed: {error}")
+            break  # a throttled answer: the rest wait for the next run
+        for i in batch:
+            seen[i] = {"streams": answer[i], "at": today}
+    first = {}
+    for album in albums:
+        first.setdefault(album.get("appleMusicID"), album)
+    # One whose look-up failed before goes after the others, so it can't hold them up, and is settled after three tries.
+    for i in sorted(ids, key=lambda i: (seen.get(i) or {}).get("failed", 0)):
+        record = seen.get(i)
+        if not record or record["streams"] or "instead" in record:
+            continue
+        album = first[i]
+        title = re.sub(r" - (?:EP|Single)$", "", album["title"])
+        instead, stopped = None, False
+        for credit in dict.fromkeys([album["artist"], lead_artist(album["artist"])]):
+            if budget[0] < 4:  # the artist, their albums (up to two of that name), and which of those stream
+                stopped = True
+                break
+            budget[0] -= 4
+            try:
+                hit = album_by_artist(credit, title, prefer_streaming=True)
+            except Exception as error:
+                log(f"  no other edition of {album['artist']} – {album['title']} could be looked for: {error}")
+                record["failed"] = record.get("failed", 0) + 1
+                stopped = True
+                break
+            if (hit and hit["id"] != i and hit.get("streams") and not hit["album"].endswith(" - Single")
+                    and key("", re.sub(r" - EP$", "", hit["album"])) == key("", title)):
+                instead = {k: hit[k] for k in ("id", "artist", "album", "artwork")}
+                log(f"  {album['artist']} – {album['title']} doesn't stream: {hit['album']} ({hit['id']}) does")
+                break
+        if not stopped or record.get("failed", 0) >= 3:
+            record["instead"] = instead
+        if stopped:
+            break  # out of budget, or Apple turned a look-up away: the rest wait for the next run
+    moved = 0
+    for album in albums:
+        instead = (seen.get(album.get("appleMusicID")) or {}).get("instead")
+        if instead:
+            album.update({"appleMusicID": instead["id"], "title": instead["album"], "artist": instead["artist"],
+                          "artworkURL": instead["artwork"] or album.get("artworkURL")})
+            moved += 1
+    for i in [i for i in seen if i not in ids]:
+        del seen[i]  # only what the output still holds is remembered
+    return moved
 
 
 # What a group's name adds to its leader's: "Tomeka Reid Quartet" is often just "Tomeka Reid" on Apple Music.
@@ -2389,6 +2497,9 @@ def main():
     radio = read_radio(now, memory, status, apple_cache)
     albums = build_list("album", SOURCES, now, apple_cache, status, memory, radio.get("album", []))
     songs = build_list("song", SONG_SOURCES, now, apple_cache, status, memory, radio.get("song", []))
+    moved = playable_editions(albums, memory.setdefault("streams", {}), now, [MAX_STREAM_CHECKS])
+    if moved:
+        print(f"{moved} albums moved to an edition Apple Music streams")
 
     feed = {
         "version": 3,
