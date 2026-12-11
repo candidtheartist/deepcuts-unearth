@@ -345,3 +345,18 @@ https://raw.githubusercontent.com/candidtheartist/deepcuts-unearth/main/feed.jso
 ```
 
 Deep Cuts uses that address by default. It can be changed under Settings › Discover › Feed address.
+
+## The website's icons
+
+Two pictures by Wavid, both credited in every page's footer ("Logo design by Wavid."):
+
+- **The app icon** (the D and record on glossy green): `apple-touch-icon.png` (a phone's home screen),
+  `icon-192.png` and `icon-512.png` (the home page's big app icon), and `og.jpg` (the picture shown when the site is
+  shared, top left). Made from the original by `design/logo/make-icon.py` in the app's repository.
+- **The general logo** (the same D and record on clear, no green square): `logo-192.png` (beside "Deep Cuts" in every
+  page's top bar) and `favicon-32.png` / `favicon.ico` (the browser tab). It reads better small and on the page's own
+  colours than the icon does. They are the original trimmed to the drawing and scaled down, nothing redrawn. Its maroon
+  D is dark, so in the dark looks the top bar gives it a faint light edge (`landing.css`, `style.css`).
+
+When an icon changes, change the `?v=` stamp on its links in all five pages too (`bot.html` included), or browsers keep
+showing the old one.
