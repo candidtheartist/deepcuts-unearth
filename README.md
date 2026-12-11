@@ -268,17 +268,24 @@ To add a label, put `{"name": "…"}` in `labels_list.json` (with `"appleMusicID
 and run `--resolve`. A label with no `"appleMusicID"` is one Apple Music has no page for (Warp, Columbia, Interscope):
 the app makes a page for each of those itself, from the records listed here, once it has at least three.
 `"aka"` lists other spellings of its name that albums carry (`"Universal-Island Records Ltd."` for Island Records).
-For every label the build also looks for a logo and a short write-up: MusicBrainz's link to Wikidata, then
-Wikidata's logo image, written to `labels.json` as the address of a picture on Wikimedia Commons (`"logo"`), and
-the opening of the label's English Wikipedia article (`"about"`, with the article's address as `"aboutURL"`: the
-text is Wikipedia's, CC BY-SA, and the app links back to it). About half have a logo. To give a label one by hand,
+For every label the build also looks for a short write-up, and for a label with no page on Apple Music a logo:
+MusicBrainz's link to Wikidata, then Wikidata's logo image, written to `labels.json` as the address of a picture on
+Wikimedia Commons (`"logo"`), and the opening of the label's English Wikipedia article (`"about"`, with the article's
+address as `"aboutURL"`: the text is Wikipedia's, CC BY-SA, and the app credits it beside the text with a link back).
+A label with an Apple Music page gets no logo from Wikidata: the app would show it in place of Apple Music's own picture.
+A logo is kept only when Commons says it needs no credit (public domain or CC0): the app shows logos with no author
+or licence beside them, which a CC BY-SA one would need. The title of the article Wikidata links is kept too
+(`"article"`), so the write-up is still read each day when Wikidata is behind (its `maxlag` counts its query service's
+lag, which can stay high for hours: the job then stops asking it until the next run). To give a label a logo by hand,
 add `"logo": "https://…"` to its entry in `labels_list.json`; to point one at its article, add `"wikipedia": "Article title"`
 (MusicBrainz sometimes links a label to a Wikidata entry that has no article of its own). A Wikidata link to a page that
 only redirects (Backwoodz Studioz's goes to billy woods, Monkeytown's to Modeselektor) gets no write-up: that page is about
 the founder or the band, not the label. A title named by hand may redirect, since someone checked it. Check that a hand-named
-article is the same label, not one with a similar name (`10k` is MIKE's label, not 10K Projects). Wikipedia and Wikidata
-are asked one request at a time, half a second apart, with `maxlag` as Wikimedia's rules for bots ask; when they turn the
-job away (a 429 on GitHub's shared servers), every label keeps yesterday's logo and write-up.
+article is the same label, not one with a similar name (`10k` is MIKE's label, not 10K Projects). `"wikipedia": ""`
+means no write-up, for a label whose Wikidata link goes to an article about something else (LSO Live's is the orchestra's). Wikipedia and Wikidata
+are asked one request at a time, half a second apart (five seconds after an answer that took more than one), with
+`maxlag` as Wikimedia's rules for bots ask; when they turn the job away (a 429 on GitHub's shared servers), nothing more
+is asked of them that run and every label keeps yesterday's logo and write-up.
 
 A label with no page on Apple Music also gets its best-known albums (`"popular"`, most played first): its albums
 from MusicBrainz (all of them for a small label, a few hundred from each stretch of years for a big one), ranked

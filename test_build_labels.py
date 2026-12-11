@@ -188,6 +188,14 @@ class WriteUps(unittest.TestCase):
         kept = "Warner Records Inc. (known as Warner Bros. Records Inc. until 2019) is an American record label."
         self.assertEqual(about(kept), kept)
 
+    def test_what_a_stripped_pronunciation_or_footnote_leaves_behind_is_tidied(self):
+        text = "Anjunabeats (, an-JOO-nə-beets) is a British record label started in 2000 by Above & Beyond."
+        self.assertEqual(about(text), "Anjunabeats is a British record label started in 2000 by Above & Beyond.")
+        text = "Resonance Records has also released recordings by Charles Mingus and Jaco Pastorius ."
+        self.assertEqual(about(text), "Resonance Records has also released recordings by Charles Mingus and Jaco Pastorius.")
+        kept = "World Circuit celebrated its 20th anniversary by releasing World Circuit Presents..., a retrospective."
+        self.assertEqual(about(kept), kept)
+
     def test_nothing_much_is_nothing(self):
         self.assertIsNone(about(""))
         self.assertIsNone(about(None))
@@ -211,6 +219,116 @@ class WriteUps(unittest.TestCase):
         # Only tidying the title ("warp records" to "Warp Records") isn't a redirect.
         tidied = {"normalized": [{"from": "warp records", "to": "Warp records"}], "pages": {"1": {"title": "Warp records", "extract": "Warp."}}}
         self.assertEqual(extracts(["warp records"], tidied), {"warp records": "Warp."})
+
+
+class WikidataStep(unittest.TestCase):
+    """add_wikidata as a whole, with Wikimedia's answers made up."""
+
+    def run_step(self, labels, kept, entities, pages, credit=frozenset(), lagged=False):
+        import build_labels
+        real = build_labels.wiki
+        self.asked = []
+
+        def wiki(api, params):
+            self.asked.append(api)
+            if params["action"] == "wbgetentities":
+                if lagged:
+                    raise build_labels.Lagged("www.wikidata.org is behind")
+                return {"entities": {i: entities[i] for i in params["ids"].split("|") if i in entities}}
+            titles = params["titles"].split("|")
+            if api == build_labels.COMMONS_API:
+                return {"query": {"pages": {str(n): {"title": t, "imageinfo": [{"extmetadata": {"AttributionRequired": {
+                    "value": "true" if t[5:] in credit else "false"}}}]} for n, t in enumerate(titles)}}}
+            return {"query": {"pages": {str(n): {"title": t, "extract": pages[t]} for n, t in enumerate(titles) if t in pages}}}
+
+        build_labels.wiki = wiki
+        try:
+            out = [{"name": l["name"], "mbid": l["mbid"], "releases": [], **({"appleMusicID": l["appleMusicID"]} if l.get("appleMusicID") else {})}
+                   for l in labels]
+            build_labels.add_wikidata(out, labels, kept)
+        finally:
+            build_labels.wiki = real
+        return {entry["name"]: entry for entry in out}
+
+    def test_only_a_label_with_no_apple_music_page_gets_a_logo_but_every_label_gets_a_write_up(self):
+        warp = "Warp Records is a British independent record label founded in Sheffield in 1989."
+        sub = "Sub Pop is an American independent record label founded in Seattle in 1986."
+        entity = lambda title, logo: {"claims": {"P154": [{"mainsnak": {"datavalue": {"value": logo}}}]},
+                                      "sitelinks": {"enwiki": {"title": title}}}
+        labels = [{"name": "Warp Records", "mbid": "w"}, {"name": "Sub Pop", "mbid": "s", "appleMusicID": "1"},
+                  {"name": "Hand", "mbid": "h", "appleMusicID": "2", "logo": "https://example.com/hand.png"}]
+        kept = {"w": {"wikidata": "Q1"}, "s": {"wikidata": "Q2", "logo": "https://example.com/old.png"}, "h": {"wikidata": ""}}
+        out = self.run_step(labels, kept, {"Q1": entity("Warp Records", "Warp.svg"), "Q2": entity("Sub Pop", "Sub Pop.svg")},
+                            {"Warp Records": warp, "Sub Pop": sub})
+        self.assertIn("Warp.svg", out["Warp Records"]["logo"])
+        # Apple Music has a page for Sub Pop: its own picture, not Wikidata's logo (one kept from before goes too).
+        self.assertNotIn("logo", out["Sub Pop"])
+        self.assertEqual(out["Sub Pop"]["about"], sub)
+        self.assertEqual(out["Sub Pop"]["aboutURL"], "https://en.wikipedia.org/wiki/Sub_Pop")
+        # A logo set by hand stays, page or not.
+        self.assertEqual(out["Hand"]["logo"], "https://example.com/hand.png")
+        # The article's title is kept, for days Wikidata is behind.
+        self.assertEqual(out["Sub Pop"]["article"], "Sub Pop")
+
+    def test_an_empty_article_named_by_hand_switches_the_write_up_off(self):
+        entity = {"sitelinks": {"enwiki": {"title": "London Symphony Orchestra"}}}
+        labels = [{"name": "LSO Live", "mbid": "l", "appleMusicID": "3", "wikipedia": ""}]
+        kept = {"l": {"wikidata": "Q4", "about": "The London Symphony Orchestra (LSO) is a British ensemble based in London.",
+                      "aboutURL": "https://en.wikipedia.org/wiki/London_Symphony_Orchestra"}}
+        out = self.run_step(labels, kept, {"Q4": entity}, {"London Symphony Orchestra": "The London Symphony Orchestra is an orchestra."})
+        self.assertNotIn("about", out["LSO Live"])
+        self.assertNotIn("aboutURL", out["LSO Live"])
+
+    def test_a_logo_that_needs_a_credit_isnt_kept(self):
+        entity = {"claims": {"P154": [{"mainsnak": {"datavalue": {"value": "Mulogo.jpg"}}}]}, "sitelinks": {}}
+        labels = [{"name": "Planet Mu", "mbid": "p"}]
+        kept = {"p": {"wikidata": "Q3", "logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Mulogo.jpg?width=330"}}
+        out = self.run_step(labels, kept, {"Q3": entity}, {}, credit={"Mulogo.jpg"})
+        self.assertNotIn("logo", out["Planet Mu"])
+        self.assertIn("Mulogo.jpg", self.run_step(labels, kept, {"Q3": entity}, {})["Planet Mu"]["logo"])
+
+    def test_while_wikidata_is_behind_the_kept_title_still_gets_a_fresh_write_up(self):
+        labels = [{"name": f"Label {n}", "mbid": f"m{n}"} for n in range(60)]
+        kept = {f"m{n}": {"wikidata": f"Q{n}", "logo": "https://example.com/kept.png"} for n in range(60)}
+        kept["m0"].update({"article": "Warp Records", "about": "Old words about Warp Records, kept from yesterday.",
+                           "aboutURL": "https://en.wikipedia.org/wiki/Warp_Records"})
+        warp = "Warp Records is a British independent record label founded in Sheffield in 1989."
+        out = self.run_step(labels, kept, {}, {"Warp Records": warp}, lagged=True)
+        self.assertEqual(out["Label 0"]["about"], warp)
+        self.assertEqual(out["Label 0"]["logo"], "https://example.com/kept.png")
+        # Asked once, not once per batch of fifty: it said it's behind.
+        self.assertEqual(self.asked.count(__import__("build_labels").WIKIDATA), 1)
+
+    def test_commons_answers_are_filed_under_the_name_asked_for(self):
+        from build_labels import unrestricted
+        answer = {"normalized": [{"from": "File:warp logo.svg", "to": "File:Warp logo.svg"}],
+                  "pages": {"1": {"title": "File:Warp logo.svg", "imageinfo": [{"extmetadata": {"AttributionRequired": {"value": "false"}}}]},
+                            "2": {"title": "File:Mulogo.jpg", "imageinfo": [{"extmetadata": {"AttributionRequired": {"value": "true"}}}]},
+                            "-1": {"title": "File:Gone.png", "missing": ""}}}
+        self.assertEqual(unrestricted(["warp logo.svg", "Mulogo.jpg", "Gone.png"], answer), {"warp logo.svg"})
+
+    def test_once_wikimedia_says_too_many_nothing_more_is_asked_this_run(self):
+        import build_feed
+        import build_labels
+        asked, real = [], build_feed.fetch_once
+
+        def refuse(url, *args, **kwargs):
+            asked.append(url)
+            raise build_feed.FetchError("The requested URL returned error: 429", 429)
+
+        build_feed.fetch_once = refuse
+        try:
+            with self.assertRaises(build_feed.FetchError):
+                build_labels.wiki(build_labels.WIKIPEDIA, {"action": "query", "titles": "Warp Records"})
+            with self.assertRaises(RuntimeError):
+                build_labels.wiki(build_labels.WIKIDATA, {"action": "wbgetentities", "ids": "Q1"})
+            # And what Wikipedia was asked for is kept as it was, title by title.
+            found, answered = build_labels.openings(["Warp Records"])
+            self.assertEqual((found, answered), ({}, set()))
+        finally:
+            build_feed.fetch_once = real
+            build_labels.WIKIMEDIA_REFUSED.clear()
+        self.assertEqual(len(asked), 1)
 
 
 class BestKnown(unittest.TestCase):
