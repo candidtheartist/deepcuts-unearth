@@ -1924,6 +1924,12 @@ def editions(s):
     return {w for w in words if w}
 
 
+def cleaned(hit):
+    """Whether Apple's record (or song) is the clean edition, with the swearing taken out: Apple has most records
+    that swear twice under one name, "explicit" and "cleaned", and the lists and the feed mean the record as made."""
+    return "cleaned" in (hit.get("collectionExplicitness"), hit.get("trackExplicitness"))
+
+
 def edition_rank(name, title):
     """How well Apple's name fits the edition the list asked for: 0 the same edition (or both plain), 1 the plain
     record when the list named an edition, 2 an edition the list didn't name."""
@@ -1970,7 +1976,7 @@ def album_by_artist(artist, title, prefer_streaming=False, fits=None):
 
         def rank(a):
             return (a["collectionName"].endswith(" - Single"), looser(a), looser(a) and not recent(a),
-                    edition_rank(a["collectionName"], title), len(a["collectionName"]))
+                    edition_rank(a["collectionName"], title), cleaned(a), len(a["collectionName"]))
         same.sort(key=rank)
         if fits:
             same = [a for a in same if fits(a)]
@@ -1982,7 +1988,7 @@ def album_by_artist(artist, title, prefer_streaming=False, fits=None):
             streams = streaming([a["collectionId"] for a in same[:STREAM_BATCH]])
             same.sort(key=lambda a: (a["collectionName"].endswith(" - Single"), looser(a),
                                      recordings(a["collectionName"]) != recordings(title),
-                                     not streams.get(str(a["collectionId"]), False)))
+                                     not streams.get(str(a["collectionId"]), False), cleaned(a)))
         if same:
             hit = same[0]
             return {"id": str(hit["collectionId"]), "artist": hit["artistName"], "album": hit["collectionName"],
@@ -2038,12 +2044,14 @@ def recordings(name):
 # A track of a DJ mix, as Apple names it: "Turning (Mixed)", "Psychic Video (DJ - Kicks) [Mixed]".
 MIXED_TRACK = r"[\(\[]\s*(?:dj\s+)?mixed\s*[\)\]]"
 # Bumped when what counts as streaming changes, so what was remembered under the old rules is asked again.
-STREAM_RULES = 2
+# 3: whether it's the clean edition is remembered too.
+STREAM_RULES = 3
 
 
 def album_tracks(ids, now=None):
     """What Apple's store says about these albums' tracks, in one look-up: for each, whether Apple Music streams it,
-    and how many of its tracks are a DJ's mix ("Turning (Mixed)"). An album streams when one of its tracks does, or
+    how many of its tracks are a DJ's mix ("Turning (Mixed)"), and whether it's the clean edition (`cleaned`, with
+    the id of the artist Apple credits it to, where their other editions are). An album streams when one of its tracks does, or
     when Apple Music has it but the store doesn't sell it: the store lists no songs for those, though Apple Music plays
     them all (Djrum's "DJ - Kicks: Djrum (DJ Mix)", 33 songs, none of them in the store's answer). An album on sale whose
     tracks don't stream (Johnny Blue Skies' "Mutiny After Midnight (OG Sequence)"; Djrum's 64-song "DJ - Kicks: Djrum",
@@ -2065,6 +2073,8 @@ def album_tracks(ids, now=None):
             tracks[i]["mixed"] += bool(re.search(MIXED_TRACK, result.get("trackName") or "", re.I))
     today = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d")
     for i, album in found.items():
+        if cleaned(album):
+            tracks[i].update(cleaned=True, artistId=album.get("artistId"), trackCount=album.get("trackCount"))
         if (i not in listed and album.get("collectionPrice") is None and album.get("trackCount")
                 and "" < (album.get("releaseDate") or "")[:10] <= today):
             tracks[i]["streams"] = True  # on Apple Music only
@@ -2076,12 +2086,33 @@ def streaming(ids):
     return {i: info["streams"] for i, info in album_tracks(ids).items()}
 
 
+def explicit_edition(artist_id, title, fits, tracks=None):
+    """The record as made, for one matched to Apple's clean edition: an explicit edition of it (`fits`) among the albums
+    of the artist Apple credits the clean one to, when Apple Music streams it. The plainest first, and of editions with
+    one name the one with as many songs as the clean one (`tracks`: SZA's 42-song "SOS Deluxe: LANA" has a 38-song
+    edition too). None when there's none. Two look-ups: the artist's albums, and which of those editions stream."""
+    albums = json.loads(fetch(f"https://itunes.apple.com/lookup?id={artist_id}&entity=album&limit=200")).get("results", [])
+    time.sleep(3.2)
+    same = [a for a in albums if a.get("wrapperType") == "collection" and a.get("collectionExplicitness") == "explicit"
+            and fits(a)]
+    same.sort(key=lambda a: (edition_rank(a["collectionName"], title), bool(tracks) and a.get("trackCount") != tracks,
+                             len(a["collectionName"])))
+    if not same:
+        return None
+    streams = streaming([a["collectionId"] for a in same[:STREAM_BATCH]])
+    hit = next((a for a in same[:STREAM_BATCH] if streams.get(str(a["collectionId"]))), None)
+    return hit and {"id": str(hit["collectionId"]), "artist": hit["artistName"], "album": hit["collectionName"],
+                    "artwork": hit.get("artworkUrl100", "").replace("100x100", "600x600")}
+
+
 def playable_editions(albums, seen, now, budget):
     """Moves every album matched to an edition Apple Music doesn't stream to one of the same record, by the same artist,
     that it does: "Mutiny After Midnight (OG Sequence)" to "Mutiny After Midnight (Extended Edition)", or a record Apple
     took down and put out again under a new id (Nova Twins' "Parasites & Butterflies") to the new one. Only an album
     with the same title is taken, never a single or another recording of it (`recordings`: live, instrumental, sped
-    up…), and a record none of whose editions streams is left as it was.
+    up…), and a record none of whose editions streams is left as it was. An album matched to Apple's clean edition
+    (Olivia Rodrigo's "you seem pretty sad for a girl so in love" with the swearing taken out) moves the same way to
+    the explicit one, the record as made, when Apple Music streams that (`explicit_edition`).
 
     `albums` are the output's entries (title, artist and appleMusicID are Apple's), changed in place. `seen` remembers
     what Apple said about each id ("streams", "at", and "instead": the edition that streams, or None when there's none),
@@ -2112,9 +2143,11 @@ def playable_editions(albums, seen, now, budget):
             break  # a throttled answer: the rest wait for the next run
         for i in batch:
             before = (seen.get(i) or {}).get("instead") or (seen.get(i) or {}).get("was")
-            streams, mixed = answer[i]["streams"], answer[i]["mixed"]
+            streams, mixed, clean = answer[i]["streams"], answer[i]["mixed"], answer[i].get("cleaned", False)
             seen[i] = {"streams": streams, "at": today, "v": STREAM_RULES, **({"mixed": mixed} if mixed and not streams else {}),
-                       **({"was": before} if before and not streams else {})}
+                       **({"cleaned": True, "artistId": answer[i].get("artistId"), "tracks": answer[i].get("trackCount")}
+                          if clean else {}),
+                       **({"was": before} if before and (clean or not streams) else {})}
     first = {}
     for album in albums:
         first.setdefault(album.get("appleMusicID"), album)
@@ -2123,13 +2156,14 @@ def playable_editions(albums, seen, now, budget):
     order = [] if turned_away else sorted(ids, key=lambda i: (seen.get(i) or {}).get("failed", 0))
     for i in order:
         record = seen.get(i)
-        if not record or record["streams"] or "instead" in record:
+        if not record or (record["streams"] and not record.get("cleaned")) or "instead" in record:
             continue
         album = first[i]
         title = re.sub(r" - (?:EP|Single)$", "", album["title"])
 
-        def fits(other, i=i, title=title, ours=recordings(title), whole=not album["title"].endswith(" - EP"),
-                 mixed=record.get("mixed")):
+        # A clean edition named so ("(Clean)") is the same recording as the explicit one.
+        def fits(other, i=i, title=title, ours=recordings(title) - ({"clean"} if record.get("cleaned") else set()),
+                 whole=not album["title"].endswith(" - EP"), mixed=record.get("mixed")):
             """Another edition of the same record: the same title, never a single, nor an EP for an album (Djrum's
             six-song "DJ - Kicks: Djrum - EP" isn't the record), and the same recording, except that the DJ's mix on
             its own stands for a record that holds the mix with its tracks unmixed, when it has as many songs as that
@@ -2141,7 +2175,20 @@ def playable_editions(albums, seen, now, budget):
                     and key("", re.sub(r" - EP$", "", name)) == key("", title)
                     and (theirs == ours or (theirs == ours | {"mix"} and bool(mixed) and other.get("trackCount") == mixed)))
         instead, stopped = None, False
-        for credit in dict.fromkeys([album["artist"], lead_artist(album["artist"])]):
+        if record["streams"]:  # the clean edition: the explicit one, if Apple Music streams it
+            if budget[0] < 2 or not record.get("artistId"):
+                stopped = budget[0] < 2
+            else:
+                budget[0] -= 2
+                try:
+                    instead = explicit_edition(record["artistId"], title, fits, record.get("tracks"))
+                    if instead:
+                        log(f"  {album['artist']} – {album['title']} ({i}) is the clean edition: {instead['id']} is the record as made")
+                except Exception as error:
+                    log(f"  no explicit edition of {album['artist']} – {album['title']} could be looked for: {error}")
+                    record["failed"] = record.get("failed", 0) + 1
+                    stopped = True
+        for credit in dict.fromkeys([album["artist"], lead_artist(album["artist"])]) if not record["streams"] else []:
             if budget[0] < 4:  # the artist, their albums (up to two of that name), and which of those stream
                 stopped = True
                 break
@@ -2321,7 +2368,8 @@ def apple_lookup(artist, title, cache, kind="album", loose=False, fresh_misses=F
             time.sleep(3.2)  # Apple's search allows roughly 20 requests a minute
             found = None
             # The plain record before an extra edition of it ("(B-Sides Edition)"): see `extra_edition`.
-            hits = sorted(hits, key=lambda hit: edition_rank(hit.get(name_field, ""), title))
+            # The record as made before its clean edition, which has the same name.
+            hits = sorted(hits, key=lambda hit: (edition_rank(hit.get(name_field, ""), title), cleaned(hit)))
             for hit in hits:
                 if kind == "album" and re.search(r" - Single$", hit[name_field]):
                     continue  # "Eusexua (Anyma Remix) - Single" isn't the album Eusexua

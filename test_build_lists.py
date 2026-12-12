@@ -800,6 +800,7 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(chanel["appleMusicID"], "1891413506")
         lea = next(a for a in page["albums"] if "leabertucci" in a["id"])
         self.assertIsNone(lea["appleMusicID"])                                   # the radio edit isn't the album
+        self.assertEqual(lea["title"], "The Days Pass")                          # shown under the album's name
         self.assertIn(("dayspass|leabertucci", "The Days Pass"), asked)          # asked for under the album's name
         self.assertNotIn("urgh|mandyindiana", [k for k, _ in asked])             # a sound match isn't asked about again
         self.assertEqual(b.same_record_twice(page["albums"]), 1)

@@ -943,7 +943,7 @@ def tidy(page, year, fixes, find, elsewhere_cache, now, others):
         elif album.get("appleMusicID") and key not in fixes["apple"]:
             # Apple's record isn't this year's (or is a cut from the album) and the artist has none that is: what the
             # lists named, not found. A record kept by hand that couldn't be asked about this run stays as it was.
-            album.update({"appleMusicID": None, "artworkURL": None, "genres": [], "year": str(year)})
+            album.update({"appleMusicID": None, "artworkURL": None, "genres": [], "year": str(year), "title": title})
     add_elsewhere(page["albums"], elsewhere_cache, now, others)
 
 
