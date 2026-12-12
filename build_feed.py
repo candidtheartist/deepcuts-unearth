@@ -1947,11 +1947,12 @@ def recent(hit, name_field="collectionName"):
             and not reissue(hit.get(name_field, "")))
 
 
-def album_by_artist(artist, title, prefer_streaming=False):
+def album_by_artist(artist, title, prefer_streaming=False, fits=None):
     """An album found through its artist's page on Apple rather than by search: up to two artists of that name,
     and an album of theirs with the same title ("- EP" and "- Single" aside, a single only when nothing else fits).
     With `prefer_streaming`, an edition Apple Music streams comes before one it only sells (see `streaming`), and
-    the answer says whether the album it settles on streams."""
+    the answer says whether the album it settles on streams. `fits` (Apple's album → whether it may be taken) leaves
+    out the rest before any of that is asked."""
     term = urllib.parse.quote_plus(artist)
     artists = json.loads(fetch(f"https://itunes.apple.com/search?media=music&entity=musicArtist&limit=5&term={term}")).get("results", [])
     time.sleep(3.2)
@@ -1971,6 +1972,8 @@ def album_by_artist(artist, title, prefer_streaming=False):
             return (a["collectionName"].endswith(" - Single"), looser(a), looser(a) and not recent(a),
                     edition_rank(a["collectionName"], title), len(a["collectionName"]))
         same.sort(key=rank)
+        if fits:
+            same = [a for a in same if fits(a)]
         streams = {}
         if same and prefer_streaming:
             # Streaming comes after the title itself and before which edition: it never lifts a single or a
@@ -2004,7 +2007,9 @@ MAX_STREAM_CHECKS = 120
 OTHER_RECORDINGS = {
     "live": r"\blive\b|\bunplugged\b|\bin concert\b",
     "instrumental": r"\binstrumentals?\b|\bkaraoke\b|\ba[ -]?cappella\b|\bacapella\b",
-    "remix": r"\bremix(?:es|ed)?\b|\brework(?:s|ed)?\b|\bre-?imagined\b|\bredux\b|\bdub\b|\bversions\b|\bmix(?:ed)?\b",
+    "remix": r"\bremix(?:es|ed)?\b|\brework(?:s|ed)?\b|\bre-?imagined\b|\bredux\b|\bdub\b|\bversions\b",
+    # A DJ's mix of the record's tracks. It can still be the record: see `playable_editions`.
+    "mix": r"\bmix(?:ed)?\b",
     "acoustic": r"\bacoustic\b|\bstripped\b|\bpiano\b|\borchestral\b|\bsymphonic\b",
     "demo": r"\bdemos?\b|\bsessions?\b|\brehearsals?\b|\bre-?recorded\b|\balternate\b|\balternative\b|\b(?:out)?takes\b",
     "spoken": r"\bcommentary\b|\btrack[ -]by[ -]track\b|\binterviews?\b",
@@ -2030,18 +2035,45 @@ def recordings(name):
     return marks
 
 
-def streaming(ids):
-    """Which of these Apple Music albums it streams, asked in one look-up of their tracks: True for an album with at
-    least one track Apple Music streams, False for one it only sells, or no longer has. Johnny Blue Skies' "Mutiny After
-    Midnight (OG Sequence)" is on sale but streams nothing; its "(Extended Edition)" is the one that plays."""
+# A track of a DJ mix, as Apple names it: "Turning (Mixed)", "Psychic Video (DJ - Kicks) [Mixed]".
+MIXED_TRACK = r"[\(\[]\s*(?:dj\s+)?mixed\s*[\)\]]"
+# Bumped when what counts as streaming changes, so what was remembered under the old rules is asked again.
+STREAM_RULES = 2
+
+
+def album_tracks(ids, now=None):
+    """What Apple's store says about these albums' tracks, in one look-up: for each, whether Apple Music streams it,
+    and how many of its tracks are a DJ's mix ("Turning (Mixed)"). An album streams when one of its tracks does, or
+    when Apple Music has it but the store doesn't sell it: the store lists no songs for those, though Apple Music plays
+    them all (Djrum's "DJ - Kicks: Djrum (DJ Mix)", 33 songs, none of them in the store's answer). An album on sale whose
+    tracks don't stream (Johnny Blue Skies' "Mutiny After Midnight (OG Sequence)"; Djrum's 64-song "DJ - Kicks: Djrum",
+    its mix and the tracks unmixed together), one not out yet, and one Apple no longer has don't."""
     ids = [str(i) for i in ids][:STREAM_BATCH]
     answer = json.loads(fetch("https://itunes.apple.com/lookup?entity=song&limit=200&id=" + ",".join(ids)))
     time.sleep(3.2)
-    streams = dict.fromkeys(ids, False)
-    for track in answer.get("results", []):
-        if track.get("wrapperType") == "track" and track.get("isStreamable") and str(track.get("collectionId")) in streams:
-            streams[str(track["collectionId"])] = True
-    return streams
+    found, listed = {}, set()
+    tracks = {i: {"streams": False, "mixed": 0} for i in ids}
+    for result in answer.get("results", []):
+        i = str(result.get("collectionId"))
+        if i not in tracks:
+            continue
+        if result.get("wrapperType") == "collection":
+            found[i] = result
+        elif result.get("wrapperType") == "track":
+            listed.add(i)
+            tracks[i]["streams"] |= bool(result.get("isStreamable"))
+            tracks[i]["mixed"] += bool(re.search(MIXED_TRACK, result.get("trackName") or "", re.I))
+    today = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d")
+    for i, album in found.items():
+        if (i not in listed and album.get("collectionPrice") is None and album.get("trackCount")
+                and "" < (album.get("releaseDate") or "")[:10] <= today):
+            tracks[i]["streams"] = True  # on Apple Music only
+    return tracks
+
+
+def streaming(ids):
+    """Which of these Apple Music albums it streams (see `album_tracks`)."""
+    return {i: info["streams"] for i, info in album_tracks(ids).items()}
 
 
 def playable_editions(albums, seen, now, budget):
@@ -2062,7 +2094,7 @@ def playable_editions(albums, seen, now, budget):
 
     def fresh(i):
         when = parse_date((seen.get(i) or {}).get("at", "") + "T00:00:00Z")
-        return when is not None and (now - when).days < STREAM_RECHECK_DAYS
+        return when is not None and (now - when).days < STREAM_RECHECK_DAYS and seen[i].get("v") == STREAM_RULES
 
     ids = list(dict.fromkeys(a["appleMusicID"] for a in albums if a.get("appleMusicID")))
     stale = [i for i in ids if not fresh(i)]
@@ -2073,14 +2105,16 @@ def playable_editions(albums, seen, now, budget):
         budget[0] -= 1
         batch = stale[start:start + STREAM_BATCH]
         try:
-            answer = streaming(batch)
+            answer = album_tracks(batch, now)
         except Exception as error:
             log(f"  streaming check failed: {error}")
             turned_away = True
             break  # a throttled answer: the rest wait for the next run
         for i in batch:
             before = (seen.get(i) or {}).get("instead") or (seen.get(i) or {}).get("was")
-            seen[i] = {"streams": answer[i], "at": today, **({"was": before} if before and not answer[i] else {})}
+            streams, mixed = answer[i]["streams"], answer[i]["mixed"]
+            seen[i] = {"streams": streams, "at": today, "v": STREAM_RULES, **({"mixed": mixed} if mixed and not streams else {}),
+                       **({"was": before} if before and not streams else {})}
     first = {}
     for album in albums:
         first.setdefault(album.get("appleMusicID"), album)
@@ -2093,6 +2127,19 @@ def playable_editions(albums, seen, now, budget):
             continue
         album = first[i]
         title = re.sub(r" - (?:EP|Single)$", "", album["title"])
+
+        def fits(other, i=i, title=title, ours=recordings(title), whole=not album["title"].endswith(" - EP"),
+                 mixed=record.get("mixed")):
+            """Another edition of the same record: the same title, never a single, nor an EP for an album (Djrum's
+            six-song "DJ - Kicks: Djrum - EP" isn't the record), and the same recording, except that the DJ's mix on
+            its own stands for a record that holds the mix with its tracks unmixed, when it has as many songs as that
+            record has mixed ones (DJ-Kicks: "(DJ Mix)", 33 songs, for the 64-song edition with 33 "(Mixed)")."""
+            name = other.get("collectionName", "")
+            theirs = recordings(name)
+            return (str(other.get("collectionId")) != i and not name.endswith(" - Single")
+                    and not (whole and name.endswith(" - EP"))
+                    and key("", re.sub(r" - EP$", "", name)) == key("", title)
+                    and (theirs == ours or (theirs == ours | {"mix"} and bool(mixed) and other.get("trackCount") == mixed)))
         instead, stopped = None, False
         for credit in dict.fromkeys([album["artist"], lead_artist(album["artist"])]):
             if budget[0] < 4:  # the artist, their albums (up to two of that name), and which of those stream
@@ -2100,15 +2147,13 @@ def playable_editions(albums, seen, now, budget):
                 break
             budget[0] -= 4
             try:
-                hit = album_by_artist(credit, title, prefer_streaming=True)
+                hit = album_by_artist(credit, title, prefer_streaming=True, fits=fits)
             except Exception as error:
                 log(f"  no other edition of {album['artist']} – {album['title']} could be looked for: {error}")
                 record["failed"] = record.get("failed", 0) + 1
                 stopped = True
                 break
-            if (hit and hit["id"] != i and hit.get("streams") and not hit["album"].endswith(" - Single")
-                    and key("", re.sub(r" - EP$", "", hit["album"])) == key("", title)
-                    and recordings(hit["album"]) == recordings(title)):
+            if hit and hit["id"] != i and hit.get("streams"):  # `fits` has seen to the rest
                 instead = {k: hit[k] for k in ("id", "artist", "album", "artwork")}
                 log(f"  {album['artist']} – {album['title']} doesn't stream: {hit['album']} ({hit['id']}) does")
                 break

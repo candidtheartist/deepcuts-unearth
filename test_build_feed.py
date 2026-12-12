@@ -1451,7 +1451,7 @@ class StreamingEditionTests(unittest.TestCase):
         for name, marks in (("Blue (Live)", {"live"}), ("Blue (Live at the Roundhouse) [Deluxe]", {"live"}),
                             ("No Validation (Instrumentals)", {"instrumental"}), ("Blue (Sped Up)", {"speed"}),
                             ("Blue (Slowed + Reverb)", {"speed"}), ("Blue (The Remixes)", {"remix"}),
-                            ("DJ - Kicks: Djrum (DJ Mix)", {"remix"}), ("Blue [Acoustic]", {"acoustic"}),
+                            ("DJ - Kicks: Djrum (DJ Mix)", {"mix"}), ("Fabric Presents Djrum (Mixed)", {"mix"}), ("Blue [Acoustic]", {"acoustic"}),
                             ("Blue (Demos)", {"demo"}), ("Black Girl (Alternate Version) - Single", {"demo"}),
                             ("Blue (Track by Track Commentary)", {"spoken"}),
                             ("Blue (Original Motion Picture Soundtrack)", {"soundtrack"}), ("STAR LINE (Clean)", {"clean"}),
@@ -1537,3 +1537,103 @@ class StreamingEditionTests(unittest.TestCase):
         self.assertEqual(b.playable_editions([self.page(), other], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
         self.assertFalse([url for url in self.asked if "entity=musicArtist" in url])
         self.assertNotIn("instead", seen["1888640227"])
+
+
+
+class AppleMusicOnlyTests(unittest.TestCase):
+    """Djrum's DJ-Kicks: the store sells a 64-song edition (the mix and its tracks unmixed) that Apple Music doesn't
+    stream, and Apple Music has "(DJ Mix)" (33 songs) and a six-song EP it doesn't sell, which the store lists no
+    songs for. Apple's answers below are as they came on Dec 12 2026, cut down."""
+    NOW = dt.datetime(2026, 12, 12, 18, tzinfo=dt.timezone.utc)
+
+    @staticmethod
+    def collection(i, name, tracks, price=None, released="2026-10-16T07:00:00Z", artist="Djrum"):
+        return {"wrapperType": "collection", "collectionId": i, "collectionName": name, "artistName": artist,
+                "artworkUrl100": f"https://art/{i}/100x100bb.jpg", "releaseDate": released, "trackCount": tracks,
+                "primaryGenreName": "Electronic", **({"collectionPrice": price} if price is not None else {})}
+
+    def setUp(self):
+        self.real = b.fetch, b.time.sleep
+        b.time.sleep = lambda _: None
+        self.sold = self.collection(6799998932, "DJ - Kicks: Djrum", 64, price=23.99)
+        self.mix = self.collection(6799949835, "DJ - Kicks: Djrum (DJ Mix)", 33)
+        self.ep = self.collection(6799974482, "DJ - Kicks: Djrum - EP", 6)
+        self.albums = [self.sold, self.mix, self.ep]
+        # The store's songs: only the edition it sells, 33 of them mixed, none streaming.
+        self.songs = {6799998932: [("Turning (Mixed)", False)] * 32 + [("Psychic Video (DJ - Kicks) [Mixed]", False)]
+                      + [("Turning", False)] * 31}
+        self.asked = []
+
+        def fetch(url, **_):
+            self.asked.append(url)
+            if "entity=musicArtist" in url:
+                return json.dumps({"results": [{"artistName": "Djrum", "artistId": 457834696}]})
+            if "entity=album" in url:
+                return json.dumps({"results": [{"wrapperType": "artist"}] + self.albums})
+            if "entity=song" in url:
+                ids = url.split("id=")[1].split(",")
+                return json.dumps({"results": [r for a in self.albums if str(a["collectionId"]) in ids for r in
+                                               [a] + [{"wrapperType": "track", "collectionId": a["collectionId"], "trackName": n,
+                                                       "isStreamable": s} for n, s in self.songs.get(a["collectionId"], [])]]})
+            raise AssertionError(url)
+        b.fetch = fetch
+
+    def tearDown(self):
+        b.fetch, b.time.sleep = self.real
+
+    def page(self, i="6799998932", title="DJ - Kicks: Djrum"):
+        return {"appleMusicID": i, "title": title, "artist": "Djrum", "artworkURL": "https://art/old.jpg", "year": "2026"}
+
+    def test_an_edition_apple_music_has_but_the_store_doesnt_sell_streams(self):
+        tracks = b.album_tracks([6799998932, 6799949835, 6799974482, 1], self.NOW)
+        self.assertEqual(tracks["6799998932"], {"streams": False, "mixed": 33})
+        self.assertEqual(tracks["6799949835"], {"streams": True, "mixed": 0})
+        self.assertEqual(tracks["6799974482"]["streams"], True)
+        self.assertEqual(tracks["1"]["streams"], False)  # not there at all
+        # Not out yet, or on sale with no songs listed: not taken to stream.
+        self.mix["releaseDate"] = "2027-01-09T08:00:00Z"
+        self.ep["collectionPrice"] = 5.99
+        tracks = b.album_tracks([6799949835, 6799974482], self.NOW)
+        self.assertEqual((tracks["6799949835"]["streams"], tracks["6799974482"]["streams"]), (False, False))
+
+    def test_the_dj_mix_stands_for_the_edition_that_holds_it_and_the_ep_never_does(self):
+        year_end, mid_year, seen = self.page(), self.page(), {}
+        self.assertEqual(b.playable_editions([year_end, mid_year], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 2)
+        for album in (year_end, mid_year):
+            self.assertEqual((album["appleMusicID"], album["title"]), ("6799949835", "DJ - Kicks: Djrum (DJ Mix)"))
+        self.assertEqual(seen["6799998932"]["mixed"], 33)
+        # Without the DJ mix, the EP alone doesn't stand for the album.
+        self.albums.remove(self.mix)
+        album, seen = self.page(), {}
+        self.assertEqual(b.playable_editions([album], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
+        self.assertEqual(album["appleMusicID"], "6799998932")
+
+    def test_a_dj_mix_doesnt_stand_for_a_record_that_doesnt_hold_it(self):
+        # The edition on sale has no mixed tracks: its "(DJ Mix)" is another recording.
+        self.songs[6799998932] = [("Turning", False)] * 64
+        album = self.page()
+        self.assertEqual(b.playable_editions([album], {}, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
+        # Or it holds a mix of another length.
+        self.songs[6799998932] = [("Turning (Mixed)", False)] * 20 + [("Turning", False)] * 44
+        album = self.page()
+        self.assertEqual(b.playable_editions([album], {}, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
+        self.assertEqual(album["appleMusicID"], "6799998932")
+
+    def test_an_album_apple_music_has_but_doesnt_sell_stays_and_isnt_looked_past(self):
+        album, seen = self.page("6799949835", "DJ - Kicks: Djrum (DJ Mix)"), {}
+        self.assertEqual(b.playable_editions([album], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
+        self.assertTrue(seen["6799949835"]["streams"])
+        self.assertFalse(any("entity=musicArtist" in url for url in self.asked))
+
+    def test_an_ep_can_stand_for_an_ep(self):
+        self.albums = [self.collection(5, "Blue - EP", 6, price=5.99), self.collection(6, "Blue (Deluxe) - EP", 8)]
+        self.songs = {5: [("Blue", False)] * 6}
+        album = self.page("5", "Blue - EP")
+        self.assertEqual(b.playable_editions([album], {}, self.NOW, [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual(album["appleMusicID"], "6")
+
+    def test_what_was_found_under_the_old_rules_is_asked_again(self):
+        seen = {"6799998932": {"streams": False, "at": "2026-12-12", "instead": None}}
+        album = self.page()
+        self.assertEqual(b.playable_editions([album], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual((album["appleMusicID"], seen["6799998932"]["v"]), ("6799949835", b.STREAM_RULES))
