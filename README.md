@@ -344,6 +344,30 @@ its tracks unmixed together, doesn't). An album that's out, has songs and no sto
 that record has "(Mixed)" ones; an EP never stands for an album. Bump `STREAM_RULES` when what counts as streaming
 changes, so what was remembered is asked again.
 
+Apple has most records that swear twice under one name: the record as made ("explicit") and a clean edition with the
+swearing taken out ("cleaned"). The lists and the feed mean the first, so search and an artist's albums put the explicit
+edition first (`cleaned`), and `playable_editions` moves a match to a clean edition to the explicit one Apple Music
+streams (`explicit_edition`: the albums of the artist Apple credits the clean one to, two look-ups and no search; same
+title and recording, never a single; of two with one name, the one with as many songs). A record with no explicit
+edition that streams keeps the clean one.
+
+Apple credits many records another way than the lists: "&" or "+" for "and" (`same_credit`), a collaborator under
+another name ("Kenny Beats" for Kenneth Blume), one of three names. A record by two or more that the search misses is
+looked for among the albums of each of the first two named (`credit_names`), the title exact and Apple's credit naming
+the list's first artist (`shares_lead`). A record Apple dates more than a year from the list's year (a band naming a
+new album after an old one, Chanel Beads' "Your Day Will Come") is swapped for the artist's own record of that name from
+about then, or left unmatched rather than pointing at the old one (`in_year`, `Finder.this_years`), and a single that's
+a cut from the album (a radio edit) never stands for it (`an_excerpt`).
+
+`list_fixes.json` keeps the corrections no rule can make, each checked on Apple Music (music.apple.com) and with a
+reason: `apple` names the record a list picked by its Apple Music id, for one the search can't find or finds wrongly
+(artist and title as the list gave them; `listNames` keeps the list's names on the page when Apple's are glyphs);
+`notAlbums` takes a line that isn't an album off the lists named (NPR's mid-year page has its songs after its albums),
+and the list is a line shorter for it. Two entries that end up on one Apple record, after the moves above, become one
+(`same_record_twice`). The mid-year page is kept as it was when the year-end lists took over, so each run brings it up to
+these rules in place (`tidy`: fixes applied, unmatched and doubtful records looked for again, points and order worked
+out again from its placements by `settle`).
+
 Last year's lists are kept up to the end of February; this year's are added from November. Pages are read once and
 kept in `lists_memory.json`; a run reads at most 150 new pages and makes 200 new Apple look-ups. `.github/workflows/lists.yml`
 runs it twice a day. Bump `VERSION` when the reading changes, so saved pages are read again.
