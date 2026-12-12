@@ -1637,3 +1637,65 @@ class AppleMusicOnlyTests(unittest.TestCase):
         album = self.page()
         self.assertEqual(b.playable_editions([album], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 1)
         self.assertEqual((album["appleMusicID"], seen["6799998932"]["v"]), ("6799949835", b.STREAM_RULES))
+
+
+class CreditTests(unittest.TestCase):
+    """Dec 12 2026 Best of the Year audit: records Apple Music has that the look-up missed, because Apple credits them
+    another way or its search doesn't find them."""
+
+    def test_one_credit_written_two_ways(self):
+        self.assertTrue(b.same_credit("Florence and the Machine", "Florence + the Machine"))
+        self.assertTrue(b.same_credit("The Messthetics and James Brandon Lewis", "The Messthetics & James Brandon Lewis"))
+        self.assertTrue(b.same_credit("Melvins, Napalm Death", "Melvins & Napalm Death"))
+        self.assertFalse(b.same_credit("Robert Plant", "Robert Plant with Suzi Dian"))
+        self.assertFalse(b.same_credit("The The", "The"))
+        self.assertEqual(b.credit_names("Kieran Hebden + William Tyler"), ["Kieran Hebden", "William Tyler"])
+        self.assertEqual(b.credit_names("Robert Plant with Suzi Dian"), ["Robert Plant", "Suzi Dian"])
+        self.assertTrue(b.shares_lead("Denzel Curry & Kenny Beats", "Denzel Curry & Kenneth Blume"))
+        self.assertFalse(b.shares_lead("Kenny Beats", "Denzel Curry & Kenneth Blume"))  # the list's lead isn't on it
+
+    def lookup(self, answers, artist, title):
+        asked = []
+
+        def fetch(url, timeout=30, accept=None):
+            asked.append(url)
+            return json.dumps(next((v for k, v in answers.items() if k in url), {"results": []})).encode()
+        real = b.fetch, b.time.sleep
+        b.fetch, b.time.sleep = fetch, (lambda s: None)
+        try:
+            return b.apple_lookup(artist, title, {}), asked
+        finally:
+            b.fetch, b.time.sleep = real
+
+    def test_a_credit_with_and_finds_apples_plus(self):
+        answers = {"term=Florence+and+the+Machine+Everybody+Scream": {"results": [
+            {"collectionName": "Everybody Scream", "collectionId": 1833586446, "artistName": "Florence + the Machine",
+             "releaseDate": "2025-10-31T07:00:00Z", "primaryGenreName": "Alternative", "artworkUrl100": "https://x/100x100bb.jpg"}]}}
+        found, _ = self.lookup(answers, "Florence and the Machine", "Everybody Scream")
+        self.assertEqual(found["id"], "1833586446")
+
+    def test_a_duo_is_found_on_its_first_named_artists_page(self):
+        """Denzel Curry & Kenneth Blume's "ii": Apple credits Kenneth Blume as Kenny Beats, and its search finds
+        nothing under either name. Denzel Curry's own albums have it."""
+        ii = {"wrapperType": "collection", "collectionName": "ii", "collectionId": 6788465743, "artistName": "Denzel Curry & Kenny Beats",
+              "releaseDate": "2026-08-21T07:00:00Z", "primaryGenreName": "Hip-Hop/Rap", "artworkUrl100": "https://x/100x100bb.jpg"}
+        answers = {
+            "entity=musicArtist&limit=5&term=Denzel+Curry+%26+Kenneth+Blume": {"results": [{"artistName": "Denzel Curry", "artistId": 1}]},
+            "entity=musicArtist&limit=5&term=Denzel+Curry": {"results": [{"artistName": "Denzel Curry", "artistId": 1}]},
+            "lookup?id=1": {"results": [{"wrapperType": "artist"}, ii,
+                                        {"wrapperType": "collection", "collectionName": "ii - Single", "collectionId": 5,
+                                         "artistName": "Denzel Curry"}]},
+        }
+        found, asked = self.lookup(answers, "Denzel Curry & Kenneth Blume", "II")
+        self.assertEqual((found["id"], found["album"], found["artist"]), ("6788465743", "ii", "Denzel Curry & Kenny Beats"))
+        # Not when Apple's credit leaves out the list's first-named artist: someone else's record of that name.
+        ii["artistName"] = "Kenny Beats & Someone"
+        found, _ = self.lookup(answers, "Denzel Curry & Kenneth Blume", "II")
+        self.assertIsNone(found)
+
+    def test_a_single_artist_is_not_looked_for_name_by_name(self):
+        answers = {"entity=musicArtist": {"results": [{"artistName": "Suede", "artistId": 1}]},
+                   "lookup?id=1": {"results": [{"wrapperType": "artist"}]}}
+        found, asked = self.lookup(answers, "Suede", "Antidepressants")
+        self.assertIsNone(found)
+        self.assertEqual(sum("entity=musicArtist" in url for url in asked), 1)

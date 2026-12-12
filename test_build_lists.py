@@ -1,3 +1,5 @@
+import json
+import os
 import unittest
 
 import build_feed as feed
@@ -717,3 +719,100 @@ class BandcampCoverTests(unittest.TestCase):
         finally:
             feed.fetch, feed.allowed, b.time.sleep = real
 
+
+
+class AuditTests(unittest.TestCase):
+    """Dec 12 2026 audit of every Best of the Year album: wrong records, a page's songs counted as albums, one record
+    counted twice, and the mid-year page kept with the rules of its day."""
+
+    def page(self):
+        lists = [{"id": "npr-2026", "outlet": "NPR", "title": "t", "url": "u", "ranked": False, "size": 4},
+                 {"id": "slant-2026", "outlet": "Slant", "title": "t", "url": "u", "ranked": True, "size": 20},
+                 {"id": "nyt-a-2026", "outlet": "NYT", "title": "t", "url": "u", "ranked": True, "size": 10, "share": 0.3333}]
+        def album(key, title, artist, aid, placements):
+            return {"id": "2026:" + key, "title": title, "artist": artist, "year": "2026", "appleMusicID": aid,
+                    "artworkURL": None, "genres": [], "points": 0, "lists": 0, "top10": 0, "firsts": 0, "placements": placements}
+        return {"year": 2026, "soFar": True, "lists": lists, "albums": [
+            album("urgh|mandyindiana", "URGH", "Mandy, Indiana", "1846434012", [{"list": "nyt-a-2026", "rank": 2}]),
+            album("sowhat|muna", "So What", "MUNA", None, [{"list": "npr-2026"}]),
+            album("indianaurgh|mandy", "Indiana, Urgh", "Mandy", None, [{"list": "slant-2026", "rank": 1}]),
+            {**album("yourdaywillcome|chanelbeads", "Your Day Will Come", "Chanel Beads", "1796190717", [{"list": "slant-2026", "rank": 3}]),
+             "year": "2024"},
+            album("dayspass|leabertucci", "The Days Pass (Excerpt) [Radio Edit] - Single", "Lea Bertucci", "1878787714", [{"list": "slant-2026", "rank": 9}]),
+        ]}
+
+    def test_hand_kept_fixes(self):
+        fixes = b.list_fixes(os.path.join(os.path.dirname(os.path.abspath(__file__)), "list_fixes.json"))
+        self.assertEqual(fixes["apple"][feed.key("Mandy", "Indiana, Urgh")], "1846434012")
+        self.assertIn(feed.key("Wingdings", "Wingdings"), fixes["listNames"])
+        self.assertTrue(b.left_out(fixes, "npr-2026", "MUNA", "So What"))
+        self.assertFalse(b.left_out(fixes, "npr-music-2026", "MUNA", "So What"))   # only on the list it's named for
+        self.assertTrue(b.left_out(fixes, "any-list", "sent weekly", "and subscribe to the"))  # every list
+
+    def test_a_record_dated_years_before_the_list_is_not_its_pick(self):
+        self.assertTrue(b.in_year({"year": "2025"}, 2026))
+        self.assertTrue(b.in_year({"year": "2027"}, 2026))
+        self.assertFalse(b.in_year({"year": "2024"}, 2026))
+        self.assertTrue(b.in_year({"year": ""}, 2026))  # Apple gave no date: nothing to go on
+        self.assertTrue(b.an_excerpt({"album": "The Days Pass (Excerpt) [Radio Edit] - Single"}, "The Days Pass"))
+        self.assertFalse(b.an_excerpt({"album": "Evergreen In Your Mind - Single"}, "Evergreen In Your Mind"))
+
+    def test_this_years_record_of_the_same_name(self):
+        """Chanel Beads named their 2026 album after their 2024 one: the search finds 2024's."""
+        old = {"id": "1796190717", "album": "Your Day Will Come", "artist": "Chanel Beads", "year": "2024", "artwork": "", "genre": "Alternative"}
+        new = {"wrapperType": "collection", "collectionId": 1891413506, "collectionName": "Your Day Will Come",
+               "artistName": "Chanel Beads", "releaseDate": "2026-06-26T07:00:00Z"}
+        real = feed.apple_lookup, feed.fetch, feed.time.sleep
+        feed.apple_lookup = lambda *a, **k: old
+        feed.time.sleep = lambda s: None
+        feed.fetch = lambda url, **_: json.dumps({"results": [{"artistName": "Chanel Beads", "artistId": 1}]} if "musicArtist" in url
+                                                 else {"results": [{**new, "collectionId": 1796190717, "releaseDate": "2024-04-19T07:00:00Z"}, new]})
+        try:
+            cache, budget = {}, [5]
+            finder = b.Finder(cache, budget, {"apple": {}, "notAlbums": {}, "listNames": set()})
+            self.assertEqual(finder.find("yourdaywillcome|chanelbeads", "Chanel Beads", "Your Day Will Come", 2026)["id"], "1891413506")
+            self.assertEqual(budget[0], 3)
+            feed.fetch = lambda url, **_: (_ for _ in ()).throw(AssertionError("asked again"))
+            self.assertEqual(finder.find("yourdaywillcome|chanelbeads", "Chanel Beads", "Your Day Will Come", 2026)["id"], "1891413506")
+            # An artist with no record of that name from about then: not found, rather than a record from years before.
+            feed.apple_lookup = lambda *a, **k: {**old, "album": "Wingdings - EP", "artist": "Wingdings", "year": "2019"}
+            nothing = b.Finder({"y2026|wingdings|wingdings": {}}, [5], finder.fixes)
+            self.assertIsNone(nothing.find("wingdings|wingdings", "Wingdings", "Wingdings", 2026))
+        finally:
+            feed.apple_lookup, feed.fetch, feed.time.sleep = real
+
+    def test_a_kept_page_is_tidied_and_one_record_counted_twice_is_one_entry(self):
+        page = self.page()
+        b.settle(page)
+        fixes = {"apple": {"indianaurgh|mandy": "1846434012"}, "notAlbums": {"sowhat|muna": {"npr-2026"}}, "listNames": set()}
+        found = {"indianaurgh|mandy": {"id": "1846434012", "album": "URGH", "artist": "Mandy, Indiana", "year": "2026", "artwork": "a", "genre": "Rock"},
+                 "yourdaywillcome|chanelbeads": {"id": "1891413506", "album": "Your Day Will Come", "artist": "Chanel Beads", "year": "2026", "artwork": "c", "genre": "Pop"}}
+        asked = []
+
+        def find(key, artist, title, year):
+            asked.append((key, title))
+            return found.get(key)
+        now = b.dt.datetime(2026, 12, 12, tzinfo=b.dt.timezone.utc)
+        b.tidy(page, 2026, fixes, find, {}, now, [0])
+        self.assertNotIn("sowhat|muna", [a["id"].split(":")[1] for a in page["albums"]])   # NPR's song is gone
+        self.assertEqual(next(l for l in page["lists"] if l["id"] == "npr-2026")["size"], 3)  # and its list a line shorter
+        chanel = next(a for a in page["albums"] if "chanelbeads" in a["id"])
+        self.assertEqual(chanel["appleMusicID"], "1891413506")
+        lea = next(a for a in page["albums"] if "leabertucci" in a["id"])
+        self.assertIsNone(lea["appleMusicID"])                                   # the radio edit isn't the album
+        self.assertIn(("dayspass|leabertucci", "The Days Pass"), asked)          # asked for under the album's name
+        self.assertNotIn("urgh|mandyindiana", [k for k, _ in asked])             # a sound match isn't asked about again
+        self.assertEqual(b.same_record_twice(page["albums"]), 1)
+        b.settle(page)
+        urgh = [a for a in page["albums"] if a["appleMusicID"] == "1846434012"]
+        self.assertEqual(len(urgh), 1)
+        # Slant's #1 (10) and a third of the Times' #2 (8 / 3) together, ahead of the rest.
+        self.assertEqual((urgh[0]["points"], urgh[0]["lists"], urgh[0]["firsts"], page["albums"][0] is urgh[0]), (13, 2, 1, True))
+
+    def test_settling_a_page_keeps_its_order(self):
+        page = self.page()
+        b.settle(page)
+        once = [(a["id"], a["points"]) for a in page["albums"]]
+        b.settle(page)
+        self.assertEqual([(a["id"], a["points"]) for a in page["albums"]], once)
+        self.assertEqual(b.exact_share(0.3333), 1 / 3)

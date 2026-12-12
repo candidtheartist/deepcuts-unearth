@@ -14,6 +14,7 @@ on:
     paths:
       - build_lists.py
       - midyear_lists.json
+      - list_fixes.json
       - .github/workflows/lists.yml
 
 permissions:

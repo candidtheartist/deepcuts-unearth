@@ -1957,7 +1957,7 @@ def album_by_artist(artist, title, prefer_streaming=False, fits=None):
     artists = json.loads(fetch(f"https://itunes.apple.com/search?media=music&entity=musicArtist&limit=5&term={term}")).get("results", [])
     time.sleep(3.2)
     wanted = key("", title)
-    for found in [a for a in artists if key(a["artistName"], "") == key(artist, "")][:2]:
+    for found in [a for a in artists if key(a["artistName"], "") == key(artist, "") or same_credit(a["artistName"], artist)][:2]:
         albums = json.loads(fetch(f"https://itunes.apple.com/lookup?id={found['artistId']}&entity=album&limit=200")).get("results", [])
         time.sleep(3.2)
         same = [a for a in albums if a.get("wrapperType") == "collection"
@@ -2238,9 +2238,37 @@ def same_performers(artist, credit):
     return len(ours) > 1 and ours == {key(n, "") for n in artist_names(credit)}
 
 
+def credit_words(artist):
+    """A credit's words, however it joins its names: "&", "+", "and" and "with" are one, and "the" doesn't count.
+    "Florence and the Machine" is Apple's "Florence + the Machine", "The Messthetics and James Brandon Lewis" its
+    "The Messthetics & James Brandon Lewis"."""
+    text = "".join(c for c in unicodedata.normalize("NFKD", artist or "") if not unicodedata.combining(c))
+    text = text.lower().replace("&", " and ").replace("+", " and ")
+    return sorted(w for w in re.findall(r"[^\W_]+", text) if w not in {"the", "and", "with"})
+
+
+def same_credit(one, other):
+    """Whether two credits are one, written two ways (see `credit_words`)."""
+    mine = credit_words(one)
+    return bool(mine) and mine == credit_words(other)
+
+
+def credit_names(artist):
+    """The names in a credit, the way a list may join them: "A & B", "A and B", "A + B", "A with B", "A / B", "A x B"."""
+    names = re.split(ARTIST_JOINS + r"|\+|/|\bwith\b", artist or "", flags=re.I)
+    return [n.strip() for n in names if key(n.strip(), "") != "|"]
+
+
+def shares_lead(credit, artist):
+    """Whether Apple's credit for a record names the list's first-named artist: "Denzel Curry & Kenny Beats" for
+    "Denzel Curry & Kenneth Blume" (the same producer, under his own name since 2026)."""
+    lead = key(credit_names(artist)[0], "") if credit_names(artist) else None
+    return bool(lead) and lead in {key(n, "") for n in credit_names(credit)}
+
+
 # Bumped when matching learns new ways to find a record, so the Best of the Year job (`fresh_misses`) asks again about
 # records it couldn't find before, within its own budget of look-ups.
-MATCH_VERSION = 3
+MATCH_VERSION = 4
 
 
 def apple_lookup(artist, title, cache, kind="album", loose=False, fresh_misses=False):
@@ -2298,7 +2326,9 @@ def apple_lookup(artist, title, cache, kind="album", loose=False, fresh_misses=F
                 if kind == "album" and re.search(r" - Single$", hit[name_field]):
                     continue  # "Eusexua (Anyma Remix) - Single" isn't the album Eusexua
                 if artist:
-                    if key(hit["artistName"], hit[name_field]) in wanted:
+                    if key(hit["artistName"], hit[name_field]) in wanted or (
+                            kind == "album" and key("", hit[name_field]) == key("", title)
+                            and same_credit(hit["artistName"], artist)):
                         found = hit
                         break
                     shared = {key(n, "") for n in names} & {key(n, "") for n in artist_names(hit["artistName"])}
@@ -2349,6 +2379,17 @@ def apple_lookup(artist, title, cache, kind="album", loose=False, fresh_misses=F
                 result = album_by_artist(credit, title)
                 if result:
                     break
+            # A record by two or more ("Denzel Curry & Kenneth Blume", "Nine Inch Nails & Boys Noize") that search
+            # doesn't find, or that Apple credits with another name for one of them ("Kenny Beats"): the albums of
+            # each of the first two named, the title exact and Apple's credit naming the list's first-named artist.
+            names = credit_names(artist)
+            if not result and len(names) > 1:
+                for credit in dict.fromkeys(names[:2]):
+                    result = album_by_artist(credit, title, fits=lambda a: shares_lead(a["artistName"], artist)
+                                             and not a["collectionName"].endswith(" - Single")
+                                             and key("", re.sub(r" - EP$", "", a["collectionName"])) == key("", title))
+                    if result:
+                        break
     except Exception as error:
         log(f"  apple lookup failed for {artist} / {title}: {error}")
         stale = cache.get(cache_key) or {}
