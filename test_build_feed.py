@@ -1437,3 +1437,103 @@ class StreamingEditionTests(unittest.TestCase):
         self.asked.clear()
         b.playable_editions([stuck, self.page()], seen, self.NOW, [b.MAX_STREAM_CHECKS])
         self.assertEqual(self.asked, [])  # settled until the week is up
+
+    # An edition is the same recording in another package: a live, instrumental or sped-up album of the same name
+    # plays something else, so it's never taken, however well it streams.
+    def test_what_marks_another_recording(self):
+        # Names from Apple's catalog: editions of one record, with nothing marked.
+        for name in ("Mutiny After Midnight (OG Sequence)", "Mutiny After Midnight (Extended Edition)", "Blue (Deluxe)",
+                     "Blue [2026 Remaster]", "Blue - EP", "(What's the Story) Morning Glory?", "Live Through This",
+                     "Sessions", "Blue (Spatial Audio)", "Coloring Book (10 Year Anniversary Edition)",
+                     "Highway 61 Revisited (2010 Mono Version)", "Acid Rap (10th Anniversary) [Complete Edition]",
+                     "Dylan (1973) [Remastered]", "Holy (feat. Chance the Rapper) - Single"):
+            self.assertEqual(b.recordings(name), set(), name)
+        for name, marks in (("Blue (Live)", {"live"}), ("Blue (Live at the Roundhouse) [Deluxe]", {"live"}),
+                            ("No Validation (Instrumentals)", {"instrumental"}), ("Blue (Sped Up)", {"speed"}),
+                            ("Blue (Slowed + Reverb)", {"speed"}), ("Blue (The Remixes)", {"remix"}),
+                            ("DJ - Kicks: Djrum (DJ Mix)", {"remix"}), ("Blue [Acoustic]", {"acoustic"}),
+                            ("Blue (Demos)", {"demo"}), ("Black Girl (Alternate Version) - Single", {"demo"}),
+                            ("Blue (Track by Track Commentary)", {"spoken"}),
+                            ("Blue (Original Motion Picture Soundtrack)", {"soundtrack"}), ("STAR LINE (Clean)", {"clean"}),
+                            ("Triplicate (Sampler)", {"excerpt"}),
+                            ("The Rolling Thunder Revue: The 1976 Live Recordings (Volume 2)", {"part 2"}),
+                            ("Fragments - Time Out of Mind Sessions (1996-1997): The Bootleg Series, Vol. 17 (Deluxe Edition)",
+                             {"part 17"}), ("I Wander (IV + V) - Single", {"part iv+v"})):
+            self.assertEqual(b.recordings(name), marks, name)
+        # The plain record and its deluxe edition of one volume are one record; two volumes aren't.
+        self.assertEqual(b.recordings("Fragments - Time Out of Mind Sessions (1996-1997): The Bootleg Series, Vol. 17"),
+                         {"part 17"})
+        self.assertNotEqual(b.recordings("The 1976 Live Recordings (Volume 1)"), b.recordings("The 1976 Live Recordings (Volume 3)"))
+
+    def test_a_live_or_sped_up_album_is_never_taken_for_the_record(self):
+        self.artist_albums = [self.collection(1888640227, "Mutiny After Midnight (OG Sequence)"),
+                              self.collection(11, "Mutiny After Midnight (Live)"),
+                              self.collection(12, "Mutiny After Midnight (Sped Up)")]
+        self.streams.update({"11": True, "12": True})
+        album, seen = self.page(), {}
+        self.assertEqual(b.playable_editions([album], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
+        self.assertEqual(album["appleMusicID"], "1888640227")
+        self.assertIsNone(seen["1888640227"]["instead"])
+        # An edition of the same recording that streams is taken, though "(Live)" is the shorter name.
+        self.artist_albums.append(self.collection(13, "Mutiny After Midnight (Deluxe Edition)"))
+        self.streams["13"] = True
+        album, seen = self.page(), {}
+        self.assertEqual(b.playable_editions([album], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual((album["appleMusicID"], album["title"]), ("13", "Mutiny After Midnight (Deluxe Edition)"))
+
+    def test_a_live_album_never_moves_to_the_studio_record(self):
+        self.artist_albums = [self.collection(21, "Highway to Hell (Live in Paris)", "Star Moles"),
+                              self.collection(22, "Highway to Hell", "Star Moles")]
+        self.streams.update({"21": False, "22": True})
+        b.fetch, fetch = (lambda url, **k: json.dumps({"results": [{"artistName": "Star Moles", "artistId": 7}]})
+                          if "entity=musicArtist" in url else fetch(url, **k)), b.fetch
+        album = self.page("21", "Highway to Hell (Live in Paris)", "Star Moles")
+        self.assertEqual(b.playable_editions([album], {}, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
+        self.assertEqual(album["appleMusicID"], "21")
+
+    # The week's re-asking mustn't put an edition that doesn't stream back on the page while the look for another
+    # edition waits for a run with budget left.
+    def test_a_move_stands_until_a_fresh_look_settles_it(self):
+        seen = {}
+        self.assertEqual(b.playable_editions([self.page()], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 1)
+        week = self.NOW + dt.timedelta(days=7)
+        # A week on, the run's budget covers only the re-asking: the move stands.
+        album = self.page()
+        self.assertEqual(b.playable_editions([album], seen, week, [1]), 1)
+        self.assertEqual(album["appleMusicID"], "6767688274")
+        self.assertNotIn("instead", seen["1888640227"])
+        self.assertEqual(seen["1888640227"]["was"]["id"], "6767688274")
+        # The next run looks again and settles it.
+        album = self.page()
+        self.assertEqual(b.playable_editions([album], seen, week, [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual((album["appleMusicID"], seen["1888640227"]["instead"]["id"]), ("6767688274", "6767688274"))
+        self.assertNotIn("was", seen["1888640227"])
+        # Two weeks on, the Extended Edition is gone and the look finds nothing: the album stays where it is.
+        self.artist_albums.pop(1)
+        album = self.page()
+        self.assertEqual(b.playable_editions([album], seen, week + dt.timedelta(days=7), [b.MAX_STREAM_CHECKS]), 0)
+        self.assertEqual(album["appleMusicID"], "1888640227")
+        self.assertIsNone(seen["1888640227"]["instead"])
+
+    def test_a_move_stands_when_apple_keeps_turning_the_look_away(self):
+        seen = {}
+        b.playable_editions([self.page()], seen, self.NOW, [b.MAX_STREAM_CHECKS])
+        real = b.fetch
+        b.fetch = lambda url, **k: ((_ for _ in ()).throw(b.FetchError("returned error: 403", 403))
+                                    if "entity=musicArtist" in url else real(url, **k))
+        week = self.NOW + dt.timedelta(days=7)
+        for _ in range(3):
+            album = self.page()
+            self.assertEqual(b.playable_editions([album], seen, week, [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual((seen["1888640227"]["failed"], seen["1888640227"]["instead"]["id"]), (3, "6767688274"))
+
+    def test_a_throttled_streaming_check_asks_nothing_more_this_run(self):
+        today = self.NOW.strftime("%Y-%m-%d")
+        seen = {"1888640227": {"streams": False, "at": today}}  # known not to stream, another edition not looked for yet
+        real = b.fetch
+        b.fetch = lambda url, **k: ((_ for _ in ()).throw(b.FetchError("returned error: 403", 403))
+                                    if "entity=song" in url else real(url, **k))
+        other = self.page("1888041684", "Passage Du Desir")
+        self.assertEqual(b.playable_editions([self.page(), other], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
+        self.assertFalse([url for url in self.asked if "entity=musicArtist" in url])
+        self.assertNotIn("instead", seen["1888640227"])
