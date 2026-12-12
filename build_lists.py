@@ -1107,12 +1107,18 @@ def main():
         if len(made["lists"]) >= SO_FAR_FROM:
             built[(year, True)] = made
 
+    # Every page's albums, the kept ones too, point at an edition Apple Music streams (`feed.playable_editions`).
+    pages = [built[k] for k in sorted(built, key=lambda k: (k[0], not k[1]), reverse=True)]
+    moved = feed.playable_editions([a for page in pages for a in page["albums"]], memory.setdefault("streams", {}), now,
+                                   [feed.MAX_STREAM_CHECKS])
+    if moved:
+        print(f"{moved} albums moved to an edition Apple Music streams")
     out = {
         "version": 1,
         "generatedAt": stamp(now),
         "points": {"ranked": {"1": 10, "2": 8, "3": 6, "top10": 5, "top25": 3, "other": 1},
                    "unranked": {"upTo10": 5, "upTo25": 3, "longer": 1}},
-        "years": [built[k] for k in sorted(built, key=lambda k: (k[0], not k[1]), reverse=True)],
+        "years": pages,
     }
     with open(OUTPUT, "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
