@@ -354,9 +354,12 @@ edition that streams keeps the clean one.
 Apple credits many records another way than the lists: "&" or "+" for "and" (`same_credit`), a collaborator under
 another name ("Kenny Beats" for Kenneth Blume), one of three names. A record by two or more that the search misses is
 looked for among the albums of each of the first two named (`credit_names`), the title exact and Apple's credit naming
-the list's first artist (`shares_lead`). A record Apple dates more than a year from the list's year (a band naming a
+the list's first artist with someone else, or alone when the list named the others as guests ("with", "feat.") or
+Apple's title names one of them as its guest (The Bug's "Ladybug 5 (feat. YL Hooi) - EP"; `duo_credit`): an artist
+called Belle isn't Belle and Sebastian. A record Apple dates more than a year from the list's year (a band naming a
 new album after an old one, Chanel Beads' "Your Day Will Come") is swapped for the artist's own record of that name from
-about then, or left unmatched rather than pointing at the old one (`in_year`, `Finder.this_years`), and a single that's
+about then, or left unmatched rather than pointing at the old one (`in_year`, `Finder.this_years`, which asks again after
+two days when it finds none), and a single that's
 a cut from the album (a radio edit) never stands for it (`an_excerpt`).
 
 `list_fixes.json` keeps the corrections no rule can make, each checked on Apple Music (music.apple.com) and with a

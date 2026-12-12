@@ -1693,6 +1693,50 @@ class CreditTests(unittest.TestCase):
         found, _ = self.lookup(answers, "Denzel Curry & Kenneth Blume", "II")
         self.assertIsNone(found)
 
+    def test_an_artist_sharing_the_first_name_of_one_act_is_someone_else(self):
+        """The albums of an artist called Belle aren't Belle and Sebastian's, however a title matches: Apple's credit
+        has to name someone else too, unless the list named the others as guests ("Robert Plant with Suzi Dian")."""
+        self.assertTrue(b.duo_credit("Denzel Curry & Kenny Beats", "Denzel Curry & Kenneth Blume"))
+        self.assertTrue(b.duo_credit("Robert Plant", "Robert Plant with Suzi Dian"))
+        self.assertTrue(b.duo_credit("Abel, Sef & IJSLAND", "Abel & Sef"))
+        self.assertFalse(b.duo_credit("Belle", "Belle and Sebastian"))
+        self.assertFalse(b.duo_credit("Earth", "Earth, Wind & Fire"))
+        self.assertFalse(b.duo_credit("Kenny Beats", "Denzel Curry & Kenneth Blume"))
+        live = {"wrapperType": "collection", "collectionName": "Live at the Barrowlands", "collectionId": 99, "artistName": "Belle",
+                "releaseDate": "2011-01-01T00:00:00Z", "primaryGenreName": "Pop", "artworkUrl100": "https://x/100x100bb.jpg"}
+        answers = {"entity=musicArtist": {"results": [{"artistName": "Belle", "artistId": 7}]},
+                   "lookup?id=7": {"results": [{"wrapperType": "artist"}, live]}}
+        found, _ = self.lookup(answers, "Belle and Sebastian", "Live at the Barrowlands")
+        self.assertIsNone(found)
+        grace = {**live, "collectionName": "Saving Grace", "artistName": "Robert Plant", "releaseDate": "2025-09-26T07:00:00Z"}
+        answers = {"entity=musicArtist": {"results": [{"artistName": "Robert Plant", "artistId": 7}]},
+                   "lookup?id=7": {"results": [{"wrapperType": "artist"}, grace]}}
+        found, _ = self.lookup(answers, "Robert Plant with Suzi Dian", "Saving Grace")
+        self.assertEqual((found["id"], found["artist"]), ("99", "Robert Plant"))
+
+    def test_a_guest_apple_names_in_the_title_makes_the_leads_own_credit_the_duos(self):
+        """Apple credits "The Bug & YL Hooi"'s "Ladybug 5" to The Bug alone and names the guest in the title, "Ladybug 5
+        (feat. YL Hooi) - EP": that's the record. A lead's own record with no guest of the list's in its title still
+        isn't, and nor is a stranger's with someone else as the guest."""
+        self.assertTrue(b.duo_credit("The Bug", "The Bug & YL Hooi", "Ladybug 5 (feat. YL Hooi) - EP"))
+        self.assertTrue(b.duo_credit("The Bug", "The Bug & YL Hooi", "Ladybug 5 [Featuring YL Hooi]"))
+        self.assertTrue(b.duo_credit("Robert Plant", "Robert Plant & Suzi Dian", "Saving Grace (with Suzi Dian)"))
+        self.assertFalse(b.duo_credit("The Bug", "The Bug & YL Hooi", "Ladybug 5 - EP"))
+        self.assertFalse(b.duo_credit("The Bug", "The Bug & YL Hooi", "Ladybug 4 (feat. Hollie Cook) - EP"))
+        self.assertFalse(b.duo_credit("Belle", "Belle and Sebastian", "Live at the Barrowlands (feat. Stuart Murdoch)"))
+        self.assertFalse(b.duo_credit("YL Hooi", "The Bug & YL Hooi", "Ladybug 5 (feat. YL Hooi) - EP"))
+        five = {"wrapperType": "collection", "collectionName": "Ladybug 5 (feat. YL Hooi) - EP", "collectionId": 6839629590,
+                "artistName": "The Bug", "releaseDate": "2026-12-04T08:00:00Z", "primaryGenreName": "Electronic",
+                "artworkUrl100": "https://x/100x100bb.jpg"}
+        four = {**five, "collectionName": "Ladybug 4 - EP", "collectionId": 6836279326, "artistName": "The Bug & Hollie Cook"}
+        answers = {"entity=musicArtist": {"results": [{"artistName": "The Bug", "artistId": 5782613}]},
+                   "lookup?id=5782613": {"results": [{"wrapperType": "artist"}, four, five]}}
+        found, _ = self.lookup(answers, "The Bug & YL Hooi", "Ladybug 5")
+        self.assertEqual((found["id"], found["artist"]), ("6839629590", "The Bug"))
+        answers["lookup?id=5782613"]["results"][2] = {**five, "collectionName": "Ladybug 5 - EP"}
+        found, _ = self.lookup(answers, "The Bug & YL Hooi", "Ladybug 5")
+        self.assertIsNone(found)
+
     def test_a_single_artist_is_not_looked_for_name_by_name(self):
         answers = {"entity=musicArtist": {"results": [{"artistName": "Suede", "artistId": 1}]},
                    "lookup?id=1": {"results": [{"wrapperType": "artist"}]}}
