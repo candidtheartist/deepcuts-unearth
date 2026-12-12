@@ -1,3 +1,4 @@
+import datetime as dt
 import json
 import os
 import unittest
@@ -776,8 +777,40 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(finder.find("yourdaywillcome|chanelbeads", "Chanel Beads", "Your Day Will Come", 2026)["id"], "1891413506")
             # An artist with no record of that name from about then: not found, rather than a record from years before.
             feed.apple_lookup = lambda *a, **k: {**old, "album": "Wingdings - EP", "artist": "Wingdings", "year": "2019"}
-            nothing = b.Finder({"y2026|wingdings|wingdings": {}}, [5], finder.fixes)
+            today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            nothing = b.Finder({"y2026|wingdings|wingdings": {"missAt": today}}, [5], finder.fixes)
             self.assertIsNone(nothing.find("wingdings|wingdings", "Wingdings", "Wingdings", 2026))
+        finally:
+            feed.apple_lookup, feed.fetch, feed.time.sleep = real
+
+    def test_this_years_record_not_found_is_looked_for_again_later(self):
+        """A look for this year's record that finds none is asked again after a couple of days, as a search's miss is:
+        the old record the search found is kept for good, so a kept miss would hide the new one once Apple has it."""
+        old = {"id": "1796190717", "album": "Your Day Will Come", "artist": "Chanel Beads", "year": "2024", "artwork": "", "genre": "Alternative"}
+        new = {"wrapperType": "collection", "collectionId": 1891413506, "collectionName": "Your Day Will Come",
+               "artistName": "Chanel Beads", "releaseDate": "2026-06-26T07:00:00Z"}
+        albums = {"results": [{**new, "collectionId": 1796190717, "releaseDate": "2024-04-19T07:00:00Z"}]}
+        real = feed.apple_lookup, feed.fetch, feed.time.sleep
+        feed.apple_lookup = lambda *a, **k: old
+        feed.time.sleep = lambda s: None
+        feed.fetch = lambda url, **_: json.dumps({"results": [{"artistName": "Chanel Beads", "artistId": 1}]} if "musicArtist" in url
+                                                 else albums)
+        try:
+            cache, budget = {feed.key("Chanel Beads", "Your Day Will Come"): old}, [5]  # the search's old record, kept
+            finder = b.Finder(cache, budget, {"apple": {}, "notAlbums": {}, "listNames": set()})
+            self.assertIsNone(finder.find("yourdaywillcome|chanelbeads", "Chanel Beads", "Your Day Will Come", 2026))
+            self.assertIn("missAt", cache["y2026|yourdaywillcome|chanelbeads"])
+            self.assertEqual(budget[0], 4)
+            spent = budget[0]
+            albums["results"].append(new)  # Apple Music has the new record now
+            self.assertIsNone(finder.find("yourdaywillcome|chanelbeads", "Chanel Beads", "Your Day Will Come", 2026))
+            self.assertEqual(budget[0], spent)  # a fresh miss isn't asked again
+            two_days_ago = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=b.THIS_YEARS_RETRY_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            cache["y2026|yourdaywillcome|chanelbeads"] = {"missAt": two_days_ago}
+            self.assertEqual(finder.find("yourdaywillcome|chanelbeads", "Chanel Beads", "Your Day Will Come", 2026)["id"], "1891413506")
+            self.assertEqual(budget[0], spent - 1)
+            cache["y2026|yourdaywillcome|chanelbeads"] = {}  # a miss kept with no date is asked again too
+            self.assertEqual(finder.find("yourdaywillcome|chanelbeads", "Chanel Beads", "Your Day Will Come", 2026)["id"], "1891413506")
         finally:
             feed.apple_lookup, feed.fetch, feed.time.sleep = real
 

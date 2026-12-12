@@ -2313,6 +2313,18 @@ def shares_lead(credit, artist):
     return bool(lead) and lead in {key(n, "") for n in credit_names(credit)}
 
 
+# A list naming its other names as guests: "Robert Plant with Suzi Dian", "Tems feat. Wizkid".
+GUESTS = r"\b(?:with|feat(?:uring)?|ft)\b"
+
+
+def duo_credit(credit, artist):
+    """Whether Apple's credit can be the list's record by two or more, found among one named artist's albums: it names
+    the list's first-named artist (`shares_lead`) and someone else too, or the lead alone when the list named the others
+    as guests (Apple's "Robert Plant" for "Robert Plant with Suzi Dian"). An artist who only shares the first name of
+    one act's ("Belle" for "Belle and Sebastian", "Earth" for "Earth, Wind & Fire") is someone else."""
+    return shares_lead(credit, artist) and (len(credit_names(credit)) > 1 or bool(re.search(GUESTS, artist or "", re.I)))
+
+
 # Bumped when matching learns new ways to find a record, so the Best of the Year job (`fresh_misses`) asks again about
 # records it couldn't find before, within its own budget of look-ups.
 MATCH_VERSION = 4
@@ -2429,11 +2441,12 @@ def apple_lookup(artist, title, cache, kind="album", loose=False, fresh_misses=F
                     break
             # A record by two or more ("Denzel Curry & Kenneth Blume", "Nine Inch Nails & Boys Noize") that search
             # doesn't find, or that Apple credits with another name for one of them ("Kenny Beats"): the albums of
-            # each of the first two named, the title exact and Apple's credit naming the list's first-named artist.
+            # each of the first two named, the title exact and Apple's credit naming the list's first-named artist
+            # with someone else, or alone for a list that named the others as guests (`duo_credit`).
             names = credit_names(artist)
             if not result and len(names) > 1:
                 for credit in dict.fromkeys(names[:2]):
-                    result = album_by_artist(credit, title, fits=lambda a: shares_lead(a["artistName"], artist)
+                    result = album_by_artist(credit, title, fits=lambda a: duo_credit(a["artistName"], artist)
                                              and not a["collectionName"].endswith(" - Single")
                                              and key("", re.sub(r" - EP$", "", a["collectionName"])) == key("", title))
                     if result:

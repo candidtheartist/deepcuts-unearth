@@ -53,6 +53,7 @@ MIN_ENTRIES = 5            # fewer than this isn't a list
 MAX_ALBUMS = 300           # per year, in lists.json
 MAX_PAGES = 150            # new pages one run may read (index and publications together), a second apart
 MAX_LOOKUPS = 200          # new Apple look-ups one run may make (about 20 a minute)
+THIS_YEARS_RETRY_DAYS = 2  # a look for this year's record of a name that found none is made again after this
 MAX_ELSEWHERE = 40         # albums Apple Music doesn't have that one run may look for on MusicBrainz
 ELSEWHERE_DAYS = 7         # a MusicBrainz answer (found or not) is trusted this long
 RETRY_DAYS = 3             # a page that couldn't be read is tried again after this long
@@ -867,9 +868,15 @@ class Finder:
 
     def this_years(self, artist, title, year):
         """This year's record of that name when Apple's search found an older one (see `in_year`): the artist's own
-        albums are asked, the title exact. None when they have no record of that name from about the list's year."""
+        albums are asked, the title exact. None when they have no record of that name from about the list's year.
+        A miss is asked again after `THIS_YEARS_RETRY_DAYS`, as the search's are: the new record may reach Apple Music
+        after the lists name it, and the old one the search found is kept for good."""
         k = f"y{year}|{feed.key(artist, title)}"
         held = self.cache.get(k)
+        if held is not None and "id" not in held:
+            when = feed.parse_date(held.get("missAt") or "")
+            if when is None or (dt.datetime.now(dt.timezone.utc) - when).days >= THIS_YEARS_RETRY_DAYS:
+                held = None  # asked again, out of this run's budget
         if held is None and self.budget[0] > 0:
             self.budget[0] -= 1
             held = {}
@@ -881,11 +888,11 @@ class Finder:
                     if hit:
                         held = hit
                         break
-                self.cache[k] = held
+                self.cache[k] = held or {"missAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
             except Exception as error:
                 log(f"  couldn't look for this year's {artist} – {title}: {error}")
                 held = None
-        return held or None
+        return held if held and "id" in held else None
 
     def find(self, key, artist, title, year):
         """Apple's record for one of the year's albums: the one list_fixes.json names, else the one its names find,
