@@ -1637,3 +1637,213 @@ class AppleMusicOnlyTests(unittest.TestCase):
         album = self.page()
         self.assertEqual(b.playable_editions([album], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 1)
         self.assertEqual((album["appleMusicID"], seen["6799998932"]["v"]), ("6799949835", b.STREAM_RULES))
+
+
+class CreditTests(unittest.TestCase):
+    """Dec 12 2026 Best of the Year audit: records Apple Music has that the look-up missed, because Apple credits them
+    another way or its search doesn't find them."""
+
+    def test_one_credit_written_two_ways(self):
+        self.assertTrue(b.same_credit("Florence and the Machine", "Florence + the Machine"))
+        self.assertTrue(b.same_credit("The Messthetics and James Brandon Lewis", "The Messthetics & James Brandon Lewis"))
+        self.assertTrue(b.same_credit("Melvins, Napalm Death", "Melvins & Napalm Death"))
+        self.assertFalse(b.same_credit("Robert Plant", "Robert Plant with Suzi Dian"))
+        self.assertFalse(b.same_credit("The The", "The"))
+        self.assertEqual(b.credit_names("Kieran Hebden + William Tyler"), ["Kieran Hebden", "William Tyler"])
+        self.assertEqual(b.credit_names("Robert Plant with Suzi Dian"), ["Robert Plant", "Suzi Dian"])
+        self.assertTrue(b.shares_lead("Denzel Curry & Kenny Beats", "Denzel Curry & Kenneth Blume"))
+        self.assertFalse(b.shares_lead("Kenny Beats", "Denzel Curry & Kenneth Blume"))  # the list's lead isn't on it
+
+    def lookup(self, answers, artist, title):
+        asked = []
+
+        def fetch(url, timeout=30, accept=None):
+            asked.append(url)
+            return json.dumps(next((v for k, v in answers.items() if k in url), {"results": []})).encode()
+        real = b.fetch, b.time.sleep
+        b.fetch, b.time.sleep = fetch, (lambda s: None)
+        try:
+            return b.apple_lookup(artist, title, {}), asked
+        finally:
+            b.fetch, b.time.sleep = real
+
+    def test_a_credit_with_and_finds_apples_plus(self):
+        answers = {"term=Florence+and+the+Machine+Everybody+Scream": {"results": [
+            {"collectionName": "Everybody Scream", "collectionId": 1833586446, "artistName": "Florence + the Machine",
+             "releaseDate": "2025-10-31T07:00:00Z", "primaryGenreName": "Alternative", "artworkUrl100": "https://x/100x100bb.jpg"}]}}
+        found, _ = self.lookup(answers, "Florence and the Machine", "Everybody Scream")
+        self.assertEqual(found["id"], "1833586446")
+
+    def test_a_duo_is_found_on_its_first_named_artists_page(self):
+        """Denzel Curry & Kenneth Blume's "ii": Apple credits Kenneth Blume as Kenny Beats, and its search finds
+        nothing under either name. Denzel Curry's own albums have it."""
+        ii = {"wrapperType": "collection", "collectionName": "ii", "collectionId": 6788465743, "artistName": "Denzel Curry & Kenny Beats",
+              "releaseDate": "2026-08-21T07:00:00Z", "primaryGenreName": "Hip-Hop/Rap", "artworkUrl100": "https://x/100x100bb.jpg"}
+        answers = {
+            "entity=musicArtist&limit=5&term=Denzel+Curry+%26+Kenneth+Blume": {"results": [{"artistName": "Denzel Curry", "artistId": 1}]},
+            "entity=musicArtist&limit=5&term=Denzel+Curry": {"results": [{"artistName": "Denzel Curry", "artistId": 1}]},
+            "lookup?id=1": {"results": [{"wrapperType": "artist"}, ii,
+                                        {"wrapperType": "collection", "collectionName": "ii - Single", "collectionId": 5,
+                                         "artistName": "Denzel Curry"}]},
+        }
+        found, asked = self.lookup(answers, "Denzel Curry & Kenneth Blume", "II")
+        self.assertEqual((found["id"], found["album"], found["artist"]), ("6788465743", "ii", "Denzel Curry & Kenny Beats"))
+        # Not when Apple's credit leaves out the list's first-named artist: someone else's record of that name.
+        ii["artistName"] = "Kenny Beats & Someone"
+        found, _ = self.lookup(answers, "Denzel Curry & Kenneth Blume", "II")
+        self.assertIsNone(found)
+
+    def test_an_artist_sharing_the_first_name_of_one_act_is_someone_else(self):
+        """The albums of an artist called Belle aren't Belle and Sebastian's, however a title matches: Apple's credit
+        has to name someone else too, unless the list named the others as guests ("Robert Plant with Suzi Dian")."""
+        self.assertTrue(b.duo_credit("Denzel Curry & Kenny Beats", "Denzel Curry & Kenneth Blume"))
+        self.assertTrue(b.duo_credit("Robert Plant", "Robert Plant with Suzi Dian"))
+        self.assertTrue(b.duo_credit("Abel, Sef & IJSLAND", "Abel & Sef"))
+        self.assertFalse(b.duo_credit("Belle", "Belle and Sebastian"))
+        self.assertFalse(b.duo_credit("Earth", "Earth, Wind & Fire"))
+        self.assertFalse(b.duo_credit("Kenny Beats", "Denzel Curry & Kenneth Blume"))
+        live = {"wrapperType": "collection", "collectionName": "Live at the Barrowlands", "collectionId": 99, "artistName": "Belle",
+                "releaseDate": "2011-01-01T00:00:00Z", "primaryGenreName": "Pop", "artworkUrl100": "https://x/100x100bb.jpg"}
+        answers = {"entity=musicArtist": {"results": [{"artistName": "Belle", "artistId": 7}]},
+                   "lookup?id=7": {"results": [{"wrapperType": "artist"}, live]}}
+        found, _ = self.lookup(answers, "Belle and Sebastian", "Live at the Barrowlands")
+        self.assertIsNone(found)
+        grace = {**live, "collectionName": "Saving Grace", "artistName": "Robert Plant", "releaseDate": "2025-09-26T07:00:00Z"}
+        answers = {"entity=musicArtist": {"results": [{"artistName": "Robert Plant", "artistId": 7}]},
+                   "lookup?id=7": {"results": [{"wrapperType": "artist"}, grace]}}
+        found, _ = self.lookup(answers, "Robert Plant with Suzi Dian", "Saving Grace")
+        self.assertEqual((found["id"], found["artist"]), ("99", "Robert Plant"))
+
+    def test_a_guest_apple_names_in_the_title_makes_the_leads_own_credit_the_duos(self):
+        """Apple credits "The Bug & YL Hooi"'s "Ladybug 5" to The Bug alone and names the guest in the title, "Ladybug 5
+        (feat. YL Hooi) - EP": that's the record. A lead's own record with no guest of the list's in its title still
+        isn't, and nor is a stranger's with someone else as the guest."""
+        self.assertTrue(b.duo_credit("The Bug", "The Bug & YL Hooi", "Ladybug 5 (feat. YL Hooi) - EP"))
+        self.assertTrue(b.duo_credit("The Bug", "The Bug & YL Hooi", "Ladybug 5 [Featuring YL Hooi]"))
+        self.assertTrue(b.duo_credit("Robert Plant", "Robert Plant & Suzi Dian", "Saving Grace (with Suzi Dian)"))
+        self.assertFalse(b.duo_credit("The Bug", "The Bug & YL Hooi", "Ladybug 5 - EP"))
+        self.assertFalse(b.duo_credit("The Bug", "The Bug & YL Hooi", "Ladybug 4 (feat. Hollie Cook) - EP"))
+        self.assertFalse(b.duo_credit("Belle", "Belle and Sebastian", "Live at the Barrowlands (feat. Stuart Murdoch)"))
+        self.assertFalse(b.duo_credit("YL Hooi", "The Bug & YL Hooi", "Ladybug 5 (feat. YL Hooi) - EP"))
+        five = {"wrapperType": "collection", "collectionName": "Ladybug 5 (feat. YL Hooi) - EP", "collectionId": 6839629590,
+                "artistName": "The Bug", "releaseDate": "2026-12-04T08:00:00Z", "primaryGenreName": "Electronic",
+                "artworkUrl100": "https://x/100x100bb.jpg"}
+        four = {**five, "collectionName": "Ladybug 4 - EP", "collectionId": 6836279326, "artistName": "The Bug & Hollie Cook"}
+        answers = {"entity=musicArtist": {"results": [{"artistName": "The Bug", "artistId": 5782613}]},
+                   "lookup?id=5782613": {"results": [{"wrapperType": "artist"}, four, five]}}
+        found, _ = self.lookup(answers, "The Bug & YL Hooi", "Ladybug 5")
+        self.assertEqual((found["id"], found["artist"]), ("6839629590", "The Bug"))
+        answers["lookup?id=5782613"]["results"][2] = {**five, "collectionName": "Ladybug 5 - EP"}
+        found, _ = self.lookup(answers, "The Bug & YL Hooi", "Ladybug 5")
+        self.assertIsNone(found)
+
+    def test_a_single_artist_is_not_looked_for_name_by_name(self):
+        answers = {"entity=musicArtist": {"results": [{"artistName": "Suede", "artistId": 1}]},
+                   "lookup?id=1": {"results": [{"wrapperType": "artist"}]}}
+        found, asked = self.lookup(answers, "Suede", "Antidepressants")
+        self.assertIsNone(found)
+        self.assertEqual(sum("entity=musicArtist" in url for url in asked), 1)
+
+
+class CleanEditionTests(unittest.TestCase):
+    """Dec 12 2026 Best of the Year audit: 61 albums on the pages were matched to Apple's clean edition (the swearing
+    taken out), Olivia Rodrigo's #3 among them. The record as made, the explicit edition, is taken instead."""
+    NOW = dt.datetime(2026, 12, 12, 21, tzinfo=dt.timezone.utc)
+
+    @staticmethod
+    def collection(i, name, explicitness="explicit", artist="Olivia Rodrigo"):
+        return {"wrapperType": "collection", "collectionId": i, "collectionName": name, "artistName": artist,
+                "artistId": 979458609, "collectionExplicitness": explicitness, "artworkUrl100": f"https://art/{i}/100x100bb.jpg",
+                "releaseDate": "2026-06-12T07:00:00Z", "primaryGenreName": "Pop", "trackCount": 13}
+
+    def setUp(self):
+        self.real = b.fetch, b.time.sleep
+        b.time.sleep = lambda _: None
+        self.asked = []
+        self.albums = [self.collection(6779097512, "you seem pretty sad for a girl so in love", "cleaned"),
+                       self.collection(6779846974, "you seem pretty sad for a girl so in love (with a bonus track)"),
+                       self.collection(1889992111, "you seem pretty sad for a girl so in love"),
+                       self.collection(5, "you seem pretty sad for a girl so in love - Single")]
+        self.streams = {6779097512: True, 6779846974: True, 1889992111: True, 5: True}
+
+        def fetch(url, **_):
+            self.asked.append(url)
+            if "entity=song" in url:
+                ids = url.split("id=")[1].split(",")
+                return json.dumps({"results": [r for a in self.albums if str(a["collectionId"]) in ids for r in
+                                               [a, {"wrapperType": "track", "collectionId": a["collectionId"],
+                                                    "isStreamable": self.streams[a["collectionId"]]}]]})
+            if "lookup?id=979458609&entity=album" in url:
+                return json.dumps({"results": [{"wrapperType": "artist"}] + self.albums})
+            raise AssertionError(url)
+        b.fetch = fetch
+
+    def tearDown(self):
+        b.fetch, b.time.sleep = self.real
+
+    def page(self, i="6779097512", title="you seem pretty sad for a girl so in love"):
+        return {"appleMusicID": i, "title": title, "artist": "Olivia Rodrigo", "artworkURL": "https://art/old.jpg", "year": "2026"}
+
+    def test_the_store_says_which_edition_is_clean(self):
+        tracks = b.album_tracks([6779097512, 1889992111], self.NOW)
+        self.assertEqual(tracks["6779097512"], {"streams": True, "mixed": 0, "cleaned": True, "artistId": 979458609,
+                                                "trackCount": 13})
+        self.assertEqual(tracks["1889992111"], {"streams": True, "mixed": 0})
+
+    def test_a_clean_match_moves_to_the_plain_explicit_edition_on_every_page(self):
+        year_end, mid_year, seen, budget = self.page(), self.page(), {}, [b.MAX_STREAM_CHECKS]
+        self.assertEqual(b.playable_editions([year_end, mid_year], seen, self.NOW, budget), 2)
+        for album in (year_end, mid_year):
+            self.assertEqual((album["appleMusicID"], album["title"], album["artworkURL"]),
+                             ("1889992111", "you seem pretty sad for a girl so in love", "https://art/1889992111/600x600bb.jpg"))
+        self.assertEqual(budget, [b.MAX_STREAM_CHECKS - 3])  # the check, the artist's albums, which of those stream
+        self.assertFalse(any("entity=musicArtist" in url for url in self.asked))  # no search: Apple named the artist
+        # The next run, the same day: nothing is asked again, and the match still moves.
+        self.asked.clear()
+        again = self.page()
+        self.assertEqual(b.playable_editions([again], seen, self.NOW + dt.timedelta(hours=4), [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual((again["appleMusicID"], self.asked), ("1889992111", []))
+        # A week on, the clean edition is asked again: the explicit one stands while the run has no budget left to look.
+        later = self.page()
+        self.assertEqual(b.playable_editions([later], seen, self.NOW + dt.timedelta(days=7), [1]), 1)
+        self.assertEqual((later["appleMusicID"], seen["6779097512"]["was"]["id"]), ("1889992111", "1889992111"))
+
+    def test_of_two_explicit_editions_with_one_name_the_one_with_the_clean_ones_songs(self):
+        """SZA's "SOS Deluxe: LANA": a 38-song edition and a 42-song one, and the clean edition has 42."""
+        self.albums = [self.collection(1796270264, "SOS Deluxe: LANA", "cleaned", "SZA"),
+                       self.collection(1786643044, "SOS Deluxe: LANA", artist="SZA"), self.collection(1794644675, "SOS Deluxe: LANA", artist="SZA")]
+        self.albums[0]["trackCount"], self.albums[1]["trackCount"], self.albums[2]["trackCount"] = 42, 38, 42
+        self.streams = {1796270264: True, 1786643044: True, 1794644675: True}
+        album = self.page("1796270264", "SOS Deluxe: LANA")
+        self.assertEqual(b.playable_editions([album], {}, self.NOW, [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual(album["appleMusicID"], "1794644675")
+
+    def test_an_explicit_match_or_a_record_with_no_explicit_edition_stays(self):
+        album = self.page("1889992111")
+        self.assertEqual(b.playable_editions([album], {}, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
+        self.assertEqual(album["appleMusicID"], "1889992111")
+        # Only a single, or only an explicit edition that doesn't stream: the clean one stays.
+        self.albums = [self.albums[0], self.albums[3], self.collection(7, "you seem pretty sad for a girl so in love")]
+        self.streams[7] = False
+        album, seen = self.page(), {}
+        self.assertEqual(b.playable_editions([album], seen, self.NOW, [b.MAX_STREAM_CHECKS]), 0)
+        self.assertEqual((album["appleMusicID"], seen["6779097512"]["instead"]), ("6779097512", None))
+
+    def test_a_clean_edition_named_so_moves_to_the_record_as_made(self):
+        self.albums[0] = self.collection(6779097512, "you seem pretty sad for a girl so in love (Clean)", "cleaned")
+        album = self.page(title="you seem pretty sad for a girl so in love (Clean)")
+        self.assertEqual(b.playable_editions([album], {}, self.NOW, [b.MAX_STREAM_CHECKS]), 1)
+        self.assertEqual(album["appleMusicID"], "1889992111")
+
+    def test_search_and_the_artists_albums_put_the_explicit_edition_first(self):
+        clean, explicit = self.albums[0], self.albums[2]
+
+        def fetch(url, **_):
+            if "entity=musicArtist" in url:
+                return json.dumps({"results": [{"artistName": "Olivia Rodrigo", "artistId": 979458609}]})
+            if "lookup?id=" in url:
+                return json.dumps({"results": [clean, explicit]})
+            return json.dumps({"results": [clean, explicit]})
+        b.fetch = fetch
+        self.assertEqual(b.apple_lookup("Olivia Rodrigo", "you seem pretty sad for a girl so in love", {})["id"], "1889992111")
+        self.assertEqual(b.album_by_artist("Olivia Rodrigo", "you seem pretty sad for a girl so in love")["id"], "1889992111")

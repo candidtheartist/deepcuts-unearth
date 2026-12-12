@@ -40,6 +40,7 @@ OUTPUT = os.path.join(HERE, "lists.json")
 MEMORY = os.path.join(HERE, "lists_memory.json")
 MIDYEAR = os.path.join(HERE, "midyear_lists.json")
 ELSEWHERE_FILE = os.path.join(HERE, "elsewhere.json")
+FIXES_FILE = os.path.join(HERE, "list_fixes.json")
 INDEX = "https://www.yearendlists.com"
 
 # Album of the Year's points.
@@ -52,6 +53,7 @@ MIN_ENTRIES = 5            # fewer than this isn't a list
 MAX_ALBUMS = 300           # per year, in lists.json
 MAX_PAGES = 150            # new pages one run may read (index and publications together), a second apart
 MAX_LOOKUPS = 200          # new Apple look-ups one run may make (about 20 a minute)
+THIS_YEARS_RETRY_DAYS = 2  # a look for this year's record of a name that found none is made again after this
 MAX_ELSEWHERE = 40         # albums Apple Music doesn't have that one run may look for on MusicBrainz
 ELSEWHERE_DAYS = 7         # a MusicBrainz answer (found or not) is trusted this long
 RETRY_DAYS = 3             # a page that couldn't be read is tried again after this long
@@ -717,6 +719,241 @@ def aggregate(lists):
 # ---------------------------------------------------------------------------------------------
 
 
+def list_fixes(path=None):
+    """Corrections kept by hand in list_fixes.json, each with the list's artist and title and why it's there:
+    `apple` ({key: Apple id}): the record on Apple Music, for one its names can't find or find wrongly (RA's pick
+    credited in Wingdings, "Lana" for SZA's "SOS Deluxe: LANA"), shown under the list's names when the row says
+    `listNames` (Apple's are glyphs); `notAlbums` ({key: {list ids}}, an empty set for
+    every list): a line that isn't an album on those lists (NPR's mid-year page has its songs on it too, and a
+    page's newsletter box was read as a line). Keys are `feed.key` of the list's lead artist and title, as
+    `aggregate` gives them."""
+    try:
+        with open(path or FIXES_FILE, encoding="utf-8") as file:
+            rows = json.load(file)
+    except (OSError, ValueError):
+        return {"apple": {}, "notAlbums": {}, "listNames": set()}
+    apple = {feed.key(feed.lead_artist(r["artist"]), r["title"]): str(r["id"])
+             for r in rows.get("apple", []) if r.get("artist") and r.get("title") and str(r.get("id", "")).isdigit()}
+    named = {feed.key(feed.lead_artist(r["artist"]), r["title"]) for r in rows.get("apple", []) if r.get("listNames")}
+    not_albums = {}
+    for r in rows.get("notAlbums", []):
+        if r.get("artist") is not None and r.get("title") is not None:
+            not_albums.setdefault(feed.key(feed.lead_artist(r["artist"]), r["title"]), set()).update(r.get("lists") or [])
+    return {"apple": apple, "notAlbums": not_albums, "listNames": named}
+
+
+def left_out(fixes, list_id, artist, album):
+    """Whether a list's line is one `list_fixes` says isn't an album on that list."""
+    lists = fixes["notAlbums"].get(feed.key(feed.lead_artist(artist), album))
+    return lists is not None and (not lists or list_id in lists)
+
+
+def in_year(apple, year):
+    """Whether Apple dates a record the list's year, the year before (December's records are on either year's lists) or
+    the year after (a release date moved). A record dated years before isn't the one the list picked: Chanel Beads
+    named their 2026 album "Your Day Will Come" after their 2024 one, and an artist called Wingdings has a 2019 EP of
+    that name."""
+    found = str((apple or {}).get("year") or "")
+    return not found.isdigit() or year - 1 <= int(found) <= year + 1
+
+
+def an_excerpt(apple, title):
+    """Whether Apple's record is a single cut from the album rather than the album: "The Days Pass Quickly Immersed in
+    the Shadow of Eternity (Excerpt) (feat. Norbert Rodenkirchen) [Radio Edit] - Single" for Lea Bertucci's album."""
+    name = (apple or {}).get("album") or ""
+    return name.endswith(" - Single") and feed.extra_edition(name, title)
+
+
+def exact_share(share):
+    """A critic's share of a publication's vote as lists.json keeps it (0.3333) back to the fraction it was (1/3)."""
+    k = round(1 / share) if share else 1
+    return 1 / k if k and abs(1 / k - share) < 1e-3 else share
+
+
+def settle(page):
+    """A page's albums ranked again from their placements, after `tidy` has left lines out or put two entries of one
+    record together: the points each list gives (as `aggregate` counts them), then the order `aggregate` gives."""
+    lists = {l["id"]: l for l in page["lists"]}
+    for album in page["albums"]:
+        score = 0.0
+        for p in album["placements"]:
+            l = lists.get(p["list"])
+            if not l:
+                continue
+            rank = p.get("rank")
+            score += exact_share(l.get("share", 1)) * (RANKED_OTHER if rank is None and l["ranked"] else points(rank, l["size"]))
+        album["_score"] = score
+        album["points"] = int(score + 0.5 + 1e-9)
+        album["lists"] = len(album["placements"])
+        album["top10"] = sum(1 for p in album["placements"] if p.get("rank") is not None and p["rank"] <= 10)
+        album["firsts"] = sum(1 for p in album["placements"] if p.get("rank") == 1)
+        album["placements"].sort(key=lambda p: (p.get("rank", 999), p["list"]))
+
+    def order(a):
+        # Albums that tie keep the order they had: `aggregate` broke the tie by the credit the lists gave, which an
+        # entry Apple Music has no longer shows.
+        best = min([p["rank"] for p in a["placements"] if "rank" in p] or [999])
+        return (-round(a["_score"], 6), -a["lists"], best)
+    page["albums"] = [a for a in page["albums"] if a["placements"]]
+    page["albums"].sort(key=order)
+    for album in page["albums"]:
+        del album["_score"]
+
+
+def same_record_twice(albums):
+    """Entries of one page that Apple Music has as one record (a record two lists credit two ways, "The Messthetics and
+    James Brandon Lewis" and "The Messthetics & James Brandon Lewis", or a line read with its names in the wrong place)
+    put together: the placements of both, a list's best place where both were on it, under the entry with more
+    points. Returns how many were put together."""
+    first, merged = {}, 0
+    for album in list(albums):
+        aid = album.get("appleMusicID")
+        if not aid:
+            continue
+        held = first.get(aid)
+        if held is None:
+            first[aid] = album
+            continue
+        places = {p["list"]: p for p in held["placements"]}
+        for p in album["placements"]:
+            other = places.get(p["list"])
+            if other is None:
+                places[p["list"]] = p
+            elif p.get("rank") is not None and (other.get("rank") is None or p["rank"] < other["rank"]):
+                places[p["list"]] = p
+        held["placements"] = list(places.values())
+        albums.remove(album)
+        merged += 1
+        log(f"  {album['artist']} – {album['title']} is {held['artist']} – {held['title']} on Apple Music: put together")
+    return merged
+
+
+class Finder:
+    """Apple Music's record for each album on a page, out of one run's budget of look-ups (`budget`, [number]) and
+    kept in `cache` (lists_memory's appleCache) between runs, with list_fixes.json's corrections (`fixes`)."""
+
+    def __init__(self, cache, budget, fixes):
+        self.cache, self.budget, self.fixes = cache, budget, fixes
+
+    def lookup(self, artist, title):
+        cached = self.cache.get(feed.key(artist, title))
+        if cached is not None and "missAt" in cached and cached.get("v") != feed.MATCH_VERSION:
+            cached = None  # a miss from before matching last changed: asked again, out of this run's budget
+        if cached is None and self.budget[0] <= 0:
+            return None
+        if cached is None:
+            self.budget[0] -= 1
+        started = time.time()
+        apple = feed.apple_lookup(artist, title, self.cache, "album", fresh_misses=True)
+        if cached is None:
+            log(f"  looked up {artist} – {title}: {'found' if apple else 'not found'} ({time.time() - started:.0f}s)")
+        return apple
+
+    def by_hand(self, aid):
+        """The record list_fixes.json names, by its Apple id: asked once and kept, as look-ups are."""
+        held = self.cache.get("id:" + aid)
+        if held is None and self.budget[0] > 0:
+            self.budget[0] -= 1
+            try:
+                answer = json.loads(feed.fetch(f"https://itunes.apple.com/lookup?id={aid}"))
+                time.sleep(3.2)
+                hit = next((r for r in answer.get("results", []) if r.get("wrapperType") == "collection"), None)
+                held = {"id": aid, "artist": hit["artistName"], "album": hit["collectionName"],
+                        "artwork": hit.get("artworkUrl100", "").replace("100x100", "600x600"),
+                        "year": (hit.get("releaseDate") or "")[:4], "genre": hit.get("primaryGenreName", "")} if hit else {}
+                self.cache["id:" + aid] = held
+            except Exception as error:
+                log(f"  couldn't look up {aid}: {error}")
+        return held or None
+
+    def this_years(self, artist, title, year):
+        """This year's record of that name when Apple's search found an older one (see `in_year`): the artist's own
+        albums are asked, the title exact. None when they have no record of that name from about the list's year.
+        A miss is asked again after `THIS_YEARS_RETRY_DAYS`, as the search's are: the new record may reach Apple Music
+        after the lists name it, and the old one the search found is kept for good."""
+        k = f"y{year}|{feed.key(artist, title)}"
+        held = self.cache.get(k)
+        if held is not None and "id" not in held:
+            when = feed.parse_date(held.get("missAt") or "")
+            if when is None or (dt.datetime.now(dt.timezone.utc) - when).days >= THIS_YEARS_RETRY_DAYS:
+                held = None  # asked again, out of this run's budget
+        if held is None and self.budget[0] > 0:
+            self.budget[0] -= 1
+            held = {}
+            try:
+                for credit in dict.fromkeys([artist, feed.lead_artist(artist)]):
+                    hit = feed.album_by_artist(credit, title, fits=lambda a: in_year(
+                        {"year": (a.get("releaseDate") or "")[:4]}, year) and not a["collectionName"].endswith(" - Single")
+                        and feed.key("", re.sub(r" - EP$", "", a["collectionName"])) == feed.key("", title))
+                    if hit:
+                        held = hit
+                        break
+                self.cache[k] = held or {"missAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            except Exception as error:
+                log(f"  couldn't look for this year's {artist} – {title}: {error}")
+                held = None
+        return held if held and "id" in held else None
+
+    def find(self, key, artist, title, year):
+        """Apple's record for one of the year's albums: the one list_fixes.json names, else the one its names find,
+        when Apple dates it about the list's year."""
+        if key in self.fixes["apple"]:
+            return self.by_hand(self.fixes["apple"][key])
+        apple = self.lookup(artist, title)
+        if not apple and " / " in title:
+            # Two records picked as one ("Eeeeeeee / Uuuuuuuu", Picture's pair of albums on RA's list): the
+            # first of them Apple Music has stands for the pick.
+            for part in [p.strip() for p in title.split(" / ") if p.strip()]:
+                apple = self.lookup(artist, part)
+                if apple:
+                    break
+        if apple and an_excerpt(apple, title):
+            log(f"  {artist} – {title}: Apple has only {apple['album']}")
+            apple = None
+        if apple and not in_year(apple, year):
+            log(f"  {artist} – {title}: Apple's {apple['album']} is from {apple['year']}, looking for {year}'s")
+            apple = self.this_years(artist, title, year)
+        return apple
+
+
+def tidy(page, year, fixes, find, elsewhere_cache, now, others):
+    """A kept page brought up to this run's rules (see main): the lines list_fixes.json says aren't albums taken off,
+    a record Apple dates years before the list's looked for again (`in_year`), and the albums with no Apple Music
+    record looked for again under the names the lists gave them (`find`: list_fixes.json first, then Apple's
+    search, out of the run's budget of look-ups). Changes `page` in place."""
+    sizes = {l["id"]: l for l in page["lists"]}
+    for album in page["albums"]:
+        key = album["id"].split(":", 1)[1]
+        lists = fixes["notAlbums"].get(key)
+        if lists is None:
+            continue
+        for p in [p for p in album["placements"] if not lists or p["list"] in lists]:
+            album["placements"].remove(p)
+            if p["list"] in sizes:
+                sizes[p["list"]]["size"] -= 1  # the list is a line shorter
+    settle(page)
+    for album in page["albums"]:
+        key = album["id"].split(":", 1)[1]
+        if (album.get("appleMusicID") and key not in fixes["apple"] and in_year(album, year)
+                and not an_excerpt({"album": album["title"]}, "")):
+            continue
+        title = album["title"]
+        if album.get("appleMusicID") and an_excerpt({"album": album["title"]}, ""):
+            title = re.sub(r"\s*[\(\[].*$", "", re.sub(r" - Single$", "", title))  # the album it was cut from
+        apple = find(key, album["artist"], title, year)
+        if apple:
+            if key not in fixes["listNames"]:
+                album.update({"title": apple["album"], "artist": apple["artist"]})
+            album.update({"year": apple["year"], "appleMusicID": apple["id"], "artworkURL": apple["artwork"],
+                          "genres": [g for g in [feed.genre_of(apple.get("genre"))] if g]})
+            album.pop("elsewhere", None)
+        elif album.get("appleMusicID") and key not in fixes["apple"]:
+            # Apple's record isn't this year's (or is a cut from the album) and the artist has none that is: what the
+            # lists named, not found. A record kept by hand that couldn't be asked about this run stays as it was.
+            album.update({"appleMusicID": None, "artworkURL": None, "genres": [], "year": str(year), "title": title})
+    add_elsewhere(page["albums"], elsewhere_cache, now, others)
+
+
 def midyear_lists(year):
     """The mid-year lists kept by hand in midyear_lists.json for one year: [{outlet, url, entries?}]."""
     try:
@@ -1039,37 +1276,23 @@ def main():
     log("Looking for year-end and mid-year lists in the feeds…")
     discovered = remember_discovered(memory, lists_in_feeds(set(years) | {now.year}), set(years) | {now.year})
 
+    fixes = list_fixes()
+    find = Finder(apple_cache, lookups, fixes).find
+
     def build(year, so_far):
         log(f"Reading the {'mid-year ' if so_far else ''}lists of {year}…")
         lists = gather(year, now, memory, budget, discovered, so_far)
+        # Lines that aren't albums on a list (list_fixes.json) are left out before anything is added up.
+        lists = [{**l, "entries": [e for e in l["entries"] if not left_out(fixes, l["id"], e[1], e[2])]} for l in lists]
+        lists = [l for l in lists if len(l["entries"]) >= MIN_ENTRIES]
         ranked = aggregate(lists)[:MAX_ALBUMS]
         albums = []
-        def lookup(artist, title):
-            cached = apple_cache.get(feed.key(artist, title))
-            if cached is not None and "missAt" in cached and cached.get("v") != feed.MATCH_VERSION:
-                cached = None  # a miss from before matching last changed: asked again, out of this run's budget
-            if cached is None and lookups[0] <= 0:
-                return None
-            if cached is None:
-                lookups[0] -= 1
-            started = time.time()
-            apple = feed.apple_lookup(artist, title, apple_cache, "album", fresh_misses=True)
-            if cached is None:
-                log(f"  looked up {artist} – {title}: {'found' if apple else 'not found'} ({time.time() - started:.0f}s)")
-            return apple
-
         for e in ranked:
-            apple = lookup(e["artist"], e["title"])
-            if not apple and " / " in e["title"]:
-                # Two records picked as one ("Eeeeeeee / Uuuuuuuu", Picture's pair of albums on RA's list): the
-                # first of them Apple Music has stands for the pick.
-                for part in [p.strip() for p in e["title"].split(" / ") if p.strip()]:
-                    apple = lookup(e["artist"], part)
-                    if apple:
-                        break
+            apple = find(e["key"], e["artist"], e["title"], year)
             albums.append({
-                "id": f"{year}:{e['key']}", "title": apple["album"] if apple else e["title"],
-                "artist": apple["artist"] if apple else e["artist"],
+                "id": f"{year}:{e['key']}",
+                "title": apple["album"] if apple and e["key"] not in fixes["listNames"] else e["title"],
+                "artist": apple["artist"] if apple and e["key"] not in fixes["listNames"] else e["artist"],
                 "year": apple["year"] if apple else str(year),
                 "appleMusicID": apple["id"] if apple else None, "artworkURL": apple["artwork"] if apple else None,
                 "genres": [g for g in [feed.genre_of(apple.get("genre")) if apple else None] if g],
@@ -1092,10 +1315,12 @@ def main():
 
     # Year-end and mid-year lists are kept side by side, so the app can look back at either: keyed by year and kind.
     built = {(y["year"], bool(y.get("soFar"))): y for y in previous.get("years", [])}
+    made_now = set()
     for year in years:
         made = build(year, so_far=False)
         if year < now.year or len(made["lists"]) >= YEAR_END_FROM:
             built[(year, False)] = made
+            made_now.add((year, False))
     for year in sorted(set(years) | {now.year}):
         # A year's mid-year lists are read until its year-end lists take over the page, then kept as they were.
         # A past year's are read once, when they were never built.
@@ -1106,6 +1331,14 @@ def main():
         made = build(year, so_far=True)
         if len(made["lists"]) >= SO_FAR_FROM:
             built[(year, True)] = made
+            made_now.add((year, True))
+
+    # A page kept as it was (a year's mid-year lists once its year-end ones are out) is made with the rules of its
+    # day: what list_fixes.json leaves out is taken off it, and its albums Apple Music wasn't found to have are
+    # looked for again, as this run's pages' are.
+    for (year, so_far), page in built.items():
+        if (year, so_far) not in made_now:
+            tidy(page, year, fixes, find, elsewhere_cache, now, others)
 
     # Every page's albums, the kept ones too, point at an edition Apple Music streams (`feed.playable_editions`).
     pages = [built[k] for k in sorted(built, key=lambda k: (k[0], not k[1]), reverse=True)]
@@ -1113,6 +1346,10 @@ def main():
                                    [feed.MAX_STREAM_CHECKS])
     if moved:
         print(f"{moved} albums moved to an edition Apple Music streams")
+    # Two entries Apple Music has as one record are one entry.
+    for page in pages:
+        if same_record_twice(page["albums"]):
+            settle(page)
     out = {
         "version": 1,
         "generatedAt": stamp(now),
