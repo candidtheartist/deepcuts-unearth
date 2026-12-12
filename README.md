@@ -337,6 +337,13 @@ editions streams stays as it was. Every page moves, the kept mid-year ones too. 
 in `lists_memory.json` and `memory.json`; a run makes at most 120 such look-ups. When the week's re-asking uses up a
 run's look-ups, an album moved before stays moved until a later run has looked for its editions again.
 
+The store's look-up lists songs only for records it sells, so an edition on Apple Music alone comes back with none
+(Djrum's "DJ - Kicks: Djrum (DJ Mix)", 33 songs, plays in Apple Music; the 64-song edition the store sells, the mix and
+its tracks unmixed together, doesn't). An album that's out, has songs and no store price counts as streaming
+(`album_tracks`). A DJ's mix on its own ("(DJ Mix)") stands for a record that holds it, when it has as many songs as
+that record has "(Mixed)" ones; an EP never stands for an album. Bump `STREAM_RULES` when what counts as streaming
+changes, so what was remembered is asked again.
+
 Last year's lists are kept up to the end of February; this year's are added from November. Pages are read once and
 kept in `lists_memory.json`; a run reads at most 150 new pages and makes 200 new Apple look-ups. `.github/workflows/lists.yml`
 runs it twice a day. Bump `VERSION` when the reading changes, so saved pages are read again.
