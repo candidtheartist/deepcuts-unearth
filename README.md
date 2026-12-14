@@ -314,7 +314,11 @@ before the artist, Rough Trade's headings are its staff's names), the albums can
 `"entries": [[place or null, artist, album], …]`, and the page isn't read. The feeds add any "so far" posts they carry. Once ten
 of the year's year-end lists can be read, the full year takes the "so far" page's place. Year-end lists the index
 doesn't carry go in the same file under `"yearEnd"`, by year, always with their albums copied in (Bleep, The Needle
-Drop's writers' list). Albums copied by hand or taken from the index's own list aren't checked again by the rules
+Drop's writers' list). Copy the places and albums as the page has them, but credit a record the way the other lists
+already do when the page names it another way (the names in another order, "and" for "&", an artist's other name:
+Kenny Beats for Kenneth Blume, NBA YoungBoy for YoungBoy Never Broke Again). Lists are added up by credit before
+Apple Music is asked, and only the 300 albums kept are asked about, so a line under a credit of its own counts as
+another album, and its votes can miss the page (Luxury Tax on Hip Hop Golden Age and Soul In Stereo). Albums copied by hand or taken from the index's own list aren't checked again by the rules
 that keep page furniture out (a byline, a date), which would drop real ones: By Storm reads as a byline, Aquakultre's
 "1783" as a date. The same goes for the index's rows in a list read from its own page (Still Listening's #6, By Storm).
 When the index gives a page line's record under another credit ("Ted Hearne" on The Nation's page, "Ted Hearne / The
