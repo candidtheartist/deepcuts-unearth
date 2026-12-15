@@ -10446,6 +10446,24 @@
    "year": "2026",
    "genre": "Hip-Hop",
    "checked": true
+  },
+  "loveisthelaw|lovespells": {
+   "id": "6771099661",
+   "artist": "Love Spells",
+   "album": "LOVE IS THE LAW",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/46/14/1e/46141e72-948a-0bfa-e9be-1e7cb8bd8903/196874207932.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Alternative",
+   "checked": true
+  },
+  "melodie|slowpulp": {
+   "id": "6769823972",
+   "artist": "Slow Pulp",
+   "album": "Melodie",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/af/23/87/af2387f9-b84c-0664-54ae-fc67f35be87a/0045778817160.png/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Alternative",
+   "checked": true
   }
  },
  "pages": {
@@ -44983,8 +45001,8 @@
   },
   "https://www.allmusic.com/year-in-review/2026": {
    "entries": [],
-   "how": "firewall",
-   "at": "2026-12-12T21:52:52Z",
+   "how": "robots.txt",
+   "at": "2026-12-15T22:12:35Z",
    "version": 5
   },
   "https://klofmag.com/2026/12/alex-neilsons-top-10-albums-of-2026-folk-ambient-experimental/": {
@@ -47257,6 +47275,118 @@
    ],
    "how": "page",
    "at": "2026-12-15T18:41:06Z",
+   "version": 5
+  },
+  "https://www.coupdemainmagazine.com/best-2026-albums/20452": {
+   "entries": [
+    [
+     null,
+     "December 16, 2026",
+     "by Coup de Main"
+    ],
+    [
+     null,
+     "#10.",
+     "LOVE IS THE LAW"
+    ],
+    [
+     null,
+     "KEY TRACKS",
+     "Keep It To Yourself', 'Don't Touch', 'Heart For Eyes', 'Maybe I Still Love You"
+    ],
+    [
+     null,
+     "#9.",
+     "F.I.G"
+    ],
+    [
+     null,
+     "KEY TRACKS",
+     "Cut Me Loose', 'Cherry', 'Sweet Nausea', 'Hellbent"
+    ],
+    [
+     null,
+     "#8.",
+     "U"
+    ],
+    [
+     null,
+     "KEY TRACKS",
+     "Bodyfeeling', 'The Peace', 'Tell Me (U Want It)', 'Wish U Well"
+    ],
+    [
+     null,
+     "#7.",
+     "MUSIC, FASHION, FILM"
+    ],
+    [
+     null,
+     "KEY TRACKS",
+     "I'm Afraid', 'Magic Metal Montana', '2007', 'Persona"
+    ],
+    [
+     null,
+     "#6.",
+     "A RUSH TO NOWHERE"
+    ],
+    [
+     null,
+     "KEY TRACKS",
+     "You're My', 'Holding On', 'Heard What You Said', 'Second Time"
+    ],
+    [
+     null,
+     "#5.",
+     "MELODIE"
+    ],
+    [
+     null,
+     "KEY TRACKS",
+     "Better Man', 'Yellow and Green', 'Red Car', 'Slip Away"
+    ],
+    [
+     null,
+     "#4.",
+     "WOR$T GIRL IN AMERICA"
+    ],
+    [
+     null,
+     "KEY TRACKS",
+     "BEAT UP CHANEL$', CRANK', 'CANNIBALISM!', 'DANCE"
+    ],
+    [
+     null,
+     "#3.",
+     "YOU SEEM PRETTY SAD FOR A GIRL SO IN LOVE"
+    ],
+    [
+     null,
+     "KEY TRACKS",
+     "purple', 'expectations', 'drop dead', 'u + me = <3"
+    ],
+    [
+     null,
+     "#2.",
+     "THE GREATEST ALBUM OF ALL TIME"
+    ],
+    [
+     null,
+     "KEY TRACKS",
+     "I Do', 'Now I've Got A Lot You Know', 'Burn', 'Bitches Talk Shit"
+    ],
+    [
+     null,
+     "#1.",
+     "LOST WEEKEND"
+    ],
+    [
+     null,
+     "KEY TRACKS",
+     "The Governor's Waltz', 'I Can't Wait', 'Bobby', 'Haunted"
+    ]
+   ],
+   "how": "page",
+   "at": "2026-12-15T22:12:35Z",
    "version": 5
   }
  },
@@ -91867,6 +91997,71 @@
   "/2026/independent-the-20-best-movies-of-2026": {
    "skip": true,
    "version": 3
+  },
+  "/2026/coup-de-main-the-best-albums-of-2026": {
+   "outlet": "Coup De Main Magazine",
+   "writer": null,
+   "title": "The Best Albums of 2026",
+   "url": "https://www.coupdemainmagazine.com/best-2026-albums/20452",
+   "ranked": true,
+   "entries": [
+    [
+     1,
+     "Phoebe Bridgers",
+     "Lost Weekend"
+    ],
+    [
+     2,
+     "Sophia Stel",
+     "The Greatest Album of All Time"
+    ],
+    [
+     3,
+     "Olivia Rodrigo",
+     "You Seem Pretty Sad for a Girl So in Love"
+    ],
+    [
+     4,
+     "Slayyyter",
+     "Worst Girl in America"
+    ],
+    [
+     5,
+     "Slow Pulp",
+     "Melodie"
+    ],
+    [
+     6,
+     "Arima Ederra",
+     "A Rush to Nowhere"
+    ],
+    [
+     7,
+     "Charli XCX",
+     "Music, Fashion, Film"
+    ],
+    [
+     8,
+     "underscores",
+     "U"
+    ],
+    [
+     9,
+     "Naomi Scott",
+     "F.I.G"
+    ],
+    [
+     10,
+     "Love Spells",
+     "Love Is the Law"
+    ]
+   ],
+   "solo": false,
+   "version": 3
+  },
+  "/2026/adam-morgan-the-10-best-books-of-2026": {
+   "skip": true,
+   "version": 3
   }
  },
  "elsewhere": {
@@ -95999,11 +96194,6 @@
    "at": "2026-12-12",
    "v": 3
   },
-  "6817771914": {
-   "streams": true,
-   "at": "2026-12-12",
-   "v": 3
-  },
   "1869393700": {
    "streams": true,
    "at": "2026-12-12",
@@ -98831,11 +99021,6 @@
    "at": "2026-12-14",
    "v": 3
   },
-  "6798366653": {
-   "streams": true,
-   "at": "2026-12-14",
-   "v": 3
-  },
   "6818148729": {
    "streams": true,
    "at": "2026-12-14",
@@ -98912,6 +99097,26 @@
    "v": 3
   },
   "1886737157": {
+   "streams": true,
+   "at": "2026-12-15",
+   "v": 3
+  },
+  "1863525485": {
+   "streams": true,
+   "at": "2026-12-15",
+   "v": 3
+  },
+  "1869127443": {
+   "streams": true,
+   "at": "2026-12-15",
+   "v": 3
+  },
+  "6771099661": {
+   "streams": true,
+   "at": "2026-12-15",
+   "v": 3
+  },
+  "6769823972": {
    "streams": true,
    "at": "2026-12-15",
    "v": 3
