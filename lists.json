@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-18T20:37:10Z",
+ "generatedAt": "2026-12-18T22:38:31Z",
  "points": {
   "ranked": {
    "1": 10,
@@ -713,6 +713,36 @@
      "size": 50
     },
     {
+     "id": "the-hollywood-reporter-ethan-millman-2026",
+     "outlet": "The Hollywood Reporter",
+     "writer": "Ethan Millman",
+     "title": "Favorite Albums of 2026",
+     "url": "https://www.hollywoodreporter.com/lists/thr-music-editors-picks-favorite-albums-2026/",
+     "ranked": false,
+     "size": 5,
+     "share": 0.3333
+    },
+    {
+     "id": "the-hollywood-reporter-nicole-fell-2026",
+     "outlet": "The Hollywood Reporter",
+     "writer": "Nicole Fell",
+     "title": "Favorite Albums of 2026",
+     "url": "https://www.hollywoodreporter.com/lists/thr-music-editors-picks-favorite-albums-2026/",
+     "ranked": false,
+     "size": 5,
+     "share": 0.3333
+    },
+    {
+     "id": "the-hollywood-reporter-carly-thomas-2026",
+     "outlet": "The Hollywood Reporter",
+     "writer": "Carly Thomas",
+     "title": "Favorite Albums of 2026",
+     "url": "https://www.hollywoodreporter.com/lists/thr-music-editors-picks-favorite-albums-2026/",
+     "ranked": false,
+     "size": 5,
+     "share": 0.3333
+    },
+    {
      "id": "the-i-paper-emily-bootle-2026",
      "outlet": "The i Paper",
      "writer": "Emily Bootle",
@@ -925,8 +955,8 @@
      "genres": [
       "indie"
      ],
-     "points": 330,
-     "lists": 62,
+     "points": 332,
+     "lists": 63,
      "top10": 37,
      "firsts": 13,
      "placements": [
@@ -1169,6 +1199,9 @@
        "list": "the-economist-2026"
       },
       {
+       "list": "the-hollywood-reporter-ethan-millman-2026"
+      },
+      {
        "list": "the-wall-street-journal-mark-richardson-2026"
       }
      ]
@@ -1183,8 +1216,8 @@
      "genres": [
       "pop"
      ],
-     "points": 290,
-     "lists": 54,
+     "points": 291,
+     "lists": 55,
      "top10": 34,
      "firsts": 10,
      "placements": [
@@ -1390,6 +1423,9 @@
        "list": "slate-carl-wilson-2026"
       },
       {
+       "list": "the-hollywood-reporter-nicole-fell-2026"
+      },
+      {
        "list": "the-verge-terrence-o-brien-2026"
       },
       {
@@ -1407,8 +1443,8 @@
      "genres": [
       "pop"
      ],
-     "points": 275,
-     "lists": 59,
+     "points": 277,
+     "lists": 60,
      "top10": 34,
      "firsts": 6,
      "placements": [
@@ -1632,6 +1668,9 @@
       },
       {
        "list": "the-economist-2026"
+      },
+      {
+       "list": "the-hollywood-reporter-ethan-millman-2026"
       },
       {
        "list": "the-ringer-julianna-ress-2026"
@@ -2400,8 +2439,8 @@
      "genres": [
       "pop"
      ],
-     "points": 137,
-     "lists": 38,
+     "points": 139,
+     "lists": 39,
      "top10": 17,
      "firsts": 1,
      "placements": [
@@ -2537,6 +2576,9 @@
       },
       {
        "list": "new-york-magazine-craig-jenkins-2026"
+      },
+      {
+       "list": "the-hollywood-reporter-nicole-fell-2026"
       },
       {
        "list": "the-new-york-times-jon-caramanica-2026"
@@ -3572,8 +3614,8 @@
      "genres": [
       "pop"
      ],
-     "points": 71,
-     "lists": 23,
+     "points": 73,
+     "lists": 24,
      "top10": 10,
      "firsts": 1,
      "placements": [
@@ -3667,6 +3709,9 @@
       },
       {
        "list": "shatter-the-standards-2026"
+      },
+      {
+       "list": "the-hollywood-reporter-carly-thomas-2026"
       }
      ]
     },
@@ -6567,6 +6612,94 @@
      ]
     },
     {
+     "id": "2026:frozencharlotte|jackwhite",
+     "title": "Frozen Charlotte",
+     "artist": "Jack White",
+     "year": "2026",
+     "appleMusicID": "6766302423",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/a9/b9/18a9b9e3-be44-feea-4eb9-864c37ccff3b/67165.jpg/600x600bb.jpg",
+     "genres": [
+      "rock"
+     ],
+     "points": 38,
+     "lists": 19,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "ultimate-classic-rock-2026",
+       "rank": 5
+      },
+      {
+       "list": "louder-than-war-2026",
+       "rank": 8
+      },
+      {
+       "list": "rough-trade-2026",
+       "rank": 16
+      },
+      {
+       "list": "sound-opinions-jim-derogatis-2026",
+       "rank": 16
+      },
+      {
+       "list": "uncut-magazine-2026",
+       "rank": 18
+      },
+      {
+       "list": "mojo-magazine-2026",
+       "rank": 22
+      },
+      {
+       "list": "the-fire-note-2026",
+       "rank": 26
+      },
+      {
+       "list": "albumism-2026",
+       "rank": 32
+      },
+      {
+       "list": "mxdwn-2026",
+       "rank": 36
+      },
+      {
+       "list": "god-is-in-the-tv-2026",
+       "rank": 40
+      },
+      {
+       "list": "flood-magazine-2026",
+       "rank": 41
+      },
+      {
+       "list": "consequence-2026",
+       "rank": 50
+      },
+      {
+       "list": "our-culture-2026",
+       "rank": 81
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 95
+      },
+      {
+       "list": "allmusic-2026"
+      },
+      {
+       "list": "esquire-alan-light-2026"
+      },
+      {
+       "list": "glide-magazine-2026"
+      },
+      {
+       "list": "the-hollywood-reporter-ethan-millman-2026"
+      },
+      {
+       "list": "variety-chris-willman-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:godgottaafrogoldhoops|rapsody",
      "title": "God Gotta Afro & Gold Hoops",
      "artist": "Rapsody",
@@ -6723,91 +6856,6 @@
       },
       {
        "list": "the-wall-street-journal-mark-richardson-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:frozencharlotte|jackwhite",
-     "title": "Frozen Charlotte",
-     "artist": "Jack White",
-     "year": "2026",
-     "appleMusicID": "6766302423",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/a9/b9/18a9b9e3-be44-feea-4eb9-864c37ccff3b/67165.jpg/600x600bb.jpg",
-     "genres": [
-      "rock"
-     ],
-     "points": 36,
-     "lists": 18,
-     "top10": 2,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "ultimate-classic-rock-2026",
-       "rank": 5
-      },
-      {
-       "list": "louder-than-war-2026",
-       "rank": 8
-      },
-      {
-       "list": "rough-trade-2026",
-       "rank": 16
-      },
-      {
-       "list": "sound-opinions-jim-derogatis-2026",
-       "rank": 16
-      },
-      {
-       "list": "uncut-magazine-2026",
-       "rank": 18
-      },
-      {
-       "list": "mojo-magazine-2026",
-       "rank": 22
-      },
-      {
-       "list": "the-fire-note-2026",
-       "rank": 26
-      },
-      {
-       "list": "albumism-2026",
-       "rank": 32
-      },
-      {
-       "list": "mxdwn-2026",
-       "rank": 36
-      },
-      {
-       "list": "god-is-in-the-tv-2026",
-       "rank": 40
-      },
-      {
-       "list": "flood-magazine-2026",
-       "rank": 41
-      },
-      {
-       "list": "consequence-2026",
-       "rank": 50
-      },
-      {
-       "list": "our-culture-2026",
-       "rank": 81
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 95
-      },
-      {
-       "list": "allmusic-2026"
-      },
-      {
-       "list": "esquire-alan-light-2026"
-      },
-      {
-       "list": "glide-magazine-2026"
-      },
-      {
-       "list": "variety-chris-willman-2026"
       }
      ]
     },
@@ -7561,6 +7609,60 @@
      ]
     },
     {
+     "id": "2026:dandelion|ellalangley",
+     "title": "Dandelion",
+     "artist": "Ella Langley",
+     "year": "2026",
+     "appleMusicID": "1895159736",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/26/35/03/26350323-d656-4817-49e6-4d658af8363a/196874332917.jpg/600x600bb.jpg",
+     "genres": [
+      "country"
+     ],
+     "points": 27,
+     "lists": 10,
+     "top10": 3,
+     "firsts": 1,
+     "placements": [
+      {
+       "list": "holler-2026",
+       "rank": 1
+      },
+      {
+       "list": "billboard-billboard-2026",
+       "rank": 7
+      },
+      {
+       "list": "the-new-york-times-jon-caramanica-2026",
+       "rank": 8
+      },
+      {
+       "list": "the-los-angeles-times-mikael-wood-2026",
+       "rank": 17
+      },
+      {
+       "list": "albumism-2026",
+       "rank": 37
+      },
+      {
+       "list": "slant-magazine-2026",
+       "rank": 40
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 80
+      },
+      {
+       "list": "new-york-magazine-craig-jenkins-2026"
+      },
+      {
+       "list": "the-hollywood-reporter-carly-thomas-2026"
+      },
+      {
+       "list": "variety-chris-willman-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:fly1111|emmaogier",
      "title": "Fly 1111",
      "artist": "Emma Ogier",
@@ -8033,57 +8135,6 @@
      ]
     },
     {
-     "id": "2026:dandelion|ellalangley",
-     "title": "Dandelion",
-     "artist": "Ella Langley",
-     "year": "2026",
-     "appleMusicID": "1895159736",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/26/35/03/26350323-d656-4817-49e6-4d658af8363a/196874332917.jpg/600x600bb.jpg",
-     "genres": [
-      "country"
-     ],
-     "points": 25,
-     "lists": 9,
-     "top10": 3,
-     "firsts": 1,
-     "placements": [
-      {
-       "list": "holler-2026",
-       "rank": 1
-      },
-      {
-       "list": "billboard-billboard-2026",
-       "rank": 7
-      },
-      {
-       "list": "the-new-york-times-jon-caramanica-2026",
-       "rank": 8
-      },
-      {
-       "list": "the-los-angeles-times-mikael-wood-2026",
-       "rank": 17
-      },
-      {
-       "list": "albumism-2026",
-       "rank": 37
-      },
-      {
-       "list": "slant-magazine-2026",
-       "rank": 40
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 80
-      },
-      {
-       "list": "new-york-magazine-craig-jenkins-2026"
-      },
-      {
-       "list": "variety-chris-willman-2026"
-      }
-     ]
-    },
-    {
      "id": "2026:greatdivide|noahkahan",
      "title": "The Great Divide",
      "artist": "Noah Kahan",
@@ -8335,6 +8386,45 @@
      ]
     },
     {
+     "id": "2026:octane|dontoliver",
+     "title": "OCTANE",
+     "artist": "Don Toliver",
+     "year": "2026",
+     "appleMusicID": "1871258329",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/e5/c6/e8e5c690-a958-622e-eb62-0dce6059300e/075679599360.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
+     "points": 23,
+     "lists": 6,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "complex-2026",
+       "rank": 2
+      },
+      {
+       "list": "hotnewhiphop-2026",
+       "rank": 3
+      },
+      {
+       "list": "billboard-billboard-2026",
+       "rank": 11
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 12
+      },
+      {
+       "list": "black-america-web-2026"
+      },
+      {
+       "list": "the-hollywood-reporter-carly-thomas-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:hardlife|tubs",
      "title": "Hard Life",
      "artist": "The Tubs",
@@ -8552,38 +8642,49 @@
      ]
     },
     {
-     "id": "2026:octane|dontoliver",
-     "title": "OCTANE",
-     "artist": "Don Toliver",
+     "id": "2026:mud|remiwolf",
+     "title": "Mud",
+     "artist": "Remi Wolf",
      "year": "2026",
-     "appleMusicID": "1871258329",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/e5/c6/e8e5c690-a958-622e-eb62-0dce6059300e/075679599360.jpg/600x600bb.jpg",
+     "appleMusicID": "6800467151",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9e/c6/db/9ec6db05-040b-4e63-c099-42406602a4e7/26UMGIM96852.rgb.jpg/600x600bb.jpg",
      "genres": [
-      "hiphop"
+      "pop"
      ],
      "points": 21,
-     "lists": 5,
+     "lists": 8,
      "top10": 2,
      "firsts": 0,
      "placements": [
       {
-       "list": "complex-2026",
-       "rank": 2
+       "list": "diy-magazine-2026",
+       "rank": 5
       },
       {
-       "list": "hotnewhiphop-2026",
-       "rank": 3
+       "list": "dork-2026",
+       "rank": 10
       },
       {
        "list": "billboard-billboard-2026",
-       "rank": 11
+       "rank": 21
+      },
+      {
+       "list": "slant-magazine-2026",
+       "rank": 21
+      },
+      {
+       "list": "consequence-2026",
+       "rank": 36
       },
       {
        "list": "rolling-stone-2026",
-       "rank": 12
+       "rank": 38
       },
       {
-       "list": "black-america-web-2026"
+       "list": "shatter-the-standards-2026"
+      },
+      {
+       "list": "the-hollywood-reporter-nicole-fell-2026"
       }
      ]
     },
@@ -9378,50 +9479,6 @@
       {
        "list": "the-fader-2026",
        "rank": 44
-      }
-     ]
-    },
-    {
-     "id": "2026:mud|remiwolf",
-     "title": "Mud",
-     "artist": "Remi Wolf",
-     "year": "2026",
-     "appleMusicID": "6800467151",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9e/c6/db/9ec6db05-040b-4e63-c099-42406602a4e7/26UMGIM96852.rgb.jpg/600x600bb.jpg",
-     "genres": [
-      "pop"
-     ],
-     "points": 19,
-     "lists": 7,
-     "top10": 2,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "diy-magazine-2026",
-       "rank": 5
-      },
-      {
-       "list": "dork-2026",
-       "rank": 10
-      },
-      {
-       "list": "billboard-billboard-2026",
-       "rank": 21
-      },
-      {
-       "list": "slant-magazine-2026",
-       "rank": 21
-      },
-      {
-       "list": "consequence-2026",
-       "rank": 36
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 38
-      },
-      {
-       "list": "shatter-the-standards-2026"
       }
      ]
     },
@@ -11801,6 +11858,42 @@
      ]
     },
     {
+     "id": "2026:sweetfortune|ryanbeatty",
+     "title": "Sweet Fortune",
+     "artist": "Ryan Beatty",
+     "year": "2026",
+     "appleMusicID": "6774223660",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b4/a1/ef/b4a1ef01-0ab9-966e-88c5-ea5ad358d7ff/075679573834.jpg/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
+     "points": 11,
+     "lists": 5,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-los-angeles-times-mikael-wood-2026",
+       "rank": 3
+      },
+      {
+       "list": "variety-steven-j-horowitz-2026",
+       "rank": 4
+      },
+      {
+       "list": "clash-magazine-2026",
+       "rank": 27
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 83
+      },
+      {
+       "list": "the-hollywood-reporter-ethan-millman-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:xavier|xaviersobased",
      "title": "Xavier",
      "artist": "xaviersobased",
@@ -12888,39 +12981,6 @@
       {
        "list": "new-york-magazine-craig-jenkins-2026",
        "rank": 1
-      }
-     ]
-    },
-    {
-     "id": "2026:sweetfortune|ryanbeatty",
-     "title": "Sweet Fortune",
-     "artist": "Ryan Beatty",
-     "year": "2026",
-     "appleMusicID": "6774223660",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b4/a1/ef/b4a1ef01-0ab9-966e-88c5-ea5ad358d7ff/075679573834.jpg/600x600bb.jpg",
-     "genres": [
-      "pop"
-     ],
-     "points": 10,
-     "lists": 4,
-     "top10": 2,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-los-angeles-times-mikael-wood-2026",
-       "rank": 3
-      },
-      {
-       "list": "variety-steven-j-horowitz-2026",
-       "rank": 4
-      },
-      {
-       "list": "clash-magazine-2026",
-       "rank": 27
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 83
       }
      ]
     },
