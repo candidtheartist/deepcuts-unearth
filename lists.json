@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-20T01:01:58Z",
+ "generatedAt": "2026-12-20T04:40:18Z",
  "points": {
   "ranked": {
    "1": 10,
@@ -24307,6 +24307,14 @@
      "size": 50
     },
     {
+     "id": "musicomh-2025",
+     "outlet": "musicOMH",
+     "title": "Top 50 Albums of 2025",
+     "url": "https://www.musicomh.com/features/lists/top-50-albums-of-2025-musicomh",
+     "ranked": true,
+     "size": 63
+    },
+    {
      "id": "mxdwn-2025",
      "outlet": "mxdwn",
      "title": "Top 40 Best Albums Of 2025",
@@ -24843,16 +24851,6 @@
      "share": 0.25
     },
     {
-     "id": "variety-thania-garcia-2025",
-     "outlet": "Variety",
-     "writer": "Thania Garcia",
-     "title": "The Best Albums of 2025",
-     "url": "https://variety.com/lists/best-albums-2025/",
-     "ranked": true,
-     "size": 10,
-     "share": 0.25
-    },
-    {
      "id": "variety-jem-aswad-2025",
      "outlet": "Variety",
      "writer": "Jem Aswad",
@@ -24860,6 +24858,16 @@
      "url": "https://variety.com/lists/best-albums-2025/",
      "ranked": true,
      "size": 19,
+     "share": 0.25
+    },
+    {
+     "id": "variety-thania-garcia-2025",
+     "outlet": "Variety",
+     "writer": "Thania Garcia",
+     "title": "The Best Albums of 2025",
+     "url": "https://variety.com/lists/best-albums-2025/",
+     "ranked": true,
+     "size": 10,
      "share": 0.25
     },
     {
@@ -24899,9 +24907,9 @@
      "genres": [
       "rock"
      ],
-     "points": 371,
-     "lists": 72,
-     "top10": 50,
+     "points": 379,
+     "lists": 73,
+     "top10": 51,
      "firsts": 11,
      "placements": [
       {
@@ -24962,6 +24970,10 @@
       },
       {
        "list": "harpers-bazaar-2025",
+       "rank": 2
+      },
+      {
+       "list": "musicomh-2025",
        "rank": 2
       },
       {
@@ -25191,8 +25203,8 @@
      "genres": [
       "indie"
      ],
-     "points": 370,
-     "lists": 71,
+     "points": 373,
+     "lists": 72,
      "top10": 48,
      "firsts": 13,
      "placements": [
@@ -25398,6 +25410,10 @@
       },
       {
        "list": "dazed-2025",
+       "rank": 13
+      },
+      {
+       "list": "musicomh-2025",
        "rank": 13
       },
       {
@@ -25686,8 +25702,8 @@
      "genres": [
       "latin"
      ],
-     "points": 169,
-     "lists": 41,
+     "points": 170,
+     "lists": 42,
      "top10": 23,
      "firsts": 5,
      "placements": [
@@ -25808,6 +25824,10 @@
        "rank": 31
       },
       {
+       "list": "musicomh-2025",
+       "rank": 33
+      },
+      {
        "list": "stereogum-2025",
        "rank": 35
       },
@@ -25850,6 +25870,163 @@
      ]
     },
     {
+     "id": "2025:eurocountry|cmat",
+     "title": "EURO-COUNTRY",
+     "artist": "CMAT",
+     "year": "2025",
+     "appleMusicID": "1802736479",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/66/2b/4e662be1-06af-1cae-0078-a271530691d3/199350041914.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 165,
+     "lists": 37,
+     "top10": 18,
+     "firsts": 3,
+     "placements": [
+      {
+       "list": "diy-magazine-2025",
+       "rank": 1
+      },
+      {
+       "list": "the-i-paper-emily-bootle-2025",
+       "rank": 1
+      },
+      {
+       "list": "the-skinny-2025",
+       "rank": 1
+      },
+      {
+       "list": "dork-2025",
+       "rank": 2
+      },
+      {
+       "list": "god-is-in-the-tv-2025",
+       "rank": 2
+      },
+      {
+       "list": "nialler9-niall-byrne-2025",
+       "rank": 2
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 2
+      },
+      {
+       "list": "time-out-2025",
+       "rank": 2
+      },
+      {
+       "list": "mojo-magazine-2025",
+       "rank": 3
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 3
+      },
+      {
+       "list": "nme-2025",
+       "rank": 4
+      },
+      {
+       "list": "paste-magazine-2025",
+       "rank": 4
+      },
+      {
+       "list": "the-forty-five-2025",
+       "rank": 4
+      },
+      {
+       "list": "brooklyn-vegan-2025",
+       "rank": 6
+      },
+      {
+       "list": "the-sunday-times-2025",
+       "rank": 7
+      },
+      {
+       "list": "clash-magazine-2025",
+       "rank": 9
+      },
+      {
+       "list": "louder-than-war-2025",
+       "rank": 9
+      },
+      {
+       "list": "spectrum-culture-2025",
+       "rank": 9
+      },
+      {
+       "list": "the-independent-2025",
+       "rank": 14
+      },
+      {
+       "list": "northern-transmissions-2025",
+       "rank": 15
+      },
+      {
+       "list": "the-los-angeles-times-mikael-wood-2025",
+       "rank": 17
+      },
+      {
+       "list": "no-ripcord-2025",
+       "rank": 19
+      },
+      {
+       "list": "far-out-magazine-2025",
+       "rank": 23
+      },
+      {
+       "list": "popmatters-2025",
+       "rank": 25
+      },
+      {
+       "list": "slant-magazine-2025",
+       "rank": 30
+      },
+      {
+       "list": "flood-magazine-2025",
+       "rank": 43
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 51
+      },
+      {
+       "list": "uncut-magazine-2025",
+       "rank": 52
+      },
+      {
+       "list": "rolling-stone-2025",
+       "rank": 77
+      },
+      {
+       "list": "melodic-magazine-2025"
+      },
+      {
+       "list": "new-statesman-2025"
+      },
+      {
+       "list": "rough-trade-2025"
+      },
+      {
+       "list": "slate-carl-wilson-2025"
+      },
+      {
+       "list": "the-boston-globe-2025"
+      },
+      {
+       "list": "the-economist-2025"
+      },
+      {
+       "list": "vinyl-factory-2025"
+      },
+      {
+       "list": "vogue-2025"
+      }
+     ]
+    },
+    {
      "id": "2025:eusexua|fkatwigs",
      "title": "EUSEXUA",
      "artist": "FKA twigs",
@@ -25859,8 +26036,8 @@
      "genres": [
       "electronic"
      ],
-     "points": 163,
-     "lists": 50,
+     "points": 164,
+     "lists": 51,
      "top10": 20,
      "firsts": 1,
      "placements": [
@@ -26009,6 +26186,10 @@
        "rank": 34
       },
       {
+       "list": "musicomh-2025",
+       "rank": 34
+      },
+      {
        "list": "obscure-sound-2025",
        "rank": 39
       },
@@ -26071,8 +26252,8 @@
      "genres": [
       "hiphop"
      ],
-     "points": 160,
-     "lists": 39,
+     "points": 161,
+     "lists": 40,
      "top10": 20,
      "firsts": 1,
      "placements": [
@@ -26201,6 +26382,10 @@
        "rank": 26
       },
       {
+       "list": "musicomh-2025",
+       "rank": 28
+      },
+      {
        "list": "allmusic-2025"
       },
       {
@@ -26227,131 +26412,177 @@
      ]
     },
     {
-     "id": "2025:eurocountry|cmat",
-     "title": "EURO-COUNTRY",
-     "artist": "CMAT",
+     "id": "2025:westendgirl|lilyallen",
+     "title": "West End Girl",
+     "artist": "Lily Allen",
      "year": "2025",
-     "appleMusicID": "1802736479",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/66/2b/4e662be1-06af-1cae-0078-a271530691d3/199350041914.jpg/600x600bb.jpg",
+     "appleMusicID": "1846342052",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d7/d9/9e/d7d99eca-a4ec-80c1-afec-379a26af58c6/4099964193565.jpg/600x600bb.jpg",
      "genres": [
-      "indie"
+      "pop"
      ],
-     "points": 159,
-     "lists": 36,
-     "top10": 17,
-     "firsts": 3,
+     "points": 154,
+     "lists": 46,
+     "top10": 18,
+     "firsts": 2,
      "placements": [
       {
-       "list": "diy-magazine-2025",
+       "list": "the-forty-five-2025",
        "rank": 1
       },
       {
-       "list": "the-i-paper-emily-bootle-2025",
+       "list": "variety-chris-willman-2025",
        "rank": 1
       },
       {
-       "list": "the-skinny-2025",
-       "rank": 1
-      },
-      {
-       "list": "dork-2025",
-       "rank": 2
-      },
-      {
-       "list": "god-is-in-the-tv-2025",
-       "rank": 2
-      },
-      {
-       "list": "nialler9-niall-byrne-2025",
-       "rank": 2
-      },
-      {
-       "list": "the-guardian-2025",
-       "rank": 2
-      },
-      {
-       "list": "time-out-2025",
-       "rank": 2
-      },
-      {
-       "list": "mojo-magazine-2025",
+       "list": "mxdwn-2025",
        "rank": 3
       },
       {
-       "list": "nme-2025",
-       "rank": 4
-      },
-      {
-       "list": "paste-magazine-2025",
-       "rank": 4
-      },
-      {
-       "list": "the-forty-five-2025",
-       "rank": 4
-      },
-      {
-       "list": "brooklyn-vegan-2025",
-       "rank": 6
-      },
-      {
-       "list": "the-sunday-times-2025",
-       "rank": 7
-      },
-      {
-       "list": "clash-magazine-2025",
-       "rank": 9
-      },
-      {
-       "list": "louder-than-war-2025",
-       "rank": 9
-      },
-      {
-       "list": "spectrum-culture-2025",
-       "rank": 9
+       "list": "passerby-2025",
+       "rank": 3
       },
       {
        "list": "the-independent-2025",
-       "rank": 14
+       "rank": 3
       },
       {
-       "list": "northern-transmissions-2025",
-       "rank": 15
+       "list": "variety-steven-j-horowitz-2025",
+       "rank": 3
       },
       {
-       "list": "the-los-angeles-times-mikael-wood-2025",
-       "rank": 17
+       "list": "business-insider-callie-ahlgrim-2025",
+       "rank": 4
       },
       {
-       "list": "no-ripcord-2025",
-       "rank": 19
+       "list": "diy-magazine-2025",
+       "rank": 4
       },
       {
-       "list": "far-out-magazine-2025",
-       "rank": 23
+       "list": "harpers-bazaar-2025",
+       "rank": 4
       },
       {
-       "list": "popmatters-2025",
-       "rank": 25
+       "list": "the-sunday-times-2025",
+       "rank": 5
       },
       {
-       "list": "slant-magazine-2025",
-       "rank": 30
+       "list": "the-atlantic-spencer-kornhaber-2025",
+       "rank": 6
       },
       {
-       "list": "flood-magazine-2025",
-       "rank": 43
+       "list": "the-fader-2025",
+       "rank": 6
+      },
+      {
+       "list": "the-i-paper-emily-bootle-2025",
+       "rank": 6
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 7
+      },
+      {
+       "list": "the-skinny-2025",
+       "rank": 7
+      },
+      {
+       "list": "variety-thania-garcia-2025",
+       "rank": 7
+      },
+      {
+       "list": "the-observer-kitty-empire-2025",
+       "rank": 8
       },
       {
        "list": "under-the-radar-2025",
-       "rank": 51
+       "rank": 8
       },
       {
-       "list": "uncut-magazine-2025",
-       "rank": 52
+       "list": "albumism-2025",
+       "rank": 11
+      },
+      {
+       "list": "brooklyn-vegan-2025",
+       "rank": 11
+      },
+      {
+       "list": "flood-magazine-2025",
+       "rank": 11
+      },
+      {
+       "list": "time-out-2025",
+       "rank": 11
+      },
+      {
+       "list": "billboard-2025",
+       "rank": 12
+      },
+      {
+       "list": "drowned-in-sound-2025",
+       "rank": 12
+      },
+      {
+       "list": "god-is-in-the-tv-2025",
+       "rank": 13
+      },
+      {
+       "list": "nme-2025",
+       "rank": 13
+      },
+      {
+       "list": "yardbarker-evan-sawdey-2025",
+       "rank": 13
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 15
+      },
+      {
+       "list": "dork-2025",
+       "rank": 20
+      },
+      {
+       "list": "nialler9-niall-byrne-2025",
+       "rank": 20
+      },
+      {
+       "list": "the-los-angeles-times-mikael-wood-2025",
+       "rank": 21
+      },
+      {
+       "list": "clash-magazine-2025",
+       "rank": 26
       },
       {
        "list": "rolling-stone-2025",
-       "rank": 77
+       "rank": 33
+      },
+      {
+       "list": "beats-per-minute-2025",
+       "rank": 34
+      },
+      {
+       "list": "exclaim-2025",
+       "rank": 36
+      },
+      {
+       "list": "the-line-of-best-fit-2025",
+       "rank": 49
+      },
+      {
+       "list": "popmatters-2025",
+       "rank": 61
+      },
+      {
+       "list": "louder-than-war-2025",
+       "rank": 99
+      },
+      {
+       "list": "atwood-magazine-2025"
+      },
+      {
+       "list": "esquire-alan-light-2025"
       },
       {
        "list": "melodic-magazine-2025"
@@ -26360,19 +26591,13 @@
        "list": "new-statesman-2025"
       },
       {
-       "list": "rough-trade-2025"
-      },
-      {
-       "list": "slate-carl-wilson-2025"
-      },
-      {
-       "list": "the-boston-globe-2025"
+       "list": "new-york-magazine-craig-jenkins-2025"
       },
       {
        "list": "the-economist-2025"
       },
       {
-       "list": "vinyl-factory-2025"
+       "list": "the-philadelphia-inquirer-dan-deluca-2025"
       },
       {
        "list": "vogue-2025"
@@ -26732,195 +26957,6 @@
      ]
     },
     {
-     "id": "2025:westendgirl|lilyallen",
-     "title": "West End Girl",
-     "artist": "Lily Allen",
-     "year": "2025",
-     "appleMusicID": "1846342052",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d7/d9/9e/d7d99eca-a4ec-80c1-afec-379a26af58c6/4099964193565.jpg/600x600bb.jpg",
-     "genres": [
-      "pop"
-     ],
-     "points": 151,
-     "lists": 45,
-     "top10": 18,
-     "firsts": 2,
-     "placements": [
-      {
-       "list": "the-forty-five-2025",
-       "rank": 1
-      },
-      {
-       "list": "variety-chris-willman-2025",
-       "rank": 1
-      },
-      {
-       "list": "mxdwn-2025",
-       "rank": 3
-      },
-      {
-       "list": "passerby-2025",
-       "rank": 3
-      },
-      {
-       "list": "the-independent-2025",
-       "rank": 3
-      },
-      {
-       "list": "variety-steven-j-horowitz-2025",
-       "rank": 3
-      },
-      {
-       "list": "business-insider-callie-ahlgrim-2025",
-       "rank": 4
-      },
-      {
-       "list": "diy-magazine-2025",
-       "rank": 4
-      },
-      {
-       "list": "harpers-bazaar-2025",
-       "rank": 4
-      },
-      {
-       "list": "the-sunday-times-2025",
-       "rank": 5
-      },
-      {
-       "list": "the-atlantic-spencer-kornhaber-2025",
-       "rank": 6
-      },
-      {
-       "list": "the-fader-2025",
-       "rank": 6
-      },
-      {
-       "list": "the-i-paper-emily-bootle-2025",
-       "rank": 6
-      },
-      {
-       "list": "the-guardian-2025",
-       "rank": 7
-      },
-      {
-       "list": "the-skinny-2025",
-       "rank": 7
-      },
-      {
-       "list": "variety-thania-garcia-2025",
-       "rank": 7
-      },
-      {
-       "list": "the-observer-kitty-empire-2025",
-       "rank": 8
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 8
-      },
-      {
-       "list": "albumism-2025",
-       "rank": 11
-      },
-      {
-       "list": "brooklyn-vegan-2025",
-       "rank": 11
-      },
-      {
-       "list": "flood-magazine-2025",
-       "rank": 11
-      },
-      {
-       "list": "time-out-2025",
-       "rank": 11
-      },
-      {
-       "list": "billboard-2025",
-       "rank": 12
-      },
-      {
-       "list": "drowned-in-sound-2025",
-       "rank": 12
-      },
-      {
-       "list": "god-is-in-the-tv-2025",
-       "rank": 13
-      },
-      {
-       "list": "nme-2025",
-       "rank": 13
-      },
-      {
-       "list": "yardbarker-evan-sawdey-2025",
-       "rank": 13
-      },
-      {
-       "list": "dork-2025",
-       "rank": 20
-      },
-      {
-       "list": "nialler9-niall-byrne-2025",
-       "rank": 20
-      },
-      {
-       "list": "the-los-angeles-times-mikael-wood-2025",
-       "rank": 21
-      },
-      {
-       "list": "clash-magazine-2025",
-       "rank": 26
-      },
-      {
-       "list": "rolling-stone-2025",
-       "rank": 33
-      },
-      {
-       "list": "beats-per-minute-2025",
-       "rank": 34
-      },
-      {
-       "list": "exclaim-2025",
-       "rank": 36
-      },
-      {
-       "list": "the-line-of-best-fit-2025",
-       "rank": 49
-      },
-      {
-       "list": "popmatters-2025",
-       "rank": 61
-      },
-      {
-       "list": "louder-than-war-2025",
-       "rank": 99
-      },
-      {
-       "list": "atwood-magazine-2025"
-      },
-      {
-       "list": "esquire-alan-light-2025"
-      },
-      {
-       "list": "melodic-magazine-2025"
-      },
-      {
-       "list": "new-statesman-2025"
-      },
-      {
-       "list": "new-york-magazine-craig-jenkins-2025"
-      },
-      {
-       "list": "the-economist-2025"
-      },
-      {
-       "list": "the-philadelphia-inquirer-dan-deluca-2025"
-      },
-      {
-       "list": "vogue-2025"
-      }
-     ]
-    },
-    {
      "id": "2025:chokeenough|oklou",
      "title": "choke enough",
      "artist": "Oklou",
@@ -27097,8 +27133,8 @@
      "genres": [
       "rock"
      ],
-     "points": 143,
-     "lists": 44,
+     "points": 144,
+     "lists": 45,
      "top10": 14,
      "firsts": 2,
      "placements": [
@@ -27211,6 +27247,10 @@
        "rank": 26
       },
       {
+       "list": "musicomh-2025",
+       "rank": 29
+      },
+      {
        "list": "rolling-stone-2025",
        "rank": 31
       },
@@ -27264,6 +27304,158 @@
       },
       {
        "list": "uproxx-steven-hyden-2025"
+      },
+      {
+       "list": "vogue-2025"
+      }
+     ]
+    },
+    {
+     "id": "2025:addison|addisonrae",
+     "title": "Addison",
+     "artist": "Addison Rae",
+     "year": "2025",
+     "appleMusicID": "1809015416",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cf/4a/e3/cf4ae3c9-3420-6021-f059-cc6c87cf11b2/196872958249.jpg/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
+     "points": 131,
+     "lists": 35,
+     "top10": 14,
+     "firsts": 2,
+     "placements": [
+      {
+       "list": "the-fader-2025",
+       "rank": 1
+      },
+      {
+       "list": "the-washington-post-chris-richards-2025",
+       "rank": 1
+      },
+      {
+       "list": "nme-2025",
+       "rank": 2
+      },
+      {
+       "list": "variety-thania-garcia-2025",
+       "rank": 2
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 4
+      },
+      {
+       "list": "passerby-2025",
+       "rank": 5
+      },
+      {
+       "list": "slant-magazine-2025",
+       "rank": 5
+      },
+      {
+       "list": "dork-2025",
+       "rank": 6
+      },
+      {
+       "list": "the-independent-2025",
+       "rank": 6
+      },
+      {
+       "list": "time-out-2025",
+       "rank": 6
+      },
+      {
+       "list": "business-insider-callie-ahlgrim-2025",
+       "rank": 7
+      },
+      {
+       "list": "harpers-bazaar-2025",
+       "rank": 7
+      },
+      {
+       "list": "the-new-york-times-jon-caramanica-2025",
+       "rank": 7
+      },
+      {
+       "list": "the-forty-five-2025",
+       "rank": 9
+      },
+      {
+       "list": "billboard-2025",
+       "rank": 11
+      },
+      {
+       "list": "dazed-2025",
+       "rank": 11
+      },
+      {
+       "list": "pitchfork-2025",
+       "rank": 12
+      },
+      {
+       "list": "rolling-stone-2025",
+       "rank": 12
+      },
+      {
+       "list": "the-new-yorker-amanda-petrusich-2025",
+       "rank": 14
+      },
+      {
+       "list": "stereogum-2025",
+       "rank": 17
+      },
+      {
+       "list": "popmatters-2025",
+       "rank": 18
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 20
+      },
+      {
+       "list": "our-culture-2025",
+       "rank": 21
+      },
+      {
+       "list": "drowned-in-sound-2025",
+       "rank": 23
+      },
+      {
+       "list": "loud-and-quiet-2025",
+       "rank": 25
+      },
+      {
+       "list": "clash-magazine-2025",
+       "rank": 40
+      },
+      {
+       "list": "paste-magazine-2025",
+       "rank": 45
+      },
+      {
+       "list": "exclaim-2025",
+       "rank": 50
+      },
+      {
+       "list": "the-alternative-2025",
+       "rank": 50
+      },
+      {
+       "list": "the-line-of-best-fit-2025",
+       "rank": 50
+      },
+      {
+       "list": "associated-press-2025"
+      },
+      {
+       "list": "atwood-magazine-2025"
+      },
+      {
+       "list": "melodic-magazine-2025"
+      },
+      {
+       "list": "the-economist-2025"
       },
       {
        "list": "vogue-2025"
@@ -27441,150 +27633,174 @@
      ]
     },
     {
-     "id": "2025:addison|addisonrae",
-     "title": "Addison",
-     "artist": "Addison Rae",
+     "id": "2025:essexhoney|bloodorange",
+     "title": "Essex Honey",
+     "artist": "Blood Orange",
      "year": "2025",
-     "appleMusicID": "1809015416",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cf/4a/e3/cf4ae3c9-3420-6021-f059-cc6c87cf11b2/196872958249.jpg/600x600bb.jpg",
+     "appleMusicID": "1825903903",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/15/b5/61/15b56142-10d6-f9d3-f29d-e0e0d123061d/196873161457.jpg/600x600bb.jpg",
      "genres": [
-      "pop"
+      "indie"
      ],
-     "points": 128,
-     "lists": 34,
+     "points": 125,
+     "lists": 40,
      "top10": 14,
-     "firsts": 2,
+     "firsts": 1,
      "placements": [
       {
-       "list": "the-fader-2025",
+       "list": "les-inrockuptibles-2025",
        "rank": 1
-      },
-      {
-       "list": "the-washington-post-chris-richards-2025",
-       "rank": 1
-      },
-      {
-       "list": "nme-2025",
-       "rank": 2
-      },
-      {
-       "list": "variety-thania-garcia-2025",
-       "rank": 2
-      },
-      {
-       "list": "the-guardian-2025",
-       "rank": 4
       },
       {
        "list": "passerby-2025",
-       "rank": 5
-      },
-      {
-       "list": "slant-magazine-2025",
-       "rank": 5
-      },
-      {
-       "list": "dork-2025",
-       "rank": 6
-      },
-      {
-       "list": "the-independent-2025",
-       "rank": 6
-      },
-      {
-       "list": "time-out-2025",
-       "rank": 6
-      },
-      {
-       "list": "business-insider-callie-ahlgrim-2025",
-       "rank": 7
-      },
-      {
-       "list": "harpers-bazaar-2025",
-       "rank": 7
-      },
-      {
-       "list": "the-new-york-times-jon-caramanica-2025",
-       "rank": 7
-      },
-      {
-       "list": "the-forty-five-2025",
-       "rank": 9
-      },
-      {
-       "list": "billboard-2025",
-       "rank": 11
-      },
-      {
-       "list": "dazed-2025",
-       "rank": 11
-      },
-      {
-       "list": "pitchfork-2025",
-       "rank": 12
-      },
-      {
-       "list": "rolling-stone-2025",
-       "rank": 12
-      },
-      {
-       "list": "the-new-yorker-amanda-petrusich-2025",
-       "rank": 14
-      },
-      {
-       "list": "stereogum-2025",
-       "rank": 17
-      },
-      {
-       "list": "popmatters-2025",
-       "rank": 18
-      },
-      {
-       "list": "our-culture-2025",
-       "rank": 21
-      },
-      {
-       "list": "drowned-in-sound-2025",
-       "rank": 23
-      },
-      {
-       "list": "loud-and-quiet-2025",
-       "rank": 25
+       "rank": 2
       },
       {
        "list": "clash-magazine-2025",
-       "rank": 40
+       "rank": 3
       },
       {
-       "list": "paste-magazine-2025",
-       "rank": 45
+       "list": "the-guardian-2025",
+       "rank": 3
+      },
+      {
+       "list": "time-magazine-jenn-pelly-2025",
+       "rank": 3
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 4
+      },
+      {
+       "list": "northern-transmissions-2025",
+       "rank": 4
+      },
+      {
+       "list": "harpers-bazaar-2025",
+       "rank": 6
+      },
+      {
+       "list": "dazed-2025",
+       "rank": 7
+      },
+      {
+       "list": "the-i-paper-emily-bootle-2025",
+       "rank": 7
+      },
+      {
+       "list": "mondo-sonoro-2025",
+       "rank": 8
+      },
+      {
+       "list": "consequence-2025",
+       "rank": 9
+      },
+      {
+       "list": "variety-jem-aswad-2025",
+       "rank": 9
+      },
+      {
+       "list": "loud-and-quiet-2025",
+       "rank": 10
+      },
+      {
+       "list": "business-insider-callie-ahlgrim-2025",
+       "rank": 11
+      },
+      {
+       "list": "nme-2025",
+       "rank": 15
+      },
+      {
+       "list": "the-skinny-2025",
+       "rank": 16
+      },
+      {
+       "list": "diy-magazine-2025",
+       "rank": 19
+      },
+      {
+       "list": "crack-magazine-2025",
+       "rank": 20
+      },
+      {
+       "list": "time-out-2025",
+       "rank": 21
+      },
+      {
+       "list": "billboard-2025",
+       "rank": 24
+      },
+      {
+       "list": "pitchfork-2025",
+       "rank": 24
       },
       {
        "list": "exclaim-2025",
-       "rank": 50
+       "rank": 25
       },
       {
-       "list": "the-alternative-2025",
-       "rank": 50
+       "list": "beats-per-minute-2025",
+       "rank": 28
       },
       {
-       "list": "the-line-of-best-fit-2025",
-       "rank": 50
+       "list": "far-out-magazine-2025",
+       "rank": 31
       },
       {
-       "list": "associated-press-2025"
+       "list": "our-culture-2025",
+       "rank": 31
       },
       {
-       "list": "atwood-magazine-2025"
+       "list": "popmatters-2025",
+       "rank": 34
+      },
+      {
+       "list": "mxdwn-2025",
+       "rank": 37
+      },
+      {
+       "list": "the-fader-2025",
+       "rank": 37
+      },
+      {
+       "list": "dork-2025",
+       "rank": 39
+      },
+      {
+       "list": "slant-magazine-2025",
+       "rank": 45
+      },
+      {
+       "list": "stereogum-2025",
+       "rank": 45
+      },
+      {
+       "list": "paste-magazine-2025",
+       "rank": 46
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 46
+      },
+      {
+       "list": "uncut-magazine-2025",
+       "rank": 49
+      },
+      {
+       "list": "allmusic-2025"
       },
       {
        "list": "melodic-magazine-2025"
       },
       {
-       "list": "the-economist-2025"
+       "list": "new-york-magazine-craig-jenkins-2025"
       },
       {
-       "list": "vogue-2025"
+       "list": "the-bitter-southerner-2025"
+      },
+      {
+       "list": "vinyl-factory-2025"
       }
      ]
     },
@@ -27749,174 +27965,6 @@
      ]
     },
     {
-     "id": "2025:essexhoney|bloodorange",
-     "title": "Essex Honey",
-     "artist": "Blood Orange",
-     "year": "2025",
-     "appleMusicID": "1825903903",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/15/b5/61/15b56142-10d6-f9d3-f29d-e0e0d123061d/196873161457.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 120,
-     "lists": 39,
-     "top10": 13,
-     "firsts": 1,
-     "placements": [
-      {
-       "list": "les-inrockuptibles-2025",
-       "rank": 1
-      },
-      {
-       "list": "passerby-2025",
-       "rank": 2
-      },
-      {
-       "list": "clash-magazine-2025",
-       "rank": 3
-      },
-      {
-       "list": "the-guardian-2025",
-       "rank": 3
-      },
-      {
-       "list": "time-magazine-jenn-pelly-2025",
-       "rank": 3
-      },
-      {
-       "list": "northern-transmissions-2025",
-       "rank": 4
-      },
-      {
-       "list": "harpers-bazaar-2025",
-       "rank": 6
-      },
-      {
-       "list": "dazed-2025",
-       "rank": 7
-      },
-      {
-       "list": "the-i-paper-emily-bootle-2025",
-       "rank": 7
-      },
-      {
-       "list": "mondo-sonoro-2025",
-       "rank": 8
-      },
-      {
-       "list": "consequence-2025",
-       "rank": 9
-      },
-      {
-       "list": "variety-jem-aswad-2025",
-       "rank": 9
-      },
-      {
-       "list": "loud-and-quiet-2025",
-       "rank": 10
-      },
-      {
-       "list": "business-insider-callie-ahlgrim-2025",
-       "rank": 11
-      },
-      {
-       "list": "nme-2025",
-       "rank": 15
-      },
-      {
-       "list": "the-skinny-2025",
-       "rank": 16
-      },
-      {
-       "list": "diy-magazine-2025",
-       "rank": 19
-      },
-      {
-       "list": "crack-magazine-2025",
-       "rank": 20
-      },
-      {
-       "list": "time-out-2025",
-       "rank": 21
-      },
-      {
-       "list": "billboard-2025",
-       "rank": 24
-      },
-      {
-       "list": "pitchfork-2025",
-       "rank": 24
-      },
-      {
-       "list": "exclaim-2025",
-       "rank": 25
-      },
-      {
-       "list": "beats-per-minute-2025",
-       "rank": 28
-      },
-      {
-       "list": "far-out-magazine-2025",
-       "rank": 31
-      },
-      {
-       "list": "our-culture-2025",
-       "rank": 31
-      },
-      {
-       "list": "popmatters-2025",
-       "rank": 34
-      },
-      {
-       "list": "mxdwn-2025",
-       "rank": 37
-      },
-      {
-       "list": "the-fader-2025",
-       "rank": 37
-      },
-      {
-       "list": "dork-2025",
-       "rank": 39
-      },
-      {
-       "list": "slant-magazine-2025",
-       "rank": 45
-      },
-      {
-       "list": "stereogum-2025",
-       "rank": 45
-      },
-      {
-       "list": "paste-magazine-2025",
-       "rank": 46
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 46
-      },
-      {
-       "list": "uncut-magazine-2025",
-       "rank": 49
-      },
-      {
-       "list": "allmusic-2025"
-      },
-      {
-       "list": "melodic-magazine-2025"
-      },
-      {
-       "list": "new-york-magazine-craig-jenkins-2025"
-      },
-      {
-       "list": "the-bitter-southerner-2025"
-      },
-      {
-       "list": "vinyl-factory-2025"
-      }
-     ]
-    },
-    {
      "id": "2025:moisturizer|wetleg",
      "title": "moisturizer",
      "artist": "Wet Leg",
@@ -27926,8 +27974,8 @@
      "genres": [
       "indie"
      ],
-     "points": 109,
-     "lists": 38,
+     "points": 110,
+     "lists": 39,
      "top10": 13,
      "firsts": 0,
      "placements": [
@@ -28036,6 +28084,10 @@
        "rank": 27
       },
       {
+       "list": "musicomh-2025",
+       "rank": 30
+      },
+      {
        "list": "our-culture-2025",
        "rank": 33
       },
@@ -28089,9 +28141,9 @@
      "genres": [
       "indie"
      ],
-     "points": 105,
-     "lists": 34,
-     "top10": 8,
+     "points": 110,
+     "lists": 35,
+     "top10": 9,
      "firsts": 3,
      "placements": [
       {
@@ -28117,6 +28169,10 @@
       {
        "list": "far-out-magazine-2025",
        "rank": 4
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 5
       },
       {
        "list": "albumism-2025",
@@ -28380,8 +28436,8 @@
      "genres": [
       "hiphop"
      ],
-     "points": 88,
-     "lists": 33,
+     "points": 91,
+     "lists": 34,
      "top10": 7,
      "firsts": 0,
      "placements": [
@@ -28440,6 +28496,10 @@
       {
        "list": "yardbarker-evan-sawdey-2025",
        "rank": 18
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 19
       },
       {
        "list": "no-ripcord-2025",
@@ -28523,8 +28583,8 @@
      "genres": [
       "pop"
      ],
-     "points": 75,
-     "lists": 28,
+     "points": 78,
+     "lists": 29,
      "top10": 8,
      "firsts": 0,
      "placements": [
@@ -28563,6 +28623,10 @@
       {
        "list": "the-new-yorker-amanda-petrusich-2025",
        "rank": 11
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 14
       },
       {
        "list": "the-los-angeles-times-mikael-wood-2025",
@@ -28843,6 +28907,104 @@
      ]
     },
     {
+     "id": "2025:iconoclasts|annavonhausswolff",
+     "title": "Iconoclasts",
+     "artist": "Anna von Hausswolff",
+     "year": "2025",
+     "appleMusicID": "1830987314",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/27/d6/5927d65e-3dca-38d2-6f51-c71c4cc79aa7/8721215682714.png/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 73,
+     "lists": 21,
+     "top10": 5,
+     "firsts": 3,
+     "placements": [
+      {
+       "list": "new-bands-for-old-heads-gabbie-2025",
+       "rank": 1
+      },
+      {
+       "list": "spectrum-culture-2025",
+       "rank": 1
+      },
+      {
+       "list": "the-line-of-best-fit-2025",
+       "rank": 1
+      },
+      {
+       "list": "no-ripcord-2025",
+       "rank": 2
+      },
+      {
+       "list": "the-atlantic-spencer-kornhaber-2025",
+       "rank": 7
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 11
+      },
+      {
+       "list": "still-listening-2025",
+       "rank": 11
+      },
+      {
+       "list": "drowned-in-sound-2025",
+       "rank": 18
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 18
+      },
+      {
+       "list": "northern-transmissions-2025",
+       "rank": 19
+      },
+      {
+       "list": "mxdwn-2025",
+       "rank": 20
+      },
+      {
+       "list": "loud-and-quiet-2025",
+       "rank": 21
+      },
+      {
+       "list": "our-culture-2025",
+       "rank": 26
+      },
+      {
+       "list": "paste-magazine-2025",
+       "rank": 26
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 36
+      },
+      {
+       "list": "beats-per-minute-2025",
+       "rank": 37
+      },
+      {
+       "list": "brooklyn-vegan-2025",
+       "rank": 40
+      },
+      {
+       "list": "the-quietus-2025",
+       "rank": 90
+      },
+      {
+       "list": "allmusic-2025"
+      },
+      {
+       "list": "rough-trade-2025"
+      },
+      {
+       "list": "the-needle-drop-anthony-fantano-2025"
+      }
+     ]
+    },
+    {
      "id": "2025:itsabeautifulplace|waterfromyoureyes",
      "title": "It's a Beautiful Place",
      "artist": "Water From Your Eyes",
@@ -28964,100 +29126,6 @@
       },
       {
        "list": "vogue-2025"
-      }
-     ]
-    },
-    {
-     "id": "2025:iconoclasts|annavonhausswolff",
-     "title": "Iconoclasts",
-     "artist": "Anna von Hausswolff",
-     "year": "2025",
-     "appleMusicID": "1830987314",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/27/d6/5927d65e-3dca-38d2-6f51-c71c4cc79aa7/8721215682714.png/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 70,
-     "lists": 20,
-     "top10": 5,
-     "firsts": 3,
-     "placements": [
-      {
-       "list": "new-bands-for-old-heads-gabbie-2025",
-       "rank": 1
-      },
-      {
-       "list": "spectrum-culture-2025",
-       "rank": 1
-      },
-      {
-       "list": "the-line-of-best-fit-2025",
-       "rank": 1
-      },
-      {
-       "list": "no-ripcord-2025",
-       "rank": 2
-      },
-      {
-       "list": "the-atlantic-spencer-kornhaber-2025",
-       "rank": 7
-      },
-      {
-       "list": "still-listening-2025",
-       "rank": 11
-      },
-      {
-       "list": "drowned-in-sound-2025",
-       "rank": 18
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 18
-      },
-      {
-       "list": "northern-transmissions-2025",
-       "rank": 19
-      },
-      {
-       "list": "mxdwn-2025",
-       "rank": 20
-      },
-      {
-       "list": "loud-and-quiet-2025",
-       "rank": 21
-      },
-      {
-       "list": "our-culture-2025",
-       "rank": 26
-      },
-      {
-       "list": "paste-magazine-2025",
-       "rank": 26
-      },
-      {
-       "list": "the-guardian-2025",
-       "rank": 36
-      },
-      {
-       "list": "beats-per-minute-2025",
-       "rank": 37
-      },
-      {
-       "list": "brooklyn-vegan-2025",
-       "rank": 40
-      },
-      {
-       "list": "the-quietus-2025",
-       "rank": 90
-      },
-      {
-       "list": "allmusic-2025"
-      },
-      {
-       "list": "rough-trade-2025"
-      },
-      {
-       "list": "the-needle-drop-anthony-fantano-2025"
       }
      ]
     },
@@ -29271,6 +29339,132 @@
      ]
     },
     {
+     "id": "2025:phoneticsonandon|horsegirl",
+     "title": "Phonetics On and On",
+     "artist": "Horsegirl",
+     "year": "2025",
+     "appleMusicID": "1775962947",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/47/a4/47/47a4476a-6884-642c-ef94-8de52645467d/191401210072.png/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 67,
+     "lists": 29,
+     "top10": 4,
+     "firsts": 2,
+     "placements": [
+      {
+       "list": "sound-opinions-greg-kot-2025",
+       "rank": 1
+      },
+      {
+       "list": "sound-opinions-jim-derogatis-2025",
+       "rank": 1
+      },
+      {
+       "list": "magnet-magazine-2025",
+       "rank": 2
+      },
+      {
+       "list": "paste-magazine-2025",
+       "rank": 9
+      },
+      {
+       "list": "nialler9-niall-byrne-2025",
+       "rank": 12
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 17
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 18
+      },
+      {
+       "list": "the-fire-note-2025",
+       "rank": 18
+      },
+      {
+       "list": "drowned-in-sound-2025",
+       "rank": 19
+      },
+      {
+       "list": "flood-magazine-2025",
+       "rank": 22
+      },
+      {
+       "list": "les-inrockuptibles-2025",
+       "rank": 23
+      },
+      {
+       "list": "uncut-magazine-2025",
+       "rank": 25
+      },
+      {
+       "list": "kcrw-2025",
+       "rank": 26
+      },
+      {
+       "list": "mojo-magazine-2025",
+       "rank": 26
+      },
+      {
+       "list": "crack-magazine-2025",
+       "rank": 29
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 31
+      },
+      {
+       "list": "gorilla-vs-bear-2025",
+       "rank": 33
+      },
+      {
+       "list": "the-alternative-2025",
+       "rank": 37
+      },
+      {
+       "list": "rolling-stone-2025",
+       "rank": 39
+      },
+      {
+       "list": "the-needle-drop-anthony-fantano-2025",
+       "rank": 47
+      },
+      {
+       "list": "beats-per-minute-2025",
+       "rank": 49
+      },
+      {
+       "list": "our-culture-2025",
+       "rank": 51
+      },
+      {
+       "list": "allmusic-2025"
+      },
+      {
+       "list": "alternative-press-magazine-2025"
+      },
+      {
+       "list": "rough-trade-2025"
+      },
+      {
+       "list": "the-new-york-times-lindsay-zoladz-2025"
+      },
+      {
+       "list": "the-wall-street-journal-mark-richardson-2025"
+      },
+      {
+       "list": "the-yellow-button-kelsie-herzog-2025"
+      },
+      {
+       "list": "uproxx-steven-hyden-2025"
+      }
+     ]
+    },
+    {
      "id": "2025:privatemusic|deftones",
      "title": "private music",
      "artist": "Deftones",
@@ -29399,124 +29593,114 @@
      ]
     },
     {
-     "id": "2025:phoneticsonandon|horsegirl",
-     "title": "Phonetics On and On",
-     "artist": "Horsegirl",
+     "id": "2025:bpm|sudanarchives",
+     "title": "THE BPM",
+     "artist": "Sudan Archives",
      "year": "2025",
-     "appleMusicID": "1775962947",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/47/a4/47/47a4476a-6884-642c-ef94-8de52645467d/191401210072.png/600x600bb.jpg",
+     "appleMusicID": "1820509805",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3b/de/a3/3bdea3c0-d1c8-3b5c-fa2b-2ab0d5df15c3/2077.jpg/600x600bb.jpg",
      "genres": [
-      "indie"
+      "electronic"
      ],
-     "points": 64,
-     "lists": 28,
-     "top10": 4,
-     "firsts": 2,
+     "points": 66,
+     "lists": 25,
+     "top10": 7,
+     "firsts": 0,
      "placements": [
       {
-       "list": "sound-opinions-greg-kot-2025",
-       "rank": 1
+       "list": "yardbarker-evan-sawdey-2025",
+       "rank": 4
       },
       {
-       "list": "sound-opinions-jim-derogatis-2025",
-       "rank": 1
+       "list": "slant-magazine-2025",
+       "rank": 7
       },
       {
-       "list": "magnet-magazine-2025",
-       "rank": 2
-      },
-      {
-       "list": "paste-magazine-2025",
+       "list": "entertainment-weekly-2025",
        "rank": 9
       },
       {
-       "list": "nialler9-niall-byrne-2025",
-       "rank": 12
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 17
-      },
-      {
-       "list": "the-fire-note-2025",
-       "rank": 18
-      },
-      {
-       "list": "drowned-in-sound-2025",
-       "rank": 19
-      },
-      {
        "list": "flood-magazine-2025",
-       "rank": 22
+       "rank": 9
       },
       {
-       "list": "les-inrockuptibles-2025",
-       "rank": 23
+       "list": "musicomh-2025",
+       "rank": 9
       },
       {
-       "list": "uncut-magazine-2025",
-       "rank": 25
+       "list": "time-out-2025",
+       "rank": 9
       },
       {
-       "list": "kcrw-2025",
-       "rank": 26
+       "list": "treble-2025",
+       "rank": 9
       },
       {
-       "list": "mojo-magazine-2025",
-       "rank": 26
-      },
-      {
-       "list": "crack-magazine-2025",
-       "rank": 29
-      },
-      {
-       "list": "the-guardian-2025",
-       "rank": 31
-      },
-      {
-       "list": "gorilla-vs-bear-2025",
-       "rank": 33
-      },
-      {
-       "list": "the-alternative-2025",
-       "rank": 37
-      },
-      {
-       "list": "rolling-stone-2025",
-       "rank": 39
-      },
-      {
-       "list": "the-needle-drop-anthony-fantano-2025",
-       "rank": 47
+       "list": "pitchfork-2025",
+       "rank": 13
       },
       {
        "list": "beats-per-minute-2025",
-       "rank": 49
+       "rank": 18
+      },
+      {
+       "list": "sound-opinions-greg-kot-2025",
+       "rank": 18
+      },
+      {
+       "list": "paste-magazine-2025",
+       "rank": 21
+      },
+      {
+       "list": "drowned-in-sound-2025",
+       "rank": 22
+      },
+      {
+       "list": "popmatters-2025",
+       "rank": 26
       },
       {
        "list": "our-culture-2025",
-       "rank": 51
+       "rank": 28
+      },
+      {
+       "list": "stereogum-2025",
+       "rank": 30
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 39
+      },
+      {
+       "list": "northern-transmissions-2025",
+       "rank": 40
+      },
+      {
+       "list": "clash-magazine-2025",
+       "rank": 43
+      },
+      {
+       "list": "the-fader-2025",
+       "rank": 45
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 76
       },
       {
        "list": "allmusic-2025"
       },
       {
-       "list": "alternative-press-magazine-2025"
+       "list": "associated-press-2025"
       },
       {
-       "list": "rough-trade-2025"
+       "list": "glide-magazine-2025"
       },
       {
-       "list": "the-new-york-times-lindsay-zoladz-2025"
+       "list": "slate-carl-wilson-2025"
       },
       {
-       "list": "the-wall-street-journal-mark-richardson-2025"
-      },
-      {
-       "list": "the-yellow-button-kelsie-herzog-2025"
-      },
-      {
-       "list": "uproxx-steven-hyden-2025"
+       "list": "the-needle-drop-anthony-fantano-2025"
       }
      ]
     },
@@ -29622,110 +29806,206 @@
      ]
     },
     {
-     "id": "2025:bpm|sudanarchives",
-     "title": "THE BPM",
-     "artist": "Sudan Archives",
+     "id": "2025:artofloving|oliviadean",
+     "title": "The Art of Loving",
+     "artist": "Olivia Dean",
      "year": "2025",
-     "appleMusicID": "1820509805",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3b/de/a3/3bdea3c0-d1c8-3b5c-fa2b-2ab0d5df15c3/2077.jpg/600x600bb.jpg",
+     "appleMusicID": "1817609404",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/600x600bb.jpg",
      "genres": [
-      "electronic"
+      "pop"
      ],
-     "points": 61,
+     "points": 62,
      "lists": 24,
-     "top10": 6,
+     "top10": 3,
      "firsts": 0,
      "placements": [
       {
-       "list": "yardbarker-evan-sawdey-2025",
-       "rank": 4
-      },
-      {
-       "list": "slant-magazine-2025",
-       "rank": 7
+       "list": "billboard-2025",
+       "rank": 5
       },
       {
        "list": "entertainment-weekly-2025",
+       "rank": 8
+      },
+      {
+       "list": "the-i-paper-emily-bootle-2025",
        "rank": 9
       },
       {
-       "list": "flood-magazine-2025",
-       "rank": 9
+       "list": "diy-magazine-2025",
+       "rank": 11
       },
       {
-       "list": "time-out-2025",
-       "rank": 9
+       "list": "harpers-bazaar-2025",
+       "rank": 11
       },
       {
-       "list": "treble-2025",
-       "rank": 9
+       "list": "exclaim-2025",
+       "rank": 12
       },
       {
-       "list": "pitchfork-2025",
-       "rank": 13
+       "list": "dork-2025",
+       "rank": 15
       },
       {
-       "list": "beats-per-minute-2025",
+       "list": "nme-2025",
        "rank": 18
       },
       {
-       "list": "sound-opinions-greg-kot-2025",
-       "rank": 18
+       "list": "rolling-stone-2025",
+       "rank": 19
       },
       {
-       "list": "paste-magazine-2025",
+       "list": "the-forty-five-2025",
        "rank": 21
       },
       {
-       "list": "drowned-in-sound-2025",
-       "rank": 22
+       "list": "musicomh-2025",
+       "rank": 24
       },
       {
-       "list": "popmatters-2025",
-       "rank": 26
+       "list": "the-sunday-times-2025",
+       "rank": 25
       },
       {
-       "list": "our-culture-2025",
+       "list": "complex-2025",
        "rank": 28
       },
       {
-       "list": "stereogum-2025",
-       "rank": 30
+       "list": "the-guardian-2025",
+       "rank": 37
       },
       {
-       "list": "the-guardian-2025",
+       "list": "mondo-sonoro-2025",
        "rank": 39
       },
       {
-       "list": "northern-transmissions-2025",
-       "rank": 40
-      },
-      {
        "list": "clash-magazine-2025",
-       "rank": 43
+       "rank": 47
       },
       {
        "list": "the-fader-2025",
-       "rank": 45
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 76
+       "rank": 47
       },
       {
        "list": "allmusic-2025"
       },
       {
-       "list": "associated-press-2025"
+       "list": "atwood-magazine-2025"
       },
       {
-       "list": "glide-magazine-2025"
+       "list": "essence-2025"
       },
       {
-       "list": "slate-carl-wilson-2025"
+       "list": "huffpost-2025"
       },
       {
-       "list": "the-needle-drop-anthony-fantano-2025"
+       "list": "melodic-magazine-2025"
+      },
+      {
+       "list": "rough-trade-2025"
+      },
+      {
+       "list": "vogue-2025"
+      }
+     ]
+    },
+    {
+     "id": "2025:thatsshowbizbaby|jade",
+     "title": "THAT'S SHOWBIZ BABY!",
+     "artist": "JADE",
+     "year": "2025",
+     "appleMusicID": "1813142774",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ee/25/ef/ee25ef48-9c5a-1899-cb2f-f3884bc5a15a/196873087917.jpg/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
+     "points": 62,
+     "lists": 21,
+     "top10": 5,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-forty-five-2025",
+       "rank": 3
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 8
+      },
+      {
+       "list": "the-fader-2025",
+       "rank": 8
+      },
+      {
+       "list": "the-new-york-times-lindsay-zoladz-2025",
+       "rank": 8
+      },
+      {
+       "list": "business-insider-callie-ahlgrim-2025",
+       "rank": 9
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 11
+      },
+      {
+       "list": "diy-magazine-2025",
+       "rank": 14
+      },
+      {
+       "list": "dork-2025",
+       "rank": 14
+      },
+      {
+       "list": "nme-2025",
+       "rank": 17
+      },
+      {
+       "list": "the-independent-2025",
+       "rank": 17
+      },
+      {
+       "list": "time-out-2025",
+       "rank": 17
+      },
+      {
+       "list": "stereogum-2025",
+       "rank": 21
+      },
+      {
+       "list": "rolling-stone-2025",
+       "rank": 22
+      },
+      {
+       "list": "the-sunday-times-2025",
+       "rank": 24
+      },
+      {
+       "list": "yardbarker-evan-sawdey-2025",
+       "rank": 25
+      },
+      {
+       "list": "slant-magazine-2025",
+       "rank": 41
+      },
+      {
+       "list": "popmatters-2025",
+       "rank": 46
+      },
+      {
+       "list": "the-quietus-2025",
+       "rank": 88
+      },
+      {
+       "list": "allmusic-2025"
+      },
+      {
+       "list": "huffpost-2025"
+      },
+      {
+       "list": "the-boston-globe-2025"
       }
      ]
     },
@@ -29739,8 +30019,8 @@
      "genres": [
       "indie"
      ],
-     "points": 60,
-     "lists": 19,
+     "points": 61,
+     "lists": 20,
      "top10": 6,
      "firsts": 0,
      "placements": [
@@ -29801,6 +30081,10 @@
        "rank": 45
       },
       {
+       "list": "musicomh-2025",
+       "rank": 50
+      },
+      {
        "list": "rolling-stone-2025",
        "rank": 65
       },
@@ -29819,108 +30103,6 @@
      ]
     },
     {
-     "id": "2025:artofloving|oliviadean",
-     "title": "The Art of Loving",
-     "artist": "Olivia Dean",
-     "year": "2025",
-     "appleMusicID": "1817609404",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/600x600bb.jpg",
-     "genres": [
-      "pop"
-     ],
-     "points": 59,
-     "lists": 23,
-     "top10": 3,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "billboard-2025",
-       "rank": 5
-      },
-      {
-       "list": "entertainment-weekly-2025",
-       "rank": 8
-      },
-      {
-       "list": "the-i-paper-emily-bootle-2025",
-       "rank": 9
-      },
-      {
-       "list": "diy-magazine-2025",
-       "rank": 11
-      },
-      {
-       "list": "harpers-bazaar-2025",
-       "rank": 11
-      },
-      {
-       "list": "exclaim-2025",
-       "rank": 12
-      },
-      {
-       "list": "dork-2025",
-       "rank": 15
-      },
-      {
-       "list": "nme-2025",
-       "rank": 18
-      },
-      {
-       "list": "rolling-stone-2025",
-       "rank": 19
-      },
-      {
-       "list": "the-forty-five-2025",
-       "rank": 21
-      },
-      {
-       "list": "the-sunday-times-2025",
-       "rank": 25
-      },
-      {
-       "list": "complex-2025",
-       "rank": 28
-      },
-      {
-       "list": "the-guardian-2025",
-       "rank": 37
-      },
-      {
-       "list": "mondo-sonoro-2025",
-       "rank": 39
-      },
-      {
-       "list": "clash-magazine-2025",
-       "rank": 47
-      },
-      {
-       "list": "the-fader-2025",
-       "rank": 47
-      },
-      {
-       "list": "allmusic-2025"
-      },
-      {
-       "list": "atwood-magazine-2025"
-      },
-      {
-       "list": "essence-2025"
-      },
-      {
-       "list": "huffpost-2025"
-      },
-      {
-       "list": "melodic-magazine-2025"
-      },
-      {
-       "list": "rough-trade-2025"
-      },
-      {
-       "list": "vogue-2025"
-      }
-     ]
-    },
-    {
      "id": "2025:virgin|lorde",
      "title": "Virgin",
      "artist": "Lorde",
@@ -29930,8 +30112,8 @@
      "genres": [
       "pop"
      ],
-     "points": 58,
-     "lists": 24,
+     "points": 59,
+     "lists": 25,
      "top10": 2,
      "firsts": 0,
      "placements": [
@@ -29988,6 +30170,10 @@
        "rank": 30
       },
       {
+       "list": "musicomh-2025",
+       "rank": 31
+      },
+      {
        "list": "mxdwn-2025",
        "rank": 38
       },
@@ -30037,8 +30223,8 @@
      "genres": [
       "indie"
      ],
-     "points": 57,
-     "lists": 24,
+     "points": 58,
+     "lists": 25,
      "top10": 5,
      "firsts": 0,
      "placements": [
@@ -30097,6 +30283,10 @@
       {
        "list": "our-culture-2025",
        "rank": 40
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 43
       },
       {
        "list": "nme-2025",
@@ -30216,100 +30406,6 @@
       },
       {
        "list": "variety-chris-willman-2025"
-      }
-     ]
-    },
-    {
-     "id": "2025:thatsshowbizbaby|jade",
-     "title": "THAT'S SHOWBIZ BABY!",
-     "artist": "JADE",
-     "year": "2025",
-     "appleMusicID": "1813142774",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ee/25/ef/ee25ef48-9c5a-1899-cb2f-f3884bc5a15a/196873087917.jpg/600x600bb.jpg",
-     "genres": [
-      "pop"
-     ],
-     "points": 57,
-     "lists": 20,
-     "top10": 4,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-forty-five-2025",
-       "rank": 3
-      },
-      {
-       "list": "the-fader-2025",
-       "rank": 8
-      },
-      {
-       "list": "the-new-york-times-lindsay-zoladz-2025",
-       "rank": 8
-      },
-      {
-       "list": "business-insider-callie-ahlgrim-2025",
-       "rank": 9
-      },
-      {
-       "list": "the-guardian-2025",
-       "rank": 11
-      },
-      {
-       "list": "diy-magazine-2025",
-       "rank": 14
-      },
-      {
-       "list": "dork-2025",
-       "rank": 14
-      },
-      {
-       "list": "nme-2025",
-       "rank": 17
-      },
-      {
-       "list": "the-independent-2025",
-       "rank": 17
-      },
-      {
-       "list": "time-out-2025",
-       "rank": 17
-      },
-      {
-       "list": "stereogum-2025",
-       "rank": 21
-      },
-      {
-       "list": "rolling-stone-2025",
-       "rank": 22
-      },
-      {
-       "list": "the-sunday-times-2025",
-       "rank": 24
-      },
-      {
-       "list": "yardbarker-evan-sawdey-2025",
-       "rank": 25
-      },
-      {
-       "list": "slant-magazine-2025",
-       "rank": 41
-      },
-      {
-       "list": "popmatters-2025",
-       "rank": 46
-      },
-      {
-       "list": "the-quietus-2025",
-       "rank": 88
-      },
-      {
-       "list": "allmusic-2025"
-      },
-      {
-       "list": "huffpost-2025"
-      },
-      {
-       "list": "the-boston-globe-2025"
       }
      ]
     },
@@ -30513,6 +30609,79 @@
       },
       {
        "list": "the-yellow-button-kelsie-herzog-2025"
+      }
+     ]
+    },
+    {
+     "id": "2025:antidepressants|suede",
+     "title": "Antidepressants",
+     "artist": "The London Suede",
+     "year": "2025",
+     "appleMusicID": "1811834228",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/01/c9/3101c938-ac38-fdfe-dfb4-a9fa7e00d9f2/4099964172164.jpg/600x600bb.jpg",
+     "genres": [
+      "rock"
+     ],
+     "points": 53,
+     "lists": 14,
+     "top10": 5,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "louder-than-war-2025",
+       "rank": 2
+      },
+      {
+       "list": "mojo-magazine-2025",
+       "rank": 2
+      },
+      {
+       "list": "uncut-magazine-2025",
+       "rank": 3
+      },
+      {
+       "list": "god-is-in-the-tv-2025",
+       "rank": 7
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 9
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 13
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 16
+      },
+      {
+       "list": "obscure-sound-2025",
+       "rank": 16
+      },
+      {
+       "list": "mondo-sonoro-2025",
+       "rank": 18
+      },
+      {
+       "list": "albumism-2025",
+       "rank": 19
+      },
+      {
+       "list": "the-quietus-2025",
+       "rank": 21
+      },
+      {
+       "list": "northern-transmissions-2025",
+       "rank": 34
+      },
+      {
+       "list": "flood-magazine-2025",
+       "rank": 40
+      },
+      {
+       "list": "popmatters-2025",
+       "rank": 64
       }
      ]
     },
@@ -30805,75 +30974,6 @@
      ]
     },
     {
-     "id": "2025:antidepressants|suede",
-     "title": "Antidepressants",
-     "artist": "The London Suede",
-     "year": "2025",
-     "appleMusicID": "1811834228",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/01/c9/3101c938-ac38-fdfe-dfb4-a9fa7e00d9f2/4099964172164.jpg/600x600bb.jpg",
-     "genres": [
-      "rock"
-     ],
-     "points": 50,
-     "lists": 13,
-     "top10": 5,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "louder-than-war-2025",
-       "rank": 2
-      },
-      {
-       "list": "mojo-magazine-2025",
-       "rank": 2
-      },
-      {
-       "list": "uncut-magazine-2025",
-       "rank": 3
-      },
-      {
-       "list": "god-is-in-the-tv-2025",
-       "rank": 7
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 9
-      },
-      {
-       "list": "the-guardian-2025",
-       "rank": 13
-      },
-      {
-       "list": "obscure-sound-2025",
-       "rank": 16
-      },
-      {
-       "list": "mondo-sonoro-2025",
-       "rank": 18
-      },
-      {
-       "list": "albumism-2025",
-       "rank": 19
-      },
-      {
-       "list": "the-quietus-2025",
-       "rank": 21
-      },
-      {
-       "list": "northern-transmissions-2025",
-       "rank": 34
-      },
-      {
-       "list": "flood-magazine-2025",
-       "rank": 40
-      },
-      {
-       "list": "popmatters-2025",
-       "rank": 64
-      }
-     ]
-    },
-    {
      "id": "2025:bigcitylife|smerz",
      "title": "Big city life",
      "artist": "Smerz",
@@ -31131,6 +31231,114 @@
      ]
     },
     {
+     "id": "2025:glory|perfumegenius",
+     "title": "Glory",
+     "artist": "Perfume Genius",
+     "year": "2025",
+     "appleMusicID": "1786362148",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2b/82/d5/2b82d50c-e3c2-3881-260c-8e94f36d6ef6/191401210577.png/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 46,
+     "lists": 23,
+     "top10": 3,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "entertainment-weekly-2025",
+       "rank": 4
+      },
+      {
+       "list": "the-line-of-best-fit-2025",
+       "rank": 7
+      },
+      {
+       "list": "the-independent-2025",
+       "rank": 8
+      },
+      {
+       "list": "clash-magazine-2025",
+       "rank": 12
+      },
+      {
+       "list": "consequence-2025",
+       "rank": 15
+      },
+      {
+       "list": "our-culture-2025",
+       "rank": 19
+      },
+      {
+       "list": "uncut-magazine-2025",
+       "rank": 21
+      },
+      {
+       "list": "exclaim-2025",
+       "rank": 23
+      },
+      {
+       "list": "sound-opinions-jim-derogatis-2025",
+       "rank": 23
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 26
+      },
+      {
+       "list": "flood-magazine-2025",
+       "rank": 27
+      },
+      {
+       "list": "mondo-sonoro-2025",
+       "rank": 28
+      },
+      {
+       "list": "beats-per-minute-2025",
+       "rank": 30
+      },
+      {
+       "list": "paste-magazine-2025",
+       "rank": 32
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 32
+      },
+      {
+       "list": "obscure-sound-2025",
+       "rank": 36
+      },
+      {
+       "list": "brooklyn-vegan-2025",
+       "rank": 37
+      },
+      {
+       "list": "slant-magazine-2025",
+       "rank": 39
+      },
+      {
+       "list": "pitchfork-2025",
+       "rank": 48
+      },
+      {
+       "list": "popmatters-2025",
+       "rank": 69
+      },
+      {
+       "list": "dork-2025",
+       "rank": 75
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 85
+      },
+      {
+       "list": "allmusic-2025"
+      }
+     ]
+    },
+    {
      "id": "2025:hexed|aya",
      "title": "hexed!",
      "artist": "aya",
@@ -31199,110 +31407,6 @@
      ]
     },
     {
-     "id": "2025:glory|perfumegenius",
-     "title": "Glory",
-     "artist": "Perfume Genius",
-     "year": "2025",
-     "appleMusicID": "1786362148",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2b/82/d5/2b82d50c-e3c2-3881-260c-8e94f36d6ef6/191401210577.png/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 45,
-     "lists": 22,
-     "top10": 3,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "entertainment-weekly-2025",
-       "rank": 4
-      },
-      {
-       "list": "the-line-of-best-fit-2025",
-       "rank": 7
-      },
-      {
-       "list": "the-independent-2025",
-       "rank": 8
-      },
-      {
-       "list": "clash-magazine-2025",
-       "rank": 12
-      },
-      {
-       "list": "consequence-2025",
-       "rank": 15
-      },
-      {
-       "list": "our-culture-2025",
-       "rank": 19
-      },
-      {
-       "list": "uncut-magazine-2025",
-       "rank": 21
-      },
-      {
-       "list": "exclaim-2025",
-       "rank": 23
-      },
-      {
-       "list": "sound-opinions-jim-derogatis-2025",
-       "rank": 23
-      },
-      {
-       "list": "flood-magazine-2025",
-       "rank": 27
-      },
-      {
-       "list": "mondo-sonoro-2025",
-       "rank": 28
-      },
-      {
-       "list": "beats-per-minute-2025",
-       "rank": 30
-      },
-      {
-       "list": "paste-magazine-2025",
-       "rank": 32
-      },
-      {
-       "list": "the-guardian-2025",
-       "rank": 32
-      },
-      {
-       "list": "obscure-sound-2025",
-       "rank": 36
-      },
-      {
-       "list": "brooklyn-vegan-2025",
-       "rank": 37
-      },
-      {
-       "list": "slant-magazine-2025",
-       "rank": 39
-      },
-      {
-       "list": "pitchfork-2025",
-       "rank": 48
-      },
-      {
-       "list": "popmatters-2025",
-       "rank": 69
-      },
-      {
-       "list": "dork-2025",
-       "rank": 75
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 85
-      },
-      {
-       "list": "allmusic-2025"
-      }
-     ]
-    },
-    {
      "id": "2025:viagraboys|viagraboys",
      "title": "viagr aboys",
      "artist": "Viagra Boys",
@@ -31312,8 +31416,8 @@
      "genres": [
       "punk"
      ],
-     "points": 44,
-     "lists": 18,
+     "points": 45,
+     "lists": 19,
      "top10": 5,
      "firsts": 0,
      "placements": [
@@ -31368,6 +31472,10 @@
       {
        "list": "the-line-of-best-fit-2025",
        "rank": 38
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 42
       },
       {
        "list": "popmatters-2025",
@@ -31699,6 +31807,109 @@
      ]
     },
     {
+     "id": "2025:wholetthedogsout|lambrinigirls",
+     "title": "Who Let The Dogs Out",
+     "artist": "Lambrini Girls",
+     "year": "2025",
+     "appleMusicID": "1771841531",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4f/54/74/4f547436-b0c2-b61b-f87a-9b778652408d/4250506850869_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "rock"
+     ],
+     "points": 41,
+     "lists": 23,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "drowned-in-sound-2025",
+       "rank": 5
+      },
+      {
+       "list": "sound-opinions-jim-derogatis-2025",
+       "rank": 7
+      },
+      {
+       "list": "kerrang-2025",
+       "rank": 12
+      },
+      {
+       "list": "sound-opinions-greg-kot-2025",
+       "rank": 19
+      },
+      {
+       "list": "diy-magazine-2025",
+       "rank": 20
+      },
+      {
+       "list": "the-forty-five-2025",
+       "rank": 22
+      },
+      {
+       "list": "flood-magazine-2025",
+       "rank": 23
+      },
+      {
+       "list": "god-is-in-the-tv-2025",
+       "rank": 25
+      },
+      {
+       "list": "dork-2025",
+       "rank": 28
+      },
+      {
+       "list": "exclaim-2025",
+       "rank": 30
+      },
+      {
+       "list": "nme-2025",
+       "rank": 32
+      },
+      {
+       "list": "still-listening-2025",
+       "rank": 39
+      },
+      {
+       "list": "brooklyn-vegan-2025",
+       "rank": 42
+      },
+      {
+       "list": "the-line-of-best-fit-2025",
+       "rank": 44
+      },
+      {
+       "list": "consequence-2025",
+       "rank": 49
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 49
+      },
+      {
+       "list": "louder-than-war-2025",
+       "rank": 72
+      },
+      {
+       "list": "allmusic-2025"
+      },
+      {
+       "list": "alternative-press-magazine-2025"
+      },
+      {
+       "list": "melodic-magazine-2025"
+      },
+      {
+       "list": "new-york-magazine-craig-jenkins-2025"
+      },
+      {
+       "list": "rough-trade-2025"
+      },
+      {
+       "list": "under-the-radar-2025"
+      }
+     ]
+    },
+    {
      "id": "2025:losthuthanaka|losthuthanaka",
      "title": "Los Thuthanaka",
      "artist": "Los Thuthanaka",
@@ -31790,105 +32001,6 @@
        }
       ]
      }
-    },
-    {
-     "id": "2025:wholetthedogsout|lambrinigirls",
-     "title": "Who Let The Dogs Out",
-     "artist": "Lambrini Girls",
-     "year": "2025",
-     "appleMusicID": "1771841531",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4f/54/74/4f547436-b0c2-b61b-f87a-9b778652408d/4250506850869_cover.jpg/600x600bb.jpg",
-     "genres": [
-      "rock"
-     ],
-     "points": 40,
-     "lists": 22,
-     "top10": 2,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "drowned-in-sound-2025",
-       "rank": 5
-      },
-      {
-       "list": "sound-opinions-jim-derogatis-2025",
-       "rank": 7
-      },
-      {
-       "list": "kerrang-2025",
-       "rank": 12
-      },
-      {
-       "list": "sound-opinions-greg-kot-2025",
-       "rank": 19
-      },
-      {
-       "list": "diy-magazine-2025",
-       "rank": 20
-      },
-      {
-       "list": "the-forty-five-2025",
-       "rank": 22
-      },
-      {
-       "list": "flood-magazine-2025",
-       "rank": 23
-      },
-      {
-       "list": "god-is-in-the-tv-2025",
-       "rank": 25
-      },
-      {
-       "list": "dork-2025",
-       "rank": 28
-      },
-      {
-       "list": "exclaim-2025",
-       "rank": 30
-      },
-      {
-       "list": "nme-2025",
-       "rank": 32
-      },
-      {
-       "list": "still-listening-2025",
-       "rank": 39
-      },
-      {
-       "list": "brooklyn-vegan-2025",
-       "rank": 42
-      },
-      {
-       "list": "the-line-of-best-fit-2025",
-       "rank": 44
-      },
-      {
-       "list": "consequence-2025",
-       "rank": 49
-      },
-      {
-       "list": "louder-than-war-2025",
-       "rank": 72
-      },
-      {
-       "list": "allmusic-2025"
-      },
-      {
-       "list": "alternative-press-magazine-2025"
-      },
-      {
-       "list": "melodic-magazine-2025"
-      },
-      {
-       "list": "new-york-magazine-craig-jenkins-2025"
-      },
-      {
-       "list": "rough-trade-2025"
-      },
-      {
-       "list": "under-the-radar-2025"
-      }
-     ]
     },
     {
      "id": "2025:magicalive|mckinleydixon",
@@ -32020,6 +32132,157 @@
      ]
     },
     {
+     "id": "2025:mansbestfriend|sabrinacarpenter",
+     "title": "Man’s Best Friend",
+     "artist": "Sabrina Carpenter",
+     "year": "2025",
+     "appleMusicID": "1819861154",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/bc/ef/ccbcefb5-cf3a-1c55-0173-c37602827c7a/25UMGIM81699.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
+     "points": 37,
+     "lists": 17,
+     "top10": 3,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "billboard-2025",
+       "rank": 6
+      },
+      {
+       "list": "coup-de-main-magazine-2025",
+       "rank": 6
+      },
+      {
+       "list": "variety-steven-j-horowitz-2025",
+       "rank": 6
+      },
+      {
+       "list": "rolling-stone-2025",
+       "rank": 13
+      },
+      {
+       "list": "the-los-angeles-times-mikael-wood-2025",
+       "rank": 16
+      },
+      {
+       "list": "clash-magazine-2025",
+       "rank": 22
+      },
+      {
+       "list": "consequence-2025",
+       "rank": 31
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 37
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 44
+      },
+      {
+       "list": "dork-2025",
+       "rank": 49
+      },
+      {
+       "list": "popmatters-2025",
+       "rank": 57
+      },
+      {
+       "list": "atwood-magazine-2025"
+      },
+      {
+       "list": "melodic-magazine-2025"
+      },
+      {
+       "list": "new-statesman-2025"
+      },
+      {
+       "list": "passerby-2025"
+      },
+      {
+       "list": "variety-chris-willman-2025"
+      },
+      {
+       "list": "vogue-2025"
+      }
+     ]
+    },
+    {
+     "id": "2025:likearibbon|johnglacier",
+     "title": "Like A Ribbon",
+     "artist": "John Glacier",
+     "year": "2025",
+     "appleMusicID": "1774070724",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/90/a3/2a/90a32ad6-c4eb-7b93-e19a-e55bac5be08e/889030038777.png/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
+     "points": 36,
+     "lists": 14,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-quietus-2025",
+       "rank": 8
+      },
+      {
+       "list": "the-forty-five-2025",
+       "rank": 14
+      },
+      {
+       "list": "gorilla-vs-bear-2025",
+       "rank": 15
+      },
+      {
+       "list": "loud-and-quiet-2025",
+       "rank": 15
+      },
+      {
+       "list": "time-out-2025",
+       "rank": 15
+      },
+      {
+       "list": "les-inrockuptibles-2025",
+       "rank": 16
+      },
+      {
+       "list": "clash-magazine-2025",
+       "rank": 17
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 17
+      },
+      {
+       "list": "the-line-of-best-fit-2025",
+       "rank": 18
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 21
+      },
+      {
+       "list": "brooklyn-vegan-2025",
+       "rank": 44
+      },
+      {
+       "list": "crack-magazine-2025",
+       "rank": 47
+      },
+      {
+       "list": "nialler9-niall-byrne-2025",
+       "rank": 48
+      },
+      {
+       "list": "rough-trade-2025"
+      }
+     ]
+    },
+    {
      "id": "2025:donttaptheglass|tylerthecreator",
      "title": "DON'T TAP THE GLASS",
      "artist": "Tyler, The Creator",
@@ -32113,81 +32376,6 @@
      ]
     },
     {
-     "id": "2025:mansbestfriend|sabrinacarpenter",
-     "title": "Man’s Best Friend",
-     "artist": "Sabrina Carpenter",
-     "year": "2025",
-     "appleMusicID": "1819861154",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/bc/ef/ccbcefb5-cf3a-1c55-0173-c37602827c7a/25UMGIM81699.rgb.jpg/600x600bb.jpg",
-     "genres": [
-      "pop"
-     ],
-     "points": 36,
-     "lists": 16,
-     "top10": 3,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "billboard-2025",
-       "rank": 6
-      },
-      {
-       "list": "coup-de-main-magazine-2025",
-       "rank": 6
-      },
-      {
-       "list": "variety-steven-j-horowitz-2025",
-       "rank": 6
-      },
-      {
-       "list": "rolling-stone-2025",
-       "rank": 13
-      },
-      {
-       "list": "the-los-angeles-times-mikael-wood-2025",
-       "rank": 16
-      },
-      {
-       "list": "clash-magazine-2025",
-       "rank": 22
-      },
-      {
-       "list": "consequence-2025",
-       "rank": 31
-      },
-      {
-       "list": "the-guardian-2025",
-       "rank": 44
-      },
-      {
-       "list": "dork-2025",
-       "rank": 49
-      },
-      {
-       "list": "popmatters-2025",
-       "rank": 57
-      },
-      {
-       "list": "atwood-magazine-2025"
-      },
-      {
-       "list": "melodic-magazine-2025"
-      },
-      {
-       "list": "new-statesman-2025"
-      },
-      {
-       "list": "passerby-2025"
-      },
-      {
-       "list": "variety-chris-willman-2025"
-      },
-      {
-       "list": "vogue-2025"
-      }
-     ]
-    },
-    {
      "id": "2025:45pounds|yhwhnailgun",
      "title": "45 Pounds",
      "artist": "YHWH Nailgun",
@@ -32197,8 +32385,8 @@
      "genres": [
       "indie"
      ],
-     "points": 35,
-     "lists": 17,
+     "points": 36,
+     "lists": 18,
      "top10": 1,
      "firsts": 0,
      "placements": [
@@ -32241,6 +32429,10 @@
       {
        "list": "consequence-2025",
        "rank": 26
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 27
       },
       {
        "list": "pitchfork-2025",
@@ -32529,74 +32721,6 @@
      ]
     },
     {
-     "id": "2025:likearibbon|johnglacier",
-     "title": "Like A Ribbon",
-     "artist": "John Glacier",
-     "year": "2025",
-     "appleMusicID": "1774070724",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/90/a3/2a/90a32ad6-c4eb-7b93-e19a-e55bac5be08e/889030038777.png/600x600bb.jpg",
-     "genres": [
-      "hiphop"
-     ],
-     "points": 33,
-     "lists": 13,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-quietus-2025",
-       "rank": 8
-      },
-      {
-       "list": "the-forty-five-2025",
-       "rank": 14
-      },
-      {
-       "list": "gorilla-vs-bear-2025",
-       "rank": 15
-      },
-      {
-       "list": "loud-and-quiet-2025",
-       "rank": 15
-      },
-      {
-       "list": "time-out-2025",
-       "rank": 15
-      },
-      {
-       "list": "les-inrockuptibles-2025",
-       "rank": 16
-      },
-      {
-       "list": "clash-magazine-2025",
-       "rank": 17
-      },
-      {
-       "list": "the-line-of-best-fit-2025",
-       "rank": 18
-      },
-      {
-       "list": "the-guardian-2025",
-       "rank": 21
-      },
-      {
-       "list": "brooklyn-vegan-2025",
-       "rank": 44
-      },
-      {
-       "list": "crack-magazine-2025",
-       "rank": 47
-      },
-      {
-       "list": "nialler9-niall-byrne-2025",
-       "rank": 48
-      },
-      {
-       "list": "rough-trade-2025"
-      }
-     ]
-    },
-    {
      "id": "2025:friend|jamesk",
      "title": "Friend",
      "artist": "james K",
@@ -32787,8 +32911,8 @@
      "genres": [
       "indie"
      ],
-     "points": 28,
-     "lists": 12,
+     "points": 29,
+     "lists": 13,
      "top10": 1,
      "firsts": 0,
      "placements": [
@@ -32827,6 +32951,10 @@
       {
        "list": "mondo-sonoro-2025",
        "rank": 30
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 44
       },
       {
        "list": "allmusic-2025"
@@ -33214,6 +33342,59 @@
      ]
     },
     {
+     "id": "2025:endofthemiddle|richarddawson",
+     "title": "End of the Middle",
+     "artist": "Richard Dawson",
+     "year": "2025",
+     "appleMusicID": "1772112135",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/62/22/dd/6222ddb8-e5f4-c20c-a001-c373f92864d9/887833016664.png/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 26,
+     "lists": 9,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-quietus-2025",
+       "rank": 3
+      },
+      {
+       "list": "uncut-magazine-2025",
+       "rank": 5
+      },
+      {
+       "list": "loud-and-quiet-2025",
+       "rank": 11
+      },
+      {
+       "list": "the-wire-2025",
+       "rank": 13
+      },
+      {
+       "list": "mojo-magazine-2025",
+       "rank": 14
+      },
+      {
+       "list": "god-is-in-the-tv-2025",
+       "rank": 24
+      },
+      {
+       "list": "popmatters-2025",
+       "rank": 37
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 38
+      },
+      {
+       "list": "obscure-sound-2025",
+       "rank": 50
+      }
+     ]
+    },
+    {
      "id": "2025:perverts|ethelcain",
      "title": "Perverts",
      "artist": "Ethel Cain",
@@ -33266,55 +33447,6 @@
       },
       {
        "list": "new-york-magazine-craig-jenkins-2025"
-      }
-     ]
-    },
-    {
-     "id": "2025:endofthemiddle|richarddawson",
-     "title": "End of the Middle",
-     "artist": "Richard Dawson",
-     "year": "2025",
-     "appleMusicID": "1772112135",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/62/22/dd/6222ddb8-e5f4-c20c-a001-c373f92864d9/887833016664.png/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 25,
-     "lists": 8,
-     "top10": 2,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-quietus-2025",
-       "rank": 3
-      },
-      {
-       "list": "uncut-magazine-2025",
-       "rank": 5
-      },
-      {
-       "list": "loud-and-quiet-2025",
-       "rank": 11
-      },
-      {
-       "list": "the-wire-2025",
-       "rank": 13
-      },
-      {
-       "list": "mojo-magazine-2025",
-       "rank": 14
-      },
-      {
-       "list": "god-is-in-the-tv-2025",
-       "rank": 24
-      },
-      {
-       "list": "popmatters-2025",
-       "rank": 37
-      },
-      {
-       "list": "obscure-sound-2025",
-       "rank": 50
       }
      ]
     },
@@ -34003,6 +34135,66 @@
      ]
     },
     {
+     "id": "2025:gluttonforpunishment|heartworms",
+     "title": "Glutton For Punishment",
+     "artist": "Heartworms",
+     "year": "2025",
+     "appleMusicID": "1767822146",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/28/28/322828e2-6e5b-9cd2-1bba-6ca16a41fa64/5400863169473_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 21,
+     "lists": 11,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "drowned-in-sound-2025",
+       "rank": 4
+      },
+      {
+       "list": "new-bands-for-old-heads-gabbie-2025",
+       "rank": 5
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 22
+      },
+      {
+       "list": "popmatters-2025",
+       "rank": 29
+      },
+      {
+       "list": "the-forty-five-2025",
+       "rank": 30
+      },
+      {
+       "list": "dork-2025",
+       "rank": 33
+      },
+      {
+       "list": "louder-than-war-2025",
+       "rank": 43
+      },
+      {
+       "list": "no-ripcord-2025",
+       "rank": 47
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 61
+      },
+      {
+       "list": "mojo-magazine-2025",
+       "rank": 70
+      },
+      {
+       "list": "rough-trade-2025"
+      }
+     ]
+    },
+    {
      "id": "2025:earthstarmountain|hannahcohen",
      "title": "Earthstar Mountain",
      "artist": "Hannah Cohen",
@@ -34353,6 +34545,58 @@
      ]
     },
     {
+     "id": "2025:whoisthesky|davidbyrne",
+     "title": "Who Is The Sky?",
+     "artist": "David Byrne",
+     "year": "2025",
+     "appleMusicID": "1816027264",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9a/5b/61/9a5b6137-db99-8501-4f54-ad7524a88454/191401217873.png/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 20,
+     "lists": 9,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "ultimate-classic-rock-2025",
+       "rank": 3
+      },
+      {
+       "list": "spectrum-culture-2025",
+       "rank": 8
+      },
+      {
+       "list": "far-out-magazine-2025",
+       "rank": 13
+      },
+      {
+       "list": "mojo-magazine-2025",
+       "rank": 27
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 30
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 47
+      },
+      {
+       "list": "dork-2025",
+       "rank": 50
+      },
+      {
+       "list": "uncut-magazine-2025",
+       "rank": 61
+      },
+      {
+       "list": "rough-trade-2025"
+      }
+     ]
+    },
+    {
      "id": "2025:soundslike|florry",
      "title": "Sounds Like...",
      "artist": "Florry",
@@ -34574,6 +34818,58 @@
      ]
     },
     {
+     "id": "2025:birthing|swans",
+     "title": "Birthing",
+     "artist": "Swans",
+     "year": "2025",
+     "appleMusicID": "1796622545",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/5a/e2/185ae266-b299-4e1f-c08b-eac5592996f4/658457066867_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 19,
+     "lists": 9,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "louder-than-war-2025",
+       "rank": 6
+      },
+      {
+       "list": "obscure-sound-2025",
+       "rank": 14
+      },
+      {
+       "list": "still-listening-2025",
+       "rank": 16
+      },
+      {
+       "list": "beats-per-minute-2025",
+       "rank": 25
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 40
+      },
+      {
+       "list": "slant-magazine-2025",
+       "rank": 40
+      },
+      {
+       "list": "mondo-sonoro-2025",
+       "rank": 49
+      },
+      {
+       "list": "popmatters-2025",
+       "rank": 76
+      },
+      {
+       "list": "rough-trade-2025"
+      }
+     ]
+    },
+    {
      "id": "2025:undertangledsilence|djrum",
      "title": "Under Tangled Silence",
      "artist": "Djrum",
@@ -34672,54 +34968,6 @@
       },
       {
        "list": "under-the-radar-2025"
-      }
-     ]
-    },
-    {
-     "id": "2025:whoisthesky|davidbyrne",
-     "title": "Who Is The Sky?",
-     "artist": "David Byrne",
-     "year": "2025",
-     "appleMusicID": "1816027264",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9a/5b/61/9a5b6137-db99-8501-4f54-ad7524a88454/191401217873.png/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 19,
-     "lists": 8,
-     "top10": 2,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "ultimate-classic-rock-2025",
-       "rank": 3
-      },
-      {
-       "list": "spectrum-culture-2025",
-       "rank": 8
-      },
-      {
-       "list": "far-out-magazine-2025",
-       "rank": 13
-      },
-      {
-       "list": "mojo-magazine-2025",
-       "rank": 27
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 30
-      },
-      {
-       "list": "dork-2025",
-       "rank": 50
-      },
-      {
-       "list": "uncut-magazine-2025",
-       "rank": 61
-      },
-      {
-       "list": "rough-trade-2025"
       }
      ]
     },
@@ -35014,62 +35262,6 @@
      ]
     },
     {
-     "id": "2025:gluttonforpunishment|heartworms",
-     "title": "Glutton For Punishment",
-     "artist": "Heartworms",
-     "year": "2025",
-     "appleMusicID": "1767822146",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/28/28/322828e2-6e5b-9cd2-1bba-6ca16a41fa64/5400863169473_cover.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 18,
-     "lists": 10,
-     "top10": 2,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "drowned-in-sound-2025",
-       "rank": 4
-      },
-      {
-       "list": "new-bands-for-old-heads-gabbie-2025",
-       "rank": 5
-      },
-      {
-       "list": "popmatters-2025",
-       "rank": 29
-      },
-      {
-       "list": "the-forty-five-2025",
-       "rank": 30
-      },
-      {
-       "list": "dork-2025",
-       "rank": 33
-      },
-      {
-       "list": "louder-than-war-2025",
-       "rank": 43
-      },
-      {
-       "list": "no-ripcord-2025",
-       "rank": 47
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 61
-      },
-      {
-       "list": "mojo-magazine-2025",
-       "rank": 70
-      },
-      {
-       "list": "rough-trade-2025"
-      }
-     ]
-    },
-    {
      "id": "2025:sickelixir|blawan",
      "title": "SickElixir",
      "artist": "Blawan",
@@ -35164,54 +35356,6 @@
       {
        "list": "our-culture-2025",
        "rank": 75
-      }
-     ]
-    },
-    {
-     "id": "2025:birthing|swans",
-     "title": "Birthing",
-     "artist": "Swans",
-     "year": "2025",
-     "appleMusicID": "1796622545",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/5a/e2/185ae266-b299-4e1f-c08b-eac5592996f4/658457066867_cover.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 18,
-     "lists": 8,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "louder-than-war-2025",
-       "rank": 6
-      },
-      {
-       "list": "obscure-sound-2025",
-       "rank": 14
-      },
-      {
-       "list": "still-listening-2025",
-       "rank": 16
-      },
-      {
-       "list": "beats-per-minute-2025",
-       "rank": 25
-      },
-      {
-       "list": "slant-magazine-2025",
-       "rank": 40
-      },
-      {
-       "list": "mondo-sonoro-2025",
-       "rank": 49
-      },
-      {
-       "list": "popmatters-2025",
-       "rank": 76
-      },
-      {
-       "list": "rough-trade-2025"
       }
      ]
     },
@@ -36169,6 +36313,102 @@
      ]
     },
     {
+     "id": "2025:michelangelodying|catelebon",
+     "title": "Michelangelo Dying",
+     "artist": "Cate Le Bon",
+     "year": "2025",
+     "appleMusicID": "1814969020",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/66/fd/8a/66fd8a22-a1a7-f05f-0c6d-31b6ffc56d2b/184923135367_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 15,
+     "lists": 9,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "spectrum-culture-2025",
+       "rank": 20
+      },
+      {
+       "list": "the-guardian-2025",
+       "rank": 23
+      },
+      {
+       "list": "treble-2025",
+       "rank": 25
+      },
+      {
+       "list": "the-fader-2025",
+       "rank": 26
+      },
+      {
+       "list": "mojo-magazine-2025",
+       "rank": 28
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 41
+      },
+      {
+       "list": "obscure-sound-2025",
+       "rank": 44
+      },
+      {
+       "list": "uncut-magazine-2025",
+       "rank": 46
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 70
+      }
+     ]
+    },
+    {
+     "id": "2025:international|saintetienne",
+     "title": "International",
+     "artist": "Saint Etienne",
+     "year": "2025",
+     "appleMusicID": "1812943332",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/66/d2/45/66d24523-79eb-fb9c-ed97-1a1224964172/5400863189693_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
+     "points": 15,
+     "lists": 7,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "musicomh-2025",
+       "rank": 6
+      },
+      {
+       "list": "albumism-2025",
+       "rank": 7
+      },
+      {
+       "list": "uncut-magazine-2025",
+       "rank": 28
+      },
+      {
+       "list": "mojo-magazine-2025",
+       "rank": 30
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 34
+      },
+      {
+       "list": "allmusic-2025"
+      },
+      {
+       "list": "rough-trade-2025"
+      }
+     ]
+    },
+    {
      "id": "2025:fromtheprivatecollectionofsabaandnoid|sabanoid",
      "title": "From The Private Collection of Saba and No ID",
      "artist": "Saba & No ID",
@@ -36272,51 +36512,45 @@
      ]
     },
     {
-     "id": "2025:michelangelodying|catelebon",
-     "title": "Michelangelo Dying",
-     "artist": "Cate Le Bon",
+     "id": "2025:louderplease|rosegray",
+     "title": "Louder, Please",
+     "artist": "Rose Gray",
      "year": "2025",
-     "appleMusicID": "1814969020",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/66/fd/8a/66fd8a22-a1a7-f05f-0c6d-31b6ffc56d2b/184923135367_cover.jpg/600x600bb.jpg",
+     "appleMusicID": "1838726146",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/fa/c1/1afac1da-954a-4fdf-21e9-999be4115c46/25UMGIM98152.rgb.jpg/600x600bb.jpg",
      "genres": [
-      "indie"
+      "pop"
      ],
      "points": 14,
-     "lists": 8,
-     "top10": 0,
+     "lists": 7,
+     "top10": 1,
      "firsts": 0,
      "placements": [
       {
-       "list": "spectrum-culture-2025",
-       "rank": 20
+       "list": "coup-de-main-magazine-2025",
+       "rank": 10
       },
       {
-       "list": "the-guardian-2025",
-       "rank": 23
+       "list": "dork-2025",
+       "rank": 11
       },
       {
-       "list": "treble-2025",
-       "rank": 25
+       "list": "the-forty-five-2025",
+       "rank": 15
       },
       {
-       "list": "the-fader-2025",
-       "rank": 26
+       "list": "musicomh-2025",
+       "rank": 36
       },
       {
-       "list": "mojo-magazine-2025",
-       "rank": 28
+       "list": "nme-2025",
+       "rank": 47
       },
       {
-       "list": "obscure-sound-2025",
-       "rank": 44
+       "list": "variety-steven-j-horowitz-2025"
       },
       {
-       "list": "uncut-magazine-2025",
-       "rank": 46
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 70
+       "list": "vogue-2025"
       }
      ]
     },
@@ -36565,45 +36799,6 @@
      ]
     },
     {
-     "id": "2025:louderplease|rosegray",
-     "title": "Louder, Please",
-     "artist": "Rose Gray",
-     "year": "2025",
-     "appleMusicID": "1838726146",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/fa/c1/1afac1da-954a-4fdf-21e9-999be4115c46/25UMGIM98152.rgb.jpg/600x600bb.jpg",
-     "genres": [
-      "pop"
-     ],
-     "points": 13,
-     "lists": 6,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "coup-de-main-magazine-2025",
-       "rank": 10
-      },
-      {
-       "list": "dork-2025",
-       "rank": 11
-      },
-      {
-       "list": "the-forty-five-2025",
-       "rank": 15
-      },
-      {
-       "list": "nme-2025",
-       "rank": 47
-      },
-      {
-       "list": "variety-steven-j-horowitz-2025"
-      },
-      {
-       "list": "vogue-2025"
-      }
-     ]
-    },
-    {
      "id": "2025:tsunamisea|spiritbox",
      "title": "Tsunami Sea",
      "artist": "Spiritbox",
@@ -36737,6 +36932,43 @@
       },
       {
        "list": "vogue-2025"
+      }
+     ]
+    },
+    {
+     "id": "2025:crookedwing|thesenewpuritans",
+     "title": "Crooked Wing",
+     "artist": "These New Puritans",
+     "year": "2025",
+     "appleMusicID": "1795082574",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/e0/e6/48e0e604-c6d2-6733-beb0-e7ba7433ad31/887828055364.png/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 13,
+     "lists": 5,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-quietus-2025",
+       "rank": 4
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 12
+      },
+      {
+       "list": "no-ripcord-2025",
+       "rank": 21
+      },
+      {
+       "list": "uncut-magazine-2025",
+       "rank": 36
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 92
       }
      ]
     },
@@ -37219,6 +37451,47 @@
      ]
     },
     {
+     "id": "2025:youarethemorning|jasmine4t",
+     "title": "You Are the Morning",
+     "artist": "jasmine.4.t",
+     "year": "2025",
+     "appleMusicID": "1753098721",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/29/dd/0f/29dd0f91-a503-e077-7cc2-07032d3b3eef/47752.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 12,
+     "lists": 6,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-line-of-best-fit-2025",
+       "rank": 9
+      },
+      {
+       "list": "far-out-magazine-2025",
+       "rank": 25
+      },
+      {
+       "list": "the-forty-five-2025",
+       "rank": 35
+      },
+      {
+       "list": "our-culture-2025",
+       "rank": 38
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 39
+      },
+      {
+       "list": "dork-2025",
+       "rank": 57
+      }
+     ]
+    },
+    {
      "id": "2025:neighborhoodgodsunlimited|openmikeeagle",
      "title": "Neighborhood Gods Unlimited",
      "artist": "Open Mike Eagle",
@@ -37365,6 +37638,68 @@
       },
       {
        "list": "new-york-magazine-craig-jenkins-2025"
+      }
+     ]
+    },
+    {
+     "id": "2025:abridgetofar|midlake",
+     "title": "A Bridge To Far",
+     "artist": "Midlake",
+     "year": "2025",
+     "appleMusicID": "1840205527",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ec/0c/c5/ec0cc5bb-602e-d184-66a6-d8ca44536b92/cover.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 12,
+     "lists": 4,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "magnet-magazine-2025",
+       "rank": 7
+      },
+      {
+       "list": "mojo-magazine-2025",
+       "rank": 23
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 23
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 74
+      }
+     ]
+    },
+    {
+     "id": "2025:rainysundayafternoon|divinecomedy",
+     "title": "Rainy Sunday Afternoon",
+     "artist": "The Divine Comedy",
+     "year": "2025",
+     "appleMusicID": "1823718366",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/3b/5c/e83b5ce1-7726-43dc-37a1-62aba2776233/5051083226332_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "folk"
+     ],
+     "points": 12,
+     "lists": 3,
+     "top10": 1,
+     "firsts": 1,
+     "placements": [
+      {
+       "list": "musicomh-2025",
+       "rank": 1
+      },
+      {
+       "list": "louder-than-war-2025",
+       "rank": 46
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 99
       }
      ]
     },
@@ -37705,43 +38040,6 @@
      ]
     },
     {
-     "id": "2025:youarethemorning|jasmine4t",
-     "title": "You Are the Morning",
-     "artist": "jasmine.4.t",
-     "year": "2025",
-     "appleMusicID": "1753098721",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/29/dd/0f/29dd0f91-a503-e077-7cc2-07032d3b3eef/47752.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 11,
-     "lists": 5,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-line-of-best-fit-2025",
-       "rank": 9
-      },
-      {
-       "list": "far-out-magazine-2025",
-       "rank": 25
-      },
-      {
-       "list": "the-forty-five-2025",
-       "rank": 35
-      },
-      {
-       "list": "our-culture-2025",
-       "rank": 38
-      },
-      {
-       "list": "dork-2025",
-       "rank": 57
-      }
-     ]
-    },
-    {
      "id": "2025:whowilllookafterthedogs|pup",
      "title": "Who Will Look After The Dogs?",
      "artist": "PUP",
@@ -38011,45 +38309,6 @@
      ]
     },
     {
-     "id": "2025:international|saintetienne",
-     "title": "International",
-     "artist": "Saint Etienne",
-     "year": "2025",
-     "appleMusicID": "1812943332",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/66/d2/45/66d24523-79eb-fb9c-ed97-1a1224964172/5400863189693_cover.jpg/600x600bb.jpg",
-     "genres": [
-      "pop"
-     ],
-     "points": 10,
-     "lists": 6,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "albumism-2025",
-       "rank": 7
-      },
-      {
-       "list": "uncut-magazine-2025",
-       "rank": 28
-      },
-      {
-       "list": "mojo-magazine-2025",
-       "rank": 30
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 34
-      },
-      {
-       "list": "allmusic-2025"
-      },
-      {
-       "list": "rough-trade-2025"
-      }
-     ]
-    },
-    {
      "id": "2025:hopefully|loylecarner",
      "title": "hopefully !",
      "artist": "Loyle Carner",
@@ -38195,39 +38454,6 @@
       {
        "list": "the-quietus-2025",
        "rank": 96
-      }
-     ]
-    },
-    {
-     "id": "2025:crookedwing|thesenewpuritans",
-     "title": "Crooked Wing",
-     "artist": "These New Puritans",
-     "year": "2025",
-     "appleMusicID": "1795082574",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/e0/e6/48e0e604-c6d2-6733-beb0-e7ba7433ad31/887828055364.png/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 10,
-     "lists": 4,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-quietus-2025",
-       "rank": 4
-      },
-      {
-       "list": "no-ripcord-2025",
-       "rank": 21
-      },
-      {
-       "list": "uncut-magazine-2025",
-       "rank": 36
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 92
       }
      ]
     },
@@ -38658,6 +38884,45 @@
      ]
     },
     {
+     "id": "2025:mad|sparks",
+     "title": "MAD!",
+     "artist": "Sparks",
+     "year": "2025",
+     "appleMusicID": "1793746885",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5c/1c/de/5c1cdea9-0a5d-dc5e-aea8-a8ca14872859/8721253577645.png/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 9,
+     "lists": 6,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "musicomh-2025",
+       "rank": 7
+      },
+      {
+       "list": "louder-than-war-2025",
+       "rank": 28
+      },
+      {
+       "list": "god-is-in-the-tv-2025",
+       "rank": 37
+      },
+      {
+       "list": "under-the-radar-2025",
+       "rank": 97
+      },
+      {
+       "list": "rough-trade-2025"
+      },
+      {
+       "list": "variety-chris-willman-2025"
+      }
+     ]
+    },
+    {
      "id": "2025:irissilvermist|jennyhval",
      "title": "Iris Silver Mist",
      "artist": "Jenny Hval",
@@ -38791,35 +39056,6 @@
       },
       {
        "list": "vogue-2025"
-      }
-     ]
-    },
-    {
-     "id": "2025:abridgetofar|midlake",
-     "title": "A Bridge To Far",
-     "artist": "Midlake",
-     "year": "2025",
-     "appleMusicID": "1840205527",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ec/0c/c5/ec0cc5bb-602e-d184-66a6-d8ca44536b92/cover.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 9,
-     "lists": 3,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "magnet-magazine-2025",
-       "rank": 7
-      },
-      {
-       "list": "mojo-magazine-2025",
-       "rank": 23
-      },
-      {
-       "list": "under-the-radar-2025",
-       "rank": 74
       }
      ]
     },
@@ -40209,6 +40445,34 @@
      ]
     },
     {
+     "id": "2025:loner|barrycantswim",
+     "title": "Loner",
+     "artist": "Barry Can't Swim",
+     "year": "2025",
+     "appleMusicID": "1798245645",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4d/6f/3b/4d6f3b76-ee77-d2e2-a332-075d9aa494c2/5054429203578.png/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
+     "points": 7,
+     "lists": 3,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "popmatters-2025",
+       "rank": 6
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 35
+      },
+      {
+       "list": "rough-trade-2025"
+      }
+     ]
+    },
+    {
      "id": "2025:2t2|coseyfannitutti",
      "title": "2t2",
      "artist": "Cosey Fanni Tutti",
@@ -41194,6 +41458,35 @@
      ]
     },
     {
+     "id": "2025:fullmoon|moonchildsanelly",
+     "title": "Full Moon",
+     "artist": "Moonchild Sanelly",
+     "year": "2025",
+     "appleMusicID": "1768312302",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/d1/a2/83d1a2dd-046a-1fb5-7a45-d3112948e432/8721093884729.png/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
+     "points": 6,
+     "lists": 3,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "variety-jem-aswad-2025",
+       "rank": 2
+      },
+      {
+       "list": "musicomh-2025",
+       "rank": 21
+      },
+      {
+       "list": "dork-2025",
+       "rank": 72
+      }
+     ]
+    },
+    {
      "id": "2025:egodissolution|ancientdeath",
      "title": "Ego Dissolution",
      "artist": "Ancient Death",
@@ -41338,104 +41631,6 @@
       {
        "list": "brooklyn-vegan-2025",
        "rank": 26
-      }
-     ]
-    },
-    {
-     "id": "2025:whatevertheweatherii|whatevertheweather",
-     "title": "Whatever the Weather II",
-     "artist": "Whatever The Weather",
-     "year": "2025",
-     "appleMusicID": "1786173473",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/52/c1/7e/52c17e46-73a6-2900-7f75-eb4099551cda/51285.jpg/600x600bb.jpg",
-     "genres": [
-      "ambient"
-     ],
-     "points": 6,
-     "lists": 2,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "a-closer-listen-2025",
-       "rank": 5
-      },
-      {
-       "list": "popmatters-2025",
-       "rank": 72
-      }
-     ]
-    },
-    {
-     "id": "2025:allcylinders|yvesjarvis",
-     "title": "All Cylinders",
-     "artist": "Yves Jarvis",
-     "year": "2025",
-     "appleMusicID": "1786476041",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cb/3a/42/cb3a4282-009d-e43d-b2be-221e1ed4fdc4/199066342305.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 6,
-     "lists": 2,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "yardbarker-evan-sawdey-2025",
-       "rank": 5
-      },
-      {
-       "list": "no-ripcord-2025",
-       "rank": 37
-      }
-     ]
-    },
-    {
-     "id": "2025:loner|barrycantswim",
-     "title": "Loner",
-     "artist": "Barry Can't Swim",
-     "year": "2025",
-     "appleMusicID": "1798245645",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4d/6f/3b/4d6f3b76-ee77-d2e2-a332-075d9aa494c2/5054429203578.png/600x600bb.jpg",
-     "genres": [
-      "electronic"
-     ],
-     "points": 6,
-     "lists": 2,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "popmatters-2025",
-       "rank": 6
-      },
-      {
-       "list": "rough-trade-2025"
-      }
-     ]
-    },
-    {
-     "id": "2025:sanguivoreiimistressofdeath|creeper",
-     "title": "Sanguivore II: Mistress of Death",
-     "artist": "Creeper",
-     "year": "2025",
-     "appleMusicID": "1825885879",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6f/fa/69/6ffa6922-f4a8-35c2-be60-480895441b5b/5401148008906_cover.jpg/600x600bb.jpg",
-     "genres": [
-      "rock"
-     ],
-     "points": 6,
-     "lists": 2,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "kerrang-2025",
-       "rank": 6
-      },
-      {
-       "list": "loudwire-2025"
       }
      ]
     }
