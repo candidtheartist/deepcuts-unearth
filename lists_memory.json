@@ -10531,6 +10531,24 @@
    "year": "2025",
    "genre": "Alternative",
    "checked": true
+  },
+  "visitor|siennaspiro": {
+   "id": "6769553652",
+   "artist": "SIENNA SPIRO",
+   "album": "Visitor",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c6/1e/1b/c61e1b6d-e9dd-40ca-916a-223e1dc5a269/26UMGIM51349.rgb.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Pop",
+   "checked": true
+  },
+  "hymns|cecewinans": {
+   "id": "1896455498",
+   "artist": "CeCe Winans",
+   "album": "The Hymns",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ac/8f/43/ac8f43be-e5dc-bc6b-833b-a4fa4b82894c/196874328200.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Christian",
+   "checked": true
   }
  },
  "pages": {
@@ -45314,8 +45332,8 @@
   },
   "https://www.allmusic.com/year-in-review/2026": {
    "entries": [],
-   "how": "robots.txt",
-   "at": "2026-12-18T22:38:31Z",
+   "how": "firewall",
+   "at": "2026-12-21T22:40:07Z",
    "version": 5
   },
   "https://klofmag.com/2026/12/alex-neilsons-top-10-albums-of-2026-folk-ambient-experimental/": {
@@ -52331,6 +52349,23 @@
    ],
    "how": "no list found",
    "at": "2026-12-21T20:12:07Z",
+   "version": 5
+  },
+  "https://www.mercurynews.com/2026/12/21/top-albums-olivia-rodrigo-forrest-frank-raye-sienna-spiro-cece-winans-buzzcocks/": {
+   "entries": [
+    [
+     null,
+     "Behind a Los Altos family’s apparent happiness",
+     "signs of trouble emerged before killings"
+    ],
+    [
+     null,
+     "As El Niño looms",
+     "a 40-year dispute threatens San Jose’s flood preparedness"
+    ]
+   ],
+   "how": "no list found",
+   "at": "2026-12-21T22:40:07Z",
    "version": 5
   }
  },
@@ -102035,6 +102070,67 @@
   "/2026/boston-globe-75-best-books-of-2026": {
    "skip": true,
    "version": 3
+  },
+  "/2026/jim-harrington-top-10-albums-of-2026": {
+   "outlet": "San Jose Mercury News",
+   "writer": "Jim Harrington",
+   "title": "Top 10 Albums of 2026",
+   "url": "https://www.mercurynews.com/2026/12/21/top-albums-olivia-rodrigo-forrest-frank-raye-sienna-spiro-cece-winans-buzzcocks/",
+   "ranked": true,
+   "entries": [
+    [
+     1,
+     "Olivia Rodrigo",
+     "You Seem Pretty Sad for a Girl So in Love"
+    ],
+    [
+     2,
+     "CeCe Winans",
+     "The Hymns"
+    ],
+    [
+     3,
+     "Neurosis",
+     "An Undying Love for a Burning World"
+    ],
+    [
+     4,
+     "Westside Cowboy",
+     "It Goes On"
+    ],
+    [
+     6,
+     "Sienna Spiro",
+     "Visitor"
+    ],
+    [
+     6,
+     "Mastodon",
+     "Marrow Deep"
+    ],
+    [
+     7,
+     "Richard Thompson",
+     "Hippies, Thugs and Heroes"
+    ],
+    [
+     8,
+     "Raye",
+     "This Music May Contain Hope"
+    ],
+    [
+     9,
+     "Buzzcocks",
+     "Attitude Adjustment"
+    ],
+    [
+     10,
+     "Forrest Frank",
+     "The Jesus Generation"
+    ]
+   ],
+   "solo": false,
+   "version": 3
   }
  },
  "elsewhere": {
@@ -109167,11 +109263,6 @@
    "at": "2026-12-18",
    "v": 3
   },
-  "6794655731": {
-   "streams": true,
-   "at": "2026-12-18",
-   "v": 3
-  },
   "1843854211": {
    "streams": true,
    "at": "2026-12-18",
@@ -109205,6 +109296,16 @@
   "1806688854": {
    "streams": true,
    "at": "2026-12-20",
+   "v": 3
+  },
+  "6769553652": {
+   "streams": true,
+   "at": "2026-12-21",
+   "v": 3
+  },
+  "1896455498": {
+   "streams": true,
+   "at": "2026-12-21",
    "v": 3
   }
  }
