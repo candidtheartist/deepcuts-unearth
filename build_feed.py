@@ -1139,15 +1139,25 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+# What a tracklist or list writes where it doesn't know a name: "?", "(?)", "-", "…", "*". A name made only of these
+# is no name at all (see `key`).
+PLACEHOLDER = r"[\s?¿\-‐‑‒–—―.…()\[\]{}/\\*_,'\"‘’“”:;|]*"
+
+
 def key(artist, album):
     """Same idea as the app's matchKey: ignore case, accents, punctuation, '(Deluxe)' and a leading 'The'.
-    Letters of any alphabet are kept, and so is a bracket the title opens with: "(Don't Fear) The Reaper"."""
+    Letters of any alphabet are kept, and so is a bracket the title opens with: "(Don't Fear) The Reaper".
+    A name that is nothing but symbols keeps them, so it doesn't vanish: the band "@" (whose "Autosmile" is on 4AD),
+    "!!!", Ed Sheeran's "÷". Only placeholders such as "?" or "(?)" come out empty."""
     def clean(s):
         # "WOR$T GIRL IN AMERICA" is "Worst Girl in America" on most lists, and "A$AP" is "ASAP".
         s = unicodedata.normalize("NFKD", s.replace("$", "s")).lower().strip()
         s = re.sub(r"(?<!^)[\(\[].*$", "", s)
         s = re.sub(r"^the\s+", "", s)
-        return re.sub(r"[\W_]", "", s)
+        words = re.sub(r"[\W_]", "", s)
+        if words or re.fullmatch(PLACEHOLDER, s):
+            return words
+        return re.sub(r"[\s|]", "", s)
     return clean(album) + "|" + clean(artist)
 
 
