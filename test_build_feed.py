@@ -938,6 +938,23 @@ class HelperTests(unittest.TestCase):
         self.assertNotEqual(b.key("حميد الشاعرى", "تعرف ليه"), b.key("Lu Hu", "看 (Look)"))
         self.assertNotIn("|", (b.key("Πύργος Αθηνών", "Αλφα Κενταυρου")[0], b.key("Πύργος Αθηνών", "Αλφα Κενταυρου")[-1]))
 
+    def test_names_made_of_symbols_keep_them(self):
+        # The band is really called "@" (Apple Music, The Quietus and the rest all credit it so): its name mustn't
+        # vanish, or its plays are skipped as nameless and anyone's "Autosmile" with no real name counts as theirs.
+        self.assertEqual(b.key("@", "Autosmile"), "autosmile|@")
+        self.assertNotEqual(b.key("@", "Autosmile"), b.key("?", "Autosmile"))
+        self.assertNotEqual(b.key("!!!", "Strange Weather, Isn't It?"), b.key("@", "Strange Weather, Isn't It?"))
+        self.assertEqual(b.key("Ed Sheeran", "÷ (Deluxe)"), "÷|edsheeran")
+        self.assertEqual(b.key("Louie Fresco", "# # # (Brazen Remix)"), "###|louiefresco")
+        self.assertEqual(b.artist_names("@"), ["@"])
+        self.assertEqual(b.credit_names("Tems & @"), ["Tems", "@"])
+        self.assertFalse(b.nameless("@", "Autosmile"))
+        # A placeholder is still no name at all.
+        for nobody in ("?", "(?)", "-", "…", "", " "):
+            self.assertEqual(b.key(nobody, "x"), "x|")
+            self.assertTrue(b.nameless(nobody, "Song"))
+        self.assertTrue(b.nameless("Someone", "?"))
+
     def test_dates(self):
         self.assertEqual(b.parse_date("Thu, 01 Oct 2026 04:03:00 +0000"), dt.datetime(2026, 10, 1, 4, 3, tzinfo=dt.timezone.utc))
         self.assertEqual(b.parse_date("2026-10-01T04:03:00Z"), dt.datetime(2026, 10, 1, 4, 3, tzinfo=dt.timezone.utc))
