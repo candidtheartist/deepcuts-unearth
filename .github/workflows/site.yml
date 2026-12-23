@@ -2,6 +2,7 @@ name: Publish site
 
 # Puts feed.json, lists.json, labels.json and the small website (site/) on Cloudflare Pages, which the app asks first.
 # Needs two repository secrets, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; without them this does nothing.
+# The pages behind Deep Cuts links (functions/, share/README.md) go up with it: wrangler picks functions/ up by itself.
 # GitHub's raw address keeps working as the app's fallback.
 
 on:
@@ -10,7 +11,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/site.yml"]
+    paths: ["site/**", "functions/**", "share/**", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -39,9 +40,26 @@ jobs:
           mkdir out
           cp -r site/. out/
           cp feed.json lists.json labels.json out/
+      # The app only falls back to GitHub when deepcuts.space doesn't answer, so a link page that won't compile mustn't
+      # hold up the feeds: they're published without the link pages, and the last step makes the run fail.
+      - name: Check the link pages compile
+        id: links
+        if: steps.has.outputs.ok == 'true'
+        run: |
+          if npx --yes wrangler@3 pages functions build --outdir "$RUNNER_TEMP/functions"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            rm -rf functions
+          fi
       - name: Create the Pages project if it does not exist yet
         if: steps.has.outputs.ok == 'true'
         run: npx --yes wrangler@3 pages project create deepcuts-space --production-branch main || echo "already exists"
       - name: Deploy to Cloudflare Pages
         if: steps.has.outputs.ok == 'true'
         run: npx --yes wrangler@3 pages deploy out --project-name deepcuts-space --branch main
+      - name: Say so if the link pages were left out
+        if: steps.links.outputs.ok == 'false'
+        run: |
+          echo "::error::functions/ didn't compile, so the site went up without the pages behind Deep Cuts links."
+          exit 1

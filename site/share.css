@@ -1,0 +1,17 @@
+/* The page behind a Deep Cuts link (share/page.js). Colors and type come from landing.css. */
+.share main{max-width:30rem;margin:0 auto;padding:1rem 0 3rem;text-align:center}
+.share .cover{display:block;width:min(20rem,78vw);height:auto;margin:0 auto 1.6rem;border-radius:1rem;background:var(--card);box-shadow:0 18px 44px rgba(0,0,0,.25)}
+.share h1{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.1;font-weight:900;letter-spacing:-.03em;margin:0 0 .4rem;overflow-wrap:anywhere}
+.share .by{font-size:1.2rem;color:var(--mute);margin:0}
+.share .note{margin:.4rem 0 0}
+.share .ways{display:grid;gap:.7rem;margin:1.6rem 0}
+.share .way{display:block;padding:.85rem 1rem;border-radius:999px;background:var(--card);color:var(--fg);font-weight:600;text-decoration:none}
+.share .way.first{background:var(--fg);color:var(--bg)}
+.share .way[hidden]{display:none}
+.share .player{display:block;width:100%;border:0;border-radius:.7rem;overflow:hidden;background:transparent}
+.share .about{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--line)}
+.share .about h2{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;margin:0 0 .4rem}
+.share .about p{color:var(--mute);margin:.5rem 0}
+.share .about a{color:var(--acc);font-weight:600}
+.share .about .soon{color:var(--bg)}
+.share .about .more{margin-top:1rem}

@@ -1,0 +1,19 @@
+name: Check link pages
+
+# Tests the pages behind Deep Cuts links (share/README.md) and makes sure they compile, before they're merged.
+
+on:
+  pull_request:
+    paths: ["functions/**", "share/**", ".github/workflows/share.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm test
+        working-directory: share
+      - run: npx --yes wrangler@3 pages functions build --outdir "$RUNNER_TEMP/functions"
