@@ -1,3 +1,9 @@
+# Which links open in the app (share/README.md). Apple's own copy of a cached file can stay out of date for days, so
+# this one is never cached.
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: no-store
+
 /*.json
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: *

@@ -2,6 +2,7 @@ name: Publish site
 
 # Puts feed.json, lists.json, labels.json and the small website (site/) on Cloudflare Pages, which the app asks first.
 # Needs two repository secrets, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; without them this does nothing.
+# The pages behind Deep Cuts links (functions/, share/README.md) go up with it: wrangler picks functions/ up by itself.
 # GitHub's raw address keeps working as the app's fallback.
 
 on:
@@ -10,7 +11,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/site.yml"]
+    paths: ["site/**", "functions/**", "share/**", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 concurrency:

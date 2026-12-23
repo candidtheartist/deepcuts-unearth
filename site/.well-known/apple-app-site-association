@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8LG5U984U2.com.candid.deepcuts"],
+        "components": [
+          { "/": "/album/*", "comment": "An album: /album/<Apple Music id>/<words>" },
+          { "/": "/song/*", "comment": "A song: /song/<Apple Music id>/<words>" },
+          { "/": "/artist/*", "comment": "An artist: /artist/<Apple Music id>/<words>" }
+        ]
+      }
+    ]
+  }
+}

@@ -394,6 +394,11 @@ https://raw.githubusercontent.com/candidtheartist/deepcuts-unearth/main/feed.jso
 
 Deep Cuts uses that address by default. It can be changed under Settings › Discover › Feed address.
 
+## Deep Cuts links
+
+The pages behind `deepcuts.space/album/…`, `/song/…` and `/artist/…` are drawn by `share/page.js` through `functions/`:
+see [share/README.md](share/README.md).
+
 ## The website's icons
 
 Two pictures by Wavid, both credited in every page's footer ("Logo design by Wavid."). Both are made from Wavid's
