@@ -81,13 +81,14 @@ async function ask(kind, id, country) {
   }
 }
 
-/** What Apple has under this id where the visitor is, or in the US when it's not sold there. */
+/** What Apple has under this id where the visitor is, or in the US when it's not sold there. `failed` says a country
+ *  couldn't be asked, so the answer may be the wrong one and shouldn't be kept long. */
 export async function lookUp(kind, id, country, asking = ask) {
   let failed = false;
   for (const place of country === "us" ? ["us"] : [country, "us"]) {
     const found = await asking(kind, id, place);
-    if (found) return { found, country: place, failed: false };
     failed ||= found === undefined;
+    if (found) return { found, country: place, failed };
   }
   return { found: null, country, failed };
 }
@@ -108,9 +109,10 @@ export function addresses(kind, id, country, found) {
 const NOUN = { album: "An album", song: "A song", artist: "An artist" };
 const TYPE = { album: "music.album", song: "music.song", artist: "profile" };
 
-/** The whole page. `found` is null when Apple couldn't be asked or has nothing: the link's words stand in. */
-export function page({ kind, id, words, country, found }) {
-  const title = found?.title || titleFromWords(words) || `${NOUN[kind]} on Apple Music`;
+/** The whole page. `found` is null when Apple couldn't be asked (`failed`) or has nothing. The link's words stand in for
+ *  the title only when it couldn't be asked: anyone can write a link, so words Apple says belong to nothing aren't shown. */
+export function page({ kind, id, words, country, found, failed = false }) {
+  const title = found?.title || (failed && titleFromWords(words)) || `${NOUN[kind]} on Apple Music`;
   const by = found && kind !== "artist" ? found.artist : null;
   const heading = by ? `${title} by ${by}` : title;
   const details = found
@@ -145,8 +147,8 @@ ${shown ? `<img class="cover" src="${escape(shown)}" width="600" height="600" al
 ${by ? `<p class="by">${escape(by)}</p>` : ""}
 ${details ? `<p class="note">${escape(details)}</p>` : ""}
 <div class="ways">
-<a class="way first" id="open" href="deepcuts://open${path}" hidden>Open in Deep Cuts</a>
-<a class="way" href="${escape(listen)}">Listen on Apple Music</a>
+<a class="way first" href="${escape(listen)}">Listen on Apple Music</a>
+<a class="way" id="open" href="deepcuts://open${path}" hidden>Have the app? Open in Deep Cuts</a>
 </div>
 ${player ? `<iframe class="player" title="Apple Music player" height="${height}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="${escape(player)}"></iframe>` : ""}
 <section class="about"><h2>What’s Deep Cuts?</h2>
@@ -158,7 +160,7 @@ ${player ? `<iframe class="player" title="Apple Music player" height="${height}"
 Deep Cuts is an independent app envisioned by Jeremelle Jeans Corporation, and isn’t made or endorsed by Apple. Apple Music is a trademark of Apple Inc.</footer>
 </div>
 <script>
-// Only an iPhone or iPad can have the app. (An iPad calls itself a Mac, but no Mac has a touch screen.)
+// Second, and worded for people who have the app: without it, Safari can't open the address. Only an iPhone or iPad can have the app. (An iPad calls itself a Mac, but no Mac has a touch screen.)
 if(/iPhone|iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.getElementById("open").hidden=false;
 </script></body></html>
 `;
@@ -179,7 +181,7 @@ export async function answer(context, kind) {
   if (kept) return kept;
 
   const { found, country: place, failed } = await lookUp(kind, link.id, country);
-  const response = new Response(page({ kind, ...link, country: place, found }), {
+  const response = new Response(page({ kind, ...link, country: place, found, failed }), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": `public, max-age=${found && !failed ? KEEP_FOUND : KEEP_MISSING}`,

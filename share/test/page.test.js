@@ -40,6 +40,7 @@ test("asks where the visitor is, then the US", async () => {
   const asking = (answers) => async (kind, id, country) => { asked.push(country); return answers[country]; };
   assert.deepEqual(await lookUp("album", "1", "gb", asking({ gb: null, us: album })), { found: album, country: "us", failed: false });
   assert.deepEqual(asked, ["gb", "us"]);
+  assert.deepEqual(await lookUp("album", "1", "gb", asking({ gb: undefined, us: album })), { found: album, country: "us", failed: true });
   assert.deepEqual(await lookUp("album", "1", "us", asking({ us: undefined })), { found: null, country: "us", failed: true });
   assert.equal((await lookUp("album", "1", "gb", asking({ gb: null, us: null }))).failed, false);
 });
@@ -60,11 +61,17 @@ test("the page has what a message shows, and nothing gets out of its place", () 
 });
 
 test("the page still works when Apple can't be asked", () => {
-  const html = page({ kind: "album", id: "1", words: "in-rainbows-radiohead", country: "us", found: null });
+  const html = page({ kind: "album", id: "1", words: "in-rainbows-radiohead", country: "us", found: null, failed: true });
   assert.ok(html.includes("<h1>In Rainbows Radiohead</h1>"));
   assert.ok(html.includes("https://music.apple.com/us/album/1"));
   assert.ok(html.includes("https://deepcuts.space/og.jpg"));
   assert.ok(!html.includes("<iframe"));
+});
+
+test("words aren't shown for something Apple says it doesn't have", () => {
+  const html = page({ kind: "album", id: "1", words: "you-won-a-prize", country: "us", found: null, failed: false });
+  assert.ok(html.includes("<h1>An album on Apple Music</h1>"));
+  assert.ok(!html.includes("You Won A Prize"));
 });
 
 test("an address that isn't a link goes on to the rest of the site", async () => {
