@@ -45368,8 +45368,8 @@
   },
   "https://www.allmusic.com/year-in-review/2026": {
    "entries": [],
-   "how": "firewall",
-   "at": "2026-12-21T22:40:07Z",
+   "how": "robots.txt",
+   "at": "2026-12-24T23:01:32Z",
    "version": 5
   },
   "https://klofmag.com/2026/12/alex-neilsons-top-10-albums-of-2026-folk-ambient-experimental/": {
@@ -107537,6 +107537,10 @@
    "version": 3
   },
   "/2026/decider-top-10-tv-shows-of-2026": {
+   "skip": true,
+   "version": 3
+  },
+  "/2026/roe-mcdermott-the-10-best-films-of-2026": {
    "skip": true,
    "version": 3
   }
