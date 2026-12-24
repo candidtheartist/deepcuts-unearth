@@ -156,7 +156,7 @@ ${player ? `<iframe class="player" title="Apple Music player" height="${height}"
 <p>${store ? `<a href="${store}">Get Deep Cuts on the App Store</a>` : `<span class="soon">Coming soon to the App Store</span>`}</p>
 <p class="more"><a href="/">See what it does →</a></p></section>
 </main>
-<footer><a href="/privacy.html">Privacy Policy</a> · <a href="/support.html">Support</a><br>
+<footer><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a> · <a href="/support.html">Support</a><br>
 Deep Cuts is an independent app envisioned by Jeremelle Jeans Corporation, and isn’t made or endorsed by Apple. Apple Music is a trademark of Apple Inc.</footer>
 </div>
 <script>
