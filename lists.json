@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-25T04:14:08Z",
+ "generatedAt": "2026-12-25T06:05:07Z",
  "points": {
   "ranked": {
    "1": 10,
@@ -776,6 +776,14 @@
      "url": "https://thefirenote.com/features/the-fire-note-blazing-top-50-albums-of-2026/",
      "ranked": true,
      "size": 50
+    },
+    {
+     "id": "the-free-jazz-collective-2026",
+     "outlet": "The Free Jazz Collective",
+     "title": "Free Jazz Collective's Top Albums of 2026",
+     "url": "http://www.freejazzblog.org/2026/12/free-jazz-collectives-top-albums-of-2026.html",
+     "ranked": false,
+     "size": 156
     },
     {
      "id": "the-guardian-2026",
@@ -13768,6 +13776,37 @@
      ]
     },
     {
+     "id": "2026:danceskiphop|tomekareidquartet",
+     "title": "dance! skip! hop! (feat. Jason Roebke, Mary Halvorson & Tomas Fujiwara)",
+     "artist": "Tomeka Reid",
+     "year": "2026",
+     "appleMusicID": "1867539522",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/ce/43/e8ce43b7-d389-c9c2-4b2e-0de386cb8575/199806918883.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
+     "points": 12,
+     "lists": 4,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-wire-2026",
+       "rank": 9
+      },
+      {
+       "list": "paste-magazine-2026",
+       "rank": 19
+      },
+      {
+       "list": "slate-carl-wilson-2026"
+      },
+      {
+       "list": "the-free-jazz-collective-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:sodinheaven|mptlmicroplastics",
      "title": "Sod In Heaven",
      "artist": "MPTL Microplastics",
@@ -14281,6 +14320,41 @@
      ]
     },
     {
+     "id": "2026:defacethecurrency|messtheticsandjamesbrandonlewis",
+     "title": "Deface The Currency",
+     "artist": "The Messthetics & James Brandon Lewis",
+     "year": "2026",
+     "appleMusicID": "1861987393",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/50/92/1950928e-030c-5499-9a3a-7d820392fb02/25UM1IM96684.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
+     "points": 11,
+     "lists": 5,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "spectrum-culture-2026",
+       "rank": 10
+      },
+      {
+       "list": "popmatters-2026",
+       "rank": 28
+      },
+      {
+       "list": "treble-2026",
+       "rank": 43
+      },
+      {
+       "list": "slate-carl-wilson-2026"
+      },
+      {
+       "list": "the-free-jazz-collective-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:paddywhackery|marywallopers",
      "title": "Paddywhackery",
      "artist": "The Mary Wallopers",
@@ -14496,34 +14570,6 @@
       {
        "list": "hot-press-2026",
        "rank": 24
-      }
-     ]
-    },
-    {
-     "id": "2026:danceskiphop|tomekareidquartet",
-     "title": "dance! skip! hop! (feat. Jason Roebke, Mary Halvorson & Tomas Fujiwara)",
-     "artist": "Tomeka Reid",
-     "year": "2026",
-     "appleMusicID": "1867539522",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/ce/43/e8ce43b7-d389-c9c2-4b2e-0de386cb8575/199806918883.jpg/600x600bb.jpg",
-     "genres": [
-      "jazz"
-     ],
-     "points": 11,
-     "lists": 3,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-wire-2026",
-       "rank": 9
-      },
-      {
-       "list": "paste-magazine-2026",
-       "rank": 19
-      },
-      {
-       "list": "slate-carl-wilson-2026"
       }
      ]
     },
@@ -15007,38 +15053,6 @@
       {
        "list": "under-the-radar-2026",
        "rank": 88
-      }
-     ]
-    },
-    {
-     "id": "2026:defacethecurrency|messtheticsandjamesbrandonlewis",
-     "title": "Deface The Currency",
-     "artist": "The Messthetics & James Brandon Lewis",
-     "year": "2026",
-     "appleMusicID": "1861987393",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/50/92/1950928e-030c-5499-9a3a-7d820392fb02/25UM1IM96684.rgb.jpg/600x600bb.jpg",
-     "genres": [
-      "jazz"
-     ],
-     "points": 10,
-     "lists": 4,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "spectrum-culture-2026",
-       "rank": 10
-      },
-      {
-       "list": "popmatters-2026",
-       "rank": 28
-      },
-      {
-       "list": "treble-2026",
-       "rank": 43
-      },
-      {
-       "list": "slate-carl-wilson-2026"
       }
      ]
     },
