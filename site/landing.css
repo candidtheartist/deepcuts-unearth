@@ -64,7 +64,7 @@ a.card{text-decoration:none;color:inherit;transition:transform .15s}a.card:hover
 @media(max-width:760px){.glance{grid-template-columns:1fr 1fr}.collage{height:clamp(20rem,108vw,30rem)}.collage .phone{width:36vw}.collage .c3{width:46vw}.collage .c1,.collage .c5{display:none}.collage .c2{transform:translateX(-98%) rotate(-6deg) translateY(-4%)}.collage .c4{transform:translateX(-2%) rotate(6deg) translateY(-4%)}}
 h3.group{font-size:1.15rem;margin:2rem 0 .8rem}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.mini .card h3{font-size:1rem}
-.tease{grid-template-columns:repeat(2,1fr);margin-top:1.5rem}.tease .card{border:1px dashed var(--line);background:transparent}
+.tease{grid-template-columns:repeat(3,1fr);margin-top:1.5rem}.tease .card{border:1px dashed var(--line);background:transparent}
 @media(max-width:760px){.mini{grid-template-columns:1fr}.tease{grid-template-columns:1fr}}
 /* Features page on very wide screens */
 .features .shot{position:relative}
@@ -79,7 +79,7 @@ h3.group{font-size:1.15rem;margin:2rem 0 .8rem}
 .features .band h2{font-size:clamp(2.8rem,2.6vw,4.4rem)}
 .features .intro{max-width:70rem}.features .intro h1{font-size:clamp(5rem,6vw,9rem)}
 .features .mini{grid-template-columns:repeat(6,1fr)}
-.features .tease{grid-template-columns:repeat(4,1fr)}
+.features .tease{grid-template-columns:repeat(3,1fr)}
 .features .grid3{grid-template-columns:repeat(3,1fr)}
 .features .phone.wide{width:min(70rem,70%)}
 .features .devices{max-width:110rem;margin-left:auto;margin-right:auto}
@@ -110,7 +110,7 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .features #best-of-the-year{width:130vh}
 .features #everywhere{width:200vh}.features .devices{max-width:none;grid-template-columns:auto auto;justify-content:center}.features .devices img{max-height:calc(100vh - 22rem);width:auto;max-width:100%}
 .features #little-things{width:max-content;max-width:none}.features #little-things .mini{grid-template-columns:repeat(6,17rem)}.features h3.group{margin:1.2rem 0 .6rem}
-.features #coming{width:160vh}.features #coming .tease{grid-template-columns:repeat(2,1fr)}
+.features #coming{width:160vh}.features #coming .tease{grid-template-columns:repeat(3,1fr)}
 .features .wrap>section:last-of-type{width:130vh}
 .features .wrap>footer{width:80vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:4rem}
 }
