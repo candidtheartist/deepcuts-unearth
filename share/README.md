@@ -25,7 +25,7 @@ mkdir -p /tmp/out && cp -r site/. /tmp/out/ && npx wrangler@3 pages dev /tmp/out
 ```
 
 Details come from Apple's public look-up (`itunes.apple.com/lookup`). It's meant for about 20 questions a minute from one
-address, and Cloudflare's addresses are shared, so it turns most of ours away (about four in five on Dec 26). Then the album's,
+address, and Cloudflare's addresses are shared, so it turns most of ours away (all eight albums tried on the live site on Dec 26). Then the album's,
 song's or artist's own page on music.apple.com is read, for what it tells search engines about itself. Each answer is kept
 a day near the visitor. If neither answers, the page still opens with the link's own words.
 
