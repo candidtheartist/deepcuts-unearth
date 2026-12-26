@@ -105,7 +105,7 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .features .shot .phone{width:min(28rem,calc((100vh - 11rem)/2.173))}
 .features .pair .phone{width:min(22rem,calc((100vh - 11rem)/2.173))}
 .features .trio .phone{width:min(22rem,calc((100vh - 20rem)/2.173))}
-.features #car{width:140vh}.features #car .phone.wide{width:min(85%,calc((100vh - 26rem)*2.17),52rem)}
+.features .wideband{width:140vh}.features .wideband .phone.wide{width:min(85%,calc((100vh - 26rem)*2.17),52rem)}
 .features #discover{width:180vh}
 .features #best-of-the-year{width:130vh}
 .features #everywhere{width:200vh}.features .devices{max-width:none;grid-template-columns:auto auto;justify-content:center}.features .devices img{max-height:calc(100vh - 22rem);width:auto;max-width:100%}
@@ -141,7 +141,9 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .duo-tabs button{font:inherit;font-size:.85rem;padding:.4rem .9rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
 .duo-tabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .devices figure.duo figcaption{text-align:center;max-width:40rem;margin:0 auto}
-.devices figure.ipad{max-width:24rem;margin:2.5rem auto 0}
+.devices figure.ipad{max-width:44rem;margin:2.5rem auto 0}
+.ipads{display:flex;justify-content:center;gap:1.5rem}
+.ipads img{flex:0 1 auto;min-width:0;max-width:calc(50% - .75rem);height:auto}
 @media(max-width:760px){.duo-stage{grid-template-columns:.704fr .687fr}.dv.wide{grid-column:1/-1}}
 @media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
 .features #everywhere{width:auto}
@@ -151,7 +153,7 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .features .devices .dv img{max-height:none;width:100%}
 .features .duo-tabs{margin-top:1rem}
 .features .devices figure.ipad{margin:0;max-width:none}
-.features .devices figure.ipad img{max-height:calc(100vh - 27rem)}
+.features .devices figure.ipad img{max-width:none;width:auto;height:calc(100vh - 27rem)}
 }
 /* 1.0: a line under the home page's cards, and a short band of words */
 .also{color:var(--mute);font-size:.95rem;margin:1.2rem 0 0;max-width:46rem}
@@ -271,3 +273,14 @@ html:has(body.home:not(.features)),body.home:not(.features){overflow-x:clip}
 .features #colors::before{inset:0}
 }
 @media (min-aspect-ratio:22/10) and (min-width:2600px) and (min-height:780px){.features #colors{grid-template-columns:62rem auto auto}}
+/* 1.0's wide screens. Home: two phones on their side, next to each other. Features: a phone on its side beside one held upright, both the same height */
+.wides{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.6rem}.wides .phone.wide{width:100%;margin:0}
+.wide-pair{display:grid;grid-template-columns:2.174fr .46fr;gap:1.6rem;margin-top:1.8rem;align-items:center}.wide-pair .phone.wide,.wide-pair .phone{width:100%;margin:0}
+@media(max-width:760px){.wides,.wide-pair{grid-template-columns:1fr}.wide-pair .phone:not(.wide){width:min(15rem,100%);justify-self:center}}
+.home:not(.features) .duo-stage{margin-top:1.8rem}.dv img{display:block;width:100%;height:auto}
+.feat .note{margin-top:.8rem;font-size:.85rem}
+.ic-covers{--ic:#0a84ff}.ic-friends{--ic:#34c759}.ic-car{--ic:#ff6b35}
+@media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
+.features #covers{width:165vh}.features .wide-pair{--h:min(calc(100vh - 27rem),36rem);grid-template-columns:calc(var(--h)*2.174) calc(var(--h)*.46);justify-content:start}
+.features #covers .phone.wide{width:100%}.features .wideband p.sub{max-width:52rem}.features #everywhere p.sub{max-width:64rem}
+}
