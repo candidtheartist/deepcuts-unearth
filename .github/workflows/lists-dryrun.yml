@@ -1,0 +1,25 @@
+name: Dry run of year-end lists (temporary, removed before merging)
+on:
+  push:
+    branches: [claude/project-thread-3v4djx]
+    paths: [.github/workflows/lists-dryrun.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: time python3 build_lists.py --verbose > build.log 2>&1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lists
+          path: |
+            build.log
+            lists.json
+            lists-*.json
+            lists_memory.json
