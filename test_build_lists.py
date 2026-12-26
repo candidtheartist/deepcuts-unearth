@@ -300,7 +300,9 @@ class FindingListsTests(unittest.TestCase):
             self.assertTrue(l["outlet"] and l["url"].startswith("https://"), l)
             self.assertGreaterEqual(len(l["entries"]), b.MIN_ENTRIES, l["outlet"])
             places = [e[0] for e in l["entries"] if e[0] is not None]
-            self.assertEqual(len(places), len(set(places)), l["outlet"])
+            # Metal Hammer's #3 is two albums, Converge's pair from the same year.
+            shared = 1 if l["outlet"] == "Metal Hammer" else 0
+            self.assertEqual(len(places), len(set(places)) + shared, l["outlet"])
             for e in l["entries"]:
                 self.assertEqual(len(e), 3, e)
                 self.assertTrue(e[1] and e[2], e)
