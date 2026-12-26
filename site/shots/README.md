@@ -7,7 +7,7 @@ All of them show 1.0 as it comes, with its pages in the colors of the song that'
 - iPhone upright, 700 x 1521, light and dark: `resurface unheard shuffle discover foryou labels bestof-list library covers-stack friend`.
 - iPhone on its side, 1400 x 644, light and dark: `car` (Shuffle), `covers-row` (Library).
 - The player, one file each because its look follows the cover: `player` (upright), `player-side` (on its side), `duo-player`, `duo-open-player`, `duo-up-player`.
-- `colors-player-1` to `-4` and `colors-page-1` to `-3`: Features › Your colors, seven different albums on Auto, one file each. Player 1 has a dark cover, 2 a bright one, 3 a pale one and 4 a black-and-white one; the pages are Resurface, Shuffle and Library.
+- `colors-player-1` to `-4` and `colors-page-1` to `-3`: Features › Your colors, seven different albums on Auto, one file each. Player 1 has a dark cover, 2 is `player` again (a bright one), 3 a faded photo and 4 a black-and-white one; the pages are Resurface, Shuffle and Library.
 - iPhone Duo, under Everywhere, light and dark, for `resurface unheard shuffle discover library covers`:
   - `duo-<tab>`: folded, outer screen (560 x 815).
   - `duo-open-<tab>`: opened out sideways (1200 x 844).
