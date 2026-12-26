@@ -10,8 +10,8 @@ const SITE = "https://deepcuts.space";
 const KEEP_FOUND = 24 * 60 * 60;
 /** And how long a "not here" is, or a failure, so a busy spell at Apple's end doesn't stick. */
 const KEEP_MISSING = 5 * 60;
-/** How long Apple gets to answer before the page goes ahead without it. */
-const PATIENCE = 4000;
+/** How long Apple gets to answer, all told, before the page goes ahead without it. */
+const PATIENCE = 6000;
 
 /** The id and words of a link's path after its kind, or null if it isn't one of ours. */
 export function readPath(parts) {
@@ -65,15 +65,69 @@ function year(item) {
   return /^[0-9]{4}/.exec(item.releaseDate ?? "")?.[0];
 }
 
-/** Asks Apple's public look-up, in one country. Undefined when it couldn't be asked, null when it has nothing there. */
-async function ask(kind, id, country) {
+/** The same from Apple Music's own page, which describes itself for search engines. Undefined when it doesn't say. */
+export function readPage(kind, id, html) {
+  let about;
+  try { about = JSON.parse(/<script[^>]*type="?application\/ld\+json"?[^>]*>([^]*?)<\/script>/.exec(html)?.[1]); } catch { return undefined; }
+  if (!about?.name || lastPart(about.url) !== id) return undefined;
+  const artist = (item) => item?.byArtist?.map((one) => one.name).join(", ");
+  const shared = { title: about.name, art: about.image };
+  const released = /^[0-9]{4}/.exec(about.datePublished ?? "")?.[0];
+  switch (kind) {
+    case "album": return { ...shared, artist: artist(about), year: released };
+    case "song": {
+      const album = about.audio?.inAlbum;
+      return { ...shared, artist: artist(about.audio), album: album?.name, albumID: lastPart(album?.url), year: released };
+    }
+    case "artist": return { ...shared, genre: about.genre?.[0] };
+  }
+}
+
+/** The number an Apple Music address ends with. */
+function lastPart(address) {
+  return /\/([0-9]+)$/.exec(address ?? "")?.[1];
+}
+
+/** What Apple has under this id in one country. Undefined when it couldn't be asked, null when it has nothing there.
+ *  Apple's look-up counts questions by address, and Cloudflare's are shared with everyone else's sites, so it turns most
+ *  of ours away. Then Apple Music's own page is read instead. */
+export async function ask(kind, id, country, signal) {
+  const found = await askLookUp(kind, id, country, signal);
+  return found === undefined ? askPage(kind, id, country, signal) : found;
+}
+
+async function askPage(kind, id, country, signal) {
+  try {
+    const response = await fetch(`https://music.apple.com/${country}/${kind}/${id}`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) return undefined;
+    return readPage(kind, id, await head(response));
+  } catch {
+    return undefined;
+  }
+}
+
+/** A page's head, where it describes itself: the rest is ten times as long and isn't needed. */
+async function head(response) {
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let html = "";
+  while (!html.includes("</head>")) {
+    const { done, value } = await reader.read();
+    if (done) return html;
+    html += value;
+  }
+  await reader.cancel();
+  return html;
+}
+
+async function askLookUp(kind, id, country, signal) {
   const address = new URL("https://itunes.apple.com/lookup");
   address.searchParams.set("id", id);
   address.searchParams.set("country", country);
   // An artist's answer has no picture of its own, so one of their albums is asked for with it.
   if (kind === "artist") { address.searchParams.set("entity", "album"); address.searchParams.set("limit", "1"); }
   try {
-    const response = await fetch(address, { signal: AbortSignal.timeout(PATIENCE) });
+    const response = await fetch(address, { signal });
     if (!response.ok) return undefined;
     return readAnswer(kind, id, await response.json());
   } catch {
@@ -84,9 +138,10 @@ async function ask(kind, id, country) {
 /** What Apple has under this id where the visitor is, or in the US when it's not sold there. `failed` says a country
  *  couldn't be asked, so the answer may be the wrong one and shouldn't be kept long. */
 export async function lookUp(kind, id, country, asking = ask) {
+  const signal = AbortSignal.timeout(PATIENCE);
   let failed = false;
   for (const place of country === "us" ? ["us"] : [country, "us"]) {
-    const found = await asking(kind, id, place);
+    const found = await asking(kind, id, place, signal);
     failed ||= found === undefined;
     if (found) return { found, country: place, failed };
   }
