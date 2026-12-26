@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T16:13:21Z",
+ "generatedAt": "2026-12-26T18:38:55Z",
  "points": {
   "ranked": {
    "1": 10,
@@ -54986,11 +54986,13 @@
     {
      "id": "2025:trashclassic|frankie",
      "title": "Trash Classic",
-     "artist": "Frankie And The Witch Fingers",
+     "artist": "Frankie & The Witch Fingers",
      "year": "2025",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1796428805",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7b/bc/48/7bbc48c7-1b47-d8fe-af90-427f5eec0ab4/199066872031.jpg/600x600bb.jpg",
+     "genres": [
+      "rock"
+     ],
      "points": 4,
      "lists": 3,
      "top10": 0,
@@ -55008,13 +55010,7 @@
        "list": "louder-than-war-2025",
        "rank": 49
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Frankie+And+The+Witch+Fingers+Trash+Classic",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     }
    ]
   }
