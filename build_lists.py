@@ -16,7 +16,11 @@ Where the lists come from:
 One vote per publication: its staff list when it has one, otherwise its critics' lists, which share the vote (two
 critics count half a list each). A critic's own list, for no publication, isn't counted.
 
-    python3 build_lists.py            # writes lists.json and lists_memory.json next to this file
+lists.json has each year's first MAX_ALBUMS albums. A year-end page's every album, down to those only one list
+picked, goes in a file of its own (lists-2026.json, the same shape with one year in it), which the app reads only
+when someone asks to see them all.
+
+    python3 build_lists.py            # writes lists.json, lists-<year>.json and lists_memory.json next to this file
     python3 build_lists.py --verbose  # also prints what each list gave
 """
 
@@ -50,10 +54,11 @@ UNRANKED_POINTS = [(10, 5), (25, 3)]
 UNRANKED_OTHER = 1
 
 MIN_ENTRIES = 5            # fewer than this isn't a list
-MAX_ALBUMS = 300           # per year, in lists.json
+MAX_ALBUMS = 500           # per year, in lists.json (every album is in the year's own file)
 MAX_PAGES = 150            # new pages one run may read (index and publications together), a second apart
 MAX_LOOKUPS = 200          # new Apple look-ups one run may make (about 20 a minute)
 THIS_YEARS_RETRY_DAYS = 2  # a look for this year's record of a name that found none is made again after this
+REST_RETRY_DAYS = 14       # an album past MAX_ALBUMS that Apple Music didn't have is asked about again after this
 MAX_ELSEWHERE = 40         # albums Apple Music doesn't have that one run may look for on MusicBrainz
 ELSEWHERE_DAYS = 7         # a MusicBrainz answer (found or not) is trusted this long
 RETRY_DAYS = 3             # a page that couldn't be read is tried again after this long
@@ -915,6 +920,59 @@ class Finder:
             apple = self.this_years(artist, title, year)
         return apple
 
+    def find_rest(self, key, artist, title, year):
+        """`find` for an album past the first MAX_ALBUMS, most of them on one list: what's already known costs nothing,
+        and Apple is asked only with what's left of the run's budget. There are hundreds Apple Music doesn't have, so
+        one is asked about again after `REST_RETRY_DAYS`, out of the budget, not every other day as the page's are."""
+        cached = self.cache.get(feed.key(artist, title))
+        if key not in self.fixes["apple"] and (cached is None or "missAt" in cached):
+            when = feed.parse_date(cached["missAt"]) if cached and cached.get("v") == feed.MATCH_VERSION else None
+            if when and (dt.datetime.now(dt.timezone.utc) - when).days < REST_RETRY_DAYS:
+                return None
+            if self.budget[0] <= 0:
+                return None
+            if when:
+                self.budget[0] -= 1  # `lookup` counts only what was never asked
+        return self.find(key, artist, title, year)
+
+
+def full_file(year):
+    """Where a year-end page's every album goes: lists-2026.json, beside lists.json."""
+    return os.path.join(os.path.dirname(OUTPUT), f"lists-{year}.json")
+
+
+def every_album(page):
+    """A page read back from lists.json with every album it had, from the year's own file when there is one. That file
+    is written in the same run as lists.json, so its first albums are the page's."""
+    if page.get("soFar"):
+        return page
+    try:
+        with open(full_file(page["year"]), encoding="utf-8") as file:
+            return next(y for y in json.load(file)["years"] if y["year"] == page["year"])
+    except (OSError, ValueError, KeyError, StopIteration):
+        return page
+
+
+def write_pages(pages, now):
+    """Writes lists.json, each page cut to its first MAX_ALBUMS, and every album of each year-end page in the year's
+    own file. `total` is how many there are in all; a mid-year page has none, since nothing holds its others."""
+    head = {
+        "version": 1,
+        "generatedAt": stamp(now),
+        "points": {"ranked": {"1": 10, "2": 8, "3": 6, "top10": 5, "top25": 3, "other": 1},
+                   "unranked": {"upTo10": 5, "upTo25": 3, "longer": 1}},
+    }
+    short = [{**{k: v for k, v in page.items() if k != "albums"},
+              **({} if page.get("soFar") else {"total": len(page["albums"])}),
+              "albums": page["albums"][:MAX_ALBUMS]} for page in pages]
+    with open(OUTPUT, "w") as f:
+        json.dump({**head, "years": short}, f, indent=1, ensure_ascii=False)
+    for page in pages:
+        if page.get("soFar"):
+            continue
+        with open(full_file(page["year"]), "w") as f:
+            json.dump({**head, "years": [{**page, "total": len(page["albums"])}]}, f, indent=1, ensure_ascii=False)
+
 
 def tidy(page, year, fixes, find, elsewhere_cache, now, others):
     """A kept page brought up to this run's rules (see main): the lines list_fixes.json says aren't albums taken off,
@@ -932,7 +990,7 @@ def tidy(page, year, fixes, find, elsewhere_cache, now, others):
             if p["list"] in sizes:
                 sizes[p["list"]]["size"] -= 1  # the list is a line shorter
     settle(page)
-    for album in page["albums"]:
+    for album in page["albums"][:MAX_ALBUMS]:
         key = album["id"].split(":", 1)[1]
         if (album.get("appleMusicID") and key not in fixes["apple"] and in_year(album, year)
                 and not an_excerpt({"album": album["title"]}, "")):
@@ -951,7 +1009,8 @@ def tidy(page, year, fixes, find, elsewhere_cache, now, others):
             # Apple's record isn't this year's (or is a cut from the album) and the artist has none that is: what the
             # lists named, not found. A record kept by hand that couldn't be asked about this run stays as it was.
             album.update({"appleMusicID": None, "artworkURL": None, "genres": [], "year": str(year), "title": title})
-    add_elsewhere(page["albums"], elsewhere_cache, now, others)
+    add_elsewhere(page["albums"][:MAX_ALBUMS], elsewhere_cache, now, others)
+    add_elsewhere(page["albums"][MAX_ALBUMS:], elsewhere_cache, now, [0])
 
 
 def midyear_lists(year):
@@ -1277,7 +1336,19 @@ def main():
     discovered = remember_discovered(memory, lists_in_feeds(set(years) | {now.year}), set(years) | {now.year})
 
     fixes = list_fixes()
-    find = Finder(apple_cache, lookups, fixes).find
+    finder = Finder(apple_cache, lookups, fixes)
+    find = finder.find
+
+    def apply(album, apple, key, e, year):
+        """An entry with Apple's record on it, or with the lists' own names when there's none."""
+        named = apple and key not in fixes["listNames"]
+        album.update({
+            "title": apple["album"] if named else e["title"], "artist": apple["artist"] if named else e["artist"],
+            "year": apple["year"] if apple else str(year),
+            "appleMusicID": apple["id"] if apple else None, "artworkURL": apple["artwork"] if apple else None,
+            "genres": [g for g in [feed.genre_of(apple.get("genre")) if apple else None] if g]})
+
+    rest = []  # (album, its entry from `aggregate`, year) for the albums past MAX_ALBUMS
 
     def build(year, so_far):
         log(f"Reading the {'mid-year ' if so_far else ''}lists of {year}…")
@@ -1285,23 +1356,19 @@ def main():
         # Lines that aren't albums on a list (list_fixes.json) are left out before anything is added up.
         lists = [{**l, "entries": [e for e in l["entries"] if not left_out(fixes, l["id"], e[1], e[2])]} for l in lists]
         lists = [l for l in lists if len(l["entries"]) >= MIN_ENTRIES]
-        ranked = aggregate(lists)[:MAX_ALBUMS]
         albums = []
-        for e in ranked:
-            apple = find(e["key"], e["artist"], e["title"], year)
-            albums.append({
-                "id": f"{year}:{e['key']}",
-                "title": apple["album"] if apple and e["key"] not in fixes["listNames"] else e["title"],
-                "artist": apple["artist"] if apple and e["key"] not in fixes["listNames"] else e["artist"],
-                "year": apple["year"] if apple else str(year),
-                "appleMusicID": apple["id"] if apple else None, "artworkURL": apple["artwork"] if apple else None,
-                "genres": [g for g in [feed.genre_of(apple.get("genre")) if apple else None] if g],
-                "points": e["points"], "lists": e["lists"], "top10": e["top10"], "firsts": e["firsts"],
-                "placements": e["placements"],
-            })
-        add_elsewhere(albums, elsewhere_cache, now, others)
+        for place, e in enumerate(aggregate(lists)):
+            album = {"id": f"{year}:{e['key']}", "title": "", "artist": "", "year": "", "appleMusicID": None,
+                     "artworkURL": None, "genres": [], "points": e["points"], "lists": e["lists"], "top10": e["top10"],
+                     "firsts": e["firsts"], "placements": e["placements"]}
+            # Those past the page's end wait until every page's own albums have been asked about (below).
+            apply(album, find(e["key"], e["artist"], e["title"], year) if place < MAX_ALBUMS else None, e["key"], e, year)
+            if place >= MAX_ALBUMS and not so_far:
+                rest.append((album, e, year))
+            albums.append(album)
+        add_elsewhere(albums[:MAX_ALBUMS], elsewhere_cache, now, others)
         print(f"{year}{' so far' if so_far else ''}: {len(lists)} lists, {len(albums)} albums "
-              f"({sum(1 for a in albums if a['appleMusicID'])} found on Apple Music)")
+              f"({sum(1 for a in albums[:MAX_ALBUMS] if a['appleMusicID'])} of the first {MAX_ALBUMS} found on Apple Music)")
         for a in albums[:10]:
             print(f"  {a['points']:4} pts  {a['lists']:3} lists  {a['artist']} – {a['title']}")
         return {
@@ -1314,9 +1381,9 @@ def main():
         }
 
     # Year-end and mid-year lists are kept side by side, so the app can look back at either: keyed by year and kind.
-    built = {(y["year"], bool(y.get("soFar"))): y for y in previous.get("years", [])}
+    built = {(y["year"], bool(y.get("soFar"))): every_album(y) for y in previous.get("years", [])}
     made_now = set()
-    for year in years:
+    for year in reversed(years):  # the newest first: it has first call on the run's look-ups
         made = build(year, so_far=False)
         if year < now.year or len(made["lists"]) >= YEAR_END_FROM:
             built[(year, False)] = made
@@ -1340,28 +1407,36 @@ def main():
         if (year, so_far) not in made_now:
             tidy(page, year, fixes, find, elsewhere_cache, now, others)
 
+    # Then the albums past each page's end, with what's left of the look-ups. A run that Apple starts turning away
+    # stops asking: a look-up that failed isn't kept, so it's made again next time.
+    failed = 0
+    for album, e, year in rest:
+        left = lookups[0]
+        apple = finder.find_rest(e["key"], e["artist"], e["title"], year)
+        if lookups[0] < left and not apple and feed.key(e["artist"], e["title"]) not in apple_cache:
+            failed += 1
+            if failed == 3:
+                log("  Apple is turning look-ups away: the rest wait for the next run")
+                lookups[0] = 0
+        apply(album, apple, e["key"], e, year)
+    add_elsewhere([album for album, _, _ in rest], elsewhere_cache, now, [0])  # a Bandcamp search, nothing asked
+
     # Every page's albums, the kept ones too, point at an edition Apple Music streams (`feed.playable_editions`).
     pages = [built[k] for k in sorted(built, key=lambda k: (k[0], not k[1]), reverse=True)]
-    moved = feed.playable_editions([a for page in pages for a in page["albums"]], memory.setdefault("streams", {}), now,
-                                   [feed.MAX_STREAM_CHECKS])
+    # The first MAX_ALBUMS of each come first; the others get what's left of the run's look-ups.
+    streams, checks = memory.setdefault("streams", {}), [feed.MAX_STREAM_CHECKS]
+    moved = sum(feed.playable_editions([a for page in pages for a in part(page["albums"])], streams, now, checks)
+                for part in (lambda albums: albums[:MAX_ALBUMS], lambda albums: albums[MAX_ALBUMS:]))
     if moved:
         print(f"{moved} albums moved to an edition Apple Music streams")
     # Two entries Apple Music has as one record are one entry.
     for page in pages:
         if same_record_twice(page["albums"]):
             settle(page)
-    out = {
-        "version": 1,
-        "generatedAt": stamp(now),
-        "points": {"ranked": {"1": 10, "2": 8, "3": 6, "top10": 5, "top25": 3, "other": 1},
-                   "unranked": {"upTo10": 5, "upTo25": 3, "longer": 1}},
-        "years": pages,
-    }
-    with open(OUTPUT, "w") as f:
-        json.dump(out, f, indent=1, ensure_ascii=False)
+    write_pages(pages, now)
     with open(MEMORY, "w") as f:
         json.dump(memory, f, indent=1, ensure_ascii=False)
-    if not any(y["albums"] for y in out["years"]):
+    if not any(page["albums"] for page in pages):
         sys.exit("No lists could be read.")
 
 

@@ -1,6 +1,6 @@
 name: Publish site
 
-# Puts feed.json, lists.json, labels.json and the small website (site/) on Cloudflare Pages, which the app asks first.
+# Puts feed.json, lists.json (and lists-<year>.json), labels.json and the small website (site/) on Cloudflare Pages, which the app asks first.
 # Needs two repository secrets, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; without them this does nothing.
 # The pages behind Deep Cuts links (functions/, share/README.md) go up with it: wrangler picks functions/ up by itself.
 # GitHub's raw address keeps working as the app's fallback.
@@ -40,6 +40,8 @@ jobs:
           mkdir out
           cp -r site/. out/
           cp feed.json lists.json labels.json out/
+          # Every album of each year's lists (lists-2026.json), once the lists job has written them.
+          for f in lists-20*.json; do if [ -e "$f" ]; then cp "$f" out/; fi; done
       # The app only falls back to GitHub when deepcuts.space doesn't answer, so a link page that won't compile mustn't
       # hold up the feeds: they're published without the link pages, and the last step makes the run fail.
       - name: Check the link pages compile

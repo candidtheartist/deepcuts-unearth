@@ -1,7 +1,10 @@
 import datetime as dt
 import json
 import os
+import tempfile
+import types
 import unittest
+import unittest.mock
 
 import build_feed as feed
 import build_lists as b
@@ -297,7 +300,9 @@ class FindingListsTests(unittest.TestCase):
             self.assertTrue(l["outlet"] and l["url"].startswith("https://"), l)
             self.assertGreaterEqual(len(l["entries"]), b.MIN_ENTRIES, l["outlet"])
             places = [e[0] for e in l["entries"] if e[0] is not None]
-            self.assertEqual(len(places), len(set(places)), l["outlet"])
+            # Metal Hammer's #3 is two albums, Converge's pair from the same year.
+            shared = 1 if l["outlet"] == "Metal Hammer" else 0
+            self.assertEqual(len(places), len(set(places)) + shared, l["outlet"])
             for e in l["entries"]:
                 self.assertEqual(len(e), 3, e)
                 self.assertTrue(e[1] and e[2], e)
@@ -850,3 +855,121 @@ class AuditTests(unittest.TestCase):
         b.settle(page)
         self.assertEqual([(a["id"], a["points"]) for a in page["albums"]], once)
         self.assertEqual(b.exact_share(0.3333), 1 / 3)
+
+
+class EveryAlbumTests(unittest.TestCase):
+    """lists.json's first MAX_ALBUMS, and the year's own file with all of them."""
+
+    def run_main(self, folder, lists, apple, year=2026, month=12, lookups=200):
+        """One run of the job over `lists`, with Apple answering from `apple` ({title: id}, None for a look-up that
+        fails). Returns (lists.json, the year's own file, the titles asked about in order)."""
+        asked = []
+
+        def lookup(artist, title, cache, *_, **__):
+            k = b.feed.key(artist, title)
+            if k in cache:
+                return cache[k] if "id" in cache[k] else None
+            asked.append(title)
+            if title in apple and apple[title] is None:
+                return None  # turned away: not kept
+            cache[k] = ({"id": apple[title], "artist": artist, "album": title, "artwork": "a", "year": str(year), "genre": "Rock",
+                         "checked": True} if title in apple
+                        else {"missAt": b.stamp(dt.datetime.now(dt.timezone.utc)), "v": b.feed.MATCH_VERSION})
+            return cache[k] if "id" in cache[k] else None
+
+        class Clock(dt.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(year, month, 20, tzinfo=tz)
+        clock = types.SimpleNamespace(datetime=Clock, timezone=dt.timezone, timedelta=dt.timedelta)
+        with unittest.mock.patch.multiple(b, OUTPUT=os.path.join(folder, "lists.json"), MEMORY=os.path.join(folder, "memory.json"),
+                                          MAX_ALBUMS=2, MAX_LOOKUPS=lookups, YEAR_END_FROM=1, SO_FAR_FROM=1, MIN_ENTRIES=1, dt=clock,
+                                          lists_in_feeds=lambda years: [], elsewhere=lambda artist, title: None,
+                                          list_fixes=lambda: {"apple": {}, "notAlbums": {}, "listNames": set()},
+                                          gather=lambda y, *a, **k: [] if (k.get("so_far") or (len(a) > 4 and a[4]))
+                                          else [dict(l) for l in lists.get(y, [])]), \
+                unittest.mock.patch.multiple(b.feed, apple_lookup=lookup, playable_editions=lambda *a: 0), \
+                unittest.mock.patch("builtins.print"):
+            b.main()
+        with open(os.path.join(folder, "lists.json")) as file:
+            short = json.load(file)
+        with open(os.path.join(folder, f"lists-{year}.json")) as file:
+            return short, json.load(file), asked
+
+    @staticmethod
+    def a_list(name, *titles):
+        return {"id": name, "outlet": name, "title": name, "url": "https://x.com/" + name, "ranked": True, "from": "file",
+                "entries": [(i + 1, "Artist " + t, t) for i, t in enumerate(titles)]}
+
+    def test_the_page_is_cut_and_the_years_own_file_has_them_all(self):
+        with tempfile.TemporaryDirectory() as folder:
+            lists = {2026: [self.a_list("one", "Alpha", "Bravo", "Charlie", "Delta")], 2025: [self.a_list("old", "Echo", "Foxtrot", "Golf")]}
+            short, full, asked = self.run_main(folder, lists, {"Alpha": "1", "Charlie": "3"})
+            page = next(y for y in short["years"] if y["year"] == 2026)
+            self.assertEqual([a["title"] for a in page["albums"]], ["Alpha", "Bravo"])
+            self.assertEqual(page["total"], 4)
+            self.assertEqual([y["year"] for y in full["years"]], [2026])
+            self.assertEqual([a["title"] for a in full["years"][0]["albums"]], ["Alpha", "Bravo", "Charlie", "Delta"])
+            self.assertEqual(full["years"][0]["albums"][:2], page["albums"])
+            self.assertEqual(full["years"][0]["albums"][2]["appleMusicID"], "3")
+            self.assertIn("bandcamp.com/search", full["years"][0]["albums"][3]["elsewhere"]["url"])
+            self.assertEqual(short["generatedAt"], full["generatedAt"])
+            # The newest page's albums first, then last year's, and only then the ones past each page's end.
+            self.assertEqual(asked, ["Alpha", "Bravo", "Echo", "Foxtrot", "Charlie", "Delta", "Golf"])
+
+    def test_the_rest_get_only_the_look_ups_left(self):
+        with tempfile.TemporaryDirectory() as folder:
+            lists = {2026: [self.a_list("one", "Alpha", "Bravo", "Charlie", "Delta")]}
+            found = {"Alpha": "1", "Bravo": "2", "Charlie": "3", "Delta": "4"}
+            _, full, asked = self.run_main(folder, lists, found, lookups=3)
+            self.assertEqual(asked, ["Alpha", "Bravo", "Charlie"])
+            self.assertIsNone(full["years"][0]["albums"][3]["appleMusicID"])
+            _, full, asked = self.run_main(folder, lists, found, lookups=3)  # the next run goes on from there
+            self.assertEqual(asked, ["Delta"])
+            self.assertEqual([a["appleMusicID"] for a in full["years"][0]["albums"]], ["1", "2", "3", "4"])
+
+    def test_the_rest_stop_when_apple_turns_look_ups_away(self):
+        with tempfile.TemporaryDirectory() as folder:
+            titles = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf"]
+            _, _, asked = self.run_main(folder, {2026: [self.a_list("one", *titles)]}, {"Alpha": "1", "Bravo": "2", **dict.fromkeys(titles[2:])})
+            self.assertEqual(asked, titles[:5])
+
+    def test_a_record_past_the_end_adds_its_votes_to_the_page(self):
+        with tempfile.TemporaryDirectory() as folder:
+            lists = {2026: [self.a_list("one", "Alpha", "Bravo", "Charlie"), self.a_list("two", "Charlie (Deluxe)")]}
+            lists[2026][1]["entries"] = [(30, "Artist Bravo & Friend", "Bravo Too")]
+            short, full, _ = self.run_main(folder, lists, {"Alpha": "1", "Bravo": "2", "Bravo Too": "2"})
+            bravo = short["years"][0]["albums"][1]
+            self.assertEqual((bravo["title"], bravo["lists"], bravo["points"]), ("Bravo", 2, 9))
+            self.assertEqual(full["years"][0]["total"], 3)
+
+    def test_a_year_no_longer_built_keeps_its_every_album(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.run_main(folder, {2025: [self.a_list("one", "Alpha", "Bravo", "Charlie")]}, {}, year=2025)
+            # A year and more later the page is kept as it was, read back from the files.
+            self.run_main(folder, {2027: [self.a_list("new", "Zulu")]}, {}, year=2027)
+            with open(os.path.join(folder, "lists-2025.json")) as file:
+                full = json.load(file)
+            with open(os.path.join(folder, "lists.json")) as file:
+                short = next(y for y in json.load(file)["years"] if y["year"] == 2025)
+            self.assertEqual([a["title"] for a in full["years"][0]["albums"]], ["Alpha", "Bravo", "Charlie"])
+            self.assertEqual((len(short["albums"]), short["total"]), (2, 3))
+
+    def test_a_miss_past_the_end_is_asked_about_again_after_two_weeks_out_of_the_budget(self):
+        real = b.feed.apple_lookup
+        asked = []
+        b.feed.apple_lookup = lambda artist, title, *a, **k: asked.append(title)
+        try:
+            def missed(days):
+                return {"missAt": b.stamp(dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)), "v": b.feed.MATCH_VERSION}
+            cache, budget = {b.feed.key("A", "Song Cycle"): missed(b.REST_RETRY_DAYS - 1)}, [1]
+            finder = b.Finder(cache, budget, {"apple": {}, "notAlbums": {}, "listNames": set()})
+            self.assertIsNone(finder.find_rest("songcycle|a", "A", "Song Cycle", 2026))
+            self.assertEqual((asked, budget), ([], [1]))
+            cache[b.feed.key("A", "Song Cycle")] = missed(b.REST_RETRY_DAYS)
+            finder.find_rest("songcycle|a", "A", "Song Cycle", 2026)
+            self.assertEqual((asked, budget), (["Song Cycle"], [0]))
+            finder.find_rest("songcycle|a", "A", "Song Cycle", 2026)  # nothing left to ask with
+            self.assertEqual(asked, ["Song Cycle"])
+        finally:
+            b.feed.apple_lookup = real

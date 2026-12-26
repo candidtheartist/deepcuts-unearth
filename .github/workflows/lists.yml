@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "unearth-bot"
           git config user.email "unearth-bot@users.noreply.github.com"
-          git add lists.json lists_memory.json
+          git add lists.json lists-*.json lists_memory.json
           git diff --cached --quiet || git commit -m "Update year-end lists"
           # Main can move while the build runs (another job's update, a merged change), and a plain push then fails
           # and throws the whole build away: take the newer main first, and try again if it moves once more.
