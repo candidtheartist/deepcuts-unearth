@@ -317,8 +317,8 @@ doesn't carry go in the same file under `"yearEnd"`, by year, always with their 
 Drop's writers' list). Copy the places and albums as the page has them, but credit a record the way the other lists
 already do when the page names it another way (the names in another order, "and" for "&", an artist's other name:
 Kenny Beats for Kenneth Blume, NBA YoungBoy for YoungBoy Never Broke Again). Lists are added up by credit before
-Apple Music is asked, and only the 300 albums kept are asked about, so a line under a credit of its own counts as
-another album, and its votes can miss the page (Luxury Tax on Hip Hop Golden Age and Soul In Stereo). Albums copied by hand or taken from the index's own list aren't checked again by the rules
+Apple Music is asked, and the first 500 albums are asked about first, so a line under a credit of its own can count as
+another album, with its votes missing from the page until Apple has been asked (Luxury Tax on Hip Hop Golden Age and Soul In Stereo). Albums copied by hand or taken from the index's own list aren't checked again by the rules
 that keep page furniture out (a byline, a date), which would drop real ones: By Storm reads as a byline, Aquakultre's
 "1783" as a date. The same goes for the index's rows in a list read from its own page (Still Listening's #6, By Storm).
 When the index gives a page line's record under another credit ("Ted Hearne" on The Nation's page, "Ted Hearne / The
@@ -376,7 +376,12 @@ these rules in place (`tidy`: fixes applied, unmatched and doubtful records look
 out again from its placements by `settle`).
 
 Last year's lists are kept up to the end of February; this year's are added from November. Pages are read once and
-kept in `lists_memory.json`; a run reads at most 150 new pages and makes 200 new Apple look-ups. `.github/workflows/lists.yml`
+kept in `lists_memory.json`; a run reads at most 150 new pages and makes 200 new Apple look-ups.
+`lists.json` has the first 500 albums of each year (`MAX_ALBUMS`) and how many there are in all (`total`). Every album
+of a year-end page, down to the ones a single list picked, is in the year's own file, `lists-2026.json`: the same shape
+with one year in it, which the app reads only when someone asks to see them all. The albums past 500 are asked about
+last, with the look-ups a run has left (`Finder.find_rest`), so after a new batch of lists it can take a day of runs
+until they all have their covers; they're never looked for on MusicBrainz, and get a Bandcamp search instead. `.github/workflows/lists.yml`
 runs it twice a day. Bump `VERSION` when the reading changes, so saved pages are read again.
 
 ```bash
