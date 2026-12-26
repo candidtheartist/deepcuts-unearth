@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addresses, answer, cover, lookUp, page, readAnswer, readPath, titleFromWords } from "../page.js";
+import { addresses, answer, ask, cover, lookUp, page, readAnswer, readPage, readPath, titleFromWords } from "../page.js";
 
 const art = "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/dd/50/c7/cover.jpg/100x100bb.jpg";
 const album = { wrapperType: "collection", collectionId: 1109714933, collectionName: "In Rainbows", artistName: "Radiohead", releaseDate: "2007-12-28T08:00:00Z", artworkUrl100: art };
@@ -33,6 +33,36 @@ test("reads Apple's answers, and only the thing asked for", () => {
   assert.equal(readAnswer("album", "1", { results: [album] }), null);
   assert.equal(readAnswer("song", "1109714933", { results: [album] }), null);
   assert.equal(readAnswer("album", "1", {}), null);
+});
+
+const pageOf = (about) => `<html><head><script id=schema:x type="application/ld+json">${JSON.stringify(about)}</script></head><body>`;
+const by = [{ name: "Radiohead" }];
+const albumPage = pageOf({ name: "In Rainbows", url: "https://music.apple.com/us/album/in-rainbows/1109714933", image: art, datePublished: "2007-10-10", byArtist: by });
+const songPage = pageOf({ name: "Bodysnatchers", url: "https://music.apple.com/us/song/bodysnatchers/1109715161", image: art, datePublished: "2007-10-10",
+  audio: { byArtist: by, inAlbum: { name: "In Rainbows", url: "https://music.apple.com/us/album/in-rainbows/1109714933" } } });
+const artistPage = pageOf({ name: "Radiohead", url: "https://music.apple.com/us/artist/radiohead/657515", image: art, genre: ["Alternative"] });
+
+test("reads Apple Music's own pages, and only the thing asked for", () => {
+  assert.deepEqual(readPage("album", "1109714933", albumPage), { title: "In Rainbows", art, artist: "Radiohead", year: "2007" });
+  assert.deepEqual(readPage("song", "1109715161", songPage), { title: "Bodysnatchers", art, artist: "Radiohead", album: "In Rainbows", albumID: "1109714933", year: "2007" });
+  assert.deepEqual(readPage("artist", "657515", artistPage), { title: "Radiohead", art, genre: "Alternative" });
+  assert.equal(readPage("album", "1", albumPage), undefined);
+  assert.equal(readPage("album", "1", "<html>Something else"), undefined);
+});
+
+test("Apple Music's page is read when the look-up turns us away", async (t) => {
+  const asked = [];
+  let there = () => new Response(albumPage);
+  t.mock.method(globalThis, "fetch", async (address) => {
+    asked.push(new URL(address).hostname);
+    return asked.at(-1) === "itunes.apple.com" ? new Response("busy", { status: 403 }) : there();
+  });
+  assert.equal((await ask("album", "1109714933", "us")).title, "In Rainbows");
+  assert.deepEqual(asked, ["itunes.apple.com", "music.apple.com"]);
+  there = () => new Response("", { status: 404 });
+  assert.equal(await ask("album", "1", "us"), null);
+  there = () => new Response("", { status: 503 });
+  assert.equal(await ask("album", "1", "us"), undefined);
 });
 
 test("asks where the visitor is, then the US", async () => {

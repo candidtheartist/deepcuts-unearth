@@ -24,8 +24,10 @@ them on every pull request that touches them. To try the site locally:
 mkdir -p /tmp/out && cp -r site/. /tmp/out/ && npx wrangler@3 pages dev /tmp/out
 ```
 
-Details come from Apple's public look-up (`itunes.apple.com/lookup`), which is meant for about 20 questions a minute, so
-each answer is kept a day near the visitor. If Apple doesn't answer, the page still opens with the link's own words.
+Details come from Apple's public look-up (`itunes.apple.com/lookup`). It's meant for about 20 questions a minute from one
+address, and Cloudflare's addresses are shared, so it turns most of ours away (about four in five on Dec 26). Then the album's,
+song's or artist's own page on music.apple.com is read, for what it tells search engines about itself. Each answer is kept
+a day near the visitor. If neither answers, the page still opens with the link's own words.
 
 **When the app is on the App Store**, put the number from its address in `APP_STORE_ID` (`share/page.js`): the page then
 links to it and iOS shows its own Open/Get banner.
