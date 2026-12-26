@@ -13,7 +13,7 @@ All of them show 1.0 as it comes, with its pages in the colors of the song that'
   - `duo-open-<tab>`: opened out sideways (1200 x 844).
   - `duo-up-<tab>`: opened out upright (760 x 1080).
   The tab buttons under them swap all three at once. The home page shows the three players too.
-- `ipad`: Resurface on a 13-inch iPad, upright (900 x 1200), light and dark.
+- `ipad`: Resurface on a 13-inch iPad, upright (900 x 1200), light and dark. `ipad-player`: the player there, one file.
 
 ## Light, dark and Cover
 

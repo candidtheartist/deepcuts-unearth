@@ -141,7 +141,9 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .duo-tabs button{font:inherit;font-size:.85rem;padding:.4rem .9rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
 .duo-tabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .devices figure.duo figcaption{text-align:center;max-width:40rem;margin:0 auto}
-.devices figure.ipad{max-width:24rem;margin:2.5rem auto 0}
+.devices figure.ipad{max-width:44rem;margin:2.5rem auto 0}
+.ipads{display:flex;justify-content:center;gap:1.5rem}
+.ipads img{flex:0 1 auto;min-width:0;max-width:calc(50% - .75rem);height:auto}
 @media(max-width:760px){.duo-stage{grid-template-columns:.704fr .687fr}.dv.wide{grid-column:1/-1}}
 @media (min-aspect-ratio:22/10) and (min-width:1700px) and (min-height:780px){
 .features #everywhere{width:auto}
@@ -151,7 +153,7 @@ html:has(body.features),body.features{height:100%;overflow:hidden}
 .features .devices .dv img{max-height:none;width:100%}
 .features .duo-tabs{margin-top:1rem}
 .features .devices figure.ipad{margin:0;max-width:none}
-.features .devices figure.ipad img{max-height:calc(100vh - 27rem)}
+.features .devices figure.ipad img{max-width:none;width:auto;height:calc(100vh - 27rem)}
 }
 /* 1.0: a line under the home page's cards, and a short band of words */
 .also{color:var(--mute);font-size:.95rem;margin:1.2rem 0 0;max-width:46rem}
