@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T13:10:30Z",
+ "generatedAt": "2026-12-26T14:58:06Z",
  "points": {
   "ranked": {
    "1": 10,
@@ -1177,6 +1177,14 @@
      "share": 0.3333
     },
     {
+     "id": "vinyl-factory-2026",
+     "outlet": "Vinyl Factory",
+     "title": "Favourite Releases of 2026",
+     "url": "https://www.thevinylfactory.com/features/vf-s-favourite-releases-of-2026",
+     "ranked": false,
+     "size": 10
+    },
+    {
      "id": "vogue-2026",
      "outlet": "Vogue",
      "title": "The Best Albums of 2026",
@@ -1204,8 +1212,8 @@
      "genres": [
       "indie"
      ],
-     "points": 399,
-     "lists": 79,
+     "points": 404,
+     "lists": 80,
      "top10": 45,
      "firsts": 15,
      "placements": [
@@ -1509,6 +1517,9 @@
       },
       {
        "list": "the-wall-street-journal-mark-richardson-2026"
+      },
+      {
+       "list": "vinyl-factory-2026"
       },
       {
        "list": "vogue-2026"
@@ -3446,8 +3457,8 @@
      "genres": [
       "indie"
      ],
-     "points": 155,
-     "lists": 51,
+     "points": 160,
+     "lists": 52,
      "top10": 15,
      "firsts": 0,
      "placements": [
@@ -3642,6 +3653,9 @@
       },
       {
        "list": "under-the-radar-2026"
+      },
+      {
+       "list": "vinyl-factory-2026"
       },
       {
        "list": "vogue-2026"
@@ -7849,6 +7863,79 @@
      ]
     },
     {
+     "id": "2026:somewheregood|taraclerkintrio",
+     "title": "Somewhere Good",
+     "artist": "Tara Clerkin Trio",
+     "year": "2026",
+     "appleMusicID": "1878495025",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/70/11/92/70119289-12e1-a4e7-9a76-263603d72b26/5037300564623.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 46,
+     "lists": 15,
+     "top10": 3,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "loud-and-quiet-2026",
+       "rank": 2
+      },
+      {
+       "list": "the-wire-2026",
+       "rank": 6
+      },
+      {
+       "list": "the-line-of-best-fit-2026",
+       "rank": 8
+      },
+      {
+       "list": "uncut-magazine-2026",
+       "rank": 14
+      },
+      {
+       "list": "clash-magazine-2026",
+       "rank": 15
+      },
+      {
+       "list": "pitchfork-2026",
+       "rank": 22
+      },
+      {
+       "list": "the-guardian-2026",
+       "rank": 24
+      },
+      {
+       "list": "the-quietus-2026",
+       "rank": 26
+      },
+      {
+       "list": "time-out-2026",
+       "rank": 28
+      },
+      {
+       "list": "mojo-magazine-2026",
+       "rank": 45
+      },
+      {
+       "list": "pow-mag-2026",
+       "rank": 45
+      },
+      {
+       "list": "allmusic-2026"
+      },
+      {
+       "list": "bbc-radio-6-music-2026"
+      },
+      {
+       "list": "the-wall-street-journal-mark-richardson-2026"
+      },
+      {
+       "list": "vinyl-factory-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:realityawaits|strokes",
      "title": "Reality Awaits",
      "artist": "The Strokes",
@@ -8296,76 +8383,6 @@
       },
       {
        "list": "the-boston-globe-2026"
-      },
-      {
-       "list": "the-wall-street-journal-mark-richardson-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:somewheregood|taraclerkintrio",
-     "title": "Somewhere Good",
-     "artist": "Tara Clerkin Trio",
-     "year": "2026",
-     "appleMusicID": "1878495025",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/70/11/92/70119289-12e1-a4e7-9a76-263603d72b26/5037300564623.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 41,
-     "lists": 14,
-     "top10": 3,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "loud-and-quiet-2026",
-       "rank": 2
-      },
-      {
-       "list": "the-wire-2026",
-       "rank": 6
-      },
-      {
-       "list": "the-line-of-best-fit-2026",
-       "rank": 8
-      },
-      {
-       "list": "uncut-magazine-2026",
-       "rank": 14
-      },
-      {
-       "list": "clash-magazine-2026",
-       "rank": 15
-      },
-      {
-       "list": "pitchfork-2026",
-       "rank": 22
-      },
-      {
-       "list": "the-guardian-2026",
-       "rank": 24
-      },
-      {
-       "list": "the-quietus-2026",
-       "rank": 26
-      },
-      {
-       "list": "time-out-2026",
-       "rank": 28
-      },
-      {
-       "list": "mojo-magazine-2026",
-       "rank": 45
-      },
-      {
-       "list": "pow-mag-2026",
-       "rank": 45
-      },
-      {
-       "list": "allmusic-2026"
-      },
-      {
-       "list": "bbc-radio-6-music-2026"
       },
       {
        "list": "the-wall-street-journal-mark-richardson-2026"
@@ -10455,6 +10472,64 @@
      ]
     },
     {
+     "id": "2026:poem1|anaroxanne",
+     "title": "Poem 1",
+     "artist": "Ana Roxanne",
+     "year": "2026",
+     "appleMusicID": "1876977313",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/ff/61/4cff61c5-8f6b-e0f8-c25d-6b57f39593c5/796441825226.jpg/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
+     "points": 27,
+     "lists": 11,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "pitchfork-2026",
+       "rank": 10
+      },
+      {
+       "list": "our-culture-2026",
+       "rank": 17
+      },
+      {
+       "list": "the-line-of-best-fit-2026",
+       "rank": 20
+      },
+      {
+       "list": "stereogum-2026",
+       "rank": 29
+      },
+      {
+       "list": "pow-mag-2026",
+       "rank": 31
+      },
+      {
+       "list": "beats-per-minute-2026",
+       "rank": 33
+      },
+      {
+       "list": "paste-magazine-2026",
+       "rank": 39
+      },
+      {
+       "list": "the-fader-2026",
+       "rank": 45
+      },
+      {
+       "list": "bandcamp-daily-2026"
+      },
+      {
+       "list": "the-verge-terrence-o-brien-2026"
+      },
+      {
+       "list": "vinyl-factory-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:iceman|drake",
      "title": "ICEMAN",
      "artist": "Drake",
@@ -11521,61 +11596,6 @@
       },
       {
        "list": "the-hollywood-reporter-carly-thomas-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:poem1|anaroxanne",
-     "title": "Poem 1",
-     "artist": "Ana Roxanne",
-     "year": "2026",
-     "appleMusicID": "1876977313",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/ff/61/4cff61c5-8f6b-e0f8-c25d-6b57f39593c5/796441825226.jpg/600x600bb.jpg",
-     "genres": [
-      "pop"
-     ],
-     "points": 22,
-     "lists": 10,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "pitchfork-2026",
-       "rank": 10
-      },
-      {
-       "list": "our-culture-2026",
-       "rank": 17
-      },
-      {
-       "list": "the-line-of-best-fit-2026",
-       "rank": 20
-      },
-      {
-       "list": "stereogum-2026",
-       "rank": 29
-      },
-      {
-       "list": "pow-mag-2026",
-       "rank": 31
-      },
-      {
-       "list": "beats-per-minute-2026",
-       "rank": 33
-      },
-      {
-       "list": "paste-magazine-2026",
-       "rank": 39
-      },
-      {
-       "list": "the-fader-2026",
-       "rank": 45
-      },
-      {
-       "list": "bandcamp-daily-2026"
-      },
-      {
-       "list": "the-verge-terrence-o-brien-2026"
       }
      ]
     },
@@ -16349,6 +16369,34 @@
      ]
     },
     {
+     "id": "2026:laughterinsummer|beverlyglenncopeland",
+     "title": "Laughter In Summer",
+     "artist": "Beverly Glenn-Copeland",
+     "year": "2026",
+     "appleMusicID": "1838950346",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/28/a6/9c/28a69c02-1cde-b3b1-3fe3-e88867b7313b/5400863198374_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 11,
+     "lists": 3,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "time-out-2026",
+       "rank": 10
+      },
+      {
+       "list": "slant-magazine-2026",
+       "rank": 50
+      },
+      {
+       "list": "vinyl-factory-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:bluemorpho|edobrien",
      "title": "Blue Morpho",
      "artist": "Ed O'Brien",
@@ -16814,6 +16862,30 @@
       },
       {
        "list": "shatter-the-standards-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:breathstep|devonreximeetsjohntgast",
+     "title": "Breathstep",
+     "artist": "Devon Rexi & John T. Gast",
+     "year": "2026",
+     "appleMusicID": "1884058942",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/76/48/aa764874-0108-5ed4-8a13-b6181ed9cd86/8718723314206.jpg/600x600bb.jpg",
+     "genres": [
+      "global"
+     ],
+     "points": 10,
+     "lists": 2,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "resident-advisor-2026",
+       "rank": 4
+      },
+      {
+       "list": "vinyl-factory-2026"
       }
      ]
     },
@@ -18515,6 +18587,37 @@
      ]
     },
     {
+     "id": "2026:detachedfromtherestofyou|lorainejames",
+     "title": "Detached From The Rest Of You",
+     "artist": "Loraine James",
+     "year": "2026",
+     "appleMusicID": "1879377342",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cb/a5/8f/cba58f3a-9c56-af5f-0574-f3bcf2d1468a/124199.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
+     "points": 8,
+     "lists": 4,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-wire-2026",
+       "rank": 27
+      },
+      {
+       "list": "treble-2026",
+       "rank": 32
+      },
+      {
+       "list": "vinyl-factory-2026"
+      },
+      {
+       "list": "vogue-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:oi|petergabriel",
      "title": "o\\i",
      "artist": "Peter Gabriel",
@@ -19922,6 +20025,61 @@
       },
       {
        "list": "the-ringer-chris-ryan-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:burningsong|kalimalone",
+     "title": "Burning Song",
+     "artist": "Kali Malone",
+     "year": "2026",
+     "appleMusicID": "6790817376",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/57/a1/bc/57a1bc85-11d9-7e5f-a89d-3db4223c9080/67462.jpg/600x600bb.jpg",
+     "genres": [
+      "classical"
+     ],
+     "points": 7,
+     "lists": 3,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-wire-2026",
+       "rank": 39
+      },
+      {
+       "list": "sun-13-2026"
+      },
+      {
+       "list": "vinyl-factory-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:atsource|caterinabarbieribendikgiske",
+     "title": "At Source",
+     "artist": "Caterina Barbieri & Bendik Giske",
+     "year": "2026",
+     "appleMusicID": "1841623068",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bb/18/f1/bb18f1c9-6502-1dea-1b27-9e9d7846a8b1/4062548127485.png/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
+     "points": 7,
+     "lists": 3,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "pow-mag-2026",
+       "rank": 42
+      },
+      {
+       "list": "the-quietus-2026",
+       "rank": 55
+      },
+      {
+       "list": "vinyl-factory-2026"
       }
      ]
     },
@@ -21369,31 +21527,6 @@
       {
        "list": "far-out-magazine-2026",
        "rank": 48
-      }
-     ]
-    },
-    {
-     "id": "2026:laughterinsummer|beverlyglenncopeland",
-     "title": "Laughter In Summer",
-     "artist": "Beverly Glenn-Copeland",
-     "year": "2026",
-     "appleMusicID": "1838950346",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/28/a6/9c/28a69c02-1cde-b3b1-3fe3-e88867b7313b/5400863198374_cover.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 6,
-     "lists": 2,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "time-out-2026",
-       "rank": 10
-      },
-      {
-       "list": "slant-magazine-2026",
-       "rank": 50
       }
      ]
     },
@@ -23483,27 +23616,6 @@
      ]
     },
     {
-     "id": "2026:breathstep|devonreximeetsjohntgast",
-     "title": "Breathstep",
-     "artist": "Devon Rexi & John T. Gast",
-     "year": "2026",
-     "appleMusicID": "1884058942",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/76/48/aa764874-0108-5ed4-8a13-b6181ed9cd86/8718723314206.jpg/600x600bb.jpg",
-     "genres": [
-      "global"
-     ],
-     "points": 5,
-     "lists": 1,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "resident-advisor-2026",
-       "rank": 4
-      }
-     ]
-    },
-    {
      "id": "2026:inlightofrecentevents|eddycurrentsuppressionring",
      "title": "In Light of Recent Events",
      "artist": "Eddy Current Suppression Ring",
@@ -25307,6 +25419,26 @@
       {
        "list": "nialler9-niall-byrne-2026",
        "rank": 10
+      }
+     ]
+    },
+    {
+     "id": "2026:concretewaves|actresssuzanneciani",
+     "title": "Concrète Waves",
+     "artist": "Actress & Suzanne Ciani",
+     "year": "2026",
+     "appleMusicID": "1887217956",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1f/41/2e/1f412e34-b08f-e356-3885-b1ba6c3e4f97/820200317865.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
+     "points": 5,
+     "lists": 1,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "vinyl-factory-2026"
       }
      ]
     },
@@ -27837,34 +27969,6 @@
       {
        "list": "our-culture-2026",
        "rank": 39
-      }
-     ]
-    },
-    {
-     "id": "2026:detachedfromtherestofyou|lorainejames",
-     "title": "Detached From The Rest Of You",
-     "artist": "Loraine James",
-     "year": "2026",
-     "appleMusicID": "1879377342",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cb/a5/8f/cba58f3a-9c56-af5f-0574-f3bcf2d1468a/124199.jpg/600x600bb.jpg",
-     "genres": [
-      "electronic"
-     ],
-     "points": 3,
-     "lists": 3,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-wire-2026",
-       "rank": 27
-      },
-      {
-       "list": "treble-2026",
-       "rank": 32
-      },
-      {
-       "list": "vogue-2026"
       }
      ]
     },
@@ -35773,30 +35877,6 @@
      ]
     },
     {
-     "id": "2026:burningsong|kalimalone",
-     "title": "Burning Song",
-     "artist": "Kali Malone",
-     "year": "2026",
-     "appleMusicID": "6790817376",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/57/a1/bc/57a1bc85-11d9-7e5f-a89d-3db4223c9080/67462.jpg/600x600bb.jpg",
-     "genres": [
-      "classical"
-     ],
-     "points": 2,
-     "lists": 2,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-wire-2026",
-       "rank": 39
-      },
-      {
-       "list": "sun-13-2026"
-      }
-     ]
-    },
-    {
      "id": "2026:bigmama|latto",
      "title": "Big Mama",
      "artist": "Latto",
@@ -35967,31 +36047,6 @@
       {
        "list": "metal-hammer-2026",
        "rank": 47
-      }
-     ]
-    },
-    {
-     "id": "2026:atsource|caterinabarbieribendikgiske",
-     "title": "At Source",
-     "artist": "Caterina Barbieri & Bendik Giske",
-     "year": "2026",
-     "appleMusicID": "1841623068",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bb/18/f1/bb18f1c9-6502-1dea-1b27-9e9d7846a8b1/4062548127485.png/600x600bb.jpg",
-     "genres": [
-      "electronic"
-     ],
-     "points": 2,
-     "lists": 2,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "pow-mag-2026",
-       "rank": 42
-      },
-      {
-       "list": "the-quietus-2026",
-       "rank": 55
       }
      ]
     },
@@ -48099,9 +48154,11 @@
      "title": "Alive Alone, Alive Together",
      "artist": "Ava Mendoza",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1879865147",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/98/14/e0/9814e029-8096-a5e7-75a5-af42593f4341/artwork.jpg/600x600bb.jpg",
+     "genres": [
+      "rock"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48110,22 +48167,18 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Ava+Mendoza+Alive+Alone%2C+Alive+Together",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:flowerage|axissova",
      "title": "Flowerage",
-     "artist": "Axis : Sova",
+     "artist": "Axis: Sova",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6786803640",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b0/86/fb/b086fbcd-99f6-12f6-9952-71e397679356/781484203223.png/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48134,22 +48187,18 @@
       {
        "list": "sun-13-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Axis+%3A+Sova+Flowerage",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:threads|baaltilapgan",
      "title": "Threads",
      "artist": "Baalti & Lapgan",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1885068419",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a2/6a/9b/a26a9bb4-a62b-fe97-da99-57b4106dc927/810129961430.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48158,22 +48207,18 @@
       {
        "list": "dj-mag-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Baalti+%26+Lapgan+Threads",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:turningworlds|bailterspace",
      "title": "Turning Worlds",
-     "artist": "Bailterspace",
+     "artist": "Bailter Space",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6839386860",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/81/7a/2a/817a2ae5-0067-b08d-8ac0-469f181ce1b2/769152442570.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48182,13 +48227,7 @@
       {
        "list": "sun-13-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Bailterspace+Turning+Worlds",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:clockingthewheel|ballisterwithlukestewart",
@@ -48243,9 +48282,11 @@
      "title": "Stash",
      "artist": "BCMC",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1885642335",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c9/b9/1e/c9b91e76-9d15-45d4-7f21-774e95a01521/781484097624.png/600x600bb.jpg",
+     "genres": [
+      "ambient"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48254,13 +48295,7 @@
       {
        "list": "sun-13-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=BCMC+Stash",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:monologoaddosso|beatricearrigonimaddalenaghezzifrancesconaibo",
@@ -48383,9 +48418,11 @@
      "title": "Mermaid Avenue: The Complete Sessions",
      "artist": "Billy Bragg & Wilco",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6809950131",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/20/06/6e/20066e5b-2dbc-353c-c413-50f12e209917/26CRGIM54859.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "folk"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48394,22 +48431,18 @@
       {
        "list": "the-boston-globe-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Billy+Bragg+%26+Wilco+Mermaid+Avenue%3A+The+Complete+Sessions",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:blackraveculturevol4|blackraveculture",
-     "title": "Black Rave Culture Vol. 4",
+     "title": "Black Rave Culture Vol 4",
      "artist": "Black Rave Culture",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6792612577",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b2/07/be/b207beba-2375-a8a1-75af-95dd18650a01/840200579506_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48418,13 +48451,7 @@
       {
        "list": "dj-mag-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Black+Rave+Culture+Black+Rave+Culture+Vol.+4",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:notherenotgone|blackwaterholylight",
@@ -48451,9 +48478,11 @@
      "title": "Sulfur Surfer",
      "artist": "Bladee",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6770696743",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4b/e0/55/4be05551-0994-1f49-498a-d62aa8eaca37/820233392525.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48462,22 +48491,18 @@
       {
        "list": "vogue-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Bladee+Sulfur+Surfer",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:20nothing|blessingjolie",
      "title": "20nothing",
      "artist": "Blessing Jolie",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1874404575",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bd/3c/c8/bd3cc85f-562d-dc03-3a60-69220f6d3ad5/199350697081.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48486,22 +48511,18 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Blessing+Jolie+20nothing",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:laughingatnoise|bodywash",
      "title": "Laughing at Noise",
      "artist": "Bodywash",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6812896458",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8e/63/80/8e6380af-dafc-e3d8-1a38-3065c4c1b969/825396149825.png/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48510,13 +48531,7 @@
       {
        "list": "flood-magazine-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Bodywash+Laughing+at+Noise",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:lynborillisinopril|bohmanlynchriley",
@@ -48568,12 +48583,14 @@
     },
     {
      "id": "2026:spaghettijunction|bonfireradicals",
-     "title": "SPAGHETTI JUNCTION",
-     "artist": "BONFIRE RADICALS",
+     "title": "Spaghetti Junction",
+     "artist": "Bonfire Radicals",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6817089152",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/93/92/41/93924122-a0c8-fb4b-42b1-13e2a92c8f53/5051078028224.png/600x600bb.jpg",
+     "genres": [
+      "folk"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48582,13 +48599,7 @@
       {
        "list": "at-the-barrier-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=BONFIRE+RADICALS+SPAGHETTI+JUNCTION",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:hiddenfiresburnhottest|bossedenage",
@@ -48615,9 +48626,11 @@
      "title": "marroW",
      "artist": "brakence",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6814885746",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dd/be/bd/ddbebd59-78df-d3b6-bfca-5a743995f016/196874730430.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48626,22 +48639,18 @@
       {
        "list": "off-the-record-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=brakence+marroW",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:boatshoes|brianennalsblockhead",
      "title": "Boatshoes",
      "artist": "Brian Ennals & Blockhead",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6766929999",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a8/99/5c/a8995cc3-9d27-306d-2ab9-8ac6768743d1/5053760152996_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48650,13 +48659,7 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Brian+Ennals+%26+Blockhead+Boatshoes",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:roughtradeeast|bruce",
@@ -48687,9 +48690,11 @@
      "title": "The Package",
      "artist": "Buckshot",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6782337282",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/9e/10/699e10e6-16e2-5eec-6fea-a7d0f043f5b5/Buckshot.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48698,13 +48703,7 @@
       {
        "list": "black-america-web-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Buckshot+The+Package",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:mollygochmancontinuumunendingloop|buildbuildings",
@@ -48735,9 +48734,11 @@
      "title": "DILLAGENCE II",
      "artist": "Busta Rhymes & J Dilla",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6803280885",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4c/cd/fe/4ccdfe1e-f36a-2d51-f791-bfdb7d83b7e5/199316740172_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48746,13 +48747,7 @@
       {
        "list": "black-america-web-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Busta+Rhymes+%26+J+Dilla+DILLAGENCE+II",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:pinnacle|busterwilliams",
@@ -48783,9 +48778,11 @@
      "title": "Lee's Dream",
      "artist": "Cactus Lee",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1867812403",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4e/c6/d0/4ec6d0f2-b836-5b30-b42e-8dad65ff4736/61406.jpg/600x600bb.jpg",
+     "genres": [
+      "country"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48794,22 +48791,18 @@
       {
        "list": "glide-magazine-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Cactus+Lee+Lee%27s+Dream",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:øyeblikk|caktusxojkos",
-     "title": "Øyeblikk",
-     "artist": "Caktus x OJKOS",
+     "title": "Øyeblikk (feat. OJKOS)",
+     "artist": "Caktus",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6768679032",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/24/af/d6/24afd61b-b7d1-07f7-dce1-14e853ea6081/3958.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48818,22 +48811,18 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Caktus+x+OJKOS+%C3%98yeblikk",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:sixorsevenwaystowardsbecomingundone|camilanebbiachriscorsano",
      "title": "Six or Seven Ways Towards Becoming Undone",
      "artist": "Camila Nebbia & Chris Corsano",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1892119801",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/df/4a/71df4a4b-f15b-e72b-152e-844dd4ecbd7e/820200956637.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48842,13 +48831,7 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Camila+Nebbia+%26+Chris+Corsano+Six+or+Seven+Ways+Towards+Becoming+Undone",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:hypnomaniac|camilanebbiagoncaloalmeidasylvaindarrifourcq",
@@ -48879,9 +48862,11 @@
      "title": "GRACE 4 DA HUNGRY",
      "artist": "Cap1talA, Awaiting Kvng & CLARK",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1867212823",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/28/ab/dd28ab4f-7ee3-5ec6-f336-28400b604f6d/7300347948571.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48890,22 +48875,18 @@
       {
        "list": "dj-mag-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Cap1talA%2C+Awaiting+Kvng+%26+CLARK+GRACE+4+DA+HUNGRY",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:mudbloodbone|catclyde",
      "title": "Mud Blood Bone",
      "artist": "Cat Clyde",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1861997858",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7b/b0/81/7bb08164-4550-960b-e127-6037849d776a/25CRGIM52269.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "folk"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48914,13 +48895,7 @@
       {
        "list": "new-bands-for-old-heads-gabbie-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Cat+Clyde+Mud+Blood+Bone",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:bendikgiskeatsourcelightyears|caterinabarbieri",
@@ -48949,11 +48924,13 @@
     {
      "id": "2026:setpieces|cathrobertsandoliebrice",
      "title": "Setpieces",
-     "artist": "Cath Roberts and Olie Brice",
+     "artist": "Cath Roberts & Olie Brice",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1874708647",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7f/e7/dc/7fe7dcd4-52aa-6e26-4d94-f59c07e29346/820200189592.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48962,22 +48939,18 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Cath+Roberts+and+Olie+Brice+Setpieces",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:cmultra|catherinemoan",
      "title": "CM Ultra",
      "artist": "Catherine Moan",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1885415071",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/fd/ce/6afdce55-c5d8-3760-f404-cac4435e0165/125410.jpg/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -48986,13 +48959,7 @@
       {
        "list": "new-bands-for-old-heads-gabbie-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Catherine+Moan+CM+Ultra",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:wordsandmusicthelastbandstand|ceciltaylornewunit",
@@ -49095,9 +49062,11 @@
      "title": "Cel Rayzer",
      "artist": "Cel Ray",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1894708485",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/37/80/8f378018-ee7a-0296-bdb6-36348d3bcefd/125994.jpg/600x600bb.jpg",
+     "genres": [
+      "rock"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49106,13 +49075,7 @@
       {
        "list": "new-bands-for-old-heads-gabbie-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Cel+Ray+Cel+Rayzer",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:fashionfilmatlantic|charlixcxmusic",
@@ -49140,12 +49103,14 @@
     },
     {
      "id": "2026:ihateyoudontleaveme|chrissi",
-     "title": "I HATE YOU DON’T LEAVE ME !",
+     "title": "I HATE YOU DON'T LEAVE ME !",
      "artist": "Chrissi",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6807454255",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b6/25/3b/b6253b88-b3b1-845f-53eb-90e0805023a9/823375414063_Cover.jpg/600x600bb.jpg",
+     "genres": [
+      "folk"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49154,22 +49119,18 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Chrissi+I+HATE+YOU+DON%E2%80%99T+LEAVE+ME+%21",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:nonsonett|christianwallumrødensemble",
      "title": "Non Sonett",
      "artist": "Christian Wallumrød Ensemble",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6768222466",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/74/dd/a974ddf8-615d-c368-49a7-7be820448238/artwork.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49178,13 +49139,7 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Christian+Wallumr%C3%B8d+Ensemble+Non+Sonett",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:asilenceopens|columbiaicefield",
@@ -49215,9 +49170,11 @@
      "title": "Blue and Black",
      "artist": "Conall Cafferty",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6785776145",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/9a/57/689a578f-dcf5-5914-0c3a-8290421b457b/823375274452_Cover.jpg/600x600bb.jpg",
+     "genres": [
+      "country"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49226,13 +49183,7 @@
       {
        "list": "off-the-record-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Conall+Cafferty+Blue+and+Black",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:roughtradebristol|connor",
@@ -49260,12 +49211,14 @@
     },
     {
      "id": "2026:devotion|coryhenry",
-     "title": "Devotion",
+     "title": "Devotion (feat. The Apostle Voices & The Fellowship Collective)",
      "artist": "Cory Henry",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6804895436",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/6f/81/aa6f8155-4243-de72-adc3-9bfb1a3e7752/CH_Devotion_Artwork_824_3000x3000CH_Devotion_Cover-copy-e998021b.png/600x600bb.jpg",
+     "genres": [
+      "rnb"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49274,13 +49227,7 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Cory+Henry+Devotion",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:celebratingthethirdyearofnmesthecoverseries|coverstoriesonestunningcoffeetablebook",
@@ -49311,9 +49258,11 @@
      "title": "You Have Taught Me Everything That I Know",
      "artist": "Cowardice & Cementation Anxiety",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6801014034",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/68/5d/bb/685dbbdc-e719-6ef1-7aba-9ef3c13815aa/artwork.jpg/600x600bb.jpg",
+     "genres": [
+      "metal"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49322,22 +49271,18 @@
       {
        "list": "sun-13-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Cowardice+%26+Cementation+Anxiety+You+Have+Taught+Me+Everything+That+I+Know",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:crate|crate",
      "title": "Crate",
      "artist": "Crate",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6818635316",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c0/2a/d9/c02ad953-8c2b-c0d2-fac4-ceb58f3b9e16/1200220233199.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49346,22 +49291,18 @@
       {
        "list": "new-bands-for-old-heads-gabbie-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Crate+Crate",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:sonorous|cravity",
-     "title": "SONOROUS",
+     "title": "sonorous",
      "artist": "CRAVITY",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6811885027",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9c/81/8b/9c818b96-2bfd-899f-83f4-c68657024d3b/885288509694.jpg/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49370,22 +49311,18 @@
       {
        "list": "the-bias-list-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=CRAVITY+SONOROUS",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:sceaduhelm|crippledblackphoenix",
      "title": "Sceaduhelm",
      "artist": "Crippled Black Phoenix",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1867262413",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/84/c6/27/84c627c9-ba05-f953-4884-1b467c9ff547/822603019742.jpg/600x600bb.jpg",
+     "genres": [
+      "rock"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49394,22 +49331,18 @@
       {
        "list": "sun-13-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Crippled+Black+Phoenix+Sceaduhelm",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:swetdeth|crookedfingers",
      "title": "Swet Deth",
      "artist": "Crooked Fingers",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1847911951",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/f5/aa/1af5aa2d-1aaa-1189-de66-f74df2f2dd82/59485.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49418,22 +49351,18 @@
       {
        "list": "sun-13-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Crooked+Fingers+Swet+Deth",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:offtotheraces|currensyharryfraud",
      "title": "Off To The Races",
      "artist": "Curren$y & Harry Fraud",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6827246030",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/7e/47/227e4701-5ab3-19b3-f2f6-3cf82cc31540/711641111962.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49442,13 +49371,7 @@
       {
        "list": "black-america-web-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Curren%24y+%26+Harry+Fraud+Off+To+The+Races",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:roughtradeberlin|curt",
@@ -49476,12 +49399,14 @@
     },
     {
      "id": "2026:englishcountry|cusp",
-     "title": "ENGLISH COUNTRY",
-     "artist": "CUSP",
+     "title": "English Country",
+     "artist": "Cusp",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6820446153",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a4/27/ca/a427cab7-b89e-9249-b207-dba82160e73c/1200220272181.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49490,22 +49415,18 @@
       {
        "list": "at-the-barrier-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=CUSP+ENGLISH+COUNTRY",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:loversdiscourse|danioffline",
-     "title": "Lover’s Discourse",
+     "title": "Lover's Discourse",
      "artist": "Dani Offline",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6800671433",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/38/c4/3a/38c43aad-8145-0609-8eed-d975bcd210fc/cover.jpg/600x600bb.jpg",
+     "genres": [
+      "rnb"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49514,22 +49435,18 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Dani+Offline+Lover%E2%80%99s+Discourse",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:echoesofmychildhood|danielmullerschottandersonfiorelliirinazahharenkova",
      "title": "Echoes of My Childhood",
-     "artist": "Daniel Müller-Schott / Anderson Fiorelli / Irina Zahharenkova",
+     "artist": "Daniel Müller-Schott, Irina Zahharenkova & Anderson Fiorelli",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6768170252",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0e/e5/5b/0ee55bb3-8ac6-6ee0-28cb-0245de0baf66/4011790240039.png/600x600bb.jpg",
+     "genres": [
+      "classical"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49538,13 +49455,7 @@
       {
        "list": "allmusic-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Daniel+M%C3%BCller-Schott+%2F+Anderson+Fiorelli+%2F+Irina+Zahharenkova+Echoes+of+My+Childhood",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:preserversofthepearl|danielromanosoutfit",
@@ -49595,9 +49506,11 @@
      "title": "A Time And Place",
      "artist": "Dave Angel",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6793559267",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/60/a6/c8/60a6c80c-4e27-7dfe-156d-4b75ce426a43/cover.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49606,22 +49519,18 @@
       {
        "list": "dj-mag-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Dave+Angel+A+Time+And+Place",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:deaddadsclub|deaddadsclub",
      "title": "Dead Dads Club",
      "artist": "Dead Dads Club",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1840950079",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/ac/7c/82ac7c7d-af30-88dc-3850-daf72e1921c8/198704642166_Cover.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49630,13 +49539,7 @@
       {
        "list": "new-bands-for-old-heads-gabbie-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Dead+Dads+Club+Dead+Dads+Club",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:ibuiltatower|deathcabforcutie",
@@ -49735,30 +49638,6 @@
      }
     },
     {
-     "id": "2026:ii|denzelcurrykennybeats",
-     "title": "ii",
-     "artist": "Denzel Curry / Kenny Beats",
-     "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
-     "points": 1,
-     "lists": 1,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "across-the-margin-2026"
-      }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Denzel+Curry+%2F+Kenny+Beats+ii",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
-    },
-    {
      "id": "2026:rivermonsters|derekbaileytonybevan",
      "title": "River Monsters",
      "artist": "Derek Bailey + Tony Bevan",
@@ -49784,12 +49663,14 @@
     },
     {
      "id": "2026:hzofgold|devingrayandreaparkinsfrankgratkowski",
-     "title": "Hz of Gold",
-     "artist": "Devin Gray, Andrea Parkins & Frank Gratkowski",
+     "title": "Hz of Gold (feat. Andrea Parkins & Frank Gratkowski)",
+     "artist": "Devin Gray",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1871111749",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/95/40/f5954060-fce5-e860-b180-0b8b9decfcfd/artwork.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49798,22 +49679,18 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Devin+Gray%2C+Andrea+Parkins+%26+Frank+Gratkowski+Hz+of+Gold",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:einegesundereaktionaufeinekrankewelt|diecigaretten",
      "title": "Eine gesunde Reaktion auf eine kranke Welt",
      "artist": "Die Cigaretten",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6804762687",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6c/70/ca/6c70ca85-643a-270c-15f2-217a40312078/820200078414.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49822,13 +49699,7 @@
       {
        "list": "new-bands-for-old-heads-gabbie-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Die+Cigaretten+Eine+gesunde+Reaktion+auf+eine+kranke+Welt",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:takeoffsandlandings|dinofcelestialbirds",
@@ -49859,9 +49730,11 @@
      "title": "Hardcore Software",
      "artist": "DJ_Dave",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6792110556",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/90/0b/f3/900bf398-1f69-5ae6-0ca9-ba0dd93d3aa5/4764.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49870,21 +49743,15 @@
       {
        "list": "dj-mag-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=DJ_Dave+Hardcore+Software",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:shiloh|doe",
-     "title": "Shiloh",
+     "title": "Shiloh (Live)",
      "artist": "DOE",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
+     "appleMusicID": "6790844174",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/18/16/361816f2-0379-2165-d16c-60456155208d/196874583159.jpg/600x600bb.jpg",
      "genres": [],
      "points": 1,
      "lists": 1,
@@ -49894,13 +49761,7 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=DOE+Shiloh",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:winowillyzetrocsighting|doseone",
@@ -49931,9 +49792,11 @@
      "title": "Wellspring",
      "artist": "DoYeon Kim",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1878239742",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1a/28/4b/1a284b7b-97ce-f1b5-1332-ba448ae8265f/642623802021_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49942,22 +49805,18 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=DoYeon+Kim+Wellspring",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:insomnolentruin|draconian",
-     "title": "IN SOMNOLENT RUIN",
-     "artist": "DRACONIAN",
+     "title": "In Somnolent Ruin",
+     "artist": "Draconian",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1875265349",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/96/87/6a968707-755b-3752-d711-9d083db171fa/810210531184.jpg/600x600bb.jpg",
+     "genres": [
+      "metal"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -49966,13 +49825,7 @@
       {
        "list": "at-the-barrier-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=DRACONIAN+IN+SOMNOLENT+RUIN",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:communitywoweezowee|drownedinsound",
@@ -50003,9 +49856,11 @@
      "title": "existential thottie",
      "artist": "duendita",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1884065013",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/5f/8c/6a5f8c22-3e79-845a-4c12-fae167acef05/5056818808388.png/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50014,13 +49869,7 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=duendita+existential+thottie",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:vyraj|dymnalotva",
@@ -50044,12 +49893,14 @@
     },
     {
      "id": "2026:afterglow|earfzilla",
-     "title": "The After Glow",
-     "artist": "Earfzilla",
+     "title": "the after glow",
+     "artist": "earfzilla",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6816244741",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d3/c5/86/d3c586f5-b05c-00c2-2e5b-ebd3439405d6/199316787825_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50058,13 +49909,7 @@
       {
        "list": "vogue-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Earfzilla+The+After+Glow",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:phases|earthtongues",
@@ -50095,9 +49940,11 @@
      "title": "Typologie eines Lebens",
      "artist": "Ebow",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6783385517",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/e2/f9/bae2f9e4-8dc1-19d7-2561-10cda252bd27/4066004981871_3000.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50106,22 +49953,18 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Ebow+Typologie+eines+Lebens",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:odetothegreyhouse|edgehill",
-     "title": "Ode To The Greyhouse",
+     "title": "Ode to the Greyhouse",
      "artist": "Edgehill",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1866277034",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b3/69/5a/b3695a31-7750-17bd-25af-eda05f2a2cbb/25UM2IM08128.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50130,22 +49973,18 @@
       {
        "list": "off-the-record-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Edgehill+Ode+To+The+Greyhouse",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:cagedbird|ekepnkwelle",
      "title": "Caged Bird",
      "artist": "Ekep Nkwelle",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6794460586",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b4/47/35/b4473539-92db-1b07-b890-81da358990f2/128932.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50154,22 +49993,18 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Ekep+Nkwelle+Caged+Bird",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:metheghost|ekkel",
      "title": "Me & The Ghost",
      "artist": "Ekkel",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6816534141",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/dd/1f/1edd1f8f-caff-75e0-75a0-e08bc3c773f4/840200581127_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50178,13 +50013,7 @@
       {
        "list": "dj-mag-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Ekkel+Me+%26+The+Ghost",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:ensambleetereo|elrubioacordeon",
@@ -50212,12 +50041,14 @@
     },
     {
      "id": "2026:elrubioacordeonensambleetereo|elrubioacordeon",
-     "title": "El Rubio Acordeón - Ensamble Etéreo",
+     "title": "El Rubio Acordeón - Ensamble etéreo",
      "artist": "El Rubio Acordeón",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1895418944",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/de/6c/47/de6c47d3-3609-19cf-a743-9960def2c0b8/824296377109_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "latin"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50226,22 +50057,18 @@
       {
        "list": "the-boston-globe-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=El+Rubio+Acorde%C3%B3n+El+Rubio+Acorde%C3%B3n+-+Ensamble+Et%C3%A9reo",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:reasonablefortune|elcamino38spesh",
      "title": "Reasonable Fortune",
      "artist": "Elcamino & 38 Spesh",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6835505630",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/d6/ba/a0d6ba03-01c2-bc59-bbf7-ec9787e511c5/711641253013.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50250,13 +50077,7 @@
       {
        "list": "black-america-web-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Elcamino+%26+38+Spesh+Reasonable+Fortune",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:roughtradeoffice|elisa",
@@ -50311,9 +50132,11 @@
      "title": "IT’S NOT REAL",
      "artist": "Ella Red",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1833089050",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/c9/75/e8c97508-a467-9f4e-c203-89ca1b70049e/067003182058.png/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50322,22 +50145,18 @@
       {
        "list": "new-bands-for-old-heads-gabbie-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Ella+Red+IT%E2%80%99S+NOT+REAL",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:seeingisforgetting|elorisaxlhenrysolomon",
      "title": "Seeing Is Forgetting",
      "artist": "Elori Saxl & Henry Solomon",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1861444132",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/32/1f/65/321f6583-0e87-5ca3-071b-db93ea11b9f7/198704908910_Cover.jpg/600x600bb.jpg",
+     "genres": [
+      "ambient"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50346,22 +50165,18 @@
       {
        "list": "sun-13-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Elori+Saxl+%26+Henry+Solomon+Seeing+Is+Forgetting",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:zoneblue|emilamosstevemoore",
-     "title": "Zone Blue",
-     "artist": "Emil Amos / Steve Moore",
+     "title": "ZONE BLUE",
+     "artist": "Emil Amos and Steve Moore",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1886992452",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f8/a7/a1/f8a7a1c9-518f-15ad-dde4-6fe8beaaa0b0/artwork.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50370,13 +50185,7 @@
       {
        "list": "sun-13-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Emil+Amos+%2F+Steve+Moore+Zone+Blue",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:roughtradeoffice|emily",
@@ -50431,9 +50240,11 @@
      "title": "Dream House",
      "artist": "Empress Of",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6782918577",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/99/76/13/997613ef-6a1e-1401-41b5-27e292d8cf42/193436476317_EMPRESSOFDHSQCOVERA.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50442,13 +50253,7 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Empress+Of+Dream+House",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:corners|enricoravafearlessfivewithjoelovano",
@@ -50527,9 +50332,11 @@
      "title": "Dala What We Must",
      "artist": "Esa Williams",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1846649016",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f5/af/8e/f5af8ecc-74f8-7ff6-ce43-cb9f7b334463/199350154102.jpg/600x600bb.jpg",
+     "genres": [
+      "global"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50538,13 +50345,7 @@
       {
        "list": "bbc-radio-6-music-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Esa+Williams+Dala+What+We+Must",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:versustheuniverse|eugenemcguinness",
@@ -50665,11 +50466,13 @@
     {
      "id": "2026:andtheirpowerwasalive|faithcolocciatashidorji",
      "title": "And Their Power Was Alive",
-     "artist": "Faith Coloccia + Tashi Dorji",
+     "artist": "Faith Coloccia & Tashi Dorji",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6805689742",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bd/61/f6/bd61f6b2-da8f-6ae9-3802-cad93e26a072/129523.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50678,13 +50481,7 @@
       {
        "list": "sun-13-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Faith+Coloccia+%2B+Tashi+Dorji+And+Their+Power+Was+Alive",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:04dec2026|featurebytallahbrash",
@@ -50712,12 +50509,14 @@
     },
     {
      "id": "2026:wall|femtanyl",
-     "title": "The Wall",
+     "title": "THE WALL - Single",
      "artist": "femtanyl",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6838931036",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d2/fa/75/d2fa7528-5de0-c534-f1c6-b09c01e9f7b3/196875027928.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50726,22 +50525,18 @@
       {
        "list": "stereogum-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=femtanyl+The+Wall",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:winwin|fennelily",
      "title": "Win Win",
      "artist": "Fenne Lily",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1895771826",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/64/e3/3a64e3bc-189e-206b-3a23-7ba978ab38a4/067003012591.png/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50750,13 +50545,7 @@
       {
        "list": "the-boston-globe-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Fenne+Lily+Win+Win",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:vincentcourtoissofiaborgespierrebauxopenspace|fieschouten",
@@ -50787,9 +50576,11 @@
      "title": "Mere Mortals",
      "artist": "Floating Points & San Francisco Ballet Orchestra",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6771726136",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/78/dc/ff/78dcff34-3cac-ff72-59ca-880e2d7dfa14/26UMGIM26358.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "classical"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50798,13 +50589,7 @@
       {
        "list": "bbc-radio-6-music-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Floating+Points+%26+San+Francisco+Ballet+Orchestra+Mere+Mortals",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:bestalbumsof2026thebestalbumsof2026|flood",
@@ -50835,9 +50620,11 @@
      "title": "MINI SKIRT WARRIOR",
      "artist": "flowerovlove",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6804844063",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/fb/97/72fb979c-b12e-b6e6-25cb-023e9a9e8dd4/26UMGIM56538.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50846,22 +50633,18 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=flowerovlove+MINI+SKIRT+WARRIOR",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:jachtdermysterien|fluisteraars",
-     "title": "JACHT DER MYSTERIËN",
-     "artist": "FLUISTERAARS",
+     "title": "Jacht der Mysteriën",
+     "artist": "Fluisteraars",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6787911347",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/00/e6/0000e6f1-7036-bd88-ab83-f6184f2be183/cover.jpg/600x600bb.jpg",
+     "genres": [
+      "metal"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50870,13 +50653,7 @@
       {
        "list": "at-the-barrier-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=FLUISTERAARS+JACHT+DER+MYSTERI%C3%8BN",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:skintyfia|fontainesdc",
@@ -50979,9 +50756,11 @@
      "title": "Diavola",
      "artist": "Gabrielle Cavassa",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1871668983",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/bb/a9/ffbba993-1aed-d210-109e-0b9f642c51f6/25UM2IM05362.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -50990,13 +50769,7 @@
       {
        "list": "allmusic-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Gabrielle+Cavassa+Diavola",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:roughtradeoffice|georgia",
@@ -51027,9 +50800,11 @@
      "title": "Oblique",
      "artist": "Ghost Dubs",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6802592984",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8b/14/86/8b1486a9-dfe2-0c08-a9a6-ddcd33be8a07/17133.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51038,22 +50813,18 @@
       {
        "list": "sun-13-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Ghost+Dubs+Oblique",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:instrumentsofforgettingandthesingingbone|gintepreisaite",
      "title": "Instruments of Forgetting and the Singing Bone",
      "artist": "Gintė Preisaitė",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1893266208",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8e/ff/3e/8eff3ea4-95fe-05da-2fcb-d3db8ceed76b/8718723317658.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51062,22 +50833,18 @@
       {
        "list": "vogue-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Gint%C4%97+Preisait%C4%97+Instruments+of+Forgetting+and+the+Singing+Bone",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:precious|girltones",
      "title": "Precious",
      "artist": "Girl Tones",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6823434487",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/65/12/b9651288-c70f-262c-c2ba-ddafb72ec305/26UM1IM01057.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "rock"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51086,22 +50853,18 @@
       {
        "list": "new-bands-for-old-heads-gabbie-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Girl+Tones+Precious",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:lovesweet|girlsweetvoiced",
      "title": "Lovesweet",
      "artist": "girlsweetvoiced",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6780614439",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dc/14/2f/dc142f33-a59d-e51a-a319-b0a02e480aeb/196874510469.jpg/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51110,22 +50873,18 @@
       {
        "list": "off-the-record-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=girlsweetvoiced+Lovesweet",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:godsavethethree|glaivekurtains",
-     "title": "God Save the Three",
-     "artist": "Glaive & Kurtains",
+     "title": "God Save The Three",
+     "artist": "glaive & kurtains",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1895286099",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ed/63/20/ed632068-0c88-fa3c-616e-c2e3d787c3a7/663918985984.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51134,13 +50893,7 @@
       {
        "list": "vogue-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Glaive+%26+Kurtains+God+Save+the+Three",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:keeptellingyourselfthat|goalweight",
@@ -51168,12 +50921,14 @@
     },
     {
      "id": "2026:constanthumming|goodsleepy",
-     "title": "Constant Humming",
+     "title": "CONSTANT HUMMING",
      "artist": "Good Sleepy",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1843600144",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ec/e7/e6/ece7e6ad-bcca-d7fc-4d8e-cda395dddeb2/artwork.jpg/600x600bb.jpg",
+     "genres": [
+      "punk"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51182,22 +50937,18 @@
       {
        "list": "vogue-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Good+Sleepy+Constant+Humming",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:aether|gorgoncity",
      "title": "Aether",
      "artist": "Gorgon City",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6815337990",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ac/df/c3/acdfc34d-2319-2aae-2801-a71046d0baed/1200220186594.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51206,22 +50957,18 @@
       {
        "list": "dj-mag-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Gorgon+City+Aether",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:whensaturnreturns|gracecarter",
      "title": "When Saturn Returns",
      "artist": "Grace Carter",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6837065746",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a2/f4/44/a2f44405-8d8c-455a-c9a3-c25c88456e23/711209684365-copy-d843623f.png/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51230,22 +50977,18 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Grace+Carter+When+Saturn+Returns",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:greatjobs|gyrofield",
      "title": "Great Jobs",
      "artist": "gyrofield",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6809189554",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5c/12/de/5c12de51-7c2b-2f16-83e5-30e47832c6ce/5060644138274.png/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51254,13 +50997,7 @@
       {
        "list": "dj-mag-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=gyrofield+Great+Jobs",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:abracingseasonalhandelfromtheroyalnorthernsinfoniaattheglasshouse|handelsmessiahreview",
@@ -51288,12 +51025,14 @@
     },
     {
      "id": "2026:dalbergiaretusa|hansreichel",
-     "title": "Dalbergia Retusa",
+     "title": "Dalbergia retusa",
      "artist": "Hans Reichel",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1872344904",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/98/34/1a/98341a39-fe25-d7fa-5f75-b7d488e85e6d/4250101494468_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51302,13 +51041,7 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Hans+Reichel+Dalbergia+Retusa",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:electricalfieldoflove|harriettubmangeorgiaannemuldrow",
@@ -51359,9 +51092,11 @@
      "title": "BYGDETRAPEN",
      "artist": "HC & Subaru",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1895370223",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d5/9d/c4/d59dc441-627c-8bdc-d89c-f747874a4e16/26UMGIM50515.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51370,13 +51105,7 @@
       {
        "list": "vogue-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=HC+%26+Subaru+BYGDETRAPEN",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:lemontang|hearts2hearts",
@@ -51455,9 +51184,11 @@
      "title": "Event Beat",
      "artist": "Holy Fuck",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1862461368",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/16/2a/29/162a294c-671a-6471-9bcc-01bef50119cc/199806792766.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51466,22 +51197,18 @@
       {
        "list": "under-the-radar-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Holy+Fuck+Event+Beat",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:imdada|holywave",
-     "title": "i'm DADA",
+     "title": "i’m DADA",
      "artist": "Holy Wave",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1888609493",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b0/1e/ee/b01eee54-40fe-0831-b320-b518cef62d1e/64731.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51490,22 +51217,18 @@
       {
        "list": "allmusic-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Holy+Wave+i%27m+DADA",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:abindinglife|homestar",
      "title": "A Binding Life",
      "artist": "Home Star",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1839105011",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/90/7e/af/907eaf5b-febb-4c9d-ad3f-d7d4078d6ec1/117537.jpg/600x600bb.jpg",
+     "genres": [
+      "rock"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51514,22 +51237,18 @@
       {
        "list": "new-bands-for-old-heads-gabbie-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Home+Star+A+Binding+Life",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:nightlife|honeydijon",
      "title": "The Nightlife",
      "artist": "Honey Dijon",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1878415566",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/cf/90/2acf9006-91e2-fb81-2c57-25684efe6e27/820200356352.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51538,22 +51257,18 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Honey+Dijon+The+Nightlife",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:strangelife|howlingbells",
      "title": "Strange Life",
-     "artist": "Howling Bells",
+     "artist": "Howling Bells & Juanita Stein",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1846830411",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/de/3b/8f/de3b8f39-3653-1327-5937-94859243e844/5053760141372_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51562,22 +51277,18 @@
       {
        "list": "under-the-radar-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Howling+Bells+Strange+Life",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:secondwavemomentum|hrtzwav",
-     "title": "The Second Wave: Momentum",
+     "title": "The Second Wave : MOMENTUM - EP",
      "artist": "hrtz.wav",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6808169765",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1f/c3/17/1fc3179e-8b99-6d03-2869-396fa2b13119/cover_KM0025171_1.jpg/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51586,13 +51297,7 @@
       {
        "list": "the-bias-list-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=hrtz.wav+The+Second+Wave%3A+Momentum",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:roughtradewarehouse|huw",
@@ -51623,9 +51328,11 @@
      "title": "We Vote Force Majeure",
      "artist": "Hyper Elastic Jinx",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1873955078",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ea/8e/ed/ea8eed2c-7d6a-93ff-8bab-2ebc94f93451/5707471117118.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51634,22 +51341,18 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Hyper+Elastic+Jinx+We+Vote+Force+Majeure",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:offering|ibeyi",
      "title": "Offering",
      "artist": "Ibeyi",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1895972544",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/52/83/94/528394bc-6da8-6c5e-5b34-a2eba800e6bf/820233185707.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51658,13 +51361,7 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Ibeyi+Offering",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:grotesqueandthesublime|icelandsymphonyorchestraanddanielbjarnason",
@@ -51695,9 +51392,11 @@
      "title": "Long Gone Saviors",
      "artist": "Idle County",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6784909514",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/45/f4/3545f458-40d4-c8f7-2449-a90a4cd56563/artwork.jpg/600x600bb.jpg",
+     "genres": [
+      "country"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51706,22 +51405,18 @@
       {
        "list": "the-ringer-chris-ryan-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Idle+County+Long+Gone+Saviors",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:immanuelwilkinsquartetliveatthevillagevanguardvol2|immanuelwilkins",
-     "title": "Immanuel Wilkins Quartet: Live at the Village Vanguard Vol. 2",
+     "title": "Immanuel Wilkins Quartet: Live at the Village Vanguard Vol. 2 (Live)",
      "artist": "Immanuel Wilkins",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1890295355",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a1/b9/0f/a1b90f96-6122-6a61-3aac-016dee06e5af/25UM2IM06067.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51730,22 +51425,18 @@
       {
        "list": "the-boston-globe-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Immanuel+Wilkins+Immanuel+Wilkins+Quartet%3A+Live+at+the+Village+Vanguard+Vol.+2",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:immanuelwilkinsquartetliveatthevillagevanguardvol3|immanuelwilkins",
-     "title": "Immanuel Wilkins Quartet: Live at the Village Vanguard Vol. 3",
+     "title": "Immanuel Wilkins Quartet: Live at the Village Vanguard Vol. 3 (Live)",
      "artist": "Immanuel Wilkins",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1895320634",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/37/f1/91/37f191cf-3205-060a-ba9c-9ac5a96a9783/25UM2IM06068.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51754,13 +51445,7 @@
       {
        "list": "the-boston-globe-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Immanuel+Wilkins+Immanuel+Wilkins+Quartet%3A+Live+at+the+Village+Vanguard+Vol.+3",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:liveatthevillagevanguard|immanuelwilkinsquartet",
@@ -51859,9 +51544,11 @@
      "title": "Future Present Past",
      "artist": "Irreversible Entanglements",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1872775735",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e6/8d/49/e68d4968-9d3c-7d5e-9c2a-76564504737a/26UMGIM03364.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51870,13 +51557,7 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Irreversible+Entanglements+Future+Present+Past",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:burntheplasticsellthecopper|ishmaelali",
@@ -51905,11 +51586,13 @@
     {
      "id": "2026:afarwithin|isidoraedwardsbilianavoutchkovazoshawarpeha",
      "title": "A Far Within",
-     "artist": "Isidora Edwards, Biliana Voutchkova, Zosha Warpeha",
+     "artist": "Isidora Edwards, Biliana Voutchkova & Zosha Warpeha",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1851062940",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d8/98/6d/d8986df9-2859-69fc-9488-8d282e7be82c/199806338278.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51918,22 +51601,18 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Isidora+Edwards%2C+Biliana+Voutchkova%2C+Zosha+Warpeha+A+Far+Within",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:scarlet|isobel",
      "title": "scarlet",
-     "artist": "Isobel",
+     "artist": "isobel",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6823722856",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a8/e2/24/a8e2244c-2cee-7faf-b894-ef23a44ff9a6/075679563941.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51942,22 +51621,18 @@
       {
        "list": "the-needle-drop-anthony-fantano-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Isobel+scarlet",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:synesthesia|ivoperelman",
      "title": "Synesthesia",
-     "artist": "Ivo Perelman",
+     "artist": "Ivo Perelman, Matthew Shipp, William Parker & Bobby Kapp",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1884749708",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/af/ac/d2/afacd2c3-6480-a443-37d0-b3fa55b6e995/823000003792.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -51966,13 +51641,7 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Ivo+Perelman+Synesthesia",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:matthewshippwilliamparkerbobbykappsynesthesia|ivoperelman",
@@ -52097,11 +51766,13 @@
     {
      "id": "2026:trampoline|jackwrightmikepride",
      "title": "Trampoline",
-     "artist": "Jack Wright / Mike Pride",
+     "artist": "Mike Pride & Jack Wright",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6809907692",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/52/ae/dc/52aedc1b-6b6b-fdb4-d289-5fbb43ff2e6b/885288484601.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52110,13 +51781,7 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Jack+Wright+%2F+Mike+Pride+Trampoline",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:roughtradeeast|jacob",
@@ -52145,11 +51810,13 @@
     {
      "id": "2026:apeiron|jacopoferrazzaandsebastianmarino",
      "title": "Apeiron",
-     "artist": "Jacopo Ferrazza and Sebastian Marino",
+     "artist": "Jacopo Ferrazza & Sebastian Marino",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1891386990",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/2f/cc/232fcc41-c75c-2455-b615-3f1b5d993f3e/859735633980_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "classical"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52158,13 +51825,7 @@
       {
        "list": "the-free-jazz-collective-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Jacopo+Ferrazza+and+Sebastian+Marino+Apeiron",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:marilyncrispelldamonsmithadamsheadliveatthehungrybrain|jasonstein",
@@ -52195,9 +51856,11 @@
      "title": "Kazi Kwanza",
      "artist": "Jay Mitta",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6788513240",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/fb/6f/1efb6fa7-ca84-1c05-9d11-3a22481dac49/67244.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52206,22 +51869,18 @@
       {
        "list": "dj-mag-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Jay+Mitta+Kazi+Kwanza",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:secretsofthewrld|jazzwrld",
      "title": "Secrets of the WRLD",
      "artist": "JAZZWRLD",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1890494383",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ae/09/6d/ae096ded-90f1-b3ea-cf86-85b5dd971a04/199316557930_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52230,13 +51889,7 @@
       {
        "list": "dj-mag-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=JAZZWRLD+Secrets+of+the+WRLD",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:roughtradeofficenyc|jess",
@@ -52288,12 +51941,14 @@
     },
     {
      "id": "2026:gallants|jimmoray",
-     "title": "GALLANTS",
-     "artist": "JIM MORAY",
+     "title": "Gallants",
+     "artist": "Jim Moray",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1874374812",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/18/56/8c/18568cd3-8a9e-8f5c-b329-3b9ed142837e/658556169230.jpg/600x600bb.jpg",
+     "genres": [
+      "folk"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52302,22 +51957,18 @@
       {
        "list": "at-the-barrier-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=JIM+MORAY+GALLANTS",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:mettasun|jimettarose",
      "title": "MettaSun",
      "artist": "Jimetta Rose",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6814911306",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5f/68/49/5f6849f0-da91-40da-c7e5-02eaf25b20b9/7333595843947.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52326,22 +51977,18 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Jimetta+Rose+MettaSun",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:reallifeevolution|joanaspolicewoman",
-     "title": "REAL LIFE EVOLUTION",
-     "artist": "JOAN AS POLICE WOMAN",
+     "title": "Real Life Evolution",
+     "artist": "Joan As Police Woman",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1887824237",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/02/3b/4e/023b4e4e-40d1-a3a8-81d8-00b64d3e6d3c/670237502259.png/600x600bb.jpg",
+     "genres": [
+      "folk"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52350,13 +51997,7 @@
       {
        "list": "at-the-barrier-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=JOAN+AS+POLICE+WOMAN+REAL+LIFE+EVOLUTION",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:camiloangelescamilanebbiavioletagarciaheavyhanded|joannamattrey",
@@ -52411,9 +52052,11 @@
      "title": "Gospel Music",
      "artist": "Joel Ross",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1853728278",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/5a/1b/a95a1b17-754a-106f-20af-8c1d2d2dbca1/25UM1IM74542.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52422,13 +52065,7 @@
       {
        "list": "shatter-the-standards-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Joel+Ross+Gospel+Music",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:michaelgrienerolafruppaufsturz|johannesbauer",
@@ -52480,12 +52117,14 @@
     },
     {
      "id": "2026:tiberitapes|johncoltrane",
-     "title": "The Tiberi Tapes",
+     "title": "The Tiberi Tapes (Live)",
      "artist": "John Coltrane",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6810434868",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/69/63/dd/6963dd01-ed4c-a70f-c943-c4c443715dae/26UM1IM06668.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52494,13 +52133,7 @@
       {
        "list": "the-boston-globe-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=John+Coltrane+The+Tiberi+Tapes",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:artofdarkness|johnrobb",
@@ -52579,9 +52212,11 @@
      "title": "Black Mozart",
      "artist": "Jon Batiste",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1895866355",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/af/95/d0/af95d097-a31b-6818-e13d-1e57d973ea07/26UMGIM51353.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "classical"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52590,13 +52225,7 @@
       {
        "list": "new-bands-for-old-heads-gabbie-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Jon+Batiste+Black+Mozart",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:liveatceleste|jonraskin",
@@ -52675,9 +52304,11 @@
      "title": "Taracá",
      "artist": "Jorge Drexler",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "1879440468",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a7/f5/3b/a7f53b71-2f6e-61a5-86ad-d2572e94512e/196873956985.jpg/600x600bb.jpg",
+     "genres": [
+      "latin"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52686,13 +52317,7 @@
       {
        "list": "allmusic-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Jorge+Drexler+Tarac%C3%A1",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:too|joshbermantrioeverybodyelseslife",
@@ -52812,12 +52437,14 @@
     },
     {
      "id": "2026:experimentalrap|jpegmafia",
-     "title": "Experimental Rap",
-     "artist": "JPEGMafia",
+     "title": "EXPERIMENTAL RAP",
+     "artist": "JPEGMAFIA",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6780939077",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f2/24/5b/f2245bf1-85eb-f28e-0ce5-efb5be551533/820233673655.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52826,22 +52453,18 @@
       {
        "list": "black-america-web-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=JPEGMafia+Experimental+Rap",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:demgoats|juicyjprojectpat",
      "title": "Dem Goats",
      "artist": "Juicy J & Project Pat",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6782930801",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e6/e7/40/e6e74080-b491-d129-8c5b-dafc34c25780/193436476195_DemGoatsArtwork.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52850,13 +52473,7 @@
       {
        "list": "black-america-web-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Juicy+J+%26+Project+Pat+Dem+Goats",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:roughtradebristol|julia",
@@ -52908,12 +52525,14 @@
     },
     {
      "id": "2026:kpop|justb",
-     "title": "k-pop",
-     "artist": "Just B",
+     "title": "k-pop - EP",
+     "artist": "JUSTB",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6827029317",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/88/2f/0e/882f0e6f-14e1-0cce-0793-c1b93f72376d/8800422152699.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52922,22 +52541,18 @@
       {
        "list": "the-bias-list-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Just+B+k-pop",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:grandtheftautovioriginalscore|justice",
      "title": "Grand Theft Auto VI: Original Score",
      "artist": "Justice",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
-     "genres": [],
+     "appleMusicID": "6844984231",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/26/d4/e7/26d4e790-b43a-8ad9-9e1f-4b392e7a2ae5/5056556193326_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
      "points": 1,
      "lists": 1,
      "top10": 0,
@@ -52946,21 +52561,15 @@
       {
        "list": "alternative-press-magazine-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Justice+Grand+Theft+Auto+VI%3A+Original+Score",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:boilingpoint|juvenile",
      "title": "Boiling Point",
      "artist": "Juvenile",
      "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": null,
+     "appleMusicID": "1884435522",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1d/69/56/1d695670-cd64-37d2-1a39-5fe389eb1b3c/cover_4062851266598.jpg/600x600bb.jpg",
      "genres": [],
      "points": 1,
      "lists": 1,
@@ -52970,13 +52579,7 @@
       {
        "list": "black-america-web-2026"
       }
-     ],
-     "elsewhere": {
-      "url": "https://bandcamp.com/search?item_type=a&q=Juvenile+Boiling+Point",
-      "site": "Bandcamp",
-      "page": false,
-      "tracks": []
-     }
+     ]
     },
     {
      "id": "2026:trueorfalse|kajadrakslersmatter100",

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T13:10:30Z",
+ "generatedAt": "2026-12-26T14:58:06Z",
  "points": {
   "ranked": {
    "1": 10,
@@ -1177,6 +1177,14 @@
      "share": 0.3333
     },
     {
+     "id": "vinyl-factory-2026",
+     "outlet": "Vinyl Factory",
+     "title": "Favourite Releases of 2026",
+     "url": "https://www.thevinylfactory.com/features/vf-s-favourite-releases-of-2026",
+     "ranked": false,
+     "size": 10
+    },
+    {
      "id": "vogue-2026",
      "outlet": "Vogue",
      "title": "The Best Albums of 2026",
@@ -1205,8 +1213,8 @@
      "genres": [
       "indie"
      ],
-     "points": 399,
-     "lists": 79,
+     "points": 404,
+     "lists": 80,
      "top10": 45,
      "firsts": 15,
      "placements": [
@@ -1510,6 +1518,9 @@
       },
       {
        "list": "the-wall-street-journal-mark-richardson-2026"
+      },
+      {
+       "list": "vinyl-factory-2026"
       },
       {
        "list": "vogue-2026"
@@ -3447,8 +3458,8 @@
      "genres": [
       "indie"
      ],
-     "points": 155,
-     "lists": 51,
+     "points": 160,
+     "lists": 52,
      "top10": 15,
      "firsts": 0,
      "placements": [
@@ -3643,6 +3654,9 @@
       },
       {
        "list": "under-the-radar-2026"
+      },
+      {
+       "list": "vinyl-factory-2026"
       },
       {
        "list": "vogue-2026"
@@ -7850,6 +7864,79 @@
      ]
     },
     {
+     "id": "2026:somewheregood|taraclerkintrio",
+     "title": "Somewhere Good",
+     "artist": "Tara Clerkin Trio",
+     "year": "2026",
+     "appleMusicID": "1878495025",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/70/11/92/70119289-12e1-a4e7-9a76-263603d72b26/5037300564623.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 46,
+     "lists": 15,
+     "top10": 3,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "loud-and-quiet-2026",
+       "rank": 2
+      },
+      {
+       "list": "the-wire-2026",
+       "rank": 6
+      },
+      {
+       "list": "the-line-of-best-fit-2026",
+       "rank": 8
+      },
+      {
+       "list": "uncut-magazine-2026",
+       "rank": 14
+      },
+      {
+       "list": "clash-magazine-2026",
+       "rank": 15
+      },
+      {
+       "list": "pitchfork-2026",
+       "rank": 22
+      },
+      {
+       "list": "the-guardian-2026",
+       "rank": 24
+      },
+      {
+       "list": "the-quietus-2026",
+       "rank": 26
+      },
+      {
+       "list": "time-out-2026",
+       "rank": 28
+      },
+      {
+       "list": "mojo-magazine-2026",
+       "rank": 45
+      },
+      {
+       "list": "pow-mag-2026",
+       "rank": 45
+      },
+      {
+       "list": "allmusic-2026"
+      },
+      {
+       "list": "bbc-radio-6-music-2026"
+      },
+      {
+       "list": "the-wall-street-journal-mark-richardson-2026"
+      },
+      {
+       "list": "vinyl-factory-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:realityawaits|strokes",
      "title": "Reality Awaits",
      "artist": "The Strokes",
@@ -8297,76 +8384,6 @@
       },
       {
        "list": "the-boston-globe-2026"
-      },
-      {
-       "list": "the-wall-street-journal-mark-richardson-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:somewheregood|taraclerkintrio",
-     "title": "Somewhere Good",
-     "artist": "Tara Clerkin Trio",
-     "year": "2026",
-     "appleMusicID": "1878495025",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/70/11/92/70119289-12e1-a4e7-9a76-263603d72b26/5037300564623.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 41,
-     "lists": 14,
-     "top10": 3,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "loud-and-quiet-2026",
-       "rank": 2
-      },
-      {
-       "list": "the-wire-2026",
-       "rank": 6
-      },
-      {
-       "list": "the-line-of-best-fit-2026",
-       "rank": 8
-      },
-      {
-       "list": "uncut-magazine-2026",
-       "rank": 14
-      },
-      {
-       "list": "clash-magazine-2026",
-       "rank": 15
-      },
-      {
-       "list": "pitchfork-2026",
-       "rank": 22
-      },
-      {
-       "list": "the-guardian-2026",
-       "rank": 24
-      },
-      {
-       "list": "the-quietus-2026",
-       "rank": 26
-      },
-      {
-       "list": "time-out-2026",
-       "rank": 28
-      },
-      {
-       "list": "mojo-magazine-2026",
-       "rank": 45
-      },
-      {
-       "list": "pow-mag-2026",
-       "rank": 45
-      },
-      {
-       "list": "allmusic-2026"
-      },
-      {
-       "list": "bbc-radio-6-music-2026"
       },
       {
        "list": "the-wall-street-journal-mark-richardson-2026"
@@ -10456,6 +10473,64 @@
      ]
     },
     {
+     "id": "2026:poem1|anaroxanne",
+     "title": "Poem 1",
+     "artist": "Ana Roxanne",
+     "year": "2026",
+     "appleMusicID": "1876977313",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/ff/61/4cff61c5-8f6b-e0f8-c25d-6b57f39593c5/796441825226.jpg/600x600bb.jpg",
+     "genres": [
+      "pop"
+     ],
+     "points": 27,
+     "lists": 11,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "pitchfork-2026",
+       "rank": 10
+      },
+      {
+       "list": "our-culture-2026",
+       "rank": 17
+      },
+      {
+       "list": "the-line-of-best-fit-2026",
+       "rank": 20
+      },
+      {
+       "list": "stereogum-2026",
+       "rank": 29
+      },
+      {
+       "list": "pow-mag-2026",
+       "rank": 31
+      },
+      {
+       "list": "beats-per-minute-2026",
+       "rank": 33
+      },
+      {
+       "list": "paste-magazine-2026",
+       "rank": 39
+      },
+      {
+       "list": "the-fader-2026",
+       "rank": 45
+      },
+      {
+       "list": "bandcamp-daily-2026"
+      },
+      {
+       "list": "the-verge-terrence-o-brien-2026"
+      },
+      {
+       "list": "vinyl-factory-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:iceman|drake",
      "title": "ICEMAN",
      "artist": "Drake",
@@ -11522,61 +11597,6 @@
       },
       {
        "list": "the-hollywood-reporter-carly-thomas-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:poem1|anaroxanne",
-     "title": "Poem 1",
-     "artist": "Ana Roxanne",
-     "year": "2026",
-     "appleMusicID": "1876977313",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/ff/61/4cff61c5-8f6b-e0f8-c25d-6b57f39593c5/796441825226.jpg/600x600bb.jpg",
-     "genres": [
-      "pop"
-     ],
-     "points": 22,
-     "lists": 10,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "pitchfork-2026",
-       "rank": 10
-      },
-      {
-       "list": "our-culture-2026",
-       "rank": 17
-      },
-      {
-       "list": "the-line-of-best-fit-2026",
-       "rank": 20
-      },
-      {
-       "list": "stereogum-2026",
-       "rank": 29
-      },
-      {
-       "list": "pow-mag-2026",
-       "rank": 31
-      },
-      {
-       "list": "beats-per-minute-2026",
-       "rank": 33
-      },
-      {
-       "list": "paste-magazine-2026",
-       "rank": 39
-      },
-      {
-       "list": "the-fader-2026",
-       "rank": 45
-      },
-      {
-       "list": "bandcamp-daily-2026"
-      },
-      {
-       "list": "the-verge-terrence-o-brien-2026"
       }
      ]
     },
@@ -16350,6 +16370,34 @@
      ]
     },
     {
+     "id": "2026:laughterinsummer|beverlyglenncopeland",
+     "title": "Laughter In Summer",
+     "artist": "Beverly Glenn-Copeland",
+     "year": "2026",
+     "appleMusicID": "1838950346",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/28/a6/9c/28a69c02-1cde-b3b1-3fe3-e88867b7313b/5400863198374_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 11,
+     "lists": 3,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "time-out-2026",
+       "rank": 10
+      },
+      {
+       "list": "slant-magazine-2026",
+       "rank": 50
+      },
+      {
+       "list": "vinyl-factory-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:bluemorpho|edobrien",
      "title": "Blue Morpho",
      "artist": "Ed O'Brien",
@@ -16815,6 +16863,30 @@
       },
       {
        "list": "shatter-the-standards-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:breathstep|devonreximeetsjohntgast",
+     "title": "Breathstep",
+     "artist": "Devon Rexi & John T. Gast",
+     "year": "2026",
+     "appleMusicID": "1884058942",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/76/48/aa764874-0108-5ed4-8a13-b6181ed9cd86/8718723314206.jpg/600x600bb.jpg",
+     "genres": [
+      "global"
+     ],
+     "points": 10,
+     "lists": 2,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "resident-advisor-2026",
+       "rank": 4
+      },
+      {
+       "list": "vinyl-factory-2026"
       }
      ]
     },
@@ -18516,6 +18588,37 @@
      ]
     },
     {
+     "id": "2026:detachedfromtherestofyou|lorainejames",
+     "title": "Detached From The Rest Of You",
+     "artist": "Loraine James",
+     "year": "2026",
+     "appleMusicID": "1879377342",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cb/a5/8f/cba58f3a-9c56-af5f-0574-f3bcf2d1468a/124199.jpg/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
+     "points": 8,
+     "lists": 4,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-wire-2026",
+       "rank": 27
+      },
+      {
+       "list": "treble-2026",
+       "rank": 32
+      },
+      {
+       "list": "vinyl-factory-2026"
+      },
+      {
+       "list": "vogue-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:oi|petergabriel",
      "title": "o\\i",
      "artist": "Peter Gabriel",
@@ -19923,6 +20026,61 @@
       },
       {
        "list": "the-ringer-chris-ryan-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:burningsong|kalimalone",
+     "title": "Burning Song",
+     "artist": "Kali Malone",
+     "year": "2026",
+     "appleMusicID": "6790817376",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/57/a1/bc/57a1bc85-11d9-7e5f-a89d-3db4223c9080/67462.jpg/600x600bb.jpg",
+     "genres": [
+      "classical"
+     ],
+     "points": 7,
+     "lists": 3,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-wire-2026",
+       "rank": 39
+      },
+      {
+       "list": "sun-13-2026"
+      },
+      {
+       "list": "vinyl-factory-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:atsource|caterinabarbieribendikgiske",
+     "title": "At Source",
+     "artist": "Caterina Barbieri & Bendik Giske",
+     "year": "2026",
+     "appleMusicID": "1841623068",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bb/18/f1/bb18f1c9-6502-1dea-1b27-9e9d7846a8b1/4062548127485.png/600x600bb.jpg",
+     "genres": [
+      "electronic"
+     ],
+     "points": 7,
+     "lists": 3,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "pow-mag-2026",
+       "rank": 42
+      },
+      {
+       "list": "the-quietus-2026",
+       "rank": 55
+      },
+      {
+       "list": "vinyl-factory-2026"
       }
      ]
     },
@@ -21370,31 +21528,6 @@
       {
        "list": "far-out-magazine-2026",
        "rank": 48
-      }
-     ]
-    },
-    {
-     "id": "2026:laughterinsummer|beverlyglenncopeland",
-     "title": "Laughter In Summer",
-     "artist": "Beverly Glenn-Copeland",
-     "year": "2026",
-     "appleMusicID": "1838950346",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/28/a6/9c/28a69c02-1cde-b3b1-3fe3-e88867b7313b/5400863198374_cover.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 6,
-     "lists": 2,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "time-out-2026",
-       "rank": 10
-      },
-      {
-       "list": "slant-magazine-2026",
-       "rank": 50
       }
      ]
     },
@@ -23484,27 +23617,6 @@
      ]
     },
     {
-     "id": "2026:breathstep|devonreximeetsjohntgast",
-     "title": "Breathstep",
-     "artist": "Devon Rexi & John T. Gast",
-     "year": "2026",
-     "appleMusicID": "1884058942",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/76/48/aa764874-0108-5ed4-8a13-b6181ed9cd86/8718723314206.jpg/600x600bb.jpg",
-     "genres": [
-      "global"
-     ],
-     "points": 5,
-     "lists": 1,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "resident-advisor-2026",
-       "rank": 4
-      }
-     ]
-    },
-    {
      "id": "2026:inlightofrecentevents|eddycurrentsuppressionring",
      "title": "In Light of Recent Events",
      "artist": "Eddy Current Suppression Ring",
@@ -24127,69 +24239,6 @@
       {
        "list": "pow-mag-2026",
        "rank": 6
-      }
-     ]
-    },
-    {
-     "id": "2026:ifthisisit|djseinfeld",
-     "title": "If This Is It",
-     "artist": "DJ Seinfeld",
-     "year": "2026",
-     "appleMusicID": "1871227330",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/50/3d/ff503d8b-e982-c2a7-4ef0-d347d86fc84d/5054429206265.png/600x600bb.jpg",
-     "genres": [
-      "electronic"
-     ],
-     "points": 5,
-     "lists": 1,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "popmatters-2026",
-       "rank": 7
-      }
-     ]
-    },
-    {
-     "id": "2026:angel|lizzymcalpine",
-     "title": "Angel",
-     "artist": "Lizzy McAlpine",
-     "year": "2026",
-     "appleMusicID": "6791793736",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6b/76/cb/6b76cbb0-8e53-d69a-0fa0-706360ab96e3/196874588840.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 5,
-     "lists": 1,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "off-the-record-2026",
-       "rank": 7
-      }
-     ]
-    },
-    {
-     "id": "2026:mahlersymphonyno9|londonphilharmonicorchestravladimirjurowski",
-     "title": "Vladimir Jurowski conducts Mahler Symphony No. 9",
-     "artist": "Vladimir Jurowski & London Philharmonic Orchestra",
-     "year": "2026",
-     "appleMusicID": "1840915992",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/be/43/26/be432656-e4c4-1862-a43c-bb33a3c03193/5060498634014_cover.jpg/600x600bb.jpg",
-     "genres": [
-      "classical"
-     ],
-     "points": 5,
-     "lists": 1,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-classic-2026",
-       "rank": 7
       }
      ]
     }
