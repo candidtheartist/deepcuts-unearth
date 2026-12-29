@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T16:11:39Z",
+ "generatedAt": "2026-12-29T18:12:15Z",
  "points": {
   "ranked": {
    "1": 10,
@@ -803,10 +803,10 @@
     {
      "id": "the-alternative-2026",
      "outlet": "The Alternative",
-     "title": "The Alt’s Top Records of 2026 (and Awards)",
+     "title": "Top 40 Records of 2026",
      "url": "https://www.getalternative.com/the-alts-top-records-of-2026-and-awards/",
      "ranked": true,
-     "size": 40
+     "size": 43
     },
     {
      "id": "the-atlantic-spencer-kornhaber-2026",
@@ -32548,6 +32548,27 @@
      }
     },
     {
+     "id": "2026:nudedescendingstaircaseheadless|teensuicide",
+     "title": "Nude descending staircase headless",
+     "artist": "Teen Suicide",
+     "year": "2026",
+     "appleMusicID": "1867892454",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9f/7a/d8/9f7ad825-531f-6045-df23-cc7698ce368d/61426.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 3,
+     "lists": 1,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-alternative-2026",
+       "rank": 22
+      }
+     ]
+    },
+    {
      "id": "2026:heavyonthesoul|tymyers",
      "title": "Heavy On The Soul",
      "artist": "Ty Myers",
@@ -48463,6 +48484,30 @@
      ]
     },
     {
+     "id": "2026:xloanp|artworkbyloanpham",
+     "title": "@x_loanp",
+     "artist": "artwork by Loan Pham",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 1,
+     "lists": 1,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-alternative-2026"
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=artwork+by+Loan+Pham+%40x_loanp",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
+    },
+    {
      "id": "2026:facebookxinstagram|atthebarrier",
      "title": "Facebook / X / Instagram",
      "artist": "At The Barrier",
@@ -57054,6 +57099,30 @@
      ]
     },
     {
+     "id": "2026:qfromwheredoourprimalinstincts|portraitsoftracy",
+     "title": "Q: From Where Do Our Primal Instincts…",
+     "artist": "Portraits of Tracy",
+     "year": "2026",
+     "appleMusicID": null,
+     "artworkURL": null,
+     "genres": [],
+     "points": 1,
+     "lists": 1,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-alternative-2026"
+      }
+     ],
+     "elsewhere": {
+      "url": "https://bandcamp.com/search?item_type=a&q=Portraits+of+Tracy+Q%3A+From+Where+Do+Our+Primal+Instincts%E2%80%A6",
+      "site": "Bandcamp",
+      "page": false,
+      "tracks": []
+     }
+    },
+    {
      "id": "2026:missuniverse|positronix",
      "title": "Miss Universe - EP",
      "artist": "Positronix",
@@ -61812,7 +61881,7 @@
      ]
     }
    ],
-   "total": 2177
+   "total": 2180
   }
  ]
 }
