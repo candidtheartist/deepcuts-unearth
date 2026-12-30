@@ -207,7 +207,7 @@ ${details ? `<p class="note">${escape(details)}</p>` : ""}
 </div>
 ${player ? `<iframe class="player" title="Apple Music player" height="${height}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="${escape(player)}"></iframe>` : ""}
 <section class="about"><h2>What’s Deep Cuts?</h2>
-<p>An app that brings back the albums you used to love and stopped playing, from your own Apple Music library. For iPhone, iPad and iPhone Duo.</p>
+<p>An app that brings back the albums you used to love and stopped playing, from your own Apple Music library. For iPhone and iPhone Duo, with iPad coming shortly after the iPhone launch.</p>
 <p>${store ? `<a href="${store}">Get Deep Cuts on the App Store</a>` : `<span class="soon">Coming soon to the App Store</span>`}</p>
 <p class="more"><a href="/">See what it does →</a></p></section>
 </main>
