@@ -551,7 +551,29 @@ def believable(entries, title):
         name, count = names.most_common(1)[0]
         if count > len(entries) / 2 and name.lstrip("|") not in feed.NOBODY:
             return []
-    return entries
+    return [e for e in entries if not page_line(e[1], e[2])]
+
+
+# Words a page's own lines have and a record's names don't: a link, the page's footer, a review's date.
+PAGE_WORDS = re.compile(r"https?://|\bwww\.|©|\bclick (?:this|here)\b|\bcheck out our\b|\bskip to content\b|"
+                        r"\bfacebook\s*/|\bin no particular order\b", re.I)
+PAGE_NAMES = re.compile(r"rss|see all|buy here|review here\.?|artwork by .+|feature by .+|live review|(?:album|festival) review|"
+                        r"editor in chief|"
+                        # A record shop's staff picks, signed with the shop: "Bruce – Rough Trade East".
+                        r"rough trade(?: \w+){0,3}|"
+                        r"\d{1,2}:\d\d ?[ap]m|\d{1,2} [a-z]{3,9} 20\d\d|[a-z]{3,9} \d{1,2}, 20\d\d", re.I)
+
+
+def page_line(artist, album):
+    """Whether a line read as an artist and an album is the page's own words: a link, the footer, the list's own
+    headline, a staff member's name under their pick."""
+    for text in (artist or "", album or ""):
+        text = text.strip()
+        if PAGE_WORDS.search(text) or YEAR_END.search(text) or PAGE_NAMES.fullmatch(text):
+            return True
+    if re.fullmatch(r".+ (?:review|writers)", (artist or "").strip(), re.I):
+        return True
+    return (artist or "").strip().lower() in ("spotify", "bandcamp") and (album or "").strip().lower() == "apple"
 
 
 # ---------------------------------------------------------------------------------------------
@@ -831,6 +853,31 @@ def same_record_twice(albums):
         merged += 1
         log(f"  {album['artist']} – {album['title']} is {held['artist']} – {held['title']} on Apple Music: put together")
     return merged
+
+
+def spelt_twice(albums):
+    """Albums only one list has, given by it twice in slightly different words ("Nude Descending a Staircase Headless"
+    and "Nude Descending Staircase Headless", from the list's page and the index's copy, or two of its critics), made
+    one: the entry Apple Music has stays. Numbers have to agree, so "Volume 1" and "Volume 2" are two. Returns how
+    many were left out."""
+    alone, dropped = {}, 0
+    for album in albums:
+        if len(album["placements"]) == 1:
+            alone.setdefault((album["placements"][0]["list"], album["placements"][0].get("rank")), []).append(album)
+    for group in alone.values():
+        kept = []  # (album, its words)
+        for album in sorted(group, key=lambda a: not a.get("appleMusicID")):
+            words = sorted(w for w in credit_words(f"{album['artist']} {album['title']}") if w != "a")
+            numbers = [w for w in words if w.isdigit()]
+            twin = next((k for k, theirs in kept if [w for w in theirs if w.isdigit()] == numbers and (
+                theirs == words or difflib.SequenceMatcher(None, " ".join(theirs), " ".join(words)).ratio() >= 0.93)), None)
+            if twin is None or album.get("appleMusicID"):
+                kept.append((album, words))
+                continue
+            albums.remove(album)
+            dropped += 1
+            log(f"  {album['artist']} – {album['title']} is {twin['artist']} – {twin['title']}, spelt twice by one list")
+    return dropped
 
 
 class Finder:
@@ -1431,7 +1478,7 @@ def main():
         print(f"{moved} albums moved to an edition Apple Music streams")
     # Two entries Apple Music has as one record are one entry.
     for page in pages:
-        if same_record_twice(page["albums"]):
+        if same_record_twice(page["albums"]) + spelt_twice(page["albums"]):
             settle(page)
     write_pages(pages, now)
     with open(MEMORY, "w") as f:

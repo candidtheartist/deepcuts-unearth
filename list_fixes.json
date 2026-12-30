@@ -40,7 +40,14 @@
   {"artist": "Gelbart", "title": "Gelbart-TK-745", "id": "1867352470",
    "why": "The Quietus's line for Gelbart's TK-745, read with the artist in the title."},
   {"artist": "Fujiya & Miyagi", "title": "New Shiny Objects", "id": "6790482358",
-   "why": "Apple Music names it New Shiny Object."}
+   "why": "Apple Music names it New Shiny Object."},
+  {"artist": "URGH by Mandy", "title": "Indiana", "id": "1846434012", "why": "Loud and Quiet's line for Mandy, Indiana's URGH, read with its names split at the wrong comma."},
+  {"artist": "Mandy", "title": "Indiana", "id": "1846434012", "why": "Alternative Press' line for Mandy, Indiana's URGH, read with its names split at the comma."},
+  {"artist": "Music", "title": "Fashion, Film", "id": "6774745611", "why": "Clash's line for Charli xcx's Music, Fashion, Film, split at the comma."},
+  {"artist": "Music", "title": "Fashion, Film by Charli XCX", "id": "6774745611", "why": "Loud and Quiet's line for Music, Fashion, Film, split at the comma."},
+  {"artist": "Charli xcx Music", "title": "Fashion, Film Atlantic", "id": "6774745611", "why": "The Quietus' line (artist, title and label run together) for Music, Fashion, Film."},
+  {"artist": "Angine De Poitrine", "title": "Volume II", "id": "1876355936", "why": "Louder Than War's spelling of Vol.II."},
+  {"artist": "France Good Thoughts", "title": "Bad Thoughts The state51 Conspiracy", "id": "1870431228", "why": "The Quietus' line (artist, title and label run together) for France's Good Thoughts, Bad Thoughts."}
  ],
  "notAlbums": [
   {"artist": "Amy Grant", "title": "The 6th of January (Yasgur's Farm)", "lists": ["npr-2026"], "why": "A song: NPR's mid-year page has its songs after its albums."},
@@ -59,8 +66,12 @@
   {"artist": "sent weekly", "title": "and subscribe to the", "why": "NPR's newsletter box, read as a line."},
   {"artist": "FLOOD", "title": "The Best Albums of 2026 (So Far) The Best Albums of 2026", "why": "FLOOD's own heading, read as a line."},
   {"artist": "Standout track", "title": "Shhugar", "lists": ["time-out-2026"], "why": "Time Out's \"Standout track\" note under Baby Nova's Shhugar, which the page already counts."},
-  {"artist": "© 2026 Drowned in Sound", "title": "Published with Ghost & Drowned in Sound", "why": "Drowned in Sound's page footer, read as a line."},
-  {"artist": "click this link to join", "title": "https://www.patreon.com/c/americanahighways335/membership", "why": "Americana Highways' own link, read as a line."},
-  {"artist": "Or check out our NEW SHOP here", "title": "https://www.americanahighways.org/shop", "why": "Americana Highways' own link, read as a line."}
+  {"artist": "Madonna", "title": "Madame X", "lists": ["musicomh-2026"], "why": "From musicOMH's links to its other Madonna reviews; its pick is CONFESSIONS II."},
+  {"artist": "Madonna", "title": "Rebel Heart", "lists": ["musicomh-2026"], "why": "From musicOMH's links to its other Madonna reviews; its pick is CONFESSIONS II."},
+  {"artist": "Madonna", "title": "MDNA", "lists": ["musicomh-2026"], "why": "From musicOMH's links to its other Madonna reviews; its pick is CONFESSIONS II."},
+  {"artist": "Madonna", "title": "Hard Candy", "lists": ["musicomh-2026"], "why": "From musicOMH's links to its other Madonna reviews; its pick is CONFESSIONS II."},
+  {"artist": "Madonna", "title": "GHV2", "lists": ["musicomh-2026"], "why": "From musicOMH's links to its other Madonna reviews; its pick is CONFESSIONS II."},
+  {"artist": "Madonna", "title": "Veronica Electronica", "lists": ["musicomh-2026"], "why": "From musicOMH's links to its other Madonna reviews; its pick is CONFESSIONS II."},
+  {"artist": "Madonna", "title": "Confessions II review: “at her most focused in years", "lists": ["musicomh-2026"], "why": "musicOMH's link to its review; the record is counted already."}
  ]
 }
