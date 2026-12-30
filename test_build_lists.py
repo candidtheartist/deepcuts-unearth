@@ -253,6 +253,22 @@ class FindingListsTests(unittest.TestCase):
         self.assertEqual(sorted((g["writer"], g["from"], g["entries"][0][1], g["share"]) for g in got),
                          [("Chris Willman", "index", "Chris Willman Artist 1", 0.5), ("Jem Aswad", "index", "Jem Aswad Artist 1", 0.5)])
 
+    def test_a_short_list_isnt_lost_with_its_pages_own_lines(self):
+        """Americana Highways, Dec 30 2026: 8 albums and 3 links, on no index page. Ten lines are asked for before the
+        page is taken for a list, so the links count towards that and are left out after."""
+        page = "https://americanahighways.org/best-2026/"
+        entries = [[None, f"Artist {i}", f"Album {i}"] for i in range(8)] + [
+            [None, "click this link to join", "https://www.patreon.com/x"], [None, "Emily", "Rough Trade Office"], [None, "RSS", "Posts"]]
+        memory = {"index": {}, "pages": {page: {"entries": entries, "how": "page", "at": "2026-12-08T00:00:00Z", "version": b.VERSION}}}
+        found = [{"url": page, "outlet": "Americana Highways", "title": "Best Albums of 2026", "year": 2026, "soFar": False}]
+        real = b.index_years_lists, b.yearend_lists
+        b.index_years_lists = b.yearend_lists = lambda year: []
+        try:
+            got = b.gather(2026, b.dt.datetime(2026, 12, 10, tzinfo=b.dt.timezone.utc), memory, [0], found)
+        finally:
+            b.index_years_lists, b.yearend_lists = real
+        self.assertEqual([len(g["entries"]) for g in got], [8])
+
     def test_an_index_page_read_by_an_older_reader_is_read_again_a_few_a_run(self):
         old = {f"/2026/list-{i}": {"outlet": f"Outlet {i}", "writer": None, "title": "Best Albums of 2026", "url": f"https://x{i}.com/",
                                    "ranked": False, "entries": [], "version": b.INDEX_VERSION - 1} for i in range(b.INDEX_REFRESH + 5)}
@@ -506,6 +522,20 @@ class BelievableTests(unittest.TestCase):
         self.assertEqual(len(b.believable(lines(300), "Albums of the Year 2026")), 300)
         # A numbered list that runs on (its honourable mentions read as more places) keeps its places up to the count.
         self.assertEqual(len(b.believable(lines(40, ranked=True), "The 20 Best Albums of 2026")), 20)
+
+    def test_a_pages_own_words_are_not_albums(self):
+        for artist, album in [("click this link to join", "https://www.patreon.com/c/americanahighways335/membership"),
+                              ("© 2026 Drowned in Sound", "Published with Ghost & Drowned in Sound"),
+                              ("Bruce", "Rough Trade East"), ("Nina", "Rough Trade Berlin Office"), ("RSS", "Posts"),
+                              ("MONKEYBOXING.COM", "Top Ten Albums 2026"), ("Dec 1, 2026", "9:00 AM"), ("Matt Leppier", "Rough Trade East"),
+                              ("Feature by Tallah Brash", "04 Dec 2026"), ("Spotify", "Apple"),
+                              ("Handel’s Messiah review", "a bracing seasonal Handel")]:
+            self.assertTrue(b.page_line(artist, album), (artist, album))
+        for artist, album in [("Polo & Pan", "22:22"), ("Apple", "Bandcamp"), ("Los Campesinos!", "Rough Trade Nights Out Again and Again"),
+                              ("Tinashe", "Popstar"), ("Various Artists", "Best of 2026"), ("Bon Iver", "22, A Million"),
+                              ("A-TOTA-SO", "I TOLD YOU SO"), ("Someone", "2:22 AM"), ("Someone", "In No Particular Order"),
+                              ("Someone", "Click Here"), ("Various Artists", "Rough Trade Counter Culture 26")]:
+            self.assertFalse(b.page_line(artist, album), (artist, album))
 
     def test_one_name_on_most_lines_is_not_a_list(self):
         junk = [(None, "Try", f"Track {i}") for i in range(9)] + [(None, f"Artist {i}", f"Album {i}") for i in range(3)]
@@ -847,6 +877,24 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(len(urgh), 1)
         # Slant's #1 (10) and a third of the Times' #2 (8 / 3) together, ahead of the rest.
         self.assertEqual((urgh[0]["points"], urgh[0]["lists"], urgh[0]["firsts"], page["albums"][0] is urgh[0]), (13, 2, 1, True))
+
+    def test_an_album_one_list_spells_twice_is_one(self):
+        def album(artist, title, apple=None, rank=None, lists=("one",)):
+            return {"artist": artist, "title": title, "appleMusicID": apple,
+                    "placements": [{"list": name, **({"rank": rank} if rank else {})} for name in lists]}
+        albums = [album("Teen Suicide", "Nude descending a staircase headless", rank=22),
+                  album("Teen Suicide", "Nude descending staircase headless", "1867892454", rank=22),
+                  album("Cecil Taylor New Unit", "Words and Music: The Last Bandstand"),
+                  album("Cecil Taylor New Unit", "Words & Music: The Last Bandstand"),
+                  album("Fucked Up", "Live, Volume 1"), album("Fucked Up", "Live, Volume 2"),      # two records
+                  album("Wire", "Live in Chicago Volume I"), album("Wire", "Live in Chicago Volume II"),
+                  album("Low", "Songs, Side A"), album("Low", "Songs, Side B"),
+                  album("Mekons", "Horror", "1"), album("Mekons", "Horrors", "2"),                  # Apple has both
+                  album("Sadurn", "The Underworld"), album("Sadurn", "The Underworlds", lists=("two",)),
+                  album("Sadurn", "The Underworldz", lists=("one", "two"))]                         # not one list's alone
+        self.assertEqual(b.spelt_twice(albums), 2)
+        self.assertEqual([a["title"] for a in albums][:2], ["Nude descending staircase headless", "Words and Music: The Last Bandstand"])
+        self.assertEqual(len(albums), 13)
 
     def test_settling_a_page_keeps_its_order(self):
         page = self.page()
