@@ -5,7 +5,7 @@
 // To add a light-mode screenshot, put it in shots/light/ with the same name and list it here. A shot that isn't listed (the
 // players, whose look follows the cover) shows its one file in every look.
 (function(){
-  var LIGHT=["resurface","unheard","shuffle","car","discover","foryou","labels","bestof-list","library","covers-row","covers-stack","friend","ipad","duo-resurface","duo-unheard","duo-shuffle","duo-discover","duo-library","duo-covers","duo-open-resurface","duo-open-unheard","duo-open-shuffle","duo-open-discover","duo-open-library","duo-open-covers","duo-up-resurface","duo-up-unheard","duo-up-shuffle","duo-up-discover","duo-up-library","duo-up-covers"];
+  var LIGHT=["resurface","unheard","shuffle","car","discover","foryou","labels","bestof-list","library","covers-row","covers-stack","friend","duo-resurface","duo-unheard","duo-shuffle","duo-discover","duo-library","duo-covers","duo-open-resurface","duo-open-unheard","duo-open-shuffle","duo-open-discover","duo-open-library","duo-open-covers","duo-up-resurface","duo-up-unheard","duo-up-shuffle","duo-up-discover","duo-up-library","duo-up-covers"];
   var NEXT={light:"dark",dark:"cover",cover:"light"};
   var LABEL={light:"Switch to dark mode",dark:"Switch to Cover colors",cover:"Switch to light mode"};
   var root=document.documentElement,btn=document.querySelector(".theme"),night=matchMedia("(prefers-color-scheme:dark)");
