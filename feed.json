@@ -1,6 +1,6 @@
 {
  "version": 3,
- "generatedAt": "2026-12-30T11:54:25Z",
+ "generatedAt": "2026-12-30T14:10:34Z",
  "sources": [
   {
    "id": "pitchfork-bnm",
@@ -1184,14 +1184,14 @@
   "bandcamp-best-folk": "0 found",
   "bandcamp-essential": "0 found",
   "stereogum": "6 found",
-  "aquarium-drunkard": "8 found",
+  "aquarium-drunkard": "9 found",
   "needle-drop": "9 found",
   "beats-per-minute": "failed: got a web page instead of a feed (the site may be turning this client away)",
   "guardian": "7 found",
   "treble-aotw": "failed: robots.txt couldn't be read (403), so this job keeps out",
   "treble": "failed: robots.txt couldn't be read (403), so this job keeps out",
   "quietus": "11 found",
-  "clash": "9 found",
+  "clash": "8 found",
   "god-is-in-the-tv": "1 found",
   "dusted": "11 found",
   "sun-13": "5 found",
@@ -1217,7 +1217,7 @@
   "rockdelux": "24 found",
   "mondo-sonoro": "0 found",
   "boomkat": "failed: robots.txt asks this job to keep out",
-  "fire-note": "failed: no element found: line 1, column 0",
+  "fire-note": "failed: robots.txt couldn't be read (curl: (28) Operation timed out after 30002 milliseconds with 0 bytes received\ncurl: (28) Operation timed out after 30002 milliseconds with 0 bytes received), so this job keeps out",
   "at-the-barrier": "2 found",
   "post-trash": "13 found",
   "various-small-flames": "9 found",
@@ -1235,7 +1235,7 @@
   "heavy-blog": "3 found",
   "sleeping-shaman": "5 found",
   "toilet-ov-hell": "4 found",
-  "echoes-and-dust": "7 found",
+  "echoes-and-dust": "8 found",
   "everything-is-noise": "7 found",
   "rapreviews": "0 found",
   "shatter-the-standards": "8 found",
@@ -1247,16 +1247,16 @@
   "jazz-trail": "20 found",
   "free-jazz": "12 found",
   "uk-vibe": "8 found",
-  "uk-jazz-news": "5 found",
+  "uk-jazz-news": "4 found",
   "first-floor": "16 found",
   "igloo": "9 found",
   "electronic-sound": "0 found",
   "inverted-audio-reviews": "4 found",
   "a-closer-listen": "8 found",
   "headphone-commute": "failed: curl: (22) The requested URL returned error: 403",
-  "freq": "8 found",
+  "freq": "7 found",
   "foxy-digitalis": "9 found",
-  "hard-wax": "14 found",
+  "hard-wax": "12 found",
   "ban-ban-ton-ton": "7 found",
   "acid-stag": "failed: robots.txt couldn't be read (403), so this job keeps out",
   "ambientblog": "6 found",
@@ -1274,7 +1274,7 @@
   "gorilla-vs-bear": "3 found",
   "stereogum-songs": "14 found",
   "bbc-6music": "failed: the page doesn't say which week it is",
-  "the-current": "5 found",
+  "the-current": "4 found",
   "kutx": "19 found",
   "rockdelux-songs": "10 found",
   "boom-bap-nation": "5 found",
@@ -1283,7 +1283,7 @@
   "bias-list": "2 found",
   "chorus-fm": "failed: robots.txt asks this job to keep out",
   "inverted-audio": "4 found",
-  "scandipop": "failed: robots.txt couldn't be read (curl: (28) Connection timed out after 30002 milliseconds\ncurl: (28) Connection timed out after 30002 milliseconds), so this job keeps out",
+  "scandipop": "12 found",
   "grown-up-rap-songs": "4 found",
   "beehype-songs": "0 found",
   "rhythm-passport": "10 found",
@@ -1307,7 +1307,7 @@
    "year": "2026",
    "appleMusicID": "6806387275",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/91/92/fa/9192fa71-e891-89e0-60a1-b171311213db/129574.jpg/600x600bb.jpg",
-   "score": 23.524,
+   "score": 23.447,
    "genres": [
     "electronic"
    ],
@@ -1363,7 +1363,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3377x1900+0+0/resize/1280/quality/66/format/jpg/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F63%2F89%2F3365408d4bafacdc0a028442847e%2Fe57d9ae1-4dda-48ff-a1ca-86008b0c72ac.jpeg",
-   "score": 22.346,
+   "score": 22.273,
    "genres": [],
    "mentions": [
     {
@@ -1422,7 +1422,7 @@
    "year": "2026",
    "appleMusicID": "6842594048",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/600x600bb.jpg",
-   "score": 17.327,
+   "score": 17.271,
    "genres": [
     "hiphop"
    ],
@@ -1469,7 +1469,7 @@
    "year": "2026",
    "appleMusicID": "6797957482",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ef/13/ce/ef13ce0b-fcbc-dd59-fa1f-9293d7271f02/098787175561.png/600x600bb.jpg",
-   "score": 16.816,
+   "score": 16.761,
    "genres": [
     "indie"
    ],
@@ -1531,7 +1531,7 @@
    "year": "2026",
    "appleMusicID": "6812412381",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/aa/69/22aa69a4-2ab6-c37b-1491-8f0d6423c2a3/26UMGIM93067.rgb.jpg/600x600bb.jpg",
-   "score": 16.295,
+   "score": 16.242,
    "genres": [
     "rock"
    ],
@@ -1582,14 +1582,14 @@
      "date": "2026-11-13T08:31:27Z"
     },
     {
-     "source": "clash",
-     "url": "https://www.clashmusic.com/reviews/u2-carnaval-de-luz/",
-     "date": "2026-11-13T13:10:57Z"
-    },
-    {
      "source": "no-ripcord",
      "url": "https://www.noripcord.com/u2-carnaval-de-luz/",
      "date": "2026-11-15T22:04:54Z"
+    },
+    {
+     "source": "clash",
+     "url": "https://www.clashmusic.com/reviews/u2-carnaval-de-luz/",
+     "date": "2026-11-13T13:10:57Z"
     },
     {
      "source": "spill",
@@ -1622,7 +1622,7 @@
    "year": "2026",
    "appleMusicID": "6796358325",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e8/de/b7/e8deb7a4-aa6f-a232-b44f-c8b9ab1fdd2d/098787175363.png/600x600bb.jpg",
-   "score": 14.994,
+   "score": 13.39,
    "genres": [
     "punk"
    ],
@@ -1663,11 +1663,6 @@
      "date": "2026-11-30T05:03:00Z"
     },
     {
-     "source": "echoes-and-dust",
-     "url": "https://echoesanddust.com/2026/10/piss-you-made-me-skin-on-linen/",
-     "date": "2026-10-30T12:50:42Z"
-    },
-    {
      "source": "boomkat",
      "url": "https://boomkat.com/artists/piss/releases/sjsjm4lk/you-made-me-skin-on-linen",
      "date": "2026-11-12T00:00:00Z"
@@ -1683,7 +1678,7 @@
    "year": "2026",
    "appleMusicID": "6831731444",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/2a/b5/4e2ab59b-9d81-50a7-8f61-87d825ab0a2b/191400100077.png/600x600bb.jpg",
-   "score": 12.0,
+   "score": 11.961,
    "genres": [
     "indie"
    ],
@@ -1730,7 +1725,7 @@
    "year": "2026",
    "appleMusicID": "6800850186",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/74/32/b2/7432b2d2-0971-b6cb-fe01-35bfe4ed1cbf/191402062977.png/600x600bb.jpg",
-   "score": 11.873,
+   "score": 11.834,
    "genres": [
     "indie"
    ],
@@ -1791,7 +1786,7 @@
    "year": "2026",
    "appleMusicID": "6826321007",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d1/0a/05/d10a0553-e6a3-3b4f-ac66-f5f62f630ea1/5064158251634_cover.jpg/600x600bb.jpg",
-   "score": 11.696,
+   "score": 11.658,
    "genres": [
     "hiphop"
    ],
@@ -1842,7 +1837,7 @@
    "year": "2026",
    "appleMusicID": "6793997982",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/67/0d/e6/670de61e-d45c-4265-2479-8a4eadaa03ad/0720841306702_Cover.jpg/600x600bb.jpg",
-   "score": 11.423,
+   "score": 11.385,
    "genres": [
     "indie"
    ],
@@ -1888,7 +1883,7 @@
    "year": "2026",
    "appleMusicID": "6804420071",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/77/f2/99/77f2995c-1667-d439-227b-f31337fd3938/cover_4068992998596.jpg/600x600bb.jpg",
-   "score": 11.362,
+   "score": 11.325,
    "genres": [
     "indie"
    ],
@@ -1929,7 +1924,7 @@
    "year": "2026",
    "appleMusicID": "6818148729",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/58/df/92/58df923b-ea4e-b9d6-65d4-fcaa57013812/PG24_PeterGabriel_OI_3000pxls.jpg/600x600bb.jpg",
-   "score": 11.098,
+   "score": 11.062,
    "genres": [
     "rock"
    ],
@@ -1990,7 +1985,7 @@
    "year": "2026",
    "appleMusicID": "6801629132",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/84/4f/1d/844f1d3f-00a4-9d9a-f999-b4abab01b29b/68310.jpg/600x600bb.jpg",
-   "score": 10.617,
+   "score": 10.548,
    "genres": [
     "indie"
    ],
@@ -2028,7 +2023,7 @@
    "year": "2026",
    "appleMusicID": "6820211192",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d7/cc/80/d7cc80b4-8115-aee2-9207-2e9d7a26beda/796441825622.jpg/600x600bb.jpg",
-   "score": 9.005,
+   "score": 8.975,
    "genres": [
     "ambient"
    ],
@@ -2069,7 +2064,7 @@
    "year": "2026",
    "appleMusicID": "6782666203",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/0a/03/cc0a03eb-c8ec-f18f-93eb-e6bd38208094/128092.jpg/600x600bb.jpg",
-   "score": 8.02,
+   "score": 7.994,
    "genres": [
     "folk"
    ],
@@ -2120,7 +2115,7 @@
    "year": "2026",
    "appleMusicID": "6795185326",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a7/54/77/a75477a8-1f9f-ffd6-37c5-774c1ceb6cfb/5056556184614_cover.jpg/600x600bb.jpg",
-   "score": 8.004,
+   "score": 7.978,
    "genres": [
     "indie"
    ],
@@ -2181,7 +2176,7 @@
    "year": "2026",
    "appleMusicID": "6803212536",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f5/91/9d/f5919d0d-1e6e-e4f0-461b-ad02e66bb24f/Antillia_COVER.jpg/600x600bb.jpg",
-   "score": 7.876,
+   "score": 7.85,
    "genres": [
     "metal"
    ],
@@ -2232,7 +2227,7 @@
    "year": "2026",
    "appleMusicID": "6844984231",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/26/d4/e7/26d4e790-b43a-8ad9-9e1f-4b392e7a2ae5/5056556193326_cover.jpg/600x600bb.jpg",
-   "score": 7.874,
+   "score": 7.848,
    "genres": [
     "electronic"
    ],
@@ -2264,7 +2259,7 @@
    "year": "2026",
    "appleMusicID": "6815316557",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/be/bc/31bebc06-71ca-0e35-c43c-dd7c0e23f187/191400092273.png/600x600bb.jpg",
-   "score": 7.447,
+   "score": 7.422,
    "genres": [
     "indie"
    ],
@@ -2310,7 +2305,7 @@
    "year": "2026",
    "appleMusicID": "6830601305",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a9/49/85/a94985f3-3662-25ed-870b-6b501c8c238c/823375558125_Cover.jpg/600x600bb.jpg",
-   "score": 7.316,
+   "score": 7.292,
    "genres": [
     "electronic"
    ],
@@ -2346,7 +2341,7 @@
    "year": "2026",
    "appleMusicID": "6827736459",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/70/dd/18/70dd185b-4cce-3aac-168f-f07ed1ea59af/885288728279.jpg/600x600bb.jpg",
-   "score": 7.17,
+   "score": 7.147,
    "genres": [
     "electronic"
    ],
@@ -2382,7 +2377,7 @@
    "year": "2026",
    "appleMusicID": "6817874931",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/27/d2/a027d2e6-89d3-4256-7961-03ff3ae50529/196874785195.jpg/600x600bb.jpg",
-   "score": 7.014,
+   "score": 6.991,
    "genres": [
     "hiphop"
    ],
@@ -2426,6 +2421,37 @@
    "listeners": null
   },
   {
+   "id": "penp4ls|penpals",
+   "type": "album",
+   "title": "PENP4LS",
+   "artist": "PENPALS",
+   "year": "2026",
+   "appleMusicID": "6840825492",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/45/75/e2/4575e209-28d6-ce4c-cab9-4cd32439d6a0/artwork.jpg/600x600bb.jpg",
+   "score": 6.875,
+   "genres": [
+    "hiphop"
+   ],
+   "mentions": [
+    {
+     "source": "bandcamp-daily",
+     "url": "https://daily.bandcamp.com/album-of-the-day/penpals-penp4ls-review",
+     "date": "2026-12-09T14:23:28Z"
+    },
+    {
+     "source": "shatter-the-standards",
+     "url": "https://www.shatterthestandards.com/p/album-review-penp4ls-by-penpals",
+     "date": "2026-12-11T13:00:51Z"
+    },
+    {
+     "source": "grown-up-rap",
+     "url": "https://grownuprap.com/2026/12/11/penpals-penp4ls/",
+     "date": "2026-12-11T07:03:55Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "untitled|sault",
    "type": "album",
    "title": "Untitled (Black Is)",
@@ -2433,7 +2459,7 @@
    "year": "2020",
    "appleMusicID": "1518680087",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/66/f1/98/66f19821-f899-77e5-4daa-32a8e877d649/859740074815_cover.jpg/600x600bb.jpg",
-   "score": 6.909,
+   "score": 6.864,
    "genres": [
     "indie"
    ],
@@ -2459,37 +2485,6 @@
    "listeners": null
   },
   {
-   "id": "penp4ls|penpals",
-   "type": "album",
-   "title": "PENP4LS",
-   "artist": "PENPALS",
-   "year": "2026",
-   "appleMusicID": "6840825492",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/45/75/e2/4575e209-28d6-ce4c-cab9-4cd32439d6a0/artwork.jpg/600x600bb.jpg",
-   "score": 6.897,
-   "genres": [
-    "hiphop"
-   ],
-   "mentions": [
-    {
-     "source": "bandcamp-daily",
-     "url": "https://daily.bandcamp.com/album-of-the-day/penpals-penp4ls-review",
-     "date": "2026-12-09T14:23:28Z"
-    },
-    {
-     "source": "shatter-the-standards",
-     "url": "https://www.shatterthestandards.com/p/album-review-penp4ls-by-penpals",
-     "date": "2026-12-11T13:00:51Z"
-    },
-    {
-     "source": "grown-up-rap",
-     "url": "https://grownuprap.com/2026/12/11/penpals-penp4ls/",
-     "date": "2026-12-11T07:03:55Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "pirouette|2hollis",
    "type": "album",
    "title": "Pirouette",
@@ -2497,7 +2492,7 @@
    "year": "2026",
    "appleMusicID": "6812861964",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/1f/b4/dd1fb404-93e5-4259-8230-27dec2c70675/26UM1IM13151.rgb.jpg/600x600bb.jpg",
-   "score": 6.664,
+   "score": 6.642,
    "genres": [
     "pop"
    ],
@@ -2539,7 +2534,7 @@
    "year": "2026",
    "appleMusicID": "6819304599",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7c/33/96/7c33965c-f44e-c80e-b952-9c71f355abf8/191508000668.png/600x600bb.jpg",
-   "score": 6.586,
+   "score": 6.564,
    "genres": [
     "indie"
    ],
@@ -2575,7 +2570,7 @@
    "year": "2026",
    "appleMusicID": "6794957529",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/b9/77/b9b97799-cf81-2bd7-f562-ea56bdc2171f/128936.jpg/600x600bb.jpg",
-   "score": 6.358,
+   "score": 6.337,
    "genres": [
     "indie"
    ],
@@ -2612,7 +2607,7 @@
    "year": "2026",
    "appleMusicID": "6819862096",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/17/75/11177586-6ecd-6183-ef18-11252eb229ca/193436490245_LLAlbumCover.jpg/600x600bb.jpg",
-   "score": 6.327,
+   "score": 6.306,
    "genres": [
     "rnb"
    ],
@@ -2658,7 +2653,7 @@
    "year": "2026",
    "appleMusicID": "6801585081",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/07/06/77/0706775b-34cf-e7ca-240c-208ea5b48425/191400613270.png/600x600bb.jpg",
-   "score": 6.322,
+   "score": 6.301,
    "genres": [
     "indie"
    ],
@@ -2699,7 +2694,7 @@
    "year": "2026",
    "appleMusicID": "6790817376",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/57/a1/bc/57a1bc85-11d9-7e5f-a89d-3db4223c9080/67462.jpg/600x600bb.jpg",
-   "score": 6.226,
+   "score": 6.205,
    "genres": [
     "classical"
    ],
@@ -2740,7 +2735,7 @@
    "year": "2026",
    "appleMusicID": "6836806428",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8d/5a/69/8d5a6956-8152-3f17-d95d-6e659f369dc8/5056818812774.png/600x600bb.jpg",
-   "score": 6.175,
+   "score": 6.155,
    "genres": [
     "hiphop"
    ],
@@ -2771,7 +2766,7 @@
    "year": "2026",
    "appleMusicID": "6774692705",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/16/85/b0/1685b0c1-616c-8246-a249-45eee3fb2082/887828056866.png/600x600bb.jpg",
-   "score": 6.165,
+   "score": 6.125,
    "genres": [
     "indie"
    ],
@@ -2805,7 +2800,7 @@
    "year": "2026",
    "appleMusicID": "6805585492",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f8/32/aa/f832aa4d-f909-daac-947c-0ceae0c369ad/5060165488810.jpg/600x600bb.jpg",
-   "score": 6.144,
+   "score": 6.124,
    "genres": [
     "electronic"
    ],
@@ -2851,7 +2846,7 @@
    "year": "2026",
    "appleMusicID": "6792085051",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/24/10/8c/24108c9c-845b-40f3-6175-9effb95e1d5c/191404167373.png/600x600bb.jpg",
-   "score": 6.121,
+   "score": 6.081,
    "genres": [
     "indie"
    ],
@@ -2885,7 +2880,7 @@
    "year": "2026",
    "appleMusicID": "6798306893",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d3/be/3d/d3be3dbb-9ea0-16b8-0a57-78640e22c818/cover.jpg/600x600bb.jpg",
-   "score": 5.809,
+   "score": 5.79,
    "genres": [
     "indie"
    ],
@@ -2931,7 +2926,7 @@
    "year": "2026",
    "appleMusicID": "6826193694",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/38/7a/63387af6-386d-9f88-3244-951e92cdeadf/0045778066469.png/600x600bb.jpg",
-   "score": 5.551,
+   "score": 5.533,
    "genres": [
     "indie"
    ],
@@ -2977,7 +2972,7 @@
    "year": "2026",
    "appleMusicID": "6810135248",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/ce/48/77ce482c-e2ae-bbdb-4034-0bd97d94f643/191404171271.png/600x600bb.jpg",
-   "score": 5.376,
+   "score": 5.358,
    "genres": [
     "hiphop"
    ],
@@ -3023,7 +3018,7 @@
    "year": "2026",
    "appleMusicID": "6788797099",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1b/56/ae/1b56ae2a-e03f-3acd-c33c-3738374734e1/4030433618776_cover.jpg/600x600bb.jpg",
-   "score": 5.298,
+   "score": 5.281,
    "genres": [
     "latin"
    ],
@@ -3059,7 +3054,7 @@
    "year": "2026",
    "appleMusicID": "1894292696",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/26/17/53261760-4064-0469-bc35-1382004806f5/26UMGIM43498.rgb.jpg/600x600bb.jpg",
-   "score": 5.18,
+   "score": 5.163,
    "genres": [
     "pop"
    ],
@@ -3105,7 +3100,7 @@
    "year": "2026",
    "appleMusicID": "6813581923",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/32/a2/e4/32a2e409-2867-172b-e037-3ed6a1ae5f9d/808713011623_cover.jpg/600x600bb.jpg",
-   "score": 5.12,
+   "score": 5.104,
    "genres": [
     "jazz"
    ],
@@ -3136,7 +3131,7 @@
    "year": "2026",
    "appleMusicID": "6789739137",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/33/26/5a/33265a39-a36e-9455-716c-0e63a9173b29/075679570758.jpg/600x600bb.jpg",
-   "score": 5.023,
+   "score": 4.99,
    "genres": [
     "pop"
    ],
@@ -3169,7 +3164,7 @@
    "year": "2026",
    "appleMusicID": "6829806693",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/19/84/77198423-644b-f2ff-f55a-df5476556ac6/711641143871.jpg/600x600bb.jpg",
-   "score": 4.949,
+   "score": 4.933,
    "genres": [
     "electronic"
    ],
@@ -3205,7 +3200,7 @@
    "year": "2026",
    "appleMusicID": "6779295723",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dd/75/18/dd751881-72dc-8fcc-9a3a-45e834bb620f/5056556183150_cover.jpg/600x600bb.jpg",
-   "score": 4.912,
+   "score": 4.88,
    "genres": [
     "electronic"
    ],
@@ -3238,7 +3233,7 @@
    "year": "2026",
    "appleMusicID": "1861895134",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/87/b3/85/87b38597-7032-1783-bcd6-7e77af31df9a/5054429208382.png/600x600bb.jpg",
-   "score": 4.853,
+   "score": 4.832,
    "genres": [
     "electronic"
    ],
@@ -3269,7 +3264,7 @@
    "year": "2026",
    "appleMusicID": "6826374421",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c5/81/6d/c5816db9-6390-15e6-b8a4-43ec9ea9e579/8721639436788.png/600x600bb.jpg",
-   "score": 4.724,
+   "score": 4.708,
    "genres": [
     "indie"
    ],
@@ -3310,7 +3305,7 @@
    "year": "2026",
    "appleMusicID": "6825378715",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/e0/a7/3ae0a7b8-73b6-4eb1-5672-8fe62f00cc52/191400093850.png/600x600bb.jpg",
-   "score": 4.69,
+   "score": 4.675,
    "genres": [
     "indie"
    ],
@@ -3341,7 +3336,7 @@
    "year": "2026",
    "appleMusicID": "6790539199",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/6a/bc/8f6abc39-1616-4ba6-f9c1-d0afb2f69a5e/67444.jpg/600x600bb.jpg",
-   "score": 4.623,
+   "score": 4.608,
    "genres": [
     "electronic"
    ],
@@ -3382,7 +3377,7 @@
    "year": "2026",
    "appleMusicID": "6799178943",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b3/8e/8a/b38e8af6-32e9-01b8-88c9-5527553c25f5/885288042818.jpg/600x600bb.jpg",
-   "score": 4.505,
+   "score": 4.49,
    "genres": [
     "folk"
    ],
@@ -3428,7 +3423,7 @@
    "year": "2026",
    "appleMusicID": "6804660032",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/38/41/e1/3841e1aa-815b-8ef4-8f0a-3ea8301216c0/17151.jpg/600x600bb.jpg",
-   "score": 4.495,
+   "score": 4.48,
    "genres": [
     "rock"
    ],
@@ -3464,7 +3459,7 @@
    "year": "2026",
    "appleMusicID": "6800022437",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/24/a3/bb24a3ee-356c-b591-7bbf-da5b9068f620/887828058464.png/600x600bb.jpg",
-   "score": 4.446,
+   "score": 4.431,
    "genres": [
     "folk"
    ],
@@ -3500,7 +3495,7 @@
    "year": "2026",
    "appleMusicID": "6810370783",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/c3/4a/18c34a4b-b93c-5fca-199c-f6fcf9600be6/8721554626684.png/600x600bb.jpg",
-   "score": 4.423,
+   "score": 4.408,
    "genres": [
     "indie"
    ],
@@ -3531,7 +3526,7 @@
    "year": "2026",
    "appleMusicID": "6796007844",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a1/52/8f/a1528f04-17f6-6394-560d-4cd31945b830/67899.jpg/600x600bb.jpg",
-   "score": 4.349,
+   "score": 4.335,
    "genres": [
     "indie"
    ],
@@ -3567,7 +3562,7 @@
    "year": "2026",
    "appleMusicID": "6810826336",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/4f/15/bb4f1554-373d-9173-1bab-1ac276cb7892/769152435725.jpg/600x600bb.jpg",
-   "score": 4.316,
+   "score": 4.302,
    "genres": [
     "rock"
    ],
@@ -3591,34 +3586,6 @@
    "listeners": null
   },
   {
-   "id": "mud|remiwolf",
-   "type": "album",
-   "title": "Mud",
-   "artist": "Remi Wolf",
-   "year": "2026",
-   "appleMusicID": "6800467151",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9e/c6/db/9ec6db05-040b-4e63-c099-42406602a4e7/26UMGIM96852.rgb.jpg/600x600bb.jpg",
-   "score": 4.175,
-   "genres": [
-    "pop"
-   ],
-   "mentions": [
-    {
-     "source": "kcrw",
-     "url": "https://www.kcrw.com/playlist",
-     "date": "2026-12-30T10:04:42Z",
-     "plays": 32
-    },
-    {
-     "source": "triple-j",
-     "url": "https://www.abc.net.au/triplej/featured-music/recently-played",
-     "date": "2026-12-30T09:34:24Z",
-     "plays": 25
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "lovesarp|dawuna",
    "type": "album",
    "title": "Love's Arp",
@@ -3626,7 +3593,7 @@
    "year": "2026",
    "appleMusicID": "6790982852",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/b0/30/69b030c3-e317-220c-a418-4f36ec5d68c6/823375309383_Cover.jpg/600x600bb.jpg",
-   "score": 4.164,
+   "score": 4.15,
    "genres": [
     "indie"
    ],
@@ -3660,6 +3627,34 @@
    "listeners": null
   },
   {
+   "id": "mud|remiwolf",
+   "type": "album",
+   "title": "Mud",
+   "artist": "Remi Wolf",
+   "year": "2026",
+   "appleMusicID": "6800467151",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9e/c6/db/9ec6db05-040b-4e63-c099-42406602a4e7/26UMGIM96852.rgb.jpg/600x600bb.jpg",
+   "score": 4.148,
+   "genres": [
+    "pop"
+   ],
+   "mentions": [
+    {
+     "source": "kcrw",
+     "url": "https://www.kcrw.com/playlist",
+     "date": "2026-12-30T10:04:42Z",
+     "plays": 32
+    },
+    {
+     "source": "triple-j",
+     "url": "https://www.abc.net.au/triplej/featured-music/recently-played",
+     "date": "2026-12-30T09:34:24Z",
+     "plays": 25
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "khudgarzi|sheherazaad",
    "type": "album",
    "title": "Khudgarzi",
@@ -3667,7 +3662,7 @@
    "year": "2026",
    "appleMusicID": "6797494016",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/5c/b6/535cb6da-5a7f-e562-2661-ee701b075d9f/3663729442420_cover.jpg/600x600bb.jpg",
-   "score": 4.059,
+   "score": 4.046,
    "genres": [
     "indie"
    ],
@@ -3713,7 +3708,7 @@
    "year": "2026",
    "appleMusicID": "6808278617",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/15/1d/1f/151d1f46-5108-d0dc-a16a-d0216de9e1fb/Wayfarer_-_Riders_of_the_Setting_Sun.jpg/600x600bb.jpg",
-   "score": 4.011,
+   "score": 3.998,
    "genres": [
     "metal"
    ],
@@ -3754,7 +3749,7 @@
    "year": "2026",
    "appleMusicID": "1896264132",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/a4/18/92a41855-1f9c-88c4-e646-438bf88af382/65809.jpg/600x600bb.jpg",
-   "score": 3.914,
+   "score": 3.888,
    "genres": [
     "indie"
    ],
@@ -3787,7 +3782,7 @@
    "year": "2026",
    "appleMusicID": "6797384886",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/09/71/6c097105-245a-ceb7-b7e0-cd054a5ec8a5/artwork.jpg/600x600bb.jpg",
-   "score": 3.8,
+   "score": 3.787,
    "genres": [
     "metal"
    ],
@@ -3823,7 +3818,7 @@
    "year": "2026",
    "appleMusicID": "6842202091",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fe/0d/14/fe0d14f3-0bda-7fc9-79f8-91ff40e80780/8721741111030.png/600x600bb.jpg",
-   "score": 3.796,
+   "score": 3.784,
    "genres": [
     "hiphop"
    ],
@@ -3849,7 +3844,7 @@
    "year": "2026",
    "appleMusicID": "6812951276",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e8/cb/e1/e8cbe184-07d9-1477-0ec9-ffedbbd1938d/859746392555_cover.jpg/600x600bb.jpg",
-   "score": 3.771,
+   "score": 3.759,
    "genres": [
     "rock"
    ],
@@ -3885,7 +3880,7 @@
    "year": "2026",
    "appleMusicID": "6804688781",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6a/12/d8/6a12d893-2cf0-d17f-262d-ea14a668f623/26UMGIM42167.rgb.jpg/600x600bb.jpg",
-   "score": 3.723,
+   "score": 3.711,
    "genres": [
     "jazz"
    ],
@@ -3921,7 +3916,7 @@
    "year": "2026",
    "appleMusicID": "6828041299",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/25/51/ca/2551ca03-e68e-5010-fe5c-8216981fd059/69955.jpg/600x600bb.jpg",
-   "score": 3.682,
+   "score": 3.658,
    "genres": [
     "indie"
    ],
@@ -3948,7 +3943,7 @@
    "year": "2026",
    "appleMusicID": "6798769593",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0e/10/cd/0e10cdf1-f789-7e43-fca8-6ae69c45e11d/790377066463.png/600x600bb.jpg",
-   "score": 3.668,
+   "score": 3.656,
    "genres": [
     "indie"
    ],
@@ -3977,39 +3972,6 @@
    "listeners": null
   },
   {
-   "id": "illusions|menahanstreetband",
-   "type": "album",
-   "title": "Illusions",
-   "artist": "Menahan Street Band",
-   "year": "2026",
-   "appleMusicID": "6797648062",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a1/6c/34/a16c3413-5750-eb45-2638-20112b799057/67978.jpg/600x600bb.jpg",
-   "score": 3.639,
-   "genres": [
-    "rnb"
-   ],
-   "mentions": [
-    {
-     "source": "dusted",
-     "url": "https://dustedmagazine.tumblr.com/post/834723688636153856",
-     "date": "2026-11-30T16:02:23Z"
-    },
-    {
-     "source": "kexp",
-     "url": "https://www.kexp.org/playlist/",
-     "date": "2026-12-28T22:45:55Z",
-     "plays": 3
-    },
-    {
-     "source": "kcrw",
-     "url": "https://www.kcrw.com/playlist",
-     "date": "2026-12-30T05:16:18Z",
-     "plays": 1
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "newseason|sylvie",
    "type": "album",
    "title": "New Season",
@@ -4017,7 +3979,7 @@
    "year": "2026",
    "appleMusicID": "6791639265",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d4/fc/32/d4fc323b-e47f-1c02-39e9-0e4a4efe8f39/67560.jpg/600x600bb.jpg",
-   "score": 3.638,
+   "score": 3.626,
    "genres": [
     "indie"
    ],
@@ -4046,6 +4008,39 @@
    "listeners": null
   },
   {
+   "id": "illusions|menahanstreetband",
+   "type": "album",
+   "title": "Illusions",
+   "artist": "Menahan Street Band",
+   "year": "2026",
+   "appleMusicID": "6797648062",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a1/6c/34/a16c3413-5750-eb45-2638-20112b799057/67978.jpg/600x600bb.jpg",
+   "score": 3.615,
+   "genres": [
+    "rnb"
+   ],
+   "mentions": [
+    {
+     "source": "dusted",
+     "url": "https://dustedmagazine.tumblr.com/post/834723688636153856",
+     "date": "2026-11-30T16:02:23Z"
+    },
+    {
+     "source": "kexp",
+     "url": "https://www.kexp.org/playlist/",
+     "date": "2026-12-28T22:45:55Z",
+     "plays": 3
+    },
+    {
+     "source": "kcrw",
+     "url": "https://www.kcrw.com/playlist",
+     "date": "2026-12-30T05:16:18Z",
+     "plays": 1
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "inferno|boardsofcanada",
    "type": "album",
    "title": "Inferno",
@@ -4053,7 +4048,7 @@
    "year": "2026",
    "appleMusicID": "1890015523",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/f7/ee/18f7ee40-b891-3d7f-e0b3-e4e2470cbdac/5056818808906.png/600x600bb.jpg",
-   "score": 3.558,
+   "score": 3.535,
    "genres": [
     "electronic"
    ],
@@ -4087,7 +4082,7 @@
    "year": "2026",
    "appleMusicID": "6810744638",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/26/d4/97/26d497f4-6c61-c629-e089-0fc231cf0f85/191402060676.png/600x600bb.jpg",
-   "score": 3.539,
+   "score": 3.527,
    "genres": [
     "indie"
    ],
@@ -4118,7 +4113,7 @@
    "year": "2026",
    "appleMusicID": "6790569121",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/65/d0/77/65d077ff-08a1-5d7d-1355-57f983f3e636/67458.jpg/600x600bb.jpg",
-   "score": 3.467,
+   "score": 3.455,
    "genres": [
     "hiphop"
    ],
@@ -4159,7 +4154,7 @@
    "year": "2026",
    "appleMusicID": "6825097873",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/08/cf/e008cf0c-ef36-af3c-92cb-64263cf140d7/711641044048.jpg/600x600bb.jpg",
-   "score": 3.341,
+   "score": 3.33,
    "genres": [
     "hiphop"
    ],
@@ -4195,7 +4190,7 @@
    "year": "2026",
    "appleMusicID": "6809904054",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b7/a7/d0/b7a7d087-80de-79d2-0fff-eec9e1fc0bca/5064089405847_cover.jpg/600x600bb.jpg",
-   "score": 3.176,
+   "score": 3.165,
    "genres": [
     "hiphop"
    ],
@@ -4226,7 +4221,7 @@
    "year": "2026",
    "appleMusicID": "6802783748",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/79/95/5b799581-3bb3-6989-0d34-c0ba50424f4b/5056818808715.png/600x600bb.jpg",
-   "score": 3.169,
+   "score": 3.159,
    "genres": [
     "electronic"
    ],
@@ -4257,7 +4252,7 @@
    "year": "2026",
    "appleMusicID": "6829827673",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ca/bc/36/cabc365e-40ab-49c3-7ed3-aa8421cdc33c/17471.jpg/600x600bb.jpg",
-   "score": 3.12,
+   "score": 3.11,
    "genres": [
     "electronic"
    ],
@@ -4283,7 +4278,7 @@
    "year": "2026",
    "appleMusicID": "6816867511",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/66/fa/26/66fa26d4-1d1a-20e9-2ec9-ee6cfb0d0294/3663729475701_cover.jpg/600x600bb.jpg",
-   "score": 3.08,
+   "score": 3.07,
    "genres": [
     "electronic"
    ],
@@ -4307,34 +4302,6 @@
    "listeners": null
   },
   {
-   "id": "getmean|boyharsher",
-   "type": "album",
-   "title": "GET MEAN",
-   "artist": "Boy Harsher",
-   "year": "2026",
-   "appleMusicID": "6791675210",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0e/8e/82/0e8e8211-42bd-40d6-05b8-2b87f98ddd6c/075679568533.jpg/600x600bb.jpg",
-   "score": 3.035,
-   "genres": [
-    "indie"
-   ],
-   "mentions": [
-    {
-     "source": "kcrw",
-     "url": "https://www.kcrw.com/playlist",
-     "date": "2026-12-30T09:51:26Z",
-     "plays": 37
-    },
-    {
-     "source": "nts",
-     "url": "https://www.nts.live/latest",
-     "date": "2026-12-29T00:00:00Z",
-     "plays": 1
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "beginningoftheshadow|anthonychild",
    "type": "album",
    "title": "Beginning of the Shadow",
@@ -4342,7 +4309,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 3.033,
+   "score": 3.023,
    "genres": [
     "ambient",
     "electronic"
@@ -4372,6 +4339,34 @@
    "listeners": null
   },
   {
+   "id": "getmean|boyharsher",
+   "type": "album",
+   "title": "GET MEAN",
+   "artist": "Boy Harsher",
+   "year": "2026",
+   "appleMusicID": "6791675210",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0e/8e/82/0e8e8211-42bd-40d6-05b8-2b87f98ddd6c/075679568533.jpg/600x600bb.jpg",
+   "score": 3.015,
+   "genres": [
+    "indie"
+   ],
+   "mentions": [
+    {
+     "source": "kcrw",
+     "url": "https://www.kcrw.com/playlist",
+     "date": "2026-12-30T09:51:26Z",
+     "plays": 37
+    },
+    {
+     "source": "nts",
+     "url": "https://www.nts.live/latest",
+     "date": "2026-12-29T00:00:00Z",
+     "plays": 1
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "nuzamrock|sampathegreat",
    "type": "album",
    "title": "Nu Zamrock",
@@ -4379,7 +4374,7 @@
    "year": "2026",
    "appleMusicID": "6800037021",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4b/16/d7/4b16d7ca-dbe3-9598-a82e-7a5f4d21d5f1/26CRGIM55873.rgb.jpg/600x600bb.jpg",
-   "score": 3.024,
+   "score": 3.004,
    "genres": [
     "hiphop"
    ],
@@ -4413,7 +4408,7 @@
    "year": "2026",
    "appleMusicID": "6792760183",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/53/2b/3e532bd7-ca5b-8a40-58fd-9a4a6ef365a9/67644.jpg/600x600bb.jpg",
-   "score": 2.994,
+   "score": 2.984,
    "genres": [
     "indie"
    ],
@@ -4449,7 +4444,7 @@
    "year": "2026",
    "appleMusicID": "6827736606",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/72/5f/3a/725f3aef-e749-d82f-cecc-0dbf1208f3fb/711641110057.jpg/600x600bb.jpg",
-   "score": 2.923,
+   "score": 2.904,
    "genres": [
     "electronic"
    ],
@@ -4475,7 +4470,7 @@
    "year": "2026",
    "appleMusicID": "1878382378",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e9/68/34e9680c-152b-9fc6-07e7-8f253e76d8f2/810090098852_Cover.jpg/600x600bb.jpg",
-   "score": 2.843,
+   "score": 2.824,
    "genres": [
     "pop"
    ],
@@ -4495,6 +4490,37 @@
    "listeners": null
   },
   {
+   "id": "severnfloodplainwhereyourunto|jabu",
+   "type": "album",
+   "title": "Severn Flood Plain / Where You Run To - EP",
+   "artist": "Jabu",
+   "year": "2026",
+   "appleMusicID": "6805122193",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/30/cb/2030cb7b-659c-9841-3019-58876cf1bdd8/17172.jpg/600x600bb.jpg",
+   "score": 2.801,
+   "genres": [
+    "indie"
+   ],
+   "mentions": [
+    {
+     "source": "first-floor",
+     "url": "https://firstfloor.substack.com/p/jabu-severn-flood-plain-where-you",
+     "date": "2026-11-10T18:49:18Z"
+    },
+    {
+     "source": "everything-is-noise",
+     "url": "https://everythingisnoise.net/reviews/jabu-severn-flood-plain-where-you-run-to/",
+     "date": "2026-12-17T11:46:29Z"
+    },
+    {
+     "source": "boomkat",
+     "url": "https://boomkat.com/artists/jabu/releases/4vmj7czj/severn-flood-plain-where-you-run-to",
+     "date": "2026-11-06T00:00:00Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "gettingkilled|geese",
    "type": "album",
    "title": "Getting Killed",
@@ -4502,7 +4528,7 @@
    "year": "2025",
    "appleMusicID": "1818548779",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0b/b8/f1/0bb8f1d7-1df0-20c0-9539-51d08058eeb1/5400863191436_Cover.jpg/600x600bb.jpg",
-   "score": 2.816,
+   "score": 2.797,
    "genres": [
     "indie"
    ],
@@ -4529,37 +4555,6 @@
    "listeners": null
   },
   {
-   "id": "severnfloodplainwhereyourunto|jabu",
-   "type": "album",
-   "title": "Severn Flood Plain / Where You Run To - EP",
-   "artist": "Jabu",
-   "year": "2026",
-   "appleMusicID": "6805122193",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/30/cb/2030cb7b-659c-9841-3019-58876cf1bdd8/17172.jpg/600x600bb.jpg",
-   "score": 2.81,
-   "genres": [
-    "indie"
-   ],
-   "mentions": [
-    {
-     "source": "first-floor",
-     "url": "https://firstfloor.substack.com/p/jabu-severn-flood-plain-where-you",
-     "date": "2026-11-10T18:49:18Z"
-    },
-    {
-     "source": "everything-is-noise",
-     "url": "https://everythingisnoise.net/reviews/jabu-severn-flood-plain-where-you-run-to/",
-     "date": "2026-12-17T11:46:29Z"
-    },
-    {
-     "source": "boomkat",
-     "url": "https://boomkat.com/artists/jabu/releases/4vmj7czj/severn-flood-plain-where-you-run-to",
-     "date": "2026-11-06T00:00:00Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "grandtheftautovithealbum|variousartists",
    "type": "album",
    "title": "Grand Theft Auto VI: The Album",
@@ -4567,7 +4562,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": "https://media.pitchfork.com/photos/6b131469922845a52de49e72/master/pass/Grand%20Theft%20Auto%20VI%20The%20Album%20Deluxe%20Edition.jpg",
-   "score": 2.793,
+   "score": 2.784,
    "genres": [
     "hiphop",
     "rnb"
@@ -4599,7 +4594,7 @@
    "year": "2026",
    "appleMusicID": "6789289866",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/17/ac/34/17ac34a9-7e57-faec-2fe9-eeaa14827ce0/196874421079.jpg/600x600bb.jpg",
-   "score": 2.786,
+   "score": 2.768,
    "genres": [
     "rnb"
    ],
@@ -4627,7 +4622,7 @@
    "year": "2026",
    "appleMusicID": "6815750701",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/4b/f8/ee4bf857-5d8b-b565-2667-4b2ada1e2895/7640120194598_cover.jpg/600x600bb.jpg",
-   "score": 2.774,
+   "score": 2.765,
    "genres": [
     "jazz"
    ],
@@ -4653,7 +4648,7 @@
    "year": "2026",
    "appleMusicID": "6795766313",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f6/6c/69/f66c69d5-77b4-2e61-dfc9-82769c7829bd/075597891737.jpg/600x600bb.jpg",
-   "score": 2.756,
+   "score": 2.747,
    "genres": [
     "jazz"
    ],
@@ -4684,7 +4679,7 @@
    "year": "2026",
    "appleMusicID": "6817371474",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5a/ce/d8/5aced8c3-7a7d-a53b-5a6e-b55f8179adf7/769152441504.jpg/600x600bb.jpg",
-   "score": 2.682,
+   "score": 2.674,
    "genres": [
     "indie"
    ],
@@ -4715,7 +4710,7 @@
    "year": "2026",
    "appleMusicID": "6826458152",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c8/e7/f5/c8e7f5e2-600b-3568-7c6a-b7d74ae09f32/8721639421845.png/600x600bb.jpg",
-   "score": 2.678,
+   "score": 2.67,
    "genres": [
     "hiphop"
    ],
@@ -4746,7 +4741,7 @@
    "year": "2026",
    "appleMusicID": "6790437018",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f4/1f/38/f41f381d-2aea-eca5-b195-7e68efa4c0c1/67417.jpg/600x600bb.jpg",
-   "score": 2.644,
+   "score": 2.636,
    "genres": [
     "electronic"
    ],
@@ -4770,34 +4765,6 @@
    "listeners": null
   },
   {
-   "id": "grub|grub",
-   "type": "album",
-   "title": "Grub",
-   "artist": "Grub",
-   "year": "2019",
-   "appleMusicID": "1455803960",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/e9/3b/3a/e93b3a5a-4b32-3f71-8296-267dc7767297/artwork.jpg/600x600bb.jpg",
-   "score": 2.638,
-   "genres": [
-    "rock"
-   ],
-   "mentions": [
-    {
-     "source": "triple-j",
-     "url": "https://www.abc.net.au/triplej/featured-music/recently-played",
-     "date": "2026-12-30T08:39:55Z",
-     "plays": 9
-    },
-    {
-     "source": "kexp",
-     "url": "https://www.kexp.org/playlist/",
-     "date": "2026-12-28T16:35:42Z",
-     "plays": 2
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "gildingthelily|desperatejournalist",
    "type": "album",
    "title": "Gilding The Lily",
@@ -4805,7 +4772,7 @@
    "year": "2026",
    "appleMusicID": "6798379347",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/10/bf/bf/10bfbff8-c51e-d805-bdd0-49678af50c71/885288220353.jpg/600x600bb.jpg",
-   "score": 2.631,
+   "score": 2.622,
    "genres": [
     "indie"
    ],
@@ -4834,27 +4801,29 @@
    "listeners": null
   },
   {
-   "id": "sunsdaughter|michaelaantalova",
+   "id": "grub|grub",
    "type": "album",
-   "title": "Sun's Daughter",
-   "artist": "Michaela Antalová, Adrian Myhr & Tøyen Fil og Klafferi",
-   "year": "2026",
-   "appleMusicID": "6822476956",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/52/0a/d9/520ad957-5234-1204-7783-07986305d80f/7090057990563.jpg/600x600bb.jpg",
-   "score": 2.589,
+   "title": "Grub",
+   "artist": "Grub",
+   "year": "2019",
+   "appleMusicID": "1455803960",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/e9/3b/3a/e93b3a5a-4b32-3f71-8296-267dc7767297/artwork.jpg/600x600bb.jpg",
+   "score": 2.621,
    "genres": [
-    "classical"
+    "rock"
    ],
    "mentions": [
     {
-     "source": "freq",
-     "url": "https://freq.org.uk/reviews/michaela-antalova-suns/",
-     "date": "2026-12-20T11:04:04Z"
+     "source": "triple-j",
+     "url": "https://www.abc.net.au/triplej/featured-music/recently-played",
+     "date": "2026-12-30T08:39:55Z",
+     "plays": 9
     },
     {
-     "source": "uk-vibe",
-     "url": "https://ukvibe.org/album_reviews/michaela-antalova/",
-     "date": "2026-12-11T16:44:23Z"
+     "source": "kexp",
+     "url": "https://www.kexp.org/playlist/",
+     "date": "2026-12-28T16:35:42Z",
+     "plays": 2
     }
    ],
    "listeners": null
@@ -4867,7 +4836,7 @@
    "year": "2026",
    "appleMusicID": "6802901441",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c2/84/79/c2847988-ab33-0de8-0dc3-ebf0c6cbd0b4/00823375343684_Cover.jpg/600x600bb.jpg",
-   "score": 2.583,
+   "score": 2.575,
    "genres": [
     "indie"
    ],
@@ -4906,6 +4875,32 @@
    "listeners": null
   },
   {
+   "id": "sunsdaughter|michaelaantalova",
+   "type": "album",
+   "title": "Sun's Daughter",
+   "artist": "Michaela Antalová, Adrian Myhr & Tøyen Fil og Klafferi",
+   "year": "2026",
+   "appleMusicID": "6822476956",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/52/0a/d9/520ad957-5234-1204-7783-07986305d80f/7090057990563.jpg/600x600bb.jpg",
+   "score": 2.572,
+   "genres": [
+    "classical"
+   ],
+   "mentions": [
+    {
+     "source": "freq",
+     "url": "https://freq.org.uk/reviews/michaela-antalova-suns/",
+     "date": "2026-12-20T11:04:04Z"
+    },
+    {
+     "source": "uk-vibe",
+     "url": "https://ukvibe.org/album_reviews/michaela-antalova/",
+     "date": "2026-12-11T16:44:23Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "precisamente|kikoveneno",
    "type": "album",
    "title": "Precisamente",
@@ -4913,7 +4908,7 @@
    "year": "2026",
    "appleMusicID": "6817252049",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/48/aa/cc48aabe-313c-4166-c533-161c30bcd22f/8436614295228.jpg/600x600bb.jpg",
-   "score": 2.561,
+   "score": 2.553,
    "genres": [
     "indie"
    ],
@@ -4937,34 +4932,6 @@
    "listeners": null
   },
   {
-   "id": "showme|thao",
-   "type": "album",
-   "title": "Show Me",
-   "artist": "THAO",
-   "year": "2026",
-   "appleMusicID": "6789692868",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7e/b2/b4/7eb2b44d-559f-39ee-0734-5857e881e0f7/128696.jpg/600x600bb.jpg",
-   "score": 2.53,
-   "genres": [
-    "indie"
-   ],
-   "mentions": [
-    {
-     "source": "kcrw",
-     "url": "https://www.kcrw.com/playlist",
-     "date": "2026-12-29T19:15:39Z",
-     "plays": 7
-    },
-    {
-     "source": "kexp",
-     "url": "https://www.kexp.org/playlist/",
-     "date": "2026-12-27T12:21:48Z",
-     "plays": 1
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "greatunravelling|beansontoast",
    "type": "album",
    "title": "The Great Unravelling",
@@ -4972,7 +4939,7 @@
    "year": "2026",
    "appleMusicID": "6776244690",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b0/78/86/b07886d6-d7a0-2feb-548c-6bd0b4522193/5053760152521_cover.jpg/600x600bb.jpg",
-   "score": 2.524,
+   "score": 2.515,
    "genres": [
     "folk"
    ],
@@ -4996,6 +4963,53 @@
    "listeners": null
   },
   {
+   "id": "showme|thao",
+   "type": "album",
+   "title": "Show Me",
+   "artist": "THAO",
+   "year": "2026",
+   "appleMusicID": "6789692868",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7e/b2/b4/7eb2b44d-559f-39ee-0734-5857e881e0f7/128696.jpg/600x600bb.jpg",
+   "score": 2.514,
+   "genres": [
+    "indie"
+   ],
+   "mentions": [
+    {
+     "source": "kcrw",
+     "url": "https://www.kcrw.com/playlist",
+     "date": "2026-12-29T19:15:39Z",
+     "plays": 7
+    },
+    {
+     "source": "kexp",
+     "url": "https://www.kexp.org/playlist/",
+     "date": "2026-12-27T12:21:48Z",
+     "plays": 1
+    }
+   ],
+   "listeners": null
+  },
+  {
+   "id": "catchingupwithhorselords|politicalmusicwithoutlanguage",
+   "type": "album",
+   "title": "Catching Up With Horse Lords",
+   "artist": "Political Music Without Language",
+   "year": null,
+   "appleMusicID": null,
+   "artworkURL": null,
+   "score": 2.492,
+   "genres": [],
+   "mentions": [
+    {
+     "source": "aquarium-drunkard",
+     "url": "https://aquariumdrunkard.com/2026/12/30/political-music-without-language-catching-up-with-horse-lords/",
+     "date": "2026-12-30T13:00:00Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "rollingthunderrevuethe1976liverecordings|bobdylan",
    "type": "album",
    "title": "The Rolling Thunder Revue: The 1976 Live Recordings (Volume 1)",
@@ -5003,7 +5017,7 @@
    "year": "2026",
    "appleMusicID": "6810867569",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/28/dc/4a/28dc4a17-24a2-6712-5498-060130a62eee/196874766262.jpg/600x600bb.jpg",
-   "score": 2.492,
+   "score": 2.484,
    "genres": [
     "rock"
    ],
@@ -5039,7 +5053,7 @@
    "year": "2026",
    "appleMusicID": "6771009439",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a3/93/40/a39340a9-676b-4099-c126-fcdd6b2f0bfe/191400094277.png/600x600bb.jpg",
-   "score": 2.455,
+   "score": 2.439,
    "genres": [
     "indie"
    ],
@@ -5067,7 +5081,7 @@
    "year": "2026",
    "appleMusicID": "6812477568",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/52/a4/60/52a4608a-75cd-26a7-ad85-bc041fad6643/26UM1IM07699.rgb.jpg/600x600bb.jpg",
-   "score": 2.414,
+   "score": 2.406,
    "genres": [
     "indie"
    ],
@@ -5103,7 +5117,7 @@
    "year": "2026",
    "appleMusicID": "6805239194",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4c/f8/b5/4cf8b53a-39bb-884d-8e26-197dca80b7c3/129499.jpg/600x600bb.jpg",
-   "score": 2.409,
+   "score": 2.401,
    "genres": [
     "rock"
    ],
@@ -5134,7 +5148,7 @@
    "year": "2026",
    "appleMusicID": "6781726335",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6a/f3/f2/6af3f208-9840-f08f-83b8-c9253653c637/5054429207088.png/600x600bb.jpg",
-   "score": 2.398,
+   "score": 2.382,
    "genres": [
     "electronic"
    ],
@@ -5161,7 +5175,7 @@
    "year": "2026",
    "appleMusicID": "6775462260",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c2/8c/83/c28c834f-fc86-d575-2b32-d60b5c2d920c/5060626469853_cover.jpg/600x600bb.jpg",
-   "score": 2.35,
+   "score": 2.335,
    "genres": [
     "country"
    ],
@@ -5182,52 +5196,6 @@
    "listeners": null
   },
   {
-   "id": "intheshadowofyourshadow|cultofluna",
-   "type": "album",
-   "title": "In the Shadow of Your Shadow",
-   "artist": "Cult of Luna",
-   "year": "2026",
-   "appleMusicID": "6782122885",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/66/ed/6966eddd-3265-0110-0519-47e2a629adeb/820233817530.jpg/600x600bb.jpg",
-   "score": 2.321,
-   "genres": [
-    "metal"
-   ],
-   "mentions": [
-    {
-     "source": "heavy-blog",
-     "url": "https://www.heavyblogisheavy.com/2026/11/03/cult-of-luna-in-the-shadow-of-your-shadow/",
-     "date": "2026-11-03T15:00:00Z"
-    },
-    {
-     "source": "everything-is-noise",
-     "url": "https://everythingisnoise.net/reviews/cult-of-luna-in-the-shadow-of-your-shadow/",
-     "date": "2026-11-05T06:26:36Z"
-    },
-    {
-     "source": "at-the-barrier",
-     "url": "https://atthebarrier.com/2026/10/30/cult-of-luna-in-the-shadow-of-your-shadow-album-review/",
-     "date": "2026-10-30T11:57:08Z"
-    },
-    {
-     "source": "muzikalia",
-     "url": "https://muzikalia.com/cult-of-luna-in-the-shadow-of-your-shadow-red-creek/",
-     "date": "2026-11-19T03:02:00Z"
-    },
-    {
-     "source": "mxdwn",
-     "url": "https://music.mxdwn.com/2026/11/10/reviews/album-review-cult-of-luna-in-the-shadow-of-your-shadow/",
-     "date": "2026-11-10T10:46:18Z"
-    },
-    {
-     "source": "echoes-and-dust",
-     "url": "https://echoesanddust.com/2026/11/cult-of-luna-in-the-shadow-of-your-shadow/",
-     "date": "2026-11-02T12:50:54Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "girlsandboys|2ndgrade",
    "type": "album",
    "title": "Girls and Boys",
@@ -5235,7 +5203,7 @@
    "year": "2026",
    "appleMusicID": "6804806282",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/64/e1/0d/64e10d0d-98dd-255b-851a-d073414f9edc/68475.jpg/600x600bb.jpg",
-   "score": 2.32,
+   "score": 2.313,
    "genres": [
     "indie"
    ],
@@ -5271,7 +5239,7 @@
    "year": "2026",
    "appleMusicID": "6800026500",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/a4/de/71a4de9a-a29a-56cc-ffa9-102f6ca76a43/1200214816384.jpg/600x600bb.jpg",
-   "score": 2.301,
+   "score": 2.293,
    "genres": [
     "rock"
    ],
@@ -5312,7 +5280,7 @@
    "year": "2026",
    "appleMusicID": "6776384289",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/96/bf/09/96bf09cb-e1e0-32c0-44bc-ab2e443dcb4d/191400091078.png/600x600bb.jpg",
-   "score": 2.268,
+   "score": 2.26,
    "genres": [
     "indie"
    ],
@@ -5348,7 +5316,7 @@
    "year": "2026",
    "appleMusicID": "6780962644",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7e/a8/24/7ea82441-a84f-5f61-9840-365a6676ad2c/66751.jpg/600x600bb.jpg",
-   "score": 2.266,
+   "score": 2.258,
    "genres": [
     "ambient"
    ],
@@ -5379,7 +5347,7 @@
    "year": "2026",
    "appleMusicID": "6798805070",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bd/ad/c2/bdadc22a-e38a-afb7-7a56-a5b3f7bba018/129120.jpg/600x600bb.jpg",
-   "score": 2.264,
+   "score": 2.257,
    "genres": [
     "indie"
    ],
@@ -5415,7 +5383,7 @@
    "year": "2026",
    "appleMusicID": "6810721599",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ab/57/3d/ab573d85-f510-d354-fb66-d3a57e74fe06/5063817015211_cover.jpg/600x600bb.jpg",
-   "score": 2.204,
+   "score": 2.196,
    "genres": [
     "global"
    ],
@@ -5446,7 +5414,7 @@
    "year": "2026",
    "appleMusicID": "6811230086",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/02/25/30/0225309f-4087-927a-8f62-0603a5e96394/artwork.jpg/600x600bb.jpg",
-   "score": 2.202,
+   "score": 2.188,
    "genres": [
     "jazz"
    ],
@@ -5467,7 +5435,7 @@
    "year": "2026",
    "appleMusicID": "1862934946",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/58/99/f1/5899f1b4-674b-3033-9e12-14348a9de396/196873986029.jpg/600x600bb.jpg",
-   "score": 2.192,
+   "score": 2.178,
    "genres": [
     "hiphop"
    ],
@@ -5495,7 +5463,7 @@
    "year": "2026",
    "appleMusicID": "6823506231",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/a6/44/05a64420-d9f3-2db8-628d-dd2f54634754/859748851418_cover.jpg/600x600bb.jpg",
-   "score": 2.165,
+   "score": 2.158,
    "genres": [
     "folk"
    ],
@@ -5521,7 +5489,7 @@
    "year": "2027",
    "appleMusicID": "6805174802",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b3/07/6f/b3076f9f-89ba-0448-63c2-f71cd32b3def/4250506853341_cover.jpg/600x600bb.jpg",
-   "score": 2.14,
+   "score": 2.126,
    "genres": [
     "rock"
    ],
@@ -5549,7 +5517,7 @@
    "year": "2026",
    "appleMusicID": "6790597250",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/54/31/87/54318724-e4d1-7254-a7d4-d2e671dff8ea/26CRGIM55137.rgb.jpg/600x600bb.jpg",
-   "score": 2.085,
+   "score": 2.078,
    "genres": [
     "indie"
    ],
@@ -5585,7 +5553,7 @@
    "year": "2026",
    "appleMusicID": "6785585761",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/89/2c/fd/892cfd2c-9b98-ef1c-8ce6-5f828eede81d/5054429212549.png/600x600bb.jpg",
-   "score": 2.065,
+   "score": 2.058,
    "genres": [
     "rnb"
    ],
@@ -5621,7 +5589,7 @@
    "year": "2026",
    "appleMusicID": "6828676997",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/83/8f/b2/838fb24f-9320-7bbf-74bd-ca521bc05e19/093624815280.jpg/600x600bb.jpg",
-   "score": 2.064,
+   "score": 2.057,
    "genres": [
     "indie"
    ],
@@ -5647,7 +5615,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEibhesZjizgnKA1okKp_9p-qzh7j5mL0_LC8I_nK-xSn5q0KxEKdvNU2k4k7Ka528ADr5sVfnEp5Itxt8yIpASmrvCUWEmWvFzSVrd_o9T4ZhKY3k2tUtUx8n_m9SGeAaSUAs9pY4S-LvN97bdFds6oqEARW2yYorvy5lwuWYpQ2ELmbtVAvVKQM5N2YvUp/s72-c/corners.webp",
-   "score": 1.991,
+   "score": 1.984,
    "genres": [
     "jazz"
    ],
@@ -5673,7 +5641,7 @@
    "year": "2026",
    "appleMusicID": "6788956584",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/06/e4/45/06e445e7-9c2d-2a52-99b5-b6aa6a35a307/26UMGIM84718.rgb.jpg/600x600bb.jpg",
-   "score": 1.984,
+   "score": 1.971,
    "genres": [
     "indie"
    ],
@@ -5695,7 +5663,7 @@
    "year": "2026",
    "appleMusicID": "6840086761",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/40/23/b040235c-e3b2-fd79-d843-996282e281ea/131537.jpg/600x600bb.jpg",
-   "score": 1.98,
+   "score": 1.967,
    "genres": [
     "rnb"
    ],
@@ -5717,7 +5685,7 @@
    "year": "2026",
    "appleMusicID": "6794080333",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/15/ec/3a15ec83-5af8-05bf-1a1f-b73de807b884/885288052244.jpg/600x600bb.jpg",
-   "score": 1.978,
+   "score": 1.965,
    "genres": [
     "folk"
    ],
@@ -5739,7 +5707,7 @@
    "year": "2026",
    "appleMusicID": "6774051196",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/fd/4e/aafd4eef-c85b-806a-a902-6c89a1856d69/5609063006865.jpg/600x600bb.jpg",
-   "score": 1.96,
+   "score": 1.948,
    "genres": [
     "jazz"
    ],
@@ -5760,7 +5728,7 @@
    "year": "2026",
    "appleMusicID": "1892842696",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/6c/e0/996ce086-1819-555b-256b-c80fb8e646e0/823000305100.png/600x600bb.jpg",
-   "score": 1.933,
+   "score": 1.92,
    "genres": [
     "rock"
    ],
@@ -5781,7 +5749,7 @@
    "year": "1996",
    "appleMusicID": "6778885444",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/80/16/5a/80165af3-b6b5-ba4b-76f3-a3a076d758f4/880918268743.jpg/600x600bb.jpg",
-   "score": 1.932,
+   "score": 1.92,
    "genres": [
     "indie"
    ],
@@ -5802,7 +5770,7 @@
    "year": "2026",
    "appleMusicID": "6783468252",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/af/b6/63/afb6630d-a919-e7dc-0073-282b3385ef87/cover.jpg/600x600bb.jpg",
-   "score": 1.911,
+   "score": 1.898,
    "genres": [
     "jazz"
    ],
@@ -5823,7 +5791,7 @@
    "year": "2026",
    "appleMusicID": "6844856692",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f2/03/cd/f203cd14-01cc-8b8b-13a5-36ccf92dcb83/0767062573377.png/600x600bb.jpg",
-   "score": 1.897,
+   "score": 1.884,
    "genres": [
     "jazz"
    ],
@@ -5844,7 +5812,7 @@
    "year": "2026",
    "appleMusicID": "6815559242",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/66/93/01/66930169-ce6a-cb42-242e-090b981387f7/4251748702022_Cover.jpg/600x600bb.jpg",
-   "score": 1.879,
+   "score": 1.873,
    "genres": [
     "electronic"
    ],
@@ -5875,7 +5843,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.807,
+   "score": 1.795,
    "genres": [
     "ambient"
    ],
@@ -5896,7 +5864,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.803,
+   "score": 1.791,
    "genres": [
     "ambient"
    ],
@@ -5917,7 +5885,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": "https://banbantonton.com/wp-content/uploads/2026/09/simon-goff-interior-realms-vol.-1-sonic-places.jpg",
-   "score": 1.803,
+   "score": 1.791,
    "genres": [
     "electronic"
    ],
@@ -5938,7 +5906,7 @@
    "year": "2026",
    "appleMusicID": "6799920712",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d6/c0/c8/d6c0c8eb-5033-6ac7-e3f7-1a0d02ee63af/810221172253.jpg/600x600bb.jpg",
-   "score": 1.785,
+   "score": 1.779,
    "genres": [
     "metal"
    ],
@@ -5974,7 +5942,7 @@
    "year": "2026",
    "appleMusicID": "6841749236",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ba/b0/72/bab072a0-30a5-0555-fd63-af493a306db1/199316877694_cover.jpg/600x600bb.jpg",
-   "score": 1.78,
+   "score": 1.768,
    "genres": [
     "hiphop"
    ],
@@ -6000,7 +5968,7 @@
    "year": "2026",
    "appleMusicID": "6795531026",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dc/a7/a1/dca7a1aa-23a2-004d-0b9d-716e46ac06f5/885288138405.jpg/600x600bb.jpg",
-   "score": 1.774,
+   "score": 1.763,
    "genres": [
     "jazz"
    ],
@@ -6014,6 +5982,47 @@
    "listeners": null
   },
   {
+   "id": "intheshadowofyourshadow|cultofluna",
+   "type": "album",
+   "title": "In the Shadow of Your Shadow",
+   "artist": "Cult of Luna",
+   "year": "2026",
+   "appleMusicID": "6782122885",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/66/ed/6966eddd-3265-0110-0519-47e2a629adeb/820233817530.jpg/600x600bb.jpg",
+   "score": 1.757,
+   "genres": [
+    "metal"
+   ],
+   "mentions": [
+    {
+     "source": "heavy-blog",
+     "url": "https://www.heavyblogisheavy.com/2026/11/03/cult-of-luna-in-the-shadow-of-your-shadow/",
+     "date": "2026-11-03T15:00:00Z"
+    },
+    {
+     "source": "everything-is-noise",
+     "url": "https://everythingisnoise.net/reviews/cult-of-luna-in-the-shadow-of-your-shadow/",
+     "date": "2026-11-05T06:26:36Z"
+    },
+    {
+     "source": "muzikalia",
+     "url": "https://muzikalia.com/cult-of-luna-in-the-shadow-of-your-shadow-red-creek/",
+     "date": "2026-11-19T03:02:00Z"
+    },
+    {
+     "source": "mxdwn",
+     "url": "https://music.mxdwn.com/2026/11/10/reviews/album-review-cult-of-luna-in-the-shadow-of-your-shadow/",
+     "date": "2026-11-10T10:46:18Z"
+    },
+    {
+     "source": "echoes-and-dust",
+     "url": "https://echoesanddust.com/2026/11/cult-of-luna-in-the-shadow-of-your-shadow/",
+     "date": "2026-11-02T12:50:54Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "hopefulsoul|cashmuretta",
    "type": "album",
    "title": "Hopeful Soul",
@@ -6021,7 +6030,7 @@
    "year": "2026",
    "appleMusicID": "6810724411",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a4/b0/1c/a4b01cbc-2972-e8df-62b6-310a576258a5/075679562746.jpg/600x600bb.jpg",
-   "score": 1.765,
+   "score": 1.753,
    "genres": [
     "country"
    ],
@@ -6042,7 +6051,7 @@
    "year": "2026",
    "appleMusicID": "6804042139",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ad/5a/23/ad5a23f5-b4ca-caaa-217f-1f64a3cc0ec1/129470.jpg/600x600bb.jpg",
-   "score": 1.756,
+   "score": 1.75,
    "genres": [
     "indie"
    ],
@@ -6078,7 +6087,7 @@
    "year": "2026",
    "appleMusicID": "6813252467",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8f/dc/dc/8fdcdc63-3cfd-2176-ad55-aa00104c344e/199316776270_cover.jpg/600x600bb.jpg",
-   "score": 1.729,
+   "score": 1.724,
    "genres": [
     "hiphop"
    ],
@@ -6097,37 +6106,6 @@
    "listeners": null
   },
   {
-   "id": "musicforemptystadiums|or",
-   "type": "album",
-   "title": "Music For Empty Stadiums",
-   "artist": "OR",
-   "year": "2026",
-   "appleMusicID": "6805112081",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/ec/7f/14ec7f23-a449-564c-f877-1a170a0f1d19/191400625952.png/600x600bb.jpg",
-   "score": 1.703,
-   "genres": [
-    "electronic"
-   ],
-   "mentions": [
-    {
-     "source": "bandcamp-daily",
-     "url": "https://daily.bandcamp.com/album-of-the-day/or-music-for-empty-stadiums-review",
-     "date": "2026-10-30T13:39:20Z"
-    },
-    {
-     "source": "first-floor",
-     "url": "https://firstfloor.substack.com/p/or-music-for-empty-stadiums",
-     "date": "2026-11-04T19:08:52Z"
-    },
-    {
-     "source": "pitchfork",
-     "url": "https://pitchfork.com/reviews/albums/or-music-for-empty-stadiums/",
-     "date": "2026-11-16T05:01:00Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "electronicsoundsofsudan|tazwaves",
    "type": "album",
    "title": "The Electronic Sounds Of Sudan",
@@ -6135,7 +6113,7 @@
    "year": "2026",
    "appleMusicID": "6796345067",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e2/4e/8b/e24e8b15-7bb3-7c3c-3ba3-3040290e13dd/8447721875357.jpg/600x600bb.jpg",
-   "score": 1.682,
+   "score": 1.671,
    "genres": [
     "electronic"
    ],
@@ -6156,7 +6134,7 @@
    "year": "2026",
    "appleMusicID": "6772916007",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c6/4d/59/c64d5915-fe9f-103f-dfd7-8642471f1b60/artwork.jpg/600x600bb.jpg",
-   "score": 1.682,
+   "score": 1.671,
    "genres": [
     "ambient"
    ],
@@ -6177,7 +6155,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.672,
+   "score": 1.666,
    "genres": [
     "country",
     "folk"
@@ -6209,7 +6187,7 @@
    "year": "2026",
    "appleMusicID": "6841277020",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e5/47/a2/e547a219-e0ea-8ac5-b949-a6de4d080d0f/cover.jpg/600x600bb.jpg",
-   "score": 1.665,
+   "score": 1.654,
    "genres": [
     "jazz"
    ],
@@ -6230,7 +6208,7 @@
    "year": "2026",
    "appleMusicID": "6779529412",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/50/49/86/50498649-9a81-bc78-26c4-09165c7b8779/823375169109_Cover.jpg/600x600bb.jpg",
-   "score": 1.655,
+   "score": 1.649,
    "genres": [
     "rock"
    ],
@@ -6266,7 +6244,7 @@
    "year": "2026",
    "appleMusicID": "6815456883",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/21/02/68210250-8904-f4bc-ee04-754ffaa2140a/823375477723_Cover.jpg/600x600bb.jpg",
-   "score": 1.641,
+   "score": 1.635,
    "genres": [
     "indie"
    ],
@@ -6297,7 +6275,7 @@
    "year": "2026",
    "appleMusicID": "6820295702",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d9/ec/f2/d9ecf247-9dc9-5268-7792-847c6072b657/885288788952.jpg/600x600bb.jpg",
-   "score": 1.571,
+   "score": 1.566,
    "genres": [
     "hiphop"
    ],
@@ -6328,7 +6306,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.57,
+   "score": 1.559,
    "genres": [
     "ambient"
    ],
@@ -6349,7 +6327,7 @@
    "year": "2026",
    "appleMusicID": "6797791849",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/09/5b/f8/095bf893-37cd-c832-1adf-e94f98f2c67a/612789666805.jpg/600x600bb.jpg",
-   "score": 1.563,
+   "score": 1.558,
    "genres": [
     "metal"
    ],
@@ -6380,7 +6358,7 @@
    "year": "2026",
    "appleMusicID": "6833288267",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/63/4e/50634e8c-03bf-c193-1f44-c03bb375ecc6/DOMDIRTEE_THC3_COVER_FINAL.jpg/600x600bb.jpg",
-   "score": 1.555,
+   "score": 1.545,
    "genres": [
     "hiphop"
    ],
@@ -6406,7 +6384,7 @@
    "year": "2026",
    "appleMusicID": "6806357658",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/c4/b7/36c4b7fc-b6c5-fd29-bd60-f39a62163ff9/781484099628.png/600x600bb.jpg",
-   "score": 1.528,
+   "score": 1.518,
    "genres": [
     "rock"
    ],
@@ -6425,6 +6403,27 @@
    "listeners": null
   },
   {
+   "id": "belonging|milespillinger",
+   "type": "album",
+   "title": "Belonging",
+   "artist": "Miles Pillinger",
+   "year": "2026",
+   "appleMusicID": "6802274516",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/21/36/8f/21368f53-feaf-d034-0aea-d1df3c909139/0767062070937.png/600x600bb.jpg",
+   "score": 1.495,
+   "genres": [
+    "jazz"
+   ],
+   "mentions": [
+    {
+     "source": "at-the-barrier",
+     "url": "https://atthebarrier.com/2026/12/30/miles-pillinger-belonging-album-review/",
+     "date": "2026-12-30T12:55:27Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "heavenvol5|mono",
    "type": "album",
    "title": "Heaven Vol. 5",
@@ -6432,7 +6431,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.485,
+   "score": 1.475,
    "genres": [
     "ambient"
    ],
@@ -6453,7 +6452,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgH7qOPhQGG3dGKSnmQfq8XYsWazwo0-F2IzCF6VvtOr05Sgk470wOLipIOKx8CrXP339q19iirgNMJZFRSSF-1A2djGtxeNC5zDXRRUVs58iihFqNs_XFImKpGu2ac1bjqbf9pTjX7rMw-im1cf-aA2t9N29sl34XInlYyjGHxcedJcjjyy_8de4os0HJk/s72-c/melford.jpg",
-   "score": 1.48,
+   "score": 1.47,
    "genres": [
     "jazz"
    ],
@@ -6472,83 +6471,6 @@
    "listeners": null
   },
   {
-   "id": "perfecth|queensofthestoneage",
-   "type": "album",
-   "title": "Perfecth",
-   "artist": "Queens of the Stone Age",
-   "year": "2026",
-   "appleMusicID": "6797444451",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/89/4a/62/894a62a0-230a-cff6-e25a-a7de7e95fb40/191401225373.png/600x600bb.jpg",
-   "score": 1.473,
-   "genres": [
-    "indie"
-   ],
-   "mentions": [
-    {
-     "source": "fire-note",
-     "url": "https://thefirenote.com/reviews/queens-of-the-stone-age-perfecth-album-review/",
-     "date": "2026-10-30T12:00:00Z"
-    },
-    {
-     "source": "jenesaispop",
-     "url": "https://jenesaispop.com/2026/11/07/533504/queens-of-the-stone-age-perfecth/",
-     "date": "2026-11-07T16:00:29Z"
-    },
-    {
-     "source": "no-ripcord",
-     "url": "https://www.noripcord.com/queens-of-the-stone-age-perfecth/",
-     "date": "2026-11-03T11:00:39Z"
-    },
-    {
-     "source": "mxdwn",
-     "url": "https://music.mxdwn.com/2026/10/30/reviews/album-review-queens-of-the-stone-age-perfecth/",
-     "date": "2026-10-30T13:00:36Z"
-    },
-    {
-     "source": "spectrum-culture",
-     "url": "https://spectrumculture.com/2026/11/02/queens-of-the-stone-age-perfecth-review/",
-     "date": "2026-11-03T06:05:15Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
-   "id": "recentpast|hayden",
-   "type": "album",
-   "title": "The Recent Past",
-   "artist": "Hayden",
-   "year": "2026",
-   "appleMusicID": "6793287239",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bc/31/61/bc31612c-8ec9-0f96-648f-c81eda4ca14f/128891.jpg/600x600bb.jpg",
-   "score": 1.471,
-   "genres": [
-    "folk"
-   ],
-   "mentions": [
-    {
-     "source": "at-the-barrier",
-     "url": "https://atthebarrier.com/2026/11/21/hayden-the-recent-past-album-review/",
-     "date": "2026-11-21T15:39:51Z"
-    },
-    {
-     "source": "americana-uk",
-     "url": "https://americana-uk.com/hayden-the-recent-past",
-     "date": "2026-10-30T12:45:54Z"
-    },
-    {
-     "source": "spill",
-     "url": "https://spillmagazine.com/spill-album-review-hayden-the-recent-past/",
-     "date": "2026-11-06T05:08:44Z"
-    },
-    {
-     "source": "god-is-in-the-tv",
-     "url": "https://www.godisinthetvzine.co.uk/2026/11/13/hayden-the-recent-past-hardwood-records/",
-     "date": "2026-11-13T09:02:11Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "moondust|yukamizuhara",
    "type": "album",
    "title": "Moon Dust - EP",
@@ -6556,7 +6478,7 @@
    "year": "2026",
    "appleMusicID": "6808273873",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/83/ed/3a83ed8f-9017-3b9f-defa-f79c5f0cfa55/4062548152364.png/600x600bb.jpg",
-   "score": 1.456,
+   "score": 1.452,
    "genres": [
     "rnb"
    ],
@@ -6587,7 +6509,7 @@
    "year": "2026",
    "appleMusicID": "6818635321",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/b7/ce/43b7ce91-a19e-454e-208d-7ad7ceff459e/075679558688.jpg/600x600bb.jpg",
-   "score": 1.423,
+   "score": 1.418,
    "genres": [
     "metal"
    ],
@@ -6618,7 +6540,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.386,
+   "score": 1.377,
    "genres": [
     "jazz"
    ],
@@ -6639,7 +6561,7 @@
    "year": "2026",
    "appleMusicID": "6826262598",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/38/fd/cf/38fdcf9d-6451-42bd-80d3-04ac8d8a230b/17439.jpg/600x600bb.jpg",
-   "score": 1.369,
+   "score": 1.36,
    "genres": [
     "electronic"
    ],
@@ -6653,27 +6575,6 @@
    "listeners": null
   },
   {
-   "id": "orctalox|oceanographer",
-   "type": "album",
-   "title": "Orctalox",
-   "artist": "Oceanographer",
-   "year": null,
-   "appleMusicID": null,
-   "artworkURL": null,
-   "score": 1.366,
-   "genres": [
-    "electronic"
-   ],
-   "mentions": [
-    {
-     "source": "igloo",
-     "url": "https://igloomag.com/newswire/oceanographer-orctalox-bricolage",
-     "date": "2026-12-29T03:33:30Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "godjul|trioramberget",
    "type": "album",
    "title": "God Jul",
@@ -6681,7 +6582,7 @@
    "year": "2026",
    "appleMusicID": "6816083554",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/03/74/7d/03747d5b-a802-b567-493d-2856d35777cc/3701565859764_cover.jpg/600x600bb.jpg",
-   "score": 1.366,
+   "score": 1.358,
    "genres": [
     "classical"
    ],
@@ -6702,7 +6603,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": "https://banbantonton.com/wp-content/uploads/2026/12/earth-angel-lost-children-foundation-music.jpg",
-   "score": 1.366,
+   "score": 1.358,
    "genres": [
     "electronic"
    ],
@@ -6716,6 +6617,27 @@
    "listeners": null
   },
   {
+   "id": "orctalox|oceanographer",
+   "type": "album",
+   "title": "Orctalox",
+   "artist": "Oceanographer",
+   "year": null,
+   "appleMusicID": null,
+   "artworkURL": null,
+   "score": 1.357,
+   "genres": [
+    "electronic"
+   ],
+   "mentions": [
+    {
+     "source": "igloo",
+     "url": "https://igloomag.com/newswire/oceanographer-orctalox-bricolage",
+     "date": "2026-12-29T03:33:30Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "peundetrecedorul|lizabettrusso",
    "type": "album",
    "title": "Pe Unde Trece Dorul",
@@ -6723,7 +6645,7 @@
    "year": "2026",
    "appleMusicID": "6831633078",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ce/17/07/ce1707fc-a362-38ee-f399-2651060727cc/674026991668.png/600x600bb.jpg",
-   "score": 1.365,
+   "score": 1.356,
    "genres": [
     "folk"
    ],
@@ -6749,7 +6671,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.349,
+   "score": 1.341,
    "genres": [
     "electronic"
    ],
@@ -6770,7 +6692,7 @@
    "year": "2026",
    "appleMusicID": "6833772985",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/26/79/ae/2679ae62-973d-0344-19a1-4647703c63d8/artwork.jpg/600x600bb.jpg",
-   "score": 1.335,
+   "score": 1.326,
    "genres": [
     "country"
    ],
@@ -6791,7 +6713,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.328,
+   "score": 1.319,
    "genres": [
     "electronic"
    ],
@@ -6812,7 +6734,7 @@
    "year": "2026",
    "appleMusicID": "6820476422",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/eb/f7/04/ebf7043b-0b0b-942c-48d7-14442c40431f/3341348170596_cover.jpg/600x600bb.jpg",
-   "score": 1.322,
+   "score": 1.313,
    "genres": [
     "jazz"
    ],
@@ -6833,7 +6755,7 @@
    "year": "2026",
    "appleMusicID": "6824395384",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/00/b2/9900b28f-a62e-1358-fdbf-96dc3cf6e1bc/artwork.jpg/600x600bb.jpg",
-   "score": 1.313,
+   "score": 1.304,
    "genres": [
     "hiphop"
    ],
@@ -6854,7 +6776,7 @@
    "year": "2026",
    "appleMusicID": "6795117885",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bf/56/e4/bf56e473-6e0a-8f06-8f37-b241deb5a236/4062548149449_cover.jpg/600x600bb.jpg",
-   "score": 1.307,
+   "score": 1.299,
    "genres": [
     "jazz"
    ],
@@ -6875,7 +6797,7 @@
    "year": "2026",
    "appleMusicID": "6795147463",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0a/4d/48/0a4d48f3-f66e-9c4e-76c2-4793733efc74/7033662022397.jpg/600x600bb.jpg",
-   "score": 1.304,
+   "score": 1.295,
    "genres": [
     "jazz"
    ],
@@ -6901,7 +6823,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiC3LkiSlzYuOZSiM5gGsiVnIyMEHcpR7fUIoTFc2P1GlHoHeKwv_MGvzjeNsdS14FeN10lSS6OqoR1HONFFSGtb5Q34w7CgQK4rTmMqRjPdWT2WdmshyLiY7geRhXdZmbX5ke79tLfwo8St4uwVxJi3WCfj79rJyobrXk_jmLHue2HH4GhGNdRO9DcVLQr/s72-c/Jazz%20Money.jpg",
-   "score": 1.293,
+   "score": 1.285,
    "genres": [
     "jazz"
    ],
@@ -6922,7 +6844,7 @@
    "year": "2026",
    "appleMusicID": "6831556981",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9f/4f/b4/9f4fb413-c190-df53-fd35-330dfd8ce2c1/5020675000520.png/600x600bb.jpg",
-   "score": 1.28,
+   "score": 1.271,
    "genres": [
     "jazz"
    ],
@@ -6948,7 +6870,7 @@
    "year": "1994",
    "appleMusicID": "43568681",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Features/15/94/cf/dj.ebrlfyre.jpg/600x600bb.jpg",
-   "score": 1.275,
+   "score": 1.267,
    "genres": [
     "electronic"
    ],
@@ -6962,27 +6884,6 @@
    "listeners": null
   },
   {
-   "id": "linguaespuriaep|amuletoapotropaico",
-   "type": "album",
-   "title": "Língua Espúria - EP",
-   "artist": "Amuleto Apotropaico",
-   "year": "2026",
-   "appleMusicID": "6803467237",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/74/fa/0d/74fa0d78-5306-81eb-a17f-a05af3e2d505/8718723328371.jpg/600x600bb.jpg",
-   "score": 1.26,
-   "genres": [
-    "electronic"
-   ],
-   "mentions": [
-    {
-     "source": "igloo",
-     "url": "https://igloomag.com/reviews/amuleto-apotropaico-lingua-espuria-perf",
-     "date": "2026-12-27T23:35:45Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "catedralgotica|niagara",
    "type": "album",
    "title": "Catedral Gótica",
@@ -6990,7 +6891,7 @@
    "year": "2026",
    "appleMusicID": "6818250383",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/86/da/20/86da20e6-9ac0-ea2d-85ea-b20c2b050f5c/885288733297.jpg/600x600bb.jpg",
-   "score": 1.258,
+   "score": 1.254,
    "genres": [
     "electronic"
    ],
@@ -7014,6 +6915,27 @@
    "listeners": null
   },
   {
+   "id": "linguaespuriaep|amuletoapotropaico",
+   "type": "album",
+   "title": "Língua Espúria - EP",
+   "artist": "Amuleto Apotropaico",
+   "year": "2026",
+   "appleMusicID": "6803467237",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/74/fa/0d/74fa0d78-5306-81eb-a17f-a05af3e2d505/8718723328371.jpg/600x600bb.jpg",
+   "score": 1.252,
+   "genres": [
+    "electronic"
+   ],
+   "mentions": [
+    {
+     "source": "igloo",
+     "url": "https://igloomag.com/reviews/amuleto-apotropaico-lingua-espuria-perf",
+     "date": "2026-12-27T23:35:45Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "floodlightexchange|prospectorsound",
    "type": "album",
    "title": "Floodlight Exchange",
@@ -7021,7 +6943,7 @@
    "year": "2026",
    "appleMusicID": "6818449052",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d7/a9/bf/d7a9bff0-3423-4244-b32c-7f58ef5b1c10/677603034055.png/600x600bb.jpg",
-   "score": 1.257,
+   "score": 1.249,
    "genres": [
     "ambient"
    ],
@@ -7042,7 +6964,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.256,
+   "score": 1.248,
    "genres": [
     "electronic"
    ],
@@ -7063,7 +6985,7 @@
    "year": "2026",
    "appleMusicID": "6836010950",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/ed/0e/3eed0e1d-d314-e0c9-3c0d-5c26c2b6faff/artwork.jpg/600x600bb.jpg",
-   "score": 1.254,
+   "score": 1.246,
    "genres": [
     "hiphop"
    ],
@@ -7084,7 +7006,7 @@
    "year": "2026",
    "appleMusicID": "1895146844",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/da/ef/24/daef241b-3b80-211c-0af8-00e42367f5af/820233103336.jpg/600x600bb.jpg",
-   "score": 1.253,
+   "score": 1.245,
    "genres": [
     "jazz"
    ],
@@ -7105,7 +7027,7 @@
    "year": "2026",
    "appleMusicID": "6807046282",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/91/74/6991748d-8374-802a-6feb-af1ca26ce56e/820233568708.jpg/600x600bb.jpg",
-   "score": 1.227,
+   "score": 1.223,
    "genres": [
     "metal"
    ],
@@ -7136,7 +7058,7 @@
    "year": "2026",
    "appleMusicID": "6842487555",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/e7/73/ffe7731a-7f07-2576-9989-9d9e8b7362b6/4070209022352_3000.jpg/600x600bb.jpg",
-   "score": 1.226,
+   "score": 1.218,
    "genres": [
     "electronic"
    ],
@@ -7162,7 +7084,7 @@
    "year": "2026",
    "appleMusicID": "6796478275",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7b/0a/34/7b0a34d2-b2a6-deb7-42be-d50e259c36de/195269429935.png/600x600bb.jpg",
-   "score": 1.208,
+   "score": 1.2,
    "genres": [
     "jazz"
    ],
@@ -7183,7 +7105,7 @@
    "year": "2026",
    "appleMusicID": "6839955370",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/48/b0/be48b038-4906-7092-8c0a-5c5c9d82cde0/cover.jpg/600x600bb.jpg",
-   "score": 1.195,
+   "score": 1.187,
    "genres": [
     "hiphop"
    ],
@@ -7209,7 +7131,7 @@
    "year": "2026",
    "appleMusicID": "6836268818",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3f/95/02/3f950247-915d-ef5f-db4e-b0f7e9914f47/cover.jpg/600x600bb.jpg",
-   "score": 1.192,
+   "score": 1.184,
    "genres": [
     "ambient"
    ],
@@ -7230,7 +7152,7 @@
    "year": "2026",
    "appleMusicID": "6836831704",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0f/f5/c5/0ff5c559-ef24-4bda-22e1-70e25c0b0039/764656551520_cover.jpg/600x600bb.jpg",
-   "score": 1.19,
+   "score": 1.182,
    "genres": [
     "electronic"
    ],
@@ -7251,7 +7173,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.176,
+   "score": 1.168,
    "genres": [
     "folk",
     "indie"
@@ -7273,7 +7195,7 @@
    "year": "2026",
    "appleMusicID": "6810805501",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5e/23/bd/5e23bde1-80d7-62a6-08fa-db5990d34fb5/075679557353.jpg/600x600bb.jpg",
-   "score": 1.155,
+   "score": 1.152,
    "genres": [
     "pop"
    ],
@@ -7304,7 +7226,7 @@
    "year": "2026",
    "appleMusicID": "6825544822",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/67/f6/bc/67f6bc64-3bfa-5754-152c-9dde32ec8b3f/810167876352.jpg/600x600bb.jpg",
-   "score": 1.145,
+   "score": 1.137,
    "genres": [
     "hiphop"
    ],
@@ -7330,7 +7252,7 @@
    "year": "2026",
    "appleMusicID": "6801151653",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/92/80/239280a9-85a0-ff0b-ee65-411d6cb49b2d/467.jpg/600x600bb.jpg",
-   "score": 1.126,
+   "score": 1.119,
    "genres": [
     "indie"
    ],
@@ -7351,7 +7273,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjoDpBuWwzFIH201hueEPBJHxDZlNqQOgDs1Z7Dr14505odDZTxqV3JAI4GSzP6AxOimQypyohP8pB4OPmWUQVF1-Wlvs3SYvlFJDqRj6r7dbyhJRiNN6hNLnBSBmNUPiD7Ziw-fiYC8LvHdw0YWyYP3gO7ONhFENDMTVBdWQSrUYBUlnT54PMxo7WExbLb/s72-c/axial.jpg",
-   "score": 1.126,
+   "score": 1.119,
    "genres": [
     "jazz"
    ],
@@ -7372,7 +7294,7 @@
    "year": "2026",
    "appleMusicID": "6817832049",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f9/20/d3/f920d349-35f0-a5a8-fe73-47dcf017ba6d/5065024546199.png/600x600bb.jpg",
-   "score": 1.098,
+   "score": 1.091,
    "genres": [
     "jazz"
    ],
@@ -7393,7 +7315,7 @@
    "year": "2026",
    "appleMusicID": "6814874551",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c6/56/ab/c656ab60-4e6b-8b8d-8975-7bcefdd9a952/5414166697168.png/600x600bb.jpg",
-   "score": 1.089,
+   "score": 1.086,
    "genres": [
     "electronic"
    ],
@@ -7424,7 +7346,7 @@
    "year": "2026",
    "appleMusicID": "6834444208",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/90/6c/8f906ce8-b326-171e-b750-7dddff310e0f/artwork.jpg/600x600bb.jpg",
-   "score": 1.075,
+   "score": 1.068,
    "genres": [
     "rnb"
    ],
@@ -7445,7 +7367,7 @@
    "year": "2026",
    "appleMusicID": "6842305674",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6e/be/cb/6ebecb46-030d-349a-4521-b33aa790caed/711209897529.png/600x600bb.jpg",
-   "score": 1.075,
+   "score": 1.068,
    "genres": [
     "rnb"
    ],
@@ -7466,7 +7388,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.072,
+   "score": 1.065,
    "genres": [
     "electronic"
    ],
@@ -7487,7 +7409,7 @@
    "year": "2026",
    "appleMusicID": "6815502569",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f0/7c/49/f07c49e4-a518-cdd3-019f-a76ebb264d5d/5050580882799.png/600x600bb.jpg",
-   "score": 1.06,
+   "score": 1.053,
    "genres": [
     "electronic"
    ],
@@ -7513,7 +7435,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.056,
+   "score": 1.049,
    "genres": [
     "jazz"
    ],
@@ -7534,7 +7456,7 @@
    "year": "2026",
    "appleMusicID": "6822497114",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6f/11/cf/6f11cff3-43b6-5bb0-1eae-32a8e2b15d68/885000672033.png/600x600bb.jpg",
-   "score": 1.053,
+   "score": 1.046,
    "genres": [
     "jazz"
    ],
@@ -7555,7 +7477,7 @@
    "year": "2026",
    "appleMusicID": "6801569468",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5a/2a/2f/5a2a2f98-77a4-ea76-3005-b648679b534d/642623802120_cover.jpg/600x600bb.jpg",
-   "score": 1.051,
+   "score": 1.044,
    "genres": [
     "jazz"
    ],
@@ -7576,7 +7498,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.049,
+   "score": 1.042,
    "genres": [
     "hiphop"
    ],
@@ -7597,7 +7519,7 @@
    "year": "2026",
    "appleMusicID": "6848341709",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/09/3b/56093b88-999e-693e-e3d9-cc9e8a78f74a/199316898651_cover.jpg/600x600bb.jpg",
-   "score": 1.049,
+   "score": 1.042,
    "genres": [
     "hiphop"
    ],
@@ -7611,6 +7533,37 @@
    "listeners": null
   },
   {
+   "id": "recentpast|hayden",
+   "type": "album",
+   "title": "The Recent Past",
+   "artist": "Hayden",
+   "year": "2026",
+   "appleMusicID": "6793287239",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bc/31/61/bc31612c-8ec9-0f96-648f-c81eda4ca14f/128891.jpg/600x600bb.jpg",
+   "score": 1.03,
+   "genres": [
+    "folk"
+   ],
+   "mentions": [
+    {
+     "source": "at-the-barrier",
+     "url": "https://atthebarrier.com/2026/11/21/hayden-the-recent-past-album-review/",
+     "date": "2026-11-21T15:39:51Z"
+    },
+    {
+     "source": "spill",
+     "url": "https://spillmagazine.com/spill-album-review-hayden-the-recent-past/",
+     "date": "2026-11-06T05:08:44Z"
+    },
+    {
+     "source": "god-is-in-the-tv",
+     "url": "https://www.godisinthetvzine.co.uk/2026/11/13/hayden-the-recent-past-hardwood-records/",
+     "date": "2026-11-13T09:02:11Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "daybefore|djday",
    "type": "album",
    "title": "The Day Before (Deluxe Edition)",
@@ -7618,7 +7571,7 @@
    "year": "2007",
    "appleMusicID": "1162904397",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/67/ed/d7/67edd75d-1d8b-0014-bb54-ff557adb4d0b/859718432227_cover.jpg/600x600bb.jpg",
-   "score": 1.036,
+   "score": 1.029,
    "genres": [
     "electronic"
    ],
@@ -7639,7 +7592,7 @@
    "year": "2026",
    "appleMusicID": "6824529165",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2d/b5/77/2db577ff-783f-909c-3dd0-cf0028e64719/3770041373179.jpg/600x600bb.jpg",
-   "score": 1.013,
+   "score": 1.006,
    "genres": [
     "metal"
    ],
@@ -7653,6 +7606,49 @@
    "listeners": null
   },
   {
+   "id": "cantsayno|dearboys",
+   "type": "album",
+   "title": "Can’t Say No",
+   "artist": "The Dear Boys",
+   "year": null,
+   "appleMusicID": null,
+   "artworkURL": null,
+   "score": 0.997,
+   "genres": [
+    "punk",
+    "rock"
+   ],
+   "mentions": [
+    {
+     "source": "louder-than-war",
+     "url": "https://louderthanwar.com/the-dear-boys-cant-say-no-album-review/",
+     "date": "2026-12-30T13:13:15Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
+   "id": "aflowertowater|playgrounded",
+   "type": "album",
+   "title": "A Flower To Water",
+   "artist": "Playgrounded",
+   "year": "2026",
+   "appleMusicID": "1885611788",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7e/2c/69/7e2c69d4-6fe4-a27b-ff97-34a1a803c903/820200334756.jpg/600x600bb.jpg",
+   "score": 0.996,
+   "genres": [
+    "metal"
+   ],
+   "mentions": [
+    {
+     "source": "echoes-and-dust",
+     "url": "https://echoesanddust.com/2026/12/playgrounded-a-flower-to-water/",
+     "date": "2026-12-30T12:50:09Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "closetohome|billlauranceandmichaelleague",
    "type": "album",
    "title": "Close to Home",
@@ -7660,7 +7656,7 @@
    "year": "2026",
    "appleMusicID": "6795964175",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7b/f0/29/7bf029df-7e2d-87b0-dcdd-5b7d018f6941/cover.jpg/600x600bb.jpg",
-   "score": 1.001,
+   "score": 0.994,
    "genres": [
     "jazz"
    ],
@@ -7681,7 +7677,7 @@
    "year": "2026",
    "appleMusicID": "6808849195",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/91/3b/ff913bef-436c-2408-2ff7-79437b21796f/26UMGIM85240.rgb.jpg/600x600bb.jpg",
-   "score": 0.989,
+   "score": 0.982,
    "genres": [
     "jazz"
    ],
@@ -7707,7 +7703,7 @@
    "year": "2026",
    "appleMusicID": "6844186196",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/d8/60/a9d86082-219a-dd5f-59e1-28eff1b14273/823375647287_Cover.jpg/600x600bb.jpg",
-   "score": 0.979,
+   "score": 0.972,
    "genres": [
     "hiphop"
    ],
@@ -7728,7 +7724,7 @@
    "year": "2026",
    "appleMusicID": "6844711522",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/99/50/51/995051ec-9fe7-bf88-3d1a-54f34dc20284/713400171934.png/600x600bb.jpg",
-   "score": 0.965,
+   "score": 0.958,
    "genres": [
     "rock"
    ],
@@ -7754,7 +7750,7 @@
    "year": "2026",
    "appleMusicID": "6826405056",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b8/b0/56/b8b0569c-3853-3750-e9d3-45bb5b8ad4ac/199316834338_cover.jpg/600x600bb.jpg",
-   "score": 0.957,
+   "score": 0.951,
    "genres": [
     "hiphop"
    ],
@@ -7780,7 +7776,7 @@
    "year": "2026",
    "appleMusicID": "6792875831",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3b/11/5c/3b115cb1-c1f5-0a55-10a6-1776cb2e5604/128817.jpg/600x600bb.jpg",
-   "score": 0.94,
+   "score": 0.934,
    "genres": [
     "folk"
    ],
@@ -7806,7 +7802,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.934,
+   "score": 0.928,
    "genres": [
     "country",
     "folk"
@@ -7828,7 +7824,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.932,
+   "score": 0.926,
    "genres": [
     "country",
     "folk"
@@ -7850,7 +7846,7 @@
    "year": "2026",
    "appleMusicID": "6810788810",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e5/09/8a/e5098af7-39e1-458e-a924-4840e4c8c203/00880882712853_Cover.jpg/600x600bb.jpg",
-   "score": 0.929,
+   "score": 0.923,
    "genres": [
     "indie"
    ],
@@ -7876,7 +7872,7 @@
    "year": "2026",
    "appleMusicID": "1893076973",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fc/d0/d3/fcd0d312-b95a-be92-f25c-22be51e03129/820200919236.jpg/600x600bb.jpg",
-   "score": 0.925,
+   "score": 0.919,
    "genres": [
     "folk"
    ],
@@ -7897,7 +7893,7 @@
    "year": "2026",
    "appleMusicID": "6810403230",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/16/0c/1e/160c1ed2-4302-e8df-1d41-68a7224b0b51/822603024715.jpg/600x600bb.jpg",
-   "score": 0.924,
+   "score": 0.918,
    "genres": [
     "folk"
    ],
@@ -7918,7 +7914,7 @@
    "year": "2027",
    "appleMusicID": "6781375217",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/26/a6/e9/26a6e90c-ff0d-a5c4-fb71-4fc17867d227/820233649612.jpg/600x600bb.jpg",
-   "score": 0.92,
+   "score": 0.914,
    "genres": [
     "folk"
    ],
@@ -7939,7 +7935,7 @@
    "year": "2026",
    "appleMusicID": "6813581923",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/32/a2/e4/32a2e409-2867-172b-e037-3ed6a1ae5f9d/808713011623_cover.jpg/600x600bb.jpg",
-   "score": 0.915,
+   "score": 0.909,
    "genres": [
     "jazz"
    ],
@@ -7960,7 +7956,7 @@
    "year": "2026",
    "appleMusicID": "6796236881",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/2d/3a/ee2d3af2-4bcb-5190-7892-9bc76a2cbb8a/cover.jpg/600x600bb.jpg",
-   "score": 0.912,
+   "score": 0.906,
    "genres": [
     "metal"
    ],
@@ -7986,7 +7982,7 @@
    "year": "2026",
    "appleMusicID": "6827871034",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d0/f0/cf/d0f0cfd1-3af4-09f1-26dd-772cab2f4f10/8718723333177.jpg/600x600bb.jpg",
-   "score": 0.909,
+   "score": 0.906,
    "genres": [
     "electronic"
    ],
@@ -8017,7 +8013,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.899,
+   "score": 0.893,
    "genres": [
     "hiphop"
    ],
@@ -8038,7 +8034,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.898,
+   "score": 0.892,
    "genres": [
     "hiphop"
    ],
@@ -8059,7 +8055,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.889,
+   "score": 0.883,
    "genres": [
     "indie"
    ],
@@ -8080,7 +8076,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.869,
+   "score": 0.864,
    "genres": [
     "country",
     "folk"
@@ -8095,27 +8091,6 @@
    "listeners": null
   },
   {
-   "id": "walkinginthespirit|josephallredkelbyclark",
-   "type": "album",
-   "title": "Walking in the Spirit",
-   "artist": "Joseph Allred & Kelby Clark",
-   "year": null,
-   "appleMusicID": null,
-   "artworkURL": null,
-   "score": 0.866,
-   "genres": [
-    "folk"
-   ],
-   "mentions": [
-    {
-     "source": "klof",
-     "url": "https://klofmag.com/2026/12/joseph-allred-kelby-clark-walking-in-the-spirit/",
-     "date": "2026-12-18T09:54:51Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "dingdangdongandallfromthose|barrygreentrio",
    "type": "album",
    "title": "Ding Dang Dong’ and ‘All From Those",
@@ -8123,7 +8098,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.866,
+   "score": 0.861,
    "genres": [
     "jazz"
    ],
@@ -8137,22 +8112,22 @@
    "listeners": null
   },
   {
-   "id": "greatest30yearsonearth|nightwish",
+   "id": "walkinginthespirit|josephallredkelbyclark",
    "type": "album",
-   "title": "The Greatest 30 Years On Earth (Live)",
-   "artist": "Nightwish",
-   "year": "2026",
-   "appleMusicID": "6800270959",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/50/ed/f550ede6-d961-71b8-c361-73ff2cc01556/cover.jpg/600x600bb.jpg",
-   "score": 0.864,
+   "title": "Walking in the Spirit",
+   "artist": "Joseph Allred & Kelby Clark",
+   "year": null,
+   "appleMusicID": null,
+   "artworkURL": null,
+   "score": 0.86,
    "genres": [
-    "metal"
+    "folk"
    ],
    "mentions": [
     {
-     "source": "at-the-barrier",
-     "url": "https://atthebarrier.com/2026/12/22/nightwish-the-greatest-30-years-on-earth-album-review/",
-     "date": "2026-12-22T12:54:00Z"
+     "source": "klof",
+     "url": "https://klofmag.com/2026/12/joseph-allred-kelby-clark-walking-in-the-spirit/",
+     "date": "2026-12-18T09:54:51Z"
     }
    ],
    "listeners": null
@@ -8165,7 +8140,7 @@
    "year": "2026",
    "appleMusicID": "6775225529",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/04/53/0504536b-b64a-ad95-708e-3b0a96bd5d22/127620.jpg/600x600bb.jpg",
-   "score": 0.864,
+   "score": 0.859,
    "genres": [
     "rnb"
    ],
@@ -8186,7 +8161,7 @@
    "year": "2026",
    "appleMusicID": "6824702061",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/03/09/82/03098235-6e78-8f43-5b05-35ec9bd53fbf/859749101017_cover.jpg/600x600bb.jpg",
-   "score": 0.864,
+   "score": 0.859,
    "genres": [
     "rock"
    ],
@@ -8200,6 +8175,48 @@
    "listeners": null
   },
   {
+   "id": "greatest30yearsonearth|nightwish",
+   "type": "album",
+   "title": "The Greatest 30 Years On Earth (Live)",
+   "artist": "Nightwish",
+   "year": "2026",
+   "appleMusicID": "6800270959",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/50/ed/f550ede6-d961-71b8-c361-73ff2cc01556/cover.jpg/600x600bb.jpg",
+   "score": 0.858,
+   "genres": [
+    "metal"
+   ],
+   "mentions": [
+    {
+     "source": "at-the-barrier",
+     "url": "https://atthebarrier.com/2026/12/22/nightwish-the-greatest-30-years-on-earth-album-review/",
+     "date": "2026-12-22T12:54:00Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
+   "id": "avonmoredub|mikedorane",
+   "type": "album",
+   "title": "Avonmore Dub",
+   "artist": "Mike Dorane",
+   "year": null,
+   "appleMusicID": null,
+   "artworkURL": null,
+   "score": 0.858,
+   "genres": [
+    "electronic"
+   ],
+   "mentions": [
+    {
+     "source": "hard-wax",
+     "url": "https://hardwax.com/90020/mike-dorane/avonmore-dub/",
+     "date": "2026-12-28T09:00:00Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "inastralmood|pekkalainetheenchanted",
    "type": "album",
    "title": "In Astral Mood",
@@ -8207,7 +8224,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.862,
+   "score": 0.856,
    "genres": [
     "metal"
    ],
@@ -8228,7 +8245,7 @@
    "year": "2026",
    "appleMusicID": "6842492503",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/30/0a/a5/300aa58d-9f70-59cf-e753-5267024d24f7/cover.jpg/600x600bb.jpg",
-   "score": 0.862,
+   "score": 0.856,
    "genres": [
     "hiphop"
    ],
@@ -8249,7 +8266,7 @@
    "year": "2026",
    "appleMusicID": "6841120277",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7d/53/7d/7d537d5c-007f-c4fe-4c1d-4600650511fc/artwork.jpg/600x600bb.jpg",
-   "score": 0.862,
+   "score": 0.856,
    "genres": [
     "hiphop"
    ],
@@ -8270,7 +8287,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.862,
+   "score": 0.856,
    "genres": [
     "hiphop"
    ],
@@ -8291,7 +8308,7 @@
    "year": "2026",
    "appleMusicID": "6847279306",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a7/6f/67/a76f6790-dfef-033e-821e-f7293f8f7676/823375656777_Cover.jpg/600x600bb.jpg",
-   "score": 0.862,
+   "score": 0.856,
    "genres": [
     "hiphop"
    ],
@@ -8312,7 +8329,7 @@
    "year": "2026",
    "appleMusicID": "6832397768",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e6/8a/92/e68a92b7-cc10-1b98-ca92-b7fc6af64d40/859750675767_cover.jpg/600x600bb.jpg",
-   "score": 0.862,
+   "score": 0.856,
    "genres": [
     "hiphop"
    ],
@@ -8333,7 +8350,7 @@
    "year": "2026",
    "appleMusicID": "6815749448",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/86/aa/3c/86aa3cef-ac10-3ff2-6b15-2cd05a66aa46/885000607134.png/600x600bb.jpg",
-   "score": 0.858,
+   "score": 0.852,
    "genres": [
     "folk"
    ],
@@ -8354,7 +8371,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEixRvKkShiCIjjk607GDwtFsYXOK17ldhyR6rsj730HPu8Dt6ok7chOlKEjWyF49FvcQ1q8kQTSbzRfz8PQCFnE_o6gkedqfQQMz7luflU4LCODeGaYNpzHlHLmdhpXWnd_N50_5TG9TwnFTBOP9Ow9LAeLtH8a7-JHMop809LKikHDvGaH3NjDdMYmgRxC/s72-c/neworbit.jpg",
-   "score": 0.853,
+   "score": 0.848,
    "genres": [
     "jazz"
    ],
@@ -8375,7 +8392,7 @@
    "year": "2026",
    "appleMusicID": "6789627970",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/f9/40/79f9408f-0954-9da2-96eb-1b2432203347/820233948364.jpg/600x600bb.jpg",
-   "score": 0.846,
+   "score": 0.844,
    "genres": [
     "electronic"
    ],
@@ -8401,7 +8418,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.841,
+   "score": 0.836,
    "genres": [
     "ambient"
    ],
@@ -8422,7 +8439,7 @@
    "year": "2026",
    "appleMusicID": "6809936545",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/de/9f/f5/de9ff595-ff1c-e4ab-e5ca-09e43f57386c/5059449450919.png/600x600bb.jpg",
-   "score": 0.835,
+   "score": 0.832,
    "genres": [
     "rock"
    ],
@@ -8453,7 +8470,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.833,
+   "score": 0.827,
    "genres": [
     "hiphop"
    ],
@@ -8474,7 +8491,7 @@
    "year": "2021",
    "appleMusicID": "1568789264",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/08/8c/e3/088ce310-21ba-0b21-2420-528f29b7a505/192650974487_cover.jpg/600x600bb.jpg",
-   "score": 0.833,
+   "score": 0.827,
    "genres": [
     "rock"
    ],
@@ -8495,7 +8512,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.833,
+   "score": 0.827,
    "genres": [
     "hiphop"
    ],
@@ -8516,7 +8533,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.831,
+   "score": 0.826,
    "genres": [
     "jazz"
    ],
@@ -8537,7 +8554,7 @@
    "year": "2026",
    "appleMusicID": "6838550083",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/01/e6/6101e613-9b85-5614-db03-c7da8109b41a/711209759087-copy-4d468d07.png/600x600bb.jpg",
-   "score": 0.824,
+   "score": 0.819,
    "genres": [
     "hiphop"
    ],
@@ -8558,7 +8575,7 @@
    "year": "2026",
    "appleMusicID": "6831728512",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f4/24/24/f42424b6-eaba-fb3f-9902-5874608b84f4/708208566150_cover.jpg/600x600bb.jpg",
-   "score": 0.824,
+   "score": 0.819,
    "genres": [
     "hiphop"
    ],
@@ -8579,7 +8596,7 @@
    "year": "2026",
    "appleMusicID": "6848496869",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e6/3c/b2/e63cb2e1-60d4-79fa-942f-6981810fdbd1/cover_4062851391825.jpg/600x600bb.jpg",
-   "score": 0.824,
+   "score": 0.819,
    "genres": [
     "hiphop"
    ],
@@ -8600,7 +8617,7 @@
    "year": "2026",
    "appleMusicID": "6825997914",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/97/68/7a/97687a51-0a2d-8647-5d74-67621e322b3e/199316791532_cover.jpg/600x600bb.jpg",
-   "score": 0.815,
+   "score": 0.81,
    "genres": [
     "hiphop"
    ],
@@ -8621,7 +8638,7 @@
    "year": "2026",
    "appleMusicID": "6810811735",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f8/0c/92/f80c929d-58eb-e180-ec1e-0eb43a8869aa/885288555714.jpg/600x600bb.jpg",
-   "score": 0.805,
+   "score": 0.8,
    "genres": [
     "folk"
    ],
@@ -8642,7 +8659,7 @@
    "year": "2026",
    "appleMusicID": "6795244022",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/01/cb/c0/01cbc077-e9fb-125a-f9f9-9e5d17f1d8c1/67805.jpg/600x600bb.jpg",
-   "score": 0.801,
+   "score": 0.795,
    "genres": [
     "folk"
    ],
@@ -8663,7 +8680,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.796,
+   "score": 0.791,
    "genres": [
     "indie"
    ],
@@ -8684,7 +8701,7 @@
    "year": "2026",
    "appleMusicID": "6828148781",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bd/80/72/bd807226-9bc8-f033-30e1-2cc9bd190b49/artwork.jpg/600x600bb.jpg",
-   "score": 0.787,
+   "score": 0.782,
    "genres": [
     "country"
    ],
@@ -8710,7 +8727,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.785,
+   "score": 0.78,
    "genres": [
     "ambient"
    ],
@@ -8731,7 +8748,7 @@
    "year": "2026",
    "appleMusicID": "6830214766",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ca/ff/04/caff0403-f2c8-9a14-6cc5-b20effc6a931/8447845486668.jpg/600x600bb.jpg",
-   "score": 0.782,
+   "score": 0.777,
    "genres": [
     "metal"
    ],
@@ -8757,7 +8774,7 @@
    "year": "2026",
    "appleMusicID": "6835577018",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c5/17/5a/c5175a71-d767-e235-ca01-c1f1de476b24/131113.jpg/600x600bb.jpg",
-   "score": 0.778,
+   "score": 0.773,
    "genres": [
     "indie"
    ],
@@ -8778,7 +8795,7 @@
    "year": "2026",
    "appleMusicID": "6822230768",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fd/94/3b/fd943b68-f6ab-ceb5-a9cc-0025dff42044/cover.jpg/600x600bb.jpg",
-   "score": 0.725,
+   "score": 0.72,
    "genres": [
     "folk"
    ],
@@ -8799,7 +8816,7 @@
    "year": "2026",
    "appleMusicID": "6841627390",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/1d/27/e01d2771-dd80-3732-a050-c04210dfc74a/7333613236874.jpg/600x600bb.jpg",
-   "score": 0.721,
+   "score": 0.717,
    "genres": [
     "ambient"
    ],
@@ -8820,7 +8837,7 @@
    "year": "2026",
    "appleMusicID": "1886158441",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b8/83/a8/b883a845-ea91-0e21-62ed-5986dbf32b2f/615678244566.jpg/600x600bb.jpg",
-   "score": 0.716,
+   "score": 0.711,
    "genres": [
     "country"
    ],
@@ -8841,7 +8858,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.707,
+   "score": 0.702,
    "genres": [
     "rnb",
     "hiphop"
@@ -8863,7 +8880,7 @@
    "year": "2026",
    "appleMusicID": "6785816205",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c1/28/b7/c128b715-eacb-1921-0fa9-218c2c765a36/21770.jpg/600x600bb.jpg",
-   "score": 0.703,
+   "score": 0.699,
    "genres": [
     "rock"
    ],
@@ -8889,7 +8906,7 @@
    "year": "2026",
    "appleMusicID": "6814628273",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/88/2a/8f/882a8fad-b15b-e666-ccc5-517d436b00e6/68995.jpg/600x600bb.jpg",
-   "score": 0.693,
+   "score": 0.689,
    "genres": [
     "indie"
    ],
@@ -8910,7 +8927,7 @@
    "year": "2026",
    "appleMusicID": "6843990053",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/2f/c4/822fc4e4-4e5a-4250-39e0-7cf9f72f2d32/17593.jpg/600x600bb.jpg",
-   "score": 0.677,
+   "score": 0.672,
    "genres": [
     "rock"
    ],
@@ -8936,7 +8953,7 @@
    "year": "2026",
    "appleMusicID": "6837298583",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e5/0c/86/e50c860c-d404-7b31-d0c6-d35477061794/769152442358.jpg/600x600bb.jpg",
-   "score": 0.674,
+   "score": 0.67,
    "genres": [
     "indie"
    ],
@@ -8957,7 +8974,7 @@
    "year": "2026",
    "appleMusicID": "6800857734",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/62/21/22622116-7f11-6a11-0a03-7d5b9f82d130/885000193002.png/600x600bb.jpg",
-   "score": 0.673,
+   "score": 0.669,
    "genres": [
     "ambient"
    ],
@@ -8978,7 +8995,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.669,
+   "score": 0.665,
    "genres": [
     "folk",
     "indie"
@@ -9000,7 +9017,7 @@
    "year": "2026",
    "appleMusicID": "1893346695",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5e/a7/4f/5ea74f7f-f960-d981-d74e-fe8e339d3a03/859736114549_cover.jpg/600x600bb.jpg",
-   "score": 0.665,
+   "score": 0.661,
    "genres": [
     "country"
    ],
@@ -9021,7 +9038,7 @@
    "year": "2026",
    "appleMusicID": "6843049810",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5e/42/f9/5e42f9fa-0952-4e95-5ddd-b8cdfc62b45a/859752736237_cover.jpg/600x600bb.jpg",
-   "score": 0.662,
+   "score": 0.658,
    "genres": [
     "hiphop"
    ],
@@ -9042,7 +9059,7 @@
    "year": "2026",
    "appleMusicID": "6830889041",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/df/55/17/df551789-7d5e-3b62-d852-49740d70d82d/823375580355_Cover.jpg/600x600bb.jpg",
-   "score": 0.661,
+   "score": 0.657,
    "genres": [
     "country"
    ],
@@ -9063,7 +9080,7 @@
    "year": "2025",
    "appleMusicID": "1834764892",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/87/82/6387828e-46b1-8179-3933-1b0c7cdc5d1c/199800471476.jpg/600x600bb.jpg",
-   "score": 0.661,
+   "score": 0.657,
    "genres": [
     "folk"
    ],
@@ -9084,7 +9101,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.66,
+   "score": 0.656,
    "genres": [
     "country",
     "folk"
@@ -9106,7 +9123,7 @@
    "year": "2026",
    "appleMusicID": "6793254864",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/af/7b/96/af7b9663-eb47-34bd-cdb7-d89a878fd743/67715.jpg/600x600bb.jpg",
-   "score": 0.66,
+   "score": 0.656,
    "genres": [
     "country"
    ],
@@ -9127,7 +9144,7 @@
    "year": "2026",
    "appleMusicID": "6828368990",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0f/da/9d/0fda9d7b-3cb9-82ef-f787-dfe4d0a247db/885288641264.jpg/600x600bb.jpg",
-   "score": 0.653,
+   "score": 0.649,
    "genres": [
     "rock"
    ],
@@ -9148,7 +9165,7 @@
    "year": "2026",
    "appleMusicID": "6817145300",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/51/6d/83516d5f-f327-0c78-017c-0d8d4e00098f/artwork.jpg/600x600bb.jpg",
-   "score": 0.65,
+   "score": 0.646,
    "genres": [
     "indie"
    ],
@@ -9169,7 +9186,7 @@
    "year": "2026",
    "appleMusicID": "6811971881",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/52/40/2352407b-f202-0fd7-acd5-76301dbd690b/612789666959.jpg/600x600bb.jpg",
-   "score": 0.641,
+   "score": 0.637,
    "genres": [
     "metal"
    ],
@@ -9195,7 +9212,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.625,
+   "score": 0.621,
    "genres": [
     "classical"
    ],
@@ -9216,7 +9233,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.625,
+   "score": 0.621,
    "genres": [
     "classical"
    ],
@@ -9237,7 +9254,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.625,
+   "score": 0.621,
    "genres": [
     "classical"
    ],
@@ -9258,7 +9275,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.625,
+   "score": 0.621,
    "genres": [
     "classical"
    ],
@@ -9279,7 +9296,7 @@
    "year": "2026",
    "appleMusicID": "6805555953",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5f/59/5c/5f595cff-9134-ee79-a048-bca7e04ac3f7/26UM1IM08241.rgb.jpg/600x600bb.jpg",
-   "score": 0.625,
+   "score": 0.621,
    "genres": [
     "metal"
    ],
@@ -9300,7 +9317,7 @@
    "year": "2026",
    "appleMusicID": "6813660013",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/77/e1/c4/77e1c48a-bb8a-2b2c-fb2a-c5d9fb1715fd/129960.jpg/600x600bb.jpg",
-   "score": 0.616,
+   "score": 0.612,
    "genres": [
     "country"
    ],
@@ -9321,7 +9338,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.614,
+   "score": 0.61,
    "genres": [
     "country",
     "folk"
@@ -9343,7 +9360,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.612,
+   "score": 0.608,
    "genres": [
     "country",
     "folk"
@@ -9365,7 +9382,7 @@
    "year": "2026",
    "appleMusicID": "6831349112",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/2e/ef/182eef94-eea6-af68-46a2-78ecf6358c6f/cover.jpg/600x600bb.jpg",
-   "score": 0.612,
+   "score": 0.608,
    "genres": [
     "indie"
    ],
@@ -9386,7 +9403,7 @@
    "year": "2026",
    "appleMusicID": "6821085505",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/38/10/03/38100396-c614-c404-be7b-9573937c3fb7/199890255628_cover.jpg/600x600bb.jpg",
-   "score": 0.612,
+   "score": 0.608,
    "genres": [
     "metal"
    ],
@@ -9407,7 +9424,7 @@
    "year": "2026",
    "appleMusicID": "6804592388",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/54/8a/de/548ade1e-d291-4104-d0dd-292a5b51fca1/2975.jpg/600x600bb.jpg",
-   "score": 0.588,
+   "score": 0.584,
    "genres": [
     "electronic"
    ],
@@ -9433,7 +9450,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.584,
+   "score": 0.58,
    "genres": [
     "classical"
    ],
@@ -9454,7 +9471,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.584,
+   "score": 0.58,
    "genres": [
     "classical"
    ],
@@ -9475,7 +9492,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.584,
+   "score": 0.58,
    "genres": [
     "classical"
    ],
@@ -9496,7 +9513,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.584,
+   "score": 0.58,
    "genres": [
     "classical"
    ],
@@ -9517,7 +9534,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.577,
+   "score": 0.574,
    "genres": [
     "metal"
    ],
@@ -9538,7 +9555,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.574,
+   "score": 0.57,
    "genres": [
     "country",
     "folk"
@@ -9560,7 +9577,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.569,
+   "score": 0.566,
    "genres": [
     "punk",
     "rock"
@@ -9582,7 +9599,7 @@
    "year": "2027",
    "appleMusicID": "6831206351",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/27/71/1f/27711f9b-4744-4c7b-1ef3-237532c28fd2/70122.jpg/600x600bb.jpg",
-   "score": 0.548,
+   "score": 0.544,
    "genres": [
     "indie"
    ],
@@ -9596,27 +9613,6 @@
    "listeners": null
   },
   {
-   "id": "tinysacredgaps|sarahheneghan",
-   "type": "album",
-   "title": "Tiny Sacred Gaps",
-   "artist": "Sarah Heneghan",
-   "year": "2026",
-   "appleMusicID": "6775428713",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e4/a1/8d/e4a18d0c-5408-5a25-0802-9fe2996a7f1a/artwork.jpg/600x600bb.jpg",
-   "score": 0.539,
-   "genres": [
-    "jazz"
-   ],
-   "mentions": [
-    {
-     "source": "twisted-soul",
-     "url": "https://twistedsoulmusic.org/2026/12/11/album-sarah-heneghan-tiny-sacred-gaps/",
-     "date": "2026-12-11T13:51:01Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "sunnyiwaswrong|joepernice",
    "type": "album",
    "title": "Sunny, I Was Wrong",
@@ -9624,7 +9620,7 @@
    "year": "2026",
    "appleMusicID": "1858717504",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8b/49/e7/8b49e733-5540-961a-7d12-b207f57e6650/3381.jpg/600x600bb.jpg",
-   "score": 0.538,
+   "score": 0.535,
    "genres": [
     "indie"
    ],
@@ -9638,22 +9634,22 @@
    "listeners": null
   },
   {
-   "id": "eyespyskinwalker|juniormesa",
+   "id": "tinysacredgaps|sarahheneghan",
    "type": "album",
-   "title": "eye/spy/skinwalker",
-   "artist": "Junior Mesa",
+   "title": "Tiny Sacred Gaps",
+   "artist": "Sarah Heneghan",
    "year": "2026",
-   "appleMusicID": "6826108945",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/c6/b8/31c6b8a6-c54b-d799-25a3-ea4a17573ad0/823375556282_Cover.jpg/600x600bb.jpg",
-   "score": 0.538,
+   "appleMusicID": "6775428713",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e4/a1/8d/e4a18d0c-5408-5a25-0802-9fe2996a7f1a/artwork.jpg/600x600bb.jpg",
+   "score": 0.535,
    "genres": [
-    "indie"
+    "jazz"
    ],
    "mentions": [
     {
-     "source": "shatter-the-standards",
-     "url": "https://www.shatterthestandards.com/p/album-review-eyespyskinwalker-by",
-     "date": "2026-12-11T13:00:52Z"
+     "source": "twisted-soul",
+     "url": "https://twistedsoulmusic.org/2026/12/11/album-sarah-heneghan-tiny-sacred-gaps/",
+     "date": "2026-12-11T13:51:01Z"
     }
    ],
    "listeners": null
@@ -9666,7 +9662,7 @@
    "year": "2026",
    "appleMusicID": "6808768280",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/07/98/e7/0798e72c-6fed-984f-0d0c-9d33e3e3f3b9/68735.jpg/600x600bb.jpg",
-   "score": 0.538,
+   "score": 0.535,
    "genres": [
     "indie"
    ],
@@ -9685,6 +9681,27 @@
    "listeners": null
   },
   {
+   "id": "eyespyskinwalker|juniormesa",
+   "type": "album",
+   "title": "eye/spy/skinwalker",
+   "artist": "Junior Mesa",
+   "year": "2026",
+   "appleMusicID": "6826108945",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/c6/b8/31c6b8a6-c54b-d799-25a3-ea4a17573ad0/823375556282_Cover.jpg/600x600bb.jpg",
+   "score": 0.534,
+   "genres": [
+    "indie"
+   ],
+   "mentions": [
+    {
+     "source": "shatter-the-standards",
+     "url": "https://www.shatterthestandards.com/p/album-review-eyespyskinwalker-by",
+     "date": "2026-12-11T13:00:52Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "intoyournightmare|knife",
    "type": "album",
    "title": "Into Your Nightmare",
@@ -9692,7 +9709,7 @@
    "year": "2026",
    "appleMusicID": "6809503527",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ed/65/b1/ed65b179-fc82-dbcd-4f11-a6f96672f442/810226381070.jpg/600x600bb.jpg",
-   "score": 0.537,
+   "score": 0.533,
    "genres": [
     "metal"
    ],
@@ -9713,7 +9730,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.53,
+   "score": 0.527,
    "genres": [
     "metal"
    ],
@@ -9734,7 +9751,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.527,
+   "score": 0.523,
    "genres": [
     "rock",
     "folk"
@@ -9756,7 +9773,7 @@
    "year": "2026",
    "appleMusicID": "6812472458",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fe/86/49/fe864971-8751-a93f-bc94-1e480f907192/823375446927_Cover.jpg/600x600bb.jpg",
-   "score": 0.525,
+   "score": 0.522,
    "genres": [
     "pop"
    ],
@@ -9770,28 +9787,6 @@
    "listeners": null
   },
   {
-   "id": "umami|hanabie",
-   "type": "album",
-   "title": "Umami",
-   "artist": "Hanabie",
-   "year": null,
-   "appleMusicID": null,
-   "artworkURL": null,
-   "score": 0.525,
-   "genres": [
-    "rock",
-    "folk"
-   ],
-   "mentions": [
-    {
-     "source": "at-the-barrier",
-     "url": "https://atthebarrier.com/2026/12/15/hanabie-umami-album-review/",
-     "date": "2026-12-15T08:12:43Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "liveinlondonthecamdenpalace1984|johnmartyn",
    "type": "album",
    "title": "Live In London: The Camden Palace 1984",
@@ -9799,7 +9794,7 @@
    "year": "2026",
    "appleMusicID": "6823713303",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a1/26/0d/a1260d2c-fe55-10ad-d6fb-a848db9a548e/198830942789.jpg/600x600bb.jpg",
-   "score": 0.525,
+   "score": 0.522,
    "genres": [
     "rock"
    ],
@@ -9818,6 +9813,28 @@
    "listeners": null
   },
   {
+   "id": "umami|hanabie",
+   "type": "album",
+   "title": "Umami",
+   "artist": "Hanabie",
+   "year": null,
+   "appleMusicID": null,
+   "artworkURL": null,
+   "score": 0.521,
+   "genres": [
+    "rock",
+    "folk"
+   ],
+   "mentions": [
+    {
+     "source": "at-the-barrier",
+     "url": "https://atthebarrier.com/2026/12/15/hanabie-umami-album-review/",
+     "date": "2026-12-15T08:12:43Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "nightmareonyelmstreet|generifus",
    "type": "album",
    "title": "Nightmare on Yelm Street - Single",
@@ -9825,7 +9842,7 @@
    "year": "2026",
    "appleMusicID": "6832670649",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/a5/cb/a0a5cb28-bbda-3090-ae5e-9d7d93ac5191/708208581252_cover.jpg/600x600bb.jpg",
-   "score": 0.51,
+   "score": 0.507,
    "genres": [
     "folk"
    ],
@@ -9846,7 +9863,7 @@
    "year": "2026",
    "appleMusicID": "6834202765",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b0/13/25/b01325f8-ed2b-e311-de76-9cde3000d9a9/859750973245_cover.jpg/600x600bb.jpg",
-   "score": 0.507,
+   "score": 0.504,
    "genres": [
     "metal"
    ],
@@ -9860,27 +9877,6 @@
    "listeners": null
   },
   {
-   "id": "seasonofbloodshed|aetherrealm",
-   "type": "album",
-   "title": "Season of Bloodshed",
-   "artist": "Aether Realm",
-   "year": null,
-   "appleMusicID": null,
-   "artworkURL": null,
-   "score": 0.502,
-   "genres": [
-    "metal"
-   ],
-   "mentions": [
-    {
-     "source": "angry-metal-guy",
-     "url": "https://www.angrymetalguy.com/aether-realm-season-of-bloodshed-review/",
-     "date": "2026-12-14T17:05:14Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "makethetimebitethetongue|hemlock",
    "type": "album",
    "title": "Make the time, Bite the tongue",
@@ -9888,7 +9884,7 @@
    "year": "2026",
    "appleMusicID": "6834460994",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2c/cd/35/2ccd3501-585d-4662-ba15-a328c7619067/artwork.jpg/600x600bb.jpg",
-   "score": 0.497,
+   "score": 0.494,
    "genres": [
     "folk"
    ],
@@ -9909,7 +9905,7 @@
    "year": "2026",
    "appleMusicID": "1895837245",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/25/73/47/25734787-931f-5308-824c-6cabbec6cbb4/0767062070463.png/600x600bb.jpg",
-   "score": 0.494,
+   "score": 0.49,
    "genres": [
     "jazz"
    ],
@@ -9930,7 +9926,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.491,
+   "score": 0.488,
    "genres": [
     "indie"
    ],
@@ -9951,7 +9947,7 @@
    "year": "2026",
    "appleMusicID": "6809890544",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1b/0f/6f/1b0f6f72-03e3-8480-aa89-e4c06318ce55/cover.jpg/600x600bb.jpg",
-   "score": 0.463,
+   "score": 0.46,
    "genres": [
     "electronic"
    ],
@@ -9972,7 +9968,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.458,
+   "score": 0.455,
    "genres": [
     "indie"
    ],
@@ -9993,7 +9989,7 @@
    "year": "2026",
    "appleMusicID": "6769273489",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ed/9f/29/ed9f2960-1a52-62b5-c7a3-7f6a038f975a/artwork.jpg/600x600bb.jpg",
-   "score": 0.439,
+   "score": 0.436,
    "genres": [
     "rock"
    ],
@@ -10014,7 +10010,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.437,
+   "score": 0.434,
    "genres": [
     "rnb",
     "hiphop"
@@ -10036,7 +10032,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.434,
+   "score": 0.431,
    "genres": [
     "folk"
    ],
@@ -10057,7 +10053,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.432,
+   "score": 0.429,
    "genres": [
     "folk"
    ],
@@ -10078,7 +10074,7 @@
    "year": "2026",
    "appleMusicID": "6833186091",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e0/87/a2/e087a296-b4c5-357d-42a2-16a5295666f2/885000894763.png/600x600bb.jpg",
-   "score": 0.427,
+   "score": 0.424,
    "genres": [
     "electronic"
    ],
@@ -10099,7 +10095,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.406,
+   "score": 0.403,
    "genres": [
     "metal",
     "rock"
@@ -10121,7 +10117,7 @@
    "year": "2026",
    "appleMusicID": "6813452251",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c6/96/ac/c696ac8d-b375-94fd-37ea-aa89af998ece/cover.jpg/600x600bb.jpg",
-   "score": 0.385,
+   "score": 0.383,
    "genres": [
     "indie"
    ],
@@ -10142,7 +10138,7 @@
    "year": "2026",
    "appleMusicID": "6806452910",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f7/a5/e3/f7a5e3ca-f4b6-dc3a-a545-74eb79d1f41c/artwork.jpg/600x600bb.jpg",
-   "score": 0.38,
+   "score": 0.377,
    "genres": [
     "rock"
    ],
@@ -10163,7 +10159,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.38,
+   "score": 0.377,
    "genres": [
     "country",
     "folk"
@@ -10185,7 +10181,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.375,
+   "score": 0.372,
    "genres": [
     "classical"
    ],
@@ -10206,7 +10202,7 @@
    "year": "2026",
    "appleMusicID": "6817696867",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7e/ac/b9/7eacb9e2-e8e4-a736-8014-13e1339e8dd6/22182.jpg/600x600bb.jpg",
-   "score": 0.371,
+   "score": 0.369,
    "genres": [
     "metal"
    ],
@@ -10227,7 +10223,7 @@
    "year": "2026",
    "appleMusicID": "6830945395",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e7/30/4f/e7304ff9-cd88-d9a4-20fc-18c6b88467a3/5158.jpg/600x600bb.jpg",
-   "score": 0.348,
+   "score": 0.345,
    "genres": [
     "electronic"
    ],
@@ -10249,7 +10245,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.328,
+   "score": 0.326,
    "genres": [
     "folk"
    ],
@@ -10270,7 +10266,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.328,
+   "score": 0.326,
    "genres": [
     "rock",
     "folk"
@@ -10292,7 +10288,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.327,
+   "score": 0.325,
    "genres": [
     "rock",
     "indie"
@@ -10314,7 +10310,7 @@
    "year": "2026",
    "appleMusicID": "6793695090",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/97/b8/75/97b875d9-6c18-61b9-e07d-6223c113cb63/67747.jpg/600x600bb.jpg",
-   "score": 0.311,
+   "score": 0.309,
    "genres": [
     "indie"
    ],
@@ -10335,7 +10331,7 @@
    "year": "2026",
    "appleMusicID": "6793715300",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d0/cd/0b/d0cd0bfc-1f07-bc60-5752-7895bae663ee/823000933556.png/600x600bb.jpg",
-   "score": 0.309,
+   "score": 0.307,
    "genres": [
     "rock"
    ],
@@ -10356,7 +10352,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.309,
+   "score": 0.307,
    "genres": [
     "country",
     "folk"
@@ -10378,7 +10374,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.309,
+   "score": 0.307,
    "genres": [
     "country",
     "folk"
@@ -10400,7 +10396,7 @@
    "year": "2026",
    "appleMusicID": "6794519737",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/54/b9/ac/54b9acc3-8441-ae7a-c410-5812303e5c7b/artwork.jpg/600x600bb.jpg",
-   "score": 0.309,
+   "score": 0.307,
    "genres": [
     "folk"
    ],
@@ -10421,7 +10417,7 @@
    "year": "2026",
    "appleMusicID": "6800062941",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/33/73/ea/3373ead9-6b7f-4768-2a40-9c36d2a9480b/885288106695.jpg/600x600bb.jpg",
-   "score": 0.308,
+   "score": 0.306,
    "genres": [
     "ambient"
    ],
@@ -10442,7 +10438,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.308,
+   "score": 0.306,
    "genres": [
     "ambient"
    ],
@@ -10463,7 +10459,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.308,
+   "score": 0.306,
    "genres": [
     "ambient"
    ],
@@ -10484,7 +10480,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.308,
+   "score": 0.306,
    "genres": [
     "ambient"
    ],
@@ -10505,7 +10501,7 @@
    "year": "2026",
    "appleMusicID": "6821795867",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/96/6b/d8966b1b-cc64-1db9-8216-39ac47601291/00_Cover_Art.jpg/600x600bb.jpg",
-   "score": 0.308,
+   "score": 0.306,
    "genres": [
     "electronic"
    ],
@@ -10526,7 +10522,7 @@
    "year": "2026",
    "appleMusicID": "6836072709",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/10/11/0f/10110fe6-474d-1bbe-03f8-13362bd3bded/5050580886742.png/600x600bb.jpg",
-   "score": 0.308,
+   "score": 0.306,
    "genres": [
     "ambient"
    ],
@@ -10547,7 +10543,7 @@
    "year": "2026",
    "appleMusicID": "6814629930",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ec/3e/08/ec3e08d9-ba91-8b1f-9cf1-e62b61e5ea01/885000496578.png/600x600bb.jpg",
-   "score": 0.308,
+   "score": 0.306,
    "genres": [
     "electronic"
    ],
@@ -10568,7 +10564,7 @@
    "year": "2026",
    "appleMusicID": "6804858950",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8f/64/50/8f64504c-a9d1-7617-872b-97ae8d1686f3/885288342079.jpg/600x600bb.jpg",
-   "score": 0.308,
+   "score": 0.306,
    "genres": [
     "ambient"
    ],
@@ -10589,7 +10585,7 @@
    "year": "2026",
    "appleMusicID": "6840178230",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c1/33/7c/c1337c8a-7256-20e6-1287-35f390526e6b/cover.jpg/600x600bb.jpg",
-   "score": 0.306,
+   "score": 0.304,
    "genres": [
     "folk"
    ],
@@ -10610,7 +10606,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.305,
+   "score": 0.303,
    "genres": [
     "metal",
     "rock"
@@ -10632,7 +10628,7 @@
    "year": "1976",
    "appleMusicID": "1202376083",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/6e/92/76/6e9276ed-3524-a49e-4465-2b939d0c9d67/886445288285.jpg/600x600bb.jpg",
-   "score": 0.301,
+   "score": 0.299,
    "genres": [
     "rnb"
    ],
@@ -10646,27 +10642,6 @@
    "listeners": null
   },
   {
-   "id": "ejoy2|ejoy",
-   "type": "album",
-   "title": "EJOY 2 - EP",
-   "artist": "Ejoy",
-   "year": "2026",
-   "appleMusicID": "6797586788",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/c8/23/abc82327-17c3-c798-ca58-3b8f3023ca9a/823375351115_Cover.jpg/600x600bb.jpg",
-   "score": 0.301,
-   "genres": [
-    "pop"
-   ],
-   "mentions": [
-    {
-     "source": "at-the-barrier",
-     "url": "https://atthebarrier.com/2026/12/07/ejoy-ejoy-2-ep-review/",
-     "date": "2026-12-07T07:52:42Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "aileron|aileron",
    "type": "album",
    "title": "Aileron",
@@ -10674,7 +10649,7 @@
    "year": "2026",
    "appleMusicID": "6816286625",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9b/e7/81/9be78172-5be7-a002-a902-043302af870f/7033662050031_Cover.jpg/600x600bb.jpg",
-   "score": 0.295,
+   "score": 0.294,
    "genres": [
     "jazz"
    ],
@@ -10695,7 +10670,7 @@
    "year": "2026",
    "appleMusicID": "6795581891",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2b/59/0c/2b590ce4-6200-1b2e-5d0d-89eedb59b6d6/17062.jpg/600x600bb.jpg",
-   "score": 0.295,
+   "score": 0.293,
    "genres": [
     "electronic"
    ],
@@ -10716,7 +10691,7 @@
    "year": "2026",
    "appleMusicID": "6806211063",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/97/b4/dc/97b4dce9-b455-3ded-2a13-e1e854294d73/cover.jpg/600x600bb.jpg",
-   "score": 0.292,
+   "score": 0.29,
    "genres": [
     "jazz"
    ],
@@ -10737,7 +10712,7 @@
    "year": "2026",
    "appleMusicID": "6811209668",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/84/88/b7/8488b7f4-497b-524f-a57c-2096b817bd51/859746084009_cover.jpg/600x600bb.jpg",
-   "score": 0.291,
+   "score": 0.289,
    "genres": [
     "rnb",
     "jazz"
@@ -10759,7 +10734,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.287,
+   "score": 0.285,
    "genres": [
     "metal",
     "rock"
@@ -10781,7 +10756,7 @@
    "year": "2026",
    "appleMusicID": "6792725505",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f5/12/57/f5125701-7248-8037-a92c-0376257be124/885288016673.jpg/600x600bb.jpg",
-   "score": 0.286,
+   "score": 0.284,
    "genres": [
     "jazz"
    ],
@@ -10802,7 +10777,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.265,
+   "score": 0.263,
    "genres": [
     "global"
    ],
@@ -10823,7 +10798,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.255,
+   "score": 0.253,
    "genres": [
     "ambient"
    ],
@@ -10844,7 +10819,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.255,
+   "score": 0.253,
    "genres": [
     "punk",
     "rock"
@@ -10866,7 +10841,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.252,
+   "score": 0.251,
    "genres": [
     "metal",
     "rock"
@@ -10888,7 +10863,7 @@
    "year": "2026",
    "appleMusicID": "6800656718",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/33/d0/1c/33d01c58-e8ea-b9f1-b8a4-d448b9c62971/885288283990.jpg/600x600bb.jpg",
-   "score": 0.252,
+   "score": 0.25,
    "genres": [
     "rock"
    ],
@@ -10902,27 +10877,6 @@
    "listeners": null
   },
   {
-   "id": "bortom|hamnd",
-   "type": "album",
-   "title": "Bortom",
-   "artist": "Hämnd",
-   "year": "2026",
-   "appleMusicID": "6783307455",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/86/53/b3/8653b3b1-deb4-8f9b-59b1-dcd369b49b1b/artwork.jpg/600x600bb.jpg",
-   "score": 0.251,
-   "genres": [
-    "metal"
-   ],
-   "mentions": [
-    {
-     "source": "echoes-and-dust",
-     "url": "https://echoesanddust.com/2026/12/hamnd-bortom/",
-     "date": "2026-12-10T13:50:04Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
    "id": "amidsummernightsdreametc|felixmendelssohn",
    "type": "album",
    "title": "A Midsummer Night’s Dream etc",
@@ -10930,7 +10884,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.247,
+   "score": 0.246,
    "genres": [
     "classical"
    ],
@@ -10951,7 +10905,7 @@
    "year": "2026",
    "appleMusicID": "1883772696",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b6/e5/b4/b6e5b41a-4d68-159c-cf3b-c5fba054b181/820200510846.jpg/600x600bb.jpg",
-   "score": 0.232,
+   "score": 0.23,
    "genres": [
     "punk"
    ],
@@ -10972,7 +10926,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.221,
+   "score": 0.22,
    "genres": [
     "classical"
    ],
@@ -10993,7 +10947,7 @@
    "year": "2026",
    "appleMusicID": "6828858219",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3c/7d/58/3c7d5833-f9ae-63b8-8c09-ceccff62f2fd/cover.jpg/600x600bb.jpg",
-   "score": 0.218,
+   "score": 0.217,
    "genres": [
     "folk"
    ],
@@ -11014,7 +10968,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.2,
+   "score": 0.199,
    "genres": [
     "classical"
    ],
@@ -11035,7 +10989,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.155,
+   "score": 0.154,
    "genres": [
     "punk",
     "rock"
@@ -11057,7 +11011,7 @@
    "year": "2026",
    "appleMusicID": "6823169992",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/1a/f6/e11af636-d02f-4a75-ab57-6acff1d2f5c7/5051083243995_cover.jpg/600x600bb.jpg",
-   "score": 0.154,
+   "score": 0.153,
    "genres": [
     "indie"
    ],
@@ -11066,27 +11020,6 @@
      "source": "louder-than-war",
      "url": "https://louderthanwar.com/his-lordship-promised-land-album-review/",
      "date": "2026-12-03T11:29:00Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
-   "id": "deathvalleyhigh|zombinatheskeletones",
-   "type": "album",
-   "title": "Death Valley High",
-   "artist": "Zombina and the Skeletones",
-   "year": "2006",
-   "appleMusicID": "204010035",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music/4e/a3/09/mzi.crwnvpmz.jpg/600x600bb.jpg",
-   "score": 0.126,
-   "genres": [
-    "indie"
-   ],
-   "mentions": [
-    {
-     "source": "louder-than-war",
-     "url": "https://louderthanwar.com/zombina-the-skeletones-death-valley-high-album-review/",
-     "date": "2026-11-30T14:33:36Z"
     }
    ],
    "listeners": null
@@ -11101,7 +11034,7 @@
    "year": "2026",
    "appleMusicID": "6831307418",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/73/5c/50/735c50d6-e712-f805-40d9-d1b2e8ef832b/5180.jpg/600x600bb.jpg",
-   "score": 8.722,
+   "score": 8.694,
    "genres": [
     "indie"
    ],
@@ -11142,7 +11075,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 7.446,
+   "score": 7.397,
    "genres": [],
    "mentions": [
     {
@@ -11173,7 +11106,7 @@
    "year": "",
    "appleMusicID": "6829741404",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b4/bf/77/b4bf77ae-d842-946b-4a30-c3e5249064af/4250506853921_cover.jpg/600x600bb.jpg",
-   "score": 5.838,
+   "score": 5.819,
    "genres": [
     "rnb"
    ],
@@ -11204,7 +11137,7 @@
    "year": "",
    "appleMusicID": "6810702171",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/35/db/8b/35db8b58-65fd-48b3-2c49-493c02237473/129822.jpg/600x600bb.jpg",
-   "score": 5.832,
+   "score": 5.813,
    "genres": [
     "folk"
    ],
@@ -11235,7 +11168,7 @@
    "year": "2026",
    "appleMusicID": "6800037032",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4b/16/d7/4b16d7ca-dbe3-9598-a82e-7a5f4d21d5f1/26CRGIM55873.rgb.jpg/600x600bb.jpg",
-   "score": 5.154,
+   "score": 5.12,
    "genres": [
     "hiphop"
    ],
@@ -11274,7 +11207,7 @@
    "year": "2026",
    "appleMusicID": "6814854378",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0a/29/2b/0a292bfa-81b3-a410-ef34-e2d6eb0f17ec/5056556186021_cover.jpg/600x600bb.jpg",
-   "score": 4.719,
+   "score": 4.688,
    "genres": [
     "electronic"
    ],
@@ -11307,7 +11240,7 @@
    "year": "2026",
    "appleMusicID": "6817824051",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a2/e2/ce/a2e2ce20-2d2c-406f-f4a0-23925917be0e/5400863220761_cover.jpg/600x600bb.jpg",
-   "score": 4.339,
+   "score": 4.31,
    "genres": [
     "electronic"
    ],
@@ -11334,7 +11267,7 @@
    "year": "2026",
    "appleMusicID": "1828246474",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8a/87/68/8a8768b3-d686-dac5-25da-fca1ea373114/25UMGIM95889.rgb.jpg/600x600bb.jpg",
-   "score": 3.951,
+   "score": 3.925,
    "genres": [
     "indie"
    ],
@@ -11361,7 +11294,7 @@
    "year": "2026",
    "appleMusicID": "6816987351",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6e/04/11/6e0411c2-ed87-f5dd-cb56-32718eeb1f78/69097.jpg/600x600bb.jpg",
-   "score": 3.693,
+   "score": 3.669,
    "genres": [
     "indie"
    ],
@@ -11394,7 +11327,7 @@
    "year": "2026",
    "appleMusicID": "6773161324",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/98/ed/81/98ed8113-67e4-6b84-b54d-b35248c0e14c/823375198369_Cover.jpg/600x600bb.jpg",
-   "score": 3.446,
+   "score": 3.423,
    "genres": [
     "pop"
    ],
@@ -11427,7 +11360,7 @@
    "year": "2026",
    "appleMusicID": "6839091555",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f0/1f/50/f01f50e4-ebc8-6b2b-61e8-1912125cd4a5/075679545237.jpg/600x600bb.jpg",
-   "score": 3.269,
+   "score": 3.247,
    "genres": [
     "indie"
    ],
@@ -11455,7 +11388,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 3.175,
+   "score": 3.154,
    "genres": [],
    "mentions": [
     {
@@ -11481,7 +11414,7 @@
    "year": "2026",
    "appleMusicID": "6794962325",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/93/fc/2c/93fc2c2e-b093-e1b6-6a62-97bbe313d55d/196874633106.jpg/600x600bb.jpg",
-   "score": 3.116,
+   "score": 3.096,
    "genres": [
     "rock"
    ],
@@ -11509,7 +11442,7 @@
    "year": "2026",
    "appleMusicID": "6774613022",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/ba/bd/3ebabdb5-be5b-ed3c-b8f1-6d06147d0ef7/0840401724231.png/600x600bb.jpg",
-   "score": 3.049,
+   "score": 3.029,
    "genres": [
     "rock"
    ],
@@ -11537,7 +11470,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 3.003,
+   "score": 2.984,
    "genres": [],
    "mentions": [
     {
@@ -11563,7 +11496,7 @@
    "year": "2026",
    "appleMusicID": "6829597355",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/b1/2e/82b12e43-64f2-a4a1-e669-1c8ed397dd07/5400863222482_cover.jpg/600x600bb.jpg",
-   "score": 2.876,
+   "score": 2.857,
    "genres": [
     "pop"
    ],
@@ -11589,7 +11522,7 @@
    "year": "2026",
    "appleMusicID": "6830785492",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/82/79/56/82795677-8138-1c02-438e-1e198358f997/70061.jpg/600x600bb.jpg",
-   "score": 2.861,
+   "score": 2.852,
    "genres": [
     "indie"
    ],
@@ -11620,7 +11553,7 @@
    "year": "2026",
    "appleMusicID": "6774692715",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/16/85/b0/1685b0c1-616c-8246-a249-45eee3fb2082/887828056866.png/600x600bb.jpg",
-   "score": 2.848,
+   "score": 2.829,
    "genres": [
     "indie"
    ],
@@ -11648,7 +11581,7 @@
    "year": "2026",
    "appleMusicID": "6801629142",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/84/4f/1d/844f1d3f-00a4-9d9a-f999-b4abab01b29b/68310.jpg/600x600bb.jpg",
-   "score": 2.73,
+   "score": 2.712,
    "genres": [
     "indie"
    ],
@@ -11675,7 +11608,7 @@
    "year": "2026",
    "appleMusicID": "6835603709",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/7c/d7/407cd77c-f847-aac1-ff2a-4cd664878072/0045778812769.png/600x600bb.jpg",
-   "score": 2.708,
+   "score": 2.69,
    "genres": [
     "indie"
    ],
@@ -11708,7 +11641,7 @@
    "year": "2026",
    "appleMusicID": "6791675215",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0e/8e/82/0e8e8211-42bd-40d6-05b8-2b87f98ddd6c/075679568533.jpg/600x600bb.jpg",
-   "score": 2.648,
+   "score": 2.631,
    "genres": [
     "indie"
    ],
@@ -11735,7 +11668,7 @@
    "year": "2026",
    "appleMusicID": "1892436920",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/48/67/60/4867606c-1b5c-cd02-b6d3-cade77abd110/26UMGIM39397.rgb.jpg/600x600bb.jpg",
-   "score": 2.639,
+   "score": 2.622,
    "genres": [
     "electronic"
    ],
@@ -11762,7 +11695,7 @@
    "year": "2026",
    "appleMusicID": "6778074379",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2e/39/a5/2e39a572-8a63-b520-ae20-db1cd24fc9ba/0.jpg/600x600bb.jpg",
-   "score": 2.581,
+   "score": 2.564,
    "genres": [
     "pop"
    ],
@@ -11790,7 +11723,7 @@
    "year": "2026",
    "appleMusicID": "6820523609",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0d/7c/e3/0d7ce38a-ac57-9130-b974-962c6abdf032/9341004152946_Cover.jpg/600x600bb.jpg",
-   "score": 2.385,
+   "score": 2.369,
    "genres": [
     "indie"
    ],
@@ -11818,7 +11751,7 @@
    "year": "2026",
    "appleMusicID": "6800086821",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6e/50/d0/6e50d0ad-facf-062e-5464-3fe050bd8333/68132.jpg/600x600bb.jpg",
-   "score": 2.329,
+   "score": 2.313,
    "genres": [
     "indie"
    ],
@@ -11846,7 +11779,7 @@
    "year": "2026",
    "appleMusicID": "1888561852",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/a8/9e/7aa89e2c-ebb2-f4c4-fc20-42b17b465601/5056818808807.png/600x600bb.jpg",
-   "score": 2.272,
+   "score": 2.257,
    "genres": [
     "rnb"
    ],
@@ -11880,7 +11813,7 @@
    "year": "2026",
    "appleMusicID": "6771009691",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a3/93/40/a39340a9-676b-4099-c126-fcdd6b2f0bfe/191400094277.png/600x600bb.jpg",
-   "score": 2.248,
+   "score": 2.234,
    "genres": [
     "indie"
    ],
@@ -11907,7 +11840,7 @@
    "year": "2026",
    "appleMusicID": "6831309492",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/15/c9/72/15c972cc-fa4a-e889-dd2b-c2cf55c0d809/823375583615_Cover.jpg/600x600bb.jpg",
-   "score": 2.23,
+   "score": 2.215,
    "genres": [
     "indie"
    ],
@@ -11935,7 +11868,7 @@
    "year": "2026",
    "appleMusicID": "6833544185",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/27/4f/71274f08-f334-4965-615d-7762b95173bc/810236330877.jpg/600x600bb.jpg",
-   "score": 2.164,
+   "score": 2.15,
    "genres": [
     "indie"
    ],
@@ -11963,7 +11896,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 2.094,
+   "score": 2.08,
    "genres": [],
    "mentions": [
     {
@@ -11989,7 +11922,7 @@
    "year": "2026",
    "appleMusicID": "6791675224",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0e/8e/82/0e8e8211-42bd-40d6-05b8-2b87f98ddd6c/075679568533.jpg/600x600bb.jpg",
-   "score": 1.988,
+   "score": 1.975,
    "genres": [
     "indie"
    ],
@@ -12011,7 +11944,7 @@
    "year": "2026",
    "appleMusicID": "6832751925",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/77/d5/be/77d5bef7-df75-4303-17e8-de4251f7dfcf/1963625165877_cover.png/600x600bb.jpg",
-   "score": 1.988,
+   "score": 1.975,
    "genres": [
     "indie"
    ],
@@ -12033,7 +11966,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.987,
+   "score": 1.974,
    "genres": [],
    "mentions": [
     {
@@ -12053,7 +11986,7 @@
    "year": "2026",
    "appleMusicID": "6791639466",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d4/fc/32/d4fc323b-e47f-1c02-39e9-0e4a4efe8f39/67560.jpg/600x600bb.jpg",
-   "score": 1.986,
+   "score": 1.973,
    "genres": [
     "indie"
    ],
@@ -12075,7 +12008,7 @@
    "year": "2026",
    "appleMusicID": "6788956586",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/06/e4/45/06e445e7-9c2d-2a52-99b5-b6aa6a35a307/26UMGIM84718.rgb.jpg/600x600bb.jpg",
-   "score": 1.984,
+   "score": 1.971,
    "genres": [
     "indie"
    ],
@@ -12097,7 +12030,7 @@
    "year": "2026",
    "appleMusicID": "6802823428",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ef/b5/9d/efb59d62-cdd5-f5fc-845c-9c99a6054547/885288329674.jpg/600x600bb.jpg",
-   "score": 1.984,
+   "score": 1.971,
    "genres": [
     "electronic"
    ],
@@ -12119,7 +12052,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.966,
+   "score": 1.953,
    "genres": [],
    "mentions": [
     {
@@ -12138,7 +12071,7 @@
    "year": "2026",
    "appleMusicID": "6847219703",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0c/4b/47/0c4b4729-3509-6fd6-19c8-a4ca63638075/361d9aa5-b7a3-4139-9dab-3b9fe3a70e1a.jpg/600x600bb.jpg",
-   "score": 1.788,
+   "score": 1.776,
    "genres": [
     "rock"
    ],
@@ -12159,7 +12092,7 @@
    "year": "2026",
    "appleMusicID": "6762375233",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6b/53/d6/6b53d6fa-0cfd-4984-e8aa-ecb160a813c9/5400863209650_cover.jpg/600x600bb.jpg",
-   "score": 1.623,
+   "score": 1.612,
    "genres": [
     "indie"
    ],
@@ -12218,7 +12151,7 @@
    "year": "2026",
    "appleMusicID": "6851854563",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/60/38/54/603854e1-3bdf-dc51-7b05-c8caa855f6c7/artwork.jpg/600x600bb.jpg",
-   "score": 1.427,
+   "score": 1.418,
    "genres": [
     "global"
    ],
@@ -12227,27 +12160,6 @@
      "source": "world-a-reggae",
      "url": "https://www.worldareggae.com/releases/videoclips/addicted-pkulcha-music-video/",
      "date": "2026-12-29T18:38:26Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
-   "id": "song:strange|wooah",
-   "type": "song",
-   "title": "STRANGE",
-   "artist": "WOOAH",
-   "year": "2026",
-   "appleMusicID": "6850959161",
-   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a5/8e/9b/a58e9b0a-2b25-10a8-5335-22842da820d9/888272195774.jpg/600x600bb.jpg",
-   "score": 1.414,
-   "genres": [
-    "pop"
-   ],
-   "mentions": [
-    {
-     "source": "bias-list",
-     "url": "https://thebiaslist.com/2026/12/29/song-review-wooah-strange/",
-     "date": "2026-12-29T15:20:33Z"
     }
    ],
    "listeners": null
@@ -12271,6 +12183,27 @@
    }
   },
   {
+   "id": "song:strange|wooah",
+   "type": "song",
+   "title": "STRANGE",
+   "artist": "WOOAH",
+   "year": "2026",
+   "appleMusicID": "6850959161",
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a5/8e/9b/a58e9b0a-2b25-10a8-5335-22842da820d9/888272195774.jpg/600x600bb.jpg",
+   "score": 1.404,
+   "genres": [
+    "pop"
+   ],
+   "mentions": [
+    {
+     "source": "bias-list",
+     "url": "https://thebiaslist.com/2026/12/29/song-review-wooah-strange/",
+     "date": "2026-12-29T15:20:33Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "song:choice|bifff",
    "type": "song",
    "title": "choice",
@@ -12278,7 +12211,7 @@
    "year": "2026",
    "appleMusicID": "6836637847",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fb/26/3f/fb263f4a-7eec-23c2-eac9-14b944be68be/artwork.jpg/600x600bb.jpg",
-   "score": 1.382,
+   "score": 1.373,
    "genres": [
     "indie"
    ],
@@ -12299,7 +12232,7 @@
    "year": "2026",
    "appleMusicID": "6836803467",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4f/1d/29/4f1d291b-f2c1-27f5-3340-8fb3af9f3778/4580378867192_cover.jpg/600x600bb.jpg",
-   "score": 1.38,
+   "score": 1.371,
    "genres": [
     "electronic"
    ],
@@ -12320,7 +12253,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.38,
+   "score": 1.371,
    "genres": [
     "electronic"
    ],
@@ -12341,7 +12274,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.379,
+   "score": 1.37,
    "genres": [
     "electronic"
    ],
@@ -12378,7 +12311,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.366,
+   "score": 1.357,
    "genres": [
     "electronic"
    ],
@@ -12387,25 +12320,6 @@
      "source": "stereofox",
      "url": "https://www.stereofox.com/ks0ul-warzone/",
      "date": "2026-12-29T03:32:00Z"
-    }
-   ],
-   "listeners": null
-  },
-  {
-   "id": "song:kindofwhitetiger|dating",
-   "type": "song",
-   "title": "kindofwhitetiger",
-   "artist": "Dating",
-   "year": null,
-   "appleMusicID": null,
-   "artworkURL": null,
-   "score": 1.355,
-   "genres": [],
-   "mentions": [
-    {
-     "source": "stereogum-songs",
-     "url": "https://stereogum.com/2659346/dating-kindofwhitetiger/music/",
-     "date": "2026-12-29T00:40:36Z"
     }
    ],
    "listeners": null
@@ -12427,6 +12341,25 @@
    }
   },
   {
+   "id": "song:kindofwhitetiger|dating",
+   "type": "song",
+   "title": "kindofwhitetiger",
+   "artist": "Dating",
+   "year": null,
+   "appleMusicID": null,
+   "artworkURL": null,
+   "score": 1.346,
+   "genres": [],
+   "mentions": [
+    {
+     "source": "stereogum-songs",
+     "url": "https://stereogum.com/2659346/dating-kindofwhitetiger/music/",
+     "date": "2026-12-29T00:40:36Z"
+    }
+   ],
+   "listeners": null
+  },
+  {
    "id": "song:alteringthetimeline|newvillain",
    "type": "song",
    "title": "Altering The Timeline",
@@ -12434,7 +12367,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.32,
+   "score": 1.311,
    "genres": [
     "hiphop"
    ],
@@ -12455,7 +12388,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.32,
+   "score": 1.311,
    "genres": [
     "electronic"
    ],
@@ -12476,7 +12409,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.299,
+   "score": 1.29,
    "genres": [
     "electronic"
    ],
@@ -12497,7 +12430,7 @@
    "year": "2026",
    "appleMusicID": "6819838531",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/36/f2/62/36f262e1-76b1-9abb-6586-9a35483eb015/885288791303.jpg/600x600bb.jpg",
-   "score": 1.297,
+   "score": 1.289,
    "genres": [
     "country"
    ],
@@ -12518,7 +12451,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.238,
+   "score": 1.23,
    "genres": [
     "hiphop"
    ],
@@ -12539,7 +12472,7 @@
    "year": "2026",
    "appleMusicID": "6837360986",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f6/4e/58/f64e5871-3cd2-0407-d2e0-a9a28a689fee/3663729489401_cover.jpg/600x600bb.jpg",
-   "score": 1.219,
+   "score": 1.211,
    "genres": [
     "global"
    ],
@@ -12560,7 +12493,7 @@
    "year": "1982",
    "appleMusicID": "1635873997",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/4c/02/9f/4c029f67-0584-2da5-bf48-07fdc1d34a4c/22UMGIM75402.rgb.jpg/600x600bb.jpg",
-   "score": 1.216,
+   "score": 1.208,
    "genres": [],
    "mentions": [
     {
@@ -12579,7 +12512,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": "https://thebiaslist.com/wp-content/uploads/2026/12/oftheblue-dont-forget-sweet.jpeg",
-   "score": 1.147,
+   "score": 1.139,
    "genres": [
     "pop"
    ],
@@ -12600,7 +12533,7 @@
    "year": "2026",
    "appleMusicID": "6838731495",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/dd/a9/c8dda91c-956e-4463-4633-b8379399851a/cover.jpg/600x600bb.jpg",
-   "score": 1.137,
+   "score": 1.13,
    "genres": [
     "global"
    ],
@@ -12621,7 +12554,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.098,
+   "score": 1.09,
    "genres": [
     "rock"
    ],
@@ -12642,7 +12575,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.095,
+   "score": 1.087,
    "genres": [
     "hiphop"
    ],
@@ -12663,7 +12596,7 @@
    "year": "",
    "appleMusicID": "6847925780",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f6/4f/36/f64f3696-0b3d-63b6-4cfd-1d0dad8a8b61/823375664130_Cover.jpg/600x600bb.jpg",
-   "score": 1.079,
+   "score": 1.072,
    "genres": [
     "indie"
    ],
@@ -12684,7 +12617,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.061,
+   "score": 1.054,
    "genres": [
     "global"
    ],
@@ -12705,7 +12638,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 1.061,
+   "score": 1.054,
    "genres": [
     "global"
    ],
@@ -12726,7 +12659,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.99,
+   "score": 0.983,
    "genres": [
     "global"
    ],
@@ -12747,7 +12680,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.984,
+   "score": 0.978,
    "genres": [
     "electronic"
    ],
@@ -12768,7 +12701,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.935,
+   "score": 0.929,
    "genres": [
     "hiphop"
    ],
@@ -12789,7 +12722,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.934,
+   "score": 0.928,
    "genres": [
     "hiphop"
    ],
@@ -12810,7 +12743,7 @@
    "year": "2026",
    "appleMusicID": "6834500469",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/c9/cd/32c9cd8b-36ca-d74d-7772-45437e9a19d6/4069472019275_3000.jpg/600x600bb.jpg",
-   "score": 0.924,
+   "score": 0.918,
    "genres": [
     "global"
    ],
@@ -12831,7 +12764,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.916,
+   "score": 0.91,
    "genres": [
     "electronic"
    ],
@@ -12852,7 +12785,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.899,
+   "score": 0.893,
    "genres": [
     "pop"
    ],
@@ -12873,7 +12806,7 @@
    "year": "2026",
    "appleMusicID": "1871185078",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/46/10/7f/46107fb0-ccff-4370-49f4-3ddd29b2729c/25UM2IM08119.rgb.jpg/600x600bb.jpg",
-   "score": 0.899,
+   "score": 0.893,
    "genres": [
     "electronic"
    ],
@@ -12894,7 +12827,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.887,
+   "score": 0.882,
    "genres": [
     "hiphop"
    ],
@@ -12920,7 +12853,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.87,
+   "score": 0.865,
    "genres": [
     "hiphop"
    ],
@@ -12941,7 +12874,7 @@
    "year": "",
    "appleMusicID": "6831645002",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5c/65/e0/5c65e0e5-12d9-5e0f-1198-a094dd06140a/4260652273948_3000.jpg/600x600bb.jpg",
-   "score": 0.866,
+   "score": 0.861,
    "genres": [
     "global"
    ],
@@ -12962,7 +12895,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.86,
+   "score": 0.854,
    "genres": [
     "global"
    ],
@@ -12983,7 +12916,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.859,
+   "score": 0.854,
    "genres": [
     "global"
    ],
@@ -13004,7 +12937,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.859,
+   "score": 0.853,
    "genres": [
     "global"
    ],
@@ -13025,7 +12958,7 @@
    "year": "2026",
    "appleMusicID": "6847600232",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/27/96/42/27964279-8ba3-40fb-11a6-ebc9b8ffbe20/cover.jpg/600x600bb.jpg",
-   "score": 0.858,
+   "score": 0.853,
    "genres": [
     "electronic"
    ],
@@ -13046,7 +12979,7 @@
    "year": "2026",
    "appleMusicID": "1878236235",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6b/84/71/6b84713c-5e87-0426-912e-62fd34ca7d95/820200274816.jpg/600x600bb.jpg",
-   "score": 0.805,
+   "score": 0.8,
    "genres": [
     "indie"
    ],
@@ -13067,7 +13000,7 @@
    "year": "2026",
    "appleMusicID": "1865963617",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/be/c4/1abec466-45aa-9e41-62e9-4b9ead9af44f/61214.jpg/600x600bb.jpg",
-   "score": 0.803,
+   "score": 0.798,
    "genres": [
     "indie"
    ],
@@ -13088,7 +13021,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.739,
+   "score": 0.734,
    "genres": [
     "pop"
    ],
@@ -13109,7 +13042,7 @@
    "year": "2026",
    "appleMusicID": "1891350069",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/29/ee/df/29eedf11-c6db-9bb1-8d76-b47e0910181d/cover.jpg/600x600bb.jpg",
-   "score": 0.733,
+   "score": 0.728,
    "genres": [
     "indie"
    ],
@@ -13130,7 +13063,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.722,
+   "score": 0.717,
    "genres": [
     "hiphop"
    ],
@@ -13151,7 +13084,7 @@
    "year": "2026",
    "appleMusicID": "6842484593",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a5/96/c3/a596c36a-fbcf-d7a9-542d-8d21035f6986/8718522638770.png/600x600bb.jpg",
-   "score": 0.721,
+   "score": 0.716,
    "genres": [
     "electronic"
    ],
@@ -13172,7 +13105,7 @@
    "year": "2026",
    "appleMusicID": "6835292804",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/31/c6/6f/31c66f45-acc0-f9bc-0beb-8285fe010776/ticket.cdkizszb.jpg/600x600bb.jpg",
-   "score": 0.701,
+   "score": 0.697,
    "genres": [
     "electronic"
    ],
@@ -13193,7 +13126,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.674,
+   "score": 0.67,
    "genres": [
     "hiphop"
    ],
@@ -13214,7 +13147,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.673,
+   "score": 0.669,
    "genres": [
     "hiphop"
    ],
@@ -13235,7 +13168,7 @@
    "year": "2026",
    "appleMusicID": "6832979685",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cc/e4/19/cce41974-c0f9-2468-3376-e2f5b67a3de5/4070209009773_3000.jpg/600x600bb.jpg",
-   "score": 0.673,
+   "score": 0.669,
    "genres": [
     "ambient"
    ],
@@ -13256,7 +13189,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.669,
+   "score": 0.664,
    "genres": [
     "electronic"
    ],
@@ -13277,7 +13210,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.664,
+   "score": 0.66,
    "genres": [
     "electronic"
    ],
@@ -13298,7 +13231,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": "https://thebiaslist.com/wp-content/uploads/2026/12/baby-dont-cry-daybreak.jpg",
-   "score": 0.658,
+   "score": 0.654,
    "genres": [
     "pop"
    ],
@@ -13319,7 +13252,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.647,
+   "score": 0.642,
    "genres": [
     "hiphop"
    ],
@@ -13340,7 +13273,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.646,
+   "score": 0.642,
    "genres": [
     "hiphop"
    ],
@@ -13361,7 +13294,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.629,
+   "score": 0.625,
    "genres": [
     "electronic"
    ],
@@ -13382,7 +13315,7 @@
    "year": "2026",
    "appleMusicID": "6845445198",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/26/db/9e/26db9e27-ed39-f697-9c53-43340a24461f/FrontCoverImage_1.jpg/600x600bb.jpg",
-   "score": 0.614,
+   "score": 0.61,
    "genres": [
     "pop"
    ],
@@ -13403,7 +13336,7 @@
    "year": "2026",
    "appleMusicID": "6844828726",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8b/28/3a/8b283a10-46ec-fb86-b8d1-1ffc4d67f386/8809928959849_Cover.jpg/600x600bb.jpg",
-   "score": 0.614,
+   "score": 0.61,
    "genres": [
     "pop"
    ],
@@ -13424,7 +13357,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.613,
+   "score": 0.609,
    "genres": [
     "electronic"
    ],
@@ -13445,7 +13378,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.608,
+   "score": 0.604,
    "genres": [
     "electronic"
    ],
@@ -13466,7 +13399,7 @@
    "year": "2025",
    "appleMusicID": "1790880756",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e2/b8/06/e2b806e3-e303-c328-97fa-3c00ad6c17a0/51674.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "indie"
    ],
@@ -13488,7 +13421,7 @@
    "year": "2025",
    "appleMusicID": "6779738215",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/75/c2/a0/75c2a068-fa31-69ed-963b-56a878aebab1/191400689268.png/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "folk"
    ],
@@ -13510,7 +13443,7 @@
    "year": "2025",
    "appleMusicID": "1827066530",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/66/be/55/66be55c3-ee66-07e7-80ab-d800a9e5227d/cover.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [],
    "mentions": [
     {
@@ -13530,7 +13463,7 @@
    "year": "2025",
    "appleMusicID": "6813657479",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bf/99/eb/bf99eb53-245a-6369-3e14-ade169dff18f/885288603767.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "latin"
    ],
@@ -13552,7 +13485,7 @@
    "year": "2025",
    "appleMusicID": "1793831345",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bf/38/49/bf38498a-a8ae-b7d1-6b2c-577dcf6f0508/8733.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "ambient"
    ],
@@ -13574,7 +13507,7 @@
    "year": "2025",
    "appleMusicID": "1794319423",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d3/01/8b/d3018b9d-aa02-0b1a-912b-925894ddceef/809236003201_cover.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "indie"
    ],
@@ -13596,7 +13529,7 @@
    "year": "2026",
    "appleMusicID": "6764724435",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/01/0c/85/010c85ed-af28-9179-3b23-eed973ade82a/840200578387_cover.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "indie"
    ],
@@ -13618,7 +13551,7 @@
    "year": "2026",
    "appleMusicID": "6785503372",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/86/1a/a6/861aa6c1-3971-6707-167a-4336ccd2a5fe/457287.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "folk"
    ],
@@ -13640,7 +13573,7 @@
    "year": "2026",
    "appleMusicID": "1864387845",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/8e/69/328e6959-b41a-513d-e514-abacd1e927a4/121955.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "pop"
    ],
@@ -13662,7 +13595,7 @@
    "year": "2026",
    "appleMusicID": "1847662983",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a8/a6/a4/a8a6a497-12de-7f01-c3b9-9074ee2ef551/191404158579.png/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "electronic"
    ],
@@ -13684,7 +13617,7 @@
    "year": "2026",
    "appleMusicID": "6791586151",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/61/e2/1e61e29f-e6a8-fce5-ee74-f3a7932f5872/3672373.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "jazz"
    ],
@@ -13706,7 +13639,7 @@
    "year": "2026",
    "appleMusicID": "1852756484",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1c/36/ee/1c36ee4a-58b8-82f9-5508-28d2f7f840ea/artwork.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "pop"
    ],
@@ -13728,7 +13661,7 @@
    "year": "2025",
    "appleMusicID": "1860351982",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cb/45/0e/cb450e07-592c-53ae-2713-e77a0313f055/8721253534785_ghostholdingcover.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "indie"
    ],
@@ -13750,7 +13683,7 @@
    "year": "2025",
    "appleMusicID": "1790347384",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ec/2c/68/ec2c6850-d367-653a-d491-13555f854b4a/24CRGIM47000.rgb.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "rnb"
    ],
@@ -13772,7 +13705,7 @@
    "year": "2026",
    "appleMusicID": "1874335572",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/46/df/e4/46dfe451-c651-02c6-639f-52f3f9c6f5ab/193436459518_DSdigitalcoverart.jpg/600x600bb.jpg",
-   "score": 0.541,
+   "score": 0.537,
    "genres": [
     "indie"
    ],
@@ -13794,7 +13727,7 @@
    "year": "2026",
    "appleMusicID": "6765773922",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/fe/a9/ddfea96f-33e5-e8b1-e8e8-8a820f898a18/824296503614_cover.jpg/600x600bb.jpg",
-   "score": 0.465,
+   "score": 0.462,
    "genres": [
     "global"
    ],
@@ -13815,7 +13748,7 @@
    "year": "2026",
    "appleMusicID": "6824816969",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7d/34/61/7d346100-27e9-a88c-19f9-a19557d00837/859749126430_cover.jpg/600x600bb.jpg",
-   "score": 0.457,
+   "score": 0.454,
    "genres": [
     "rock"
    ],
@@ -13836,7 +13769,7 @@
    "year": "2026",
    "appleMusicID": "6840691333",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a9/bc/36/a9bc3611-76b3-f648-b092-73a55e4245b2/artwork.jpg/600x600bb.jpg",
-   "score": 0.456,
+   "score": 0.453,
    "genres": [
     "rock"
    ],
@@ -13857,7 +13790,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.435,
+   "score": 0.432,
    "genres": [
     "rnb",
     "jazz"
@@ -13879,7 +13812,7 @@
    "year": "2026",
    "appleMusicID": "6841296554",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ef/56/3b/ef563b62-3975-6c3b-1fe0-457fc1bfc8e3/artwork.jpg/600x600bb.jpg",
-   "score": 0.41,
+   "score": 0.408,
    "genres": [
     "folk"
    ],
@@ -13900,7 +13833,7 @@
    "year": "",
    "appleMusicID": "6817484219",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/29/90/52/29905222-e0ca-5b72-79b0-6e4143e35468/4099964290554.jpg/600x600bb.jpg",
-   "score": 0.145,
+   "score": 0.144,
    "genres": [
     "punk"
    ],
@@ -13921,7 +13854,7 @@
    "year": "2026",
    "appleMusicID": "6836806308",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/39/0c/cb/390ccb89-c8fb-d479-f32a-8265f12227c2/artwork.jpg/600x600bb.jpg",
-   "score": 0.136,
+   "score": 0.135,
    "genres": [
     "punk"
    ],
@@ -13942,7 +13875,7 @@
    "year": null,
    "appleMusicID": null,
    "artworkURL": null,
-   "score": 0.136,
+   "score": 0.135,
    "genres": [
     "punk"
    ],
@@ -13963,7 +13896,7 @@
    "year": "",
    "appleMusicID": "6817007608",
    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/00/2b/0b/002b0b6b-512b-09ad-484a-984bf65da590/69060.jpg/600x600bb.jpg",
-   "score": 0.136,
+   "score": 0.135,
    "genres": [
     "punk"
    ],
@@ -14063,14 +13996,6 @@
    "artist": "DIIV",
    "album": "ZIRP!",
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/54/31/87/54318724-e4d1-7254-a7d4-d2e671dff8ea/26CRGIM55137.rgb.jpg/600x600bb.jpg",
-   "year": "2026",
-   "genre": "Alternative"
-  },
-  "perfecth|queensofthestoneage": {
-   "id": "6797444451",
-   "artist": "Queens of the Stone Age",
-   "album": "Perfecth",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/89/4a/62/894a62a0-230a-cff6-e25a-a7de7e95fb40/191401225373.png/600x600bb.jpg",
    "year": "2026",
    "genre": "Alternative"
   },
@@ -14308,14 +14233,6 @@
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/aa/69/22aa69a4-2ab6-c37b-1491-8f0d6423c2a3/26UMGIM93067.rgb.jpg/600x600bb.jpg",
    "year": "2026",
    "genre": "Rock"
-  },
-  "musicforemptystadiums|or": {
-   "id": "6805112081",
-   "artist": "OR",
-   "album": "Music For Empty Stadiums",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/ec/7f/14ec7f23-a449-564c-f877-1a170a0f1d19/191400625952.png/600x600bb.jpg",
-   "year": "2026",
-   "genre": "Electronic"
   },
   "wheretherubbishgoes|soupactivists": {
    "id": "6817371474",
@@ -14627,15 +14544,6 @@
    "year": "2026",
    "genre": "Country"
   },
-  "deathvalleyhigh|zombinatheskeletones": {
-   "id": "204010035",
-   "artist": "Zombina and the Skeletones",
-   "album": "Death Valley High",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/4e/a3/09/mzi.crwnvpmz.jpg/600x600bb.jpg",
-   "year": "2006",
-   "genre": "Alternative",
-   "checked": true
-  },
   "lamagnifica|jamesyorkston": {
    "id": "6800022437",
    "artist": "James Yorkston",
@@ -14653,11 +14561,11 @@
    "genre": "Traditional Folk"
   },
   "foehn|岡村匡紘masahirookamura": {
-   "missAt": "2026-12-28T14:12:46Z",
+   "missAt": "2026-12-30T14:15:40Z",
    "v": 4
   },
   "howtosurvive|suzannebocanegraandthecrossing": {
-   "missAt": "2026-12-28T14:13:13Z",
+   "missAt": "2026-12-30T14:16:08Z",
    "lead": true,
    "v": 4
   },
@@ -14671,7 +14579,7 @@
    "collection": "Stand Up Let Down - Single"
   },
   "song:gone|coldyears": {
-   "missAt": "2026-12-28T14:14:04Z",
+   "missAt": "2026-12-30T14:16:50Z",
    "v": 4
   },
   "song:aboutaboy|onestepcloser": {
@@ -14886,11 +14794,11 @@
    "checked": true
   },
   "beamcottage|johnnylillieflynn": {
-   "missAt": "2026-12-28T14:11:09Z",
+   "missAt": "2026-12-30T14:13:15Z",
    "v": 4
   },
   "bonesfeathers|peirc3": {
-   "missAt": "2026-12-28T14:13:23Z",
+   "missAt": "2026-12-30T14:16:18Z",
    "v": 4
   },
   "promisedland|hislordship": {
@@ -15002,15 +14910,6 @@
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/6e/92/76/6e9276ed-3524-a49e-4465-2b939d0c9d67/886445288285.jpg/600x600bb.jpg",
    "year": "1976",
    "genre": "R&B/Soul",
-   "checked": true
-  },
-  "ejoy2|ejoy": {
-   "id": "6797586788",
-   "artist": "Ejoy",
-   "album": "EJOY 2 - EP",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/c8/23/abc82327-17c3-c798-ca58-3b8f3023ca9a/823375351115_Cover.jpg/600x600bb.jpg",
-   "year": "2026",
-   "genre": "Pop",
    "checked": true
   },
   "endlesslyflowingcascadesofgrief|haxprocess": {
@@ -15200,7 +15099,7 @@
    "checked": true
   },
   "song:clearance|evidence": {
-   "missAt": "2026-12-28T12:12:47Z",
+   "missAt": "2026-12-30T14:16:33Z",
    "v": 4
   },
   "realsimple|retailsimps": {
@@ -15605,7 +15504,7 @@
    "checked": true
   },
   "deepsilentdarkgraphite|sachiko": {
-   "missAt": "2026-12-28T12:12:29Z",
+   "missAt": "2026-12-30T14:15:34Z",
    "v": 4
   },
   "volumev|down": {
@@ -15886,7 +15785,7 @@
    "checked": true
   },
   "ultrabright|meyhemlaurendjmuggs": {
-   "missAt": "2026-12-28T14:11:49Z",
+   "missAt": "2026-12-30T14:15:06Z",
    "v": 4
   },
   "featurepresentation|czarface": {
@@ -15908,11 +15807,11 @@
    "checked": true
   },
   "genesisowusuinlandyearsyoodoorighthomeworkspookyeyes|listeningstack": {
-   "missAt": "2026-12-28T14:12:39Z",
+   "missAt": "2026-12-30T14:15:20Z",
    "v": 4
   },
   "song:torch|queenherawinpadre": {
-   "missAt": "2026-12-28T14:14:01Z",
+   "missAt": "2026-12-30T14:16:47Z",
    "v": 4
   },
   "walkinginthespirit|josephallredkelbyclark": {
@@ -16113,15 +16012,6 @@
    "year": "2026",
    "genre": "Indie Rock",
    "collection": "big freak - Single",
-   "checked": true
-  },
-  "bortom|hamnd": {
-   "id": "6783307455",
-   "artist": "Hämnd",
-   "album": "Bortom",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/86/53/b3/8653b3b1-deb4-8f9b-59b1-dcd369b49b1b/artwork.jpg/600x600bb.jpg",
-   "year": "2026",
-   "genre": "Metal",
    "checked": true
   },
   "sunsdaughter|michaelaantalova": {
@@ -16325,7 +16215,7 @@
    "checked": true
   },
   "bestiaryofluminousbeings|axiallighttrio": {
-   "missAt": "2026-12-28T12:11:58Z",
+   "missAt": "2026-12-30T14:13:29Z",
    "v": 4
   },
   "oldflames|laroux": {
@@ -16347,7 +16237,7 @@
    "checked": true
   },
   "inastralmood|pekkalainetheenchanted": {
-   "missAt": "2026-12-28T14:12:26Z",
+   "missAt": "2026-12-30T14:14:34Z",
    "lead": true,
    "v": 4
   },
@@ -16361,7 +16251,7 @@
    "checked": true
   },
   "marginwalkers|marginwalkers": {
-   "missAt": "2026-12-28T14:12:33Z",
+   "missAt": "2026-12-30T14:15:13Z",
    "v": 4
   },
   "suchetcwhat|billbaker": {
@@ -16374,15 +16264,15 @@
    "checked": true
   },
   "song:nevergiveup|kyenieking": {
-   "missAt": "2026-12-28T14:13:50Z",
+   "missAt": "2026-12-30T14:16:36Z",
    "v": 4
   },
   "song:badmineface|fantanmojah": {
-   "missAt": "2026-12-28T14:13:54Z",
+   "missAt": "2026-12-30T14:16:40Z",
    "v": 4
   },
   "song:grampsmorgan|yourwordisgoodenough": {
-   "missAt": "2026-12-28T14:13:57Z",
+   "missAt": "2026-12-30T14:16:43Z",
    "v": 4
   },
   "song:incompetent|bugledjnastynige": {
@@ -16666,7 +16556,7 @@
    "checked": true
   },
   "song:downwithme|freegarden": {
-   "missAt": "2026-12-28T14:13:47Z",
+   "missAt": "2026-12-30T14:16:29Z",
    "v": 4
   },
   "confirmation|jultrane": {
@@ -17070,10 +16960,6 @@
   },
   "soffuso|francisgri": {
    "missAt": "2026-12-28T18:11:22Z",
-   "v": 4
-  },
-  "seasonofbloodshed|aetherrealm": {
-   "missAt": "2026-12-28T18:11:28Z",
    "v": 4
   },
   "memoirs|oscarandreashaug": {
@@ -17715,6 +17601,36 @@
   },
   "song:untitled|@": {
    "missAt": "2026-12-30T10:42:09Z",
+   "v": 4
+  },
+  "catchingupwithhorselords|politicalmusicwithoutlanguage": {
+   "missAt": "2026-12-30T14:12:50Z",
+   "v": 4
+  },
+  "belonging|milespillinger": {
+   "id": "6802274516",
+   "artist": "Miles Pillinger",
+   "album": "Belonging",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/21/36/8f/21368f53-feaf-d034-0aea-d1df3c909139/0767062070937.png/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Contemporary Jazz",
+   "checked": true
+  },
+  "cantsayno|dearboys": {
+   "missAt": "2026-12-30T14:13:43Z",
+   "v": 4
+  },
+  "aflowertowater|playgrounded": {
+   "id": "1885611788",
+   "artist": "Playgrounded",
+   "album": "A Flower To Water",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7e/2c/69/7e2c69d4-6fe4-a27b-ff97-34a1a803c903/820200334756.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Metal",
+   "checked": true
+  },
+  "avonmoredub|mikedorane": {
+   "missAt": "2026-12-30T14:13:57Z",
    "v": 4
   }
  }
