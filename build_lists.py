@@ -551,17 +551,17 @@ def believable(entries, title):
         name, count = names.most_common(1)[0]
         if count > len(entries) / 2 and name.lstrip("|") not in feed.NOBODY:
             return []
-    return [e for e in entries if not page_line(e[1], e[2])]
+    return entries
 
 
 # Words a page's own lines have and a record's names don't: a link, the page's footer, a review's date.
-PAGE_WORDS = re.compile(r"https?://|\bwww\.|©|\bclick (?:this|here)\b|\bcheck out our\b|\bskip to content\b|"
-                        r"\bfacebook\s*/|\bin no particular order\b", re.I)
+PAGE_WORDS = re.compile(r"https?://|\bwww\.|©|\bclick (?:this link|here to)\b|\bcheck out our\b|\bskip to content\b|"
+                        r"\bfacebook\s*/|\bpresented in no particular order\b", re.I)
 PAGE_NAMES = re.compile(r"rss|see all|buy here|review here\.?|artwork by .+|feature by .+|live review|(?:album|festival) review|"
                         r"editor in chief|"
                         # A record shop's staff picks, signed with the shop: "Bruce – Rough Trade East".
-                        r"rough trade(?: \w+){0,3}|"
-                        r"\d{1,2}:\d\d ?[ap]m|\d{1,2} [a-z]{3,9} 20\d\d|[a-z]{3,9} \d{1,2}, 20\d\d", re.I)
+                        r"rough trade(?: (?:east|west|office|warehouse|berlin|bristol|liverpool|london|nottingham|nyc))+|"
+                        r"\d{1,2} [a-z]{3,9} 20\d\d|[a-z]{3,9} \d{1,2}, 20\d\d", re.I)
 
 
 def page_line(artist, album):
@@ -855,11 +855,15 @@ def same_record_twice(albums):
     return merged
 
 
+# A word that tells one volume from another: "2", "II", "two", the "B" of "Side B".
+NUMBER_WORD = re.compile(r"\d+|[ivx]+|b|c|d|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth")
+
+
 def spelt_twice(albums):
     """Albums only one list has, given by it twice in slightly different words ("Nude Descending a Staircase Headless"
     and "Nude Descending Staircase Headless", from the list's page and the index's copy, or two of its critics), made
-    one: the entry Apple Music has stays. Numbers have to agree, so "Volume 1" and "Volume 2" are two. Returns how
-    many were left out."""
+    one: the entry Apple Music has stays. Numbers have to agree, however they're written, so "Volume 1" and "Volume 2",
+    "Vol. I" and "Vol. II" or "Side A" and "Side B" are two. Returns how many were left out."""
     alone, dropped = {}, 0
     for album in albums:
         if len(album["placements"]) == 1:
@@ -868,8 +872,8 @@ def spelt_twice(albums):
         kept = []  # (album, its words)
         for album in sorted(group, key=lambda a: not a.get("appleMusicID")):
             words = sorted(w for w in credit_words(f"{album['artist']} {album['title']}") if w != "a")
-            numbers = [w for w in words if w.isdigit()]
-            twin = next((k for k, theirs in kept if [w for w in theirs if w.isdigit()] == numbers and (
+            numbers = [w for w in words if NUMBER_WORD.fullmatch(w)]
+            twin = next((k for k, theirs in kept if [w for w in theirs if NUMBER_WORD.fullmatch(w)] == numbers and (
                 theirs == words or difflib.SequenceMatcher(None, " ".join(theirs), " ".join(words)).ratio() >= 0.93)), None)
             if twin is None or album.get("appleMusicID"):
                 kept.append((album, words))
@@ -1174,7 +1178,10 @@ def gather(year, now, memory, budget, discovered, so_far=False):
         page_entries = believable([tuple(e) for e in (saved or {}).get("entries", [])], item["title"])
         alternates = {}
         if len(page_entries) >= MIN_ENTRIES and agrees(page_entries, index_entries):
-            entries, source = merged(page_entries, index_entries, alternates), "page"
+            # Only once the page is known to be the list: a short list is counted with its page's own lines, or it
+            # could fall under what agrees() asks for and be lost whole (Americana Highways, 8 albums of 11 lines).
+            own = [e for e in page_entries if not page_line(e[1], e[2])]
+            entries, source = merged(own, index_entries, alternates), "page"
         elif len(index_entries) >= MIN_ENTRIES:
             entries, source = index_entries, "index"
         else:
