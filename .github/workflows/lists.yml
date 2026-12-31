@@ -34,7 +34,11 @@ jobs:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped')
     runs-on: ubuntu-latest
     steps:
+      # The newest main, not the commit that asked for the run: a run that waited its turn behind another would
+      # otherwise build on lists that one has since replaced, and its push would conflict and be thrown away.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
