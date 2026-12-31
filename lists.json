@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T20:45:34Z",
+ "generatedAt": "2026-12-31T22:13:26Z",
  "points": {
   "ranked": {
    "1": 10,
@@ -302,6 +302,14 @@
      "url": "https://www.esquire.com/entertainment/music/a74736147/2026-best-new-albums/",
      "ranked": false,
      "size": 10
+    },
+    {
+     "id": "essence-2026",
+     "outlet": "Essence",
+     "title": "The Best Albums of 2026",
+     "url": "https://www.essence.com/entertainment/the-best-albums-of-2026/",
+     "ranked": false,
+     "size": 21
     },
     {
      "id": "exclaim-2026",
@@ -1259,7 +1267,7 @@
      "size": 20
     }
    ],
-   "total": 2481,
+   "total": 2485,
    "albums": [
     {
      "id": "2026:lostweekend|phoebebridgers",
@@ -1921,8 +1929,8 @@
      "genres": [
       "pop"
      ],
-     "points": 362,
-     "lists": 73,
+     "points": 365,
+     "lists": 74,
      "top10": 42,
      "firsts": 11,
      "placements": [
@@ -2170,6 +2178,9 @@
       },
       {
        "list": "esquire-alan-light-2026"
+      },
+      {
+       "list": "essence-2026"
       },
       {
        "list": "new-bands-for-old-heads-gabbie-2026"
@@ -4586,8 +4597,8 @@
      "genres": [
       "pop"
      ],
-     "points": 95,
-     "lists": 29,
+     "points": 98,
+     "lists": 30,
      "top10": 13,
      "firsts": 2,
      "placements": [
@@ -4697,6 +4708,9 @@
       },
       {
        "list": "atwood-magazine-2026"
+      },
+      {
+       "list": "essence-2026"
       },
       {
        "list": "shatter-the-standards-2026"
@@ -6047,8 +6061,8 @@
      "genres": [
       "rnb"
      ],
-     "points": 66,
-     "lists": 22,
+     "points": 69,
+     "lists": 23,
      "top10": 7,
      "firsts": 1,
      "placements": [
@@ -6124,6 +6138,9 @@
       },
       {
        "list": "bbc-radio-6-music-2026"
+      },
+      {
+       "list": "essence-2026"
       },
       {
        "list": "new-york-magazine-craig-jenkins-2026"
@@ -6795,6 +6812,112 @@
      ]
     },
     {
+     "id": "2026:beforetheworldblows|erykahbadu",
+     "title": "Before The World Blows",
+     "artist": "Erykah Badu & The Alchemist",
+     "year": "2026",
+     "appleMusicID": "6797941897",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ce/18/1c/ce181c37-98a4-463e-9336-7c3e55aa44e0/889030051578.png/600x600bb.jpg",
+     "genres": [
+      "rnb"
+     ],
+     "points": 60,
+     "lists": 25,
+     "top10": 4,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "complex-2026",
+       "rank": 7
+      },
+      {
+       "list": "the-observer-kitty-empire-2026",
+       "rank": 7
+      },
+      {
+       "list": "the-bitter-southerner-2026",
+       "rank": 9
+      },
+      {
+       "list": "flood-magazine-2026",
+       "rank": 10
+      },
+      {
+       "list": "across-the-margin-2026",
+       "rank": 11
+      },
+      {
+       "list": "double-j-2026",
+       "rank": 12
+      },
+      {
+       "list": "pow-mag-2026",
+       "rank": 15
+      },
+      {
+       "list": "time-out-2026",
+       "rank": 18
+      },
+      {
+       "list": "albumism-2026",
+       "rank": 27
+      },
+      {
+       "list": "mondo-sonoro-2026",
+       "rank": 31
+      },
+      {
+       "list": "the-guardian-2026",
+       "rank": 37
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 43
+      },
+      {
+       "list": "clash-magazine-2026",
+       "rank": 50
+      },
+      {
+       "list": "mojo-magazine-2026",
+       "rank": 70
+      },
+      {
+       "list": "bandcamp-daily-2026"
+      },
+      {
+       "list": "bleep-2026"
+      },
+      {
+       "list": "dallas-observer-2026"
+      },
+      {
+       "list": "essence-2026"
+      },
+      {
+       "list": "glide-magazine-2026"
+      },
+      {
+       "list": "post-trash-2026"
+      },
+      {
+       "list": "shatter-the-standards-2026"
+      },
+      {
+       "list": "the-boston-globe-2026"
+      },
+      {
+       "list": "the-new-york-times-jon-caramanica-2026"
+      },
+      {
+       "list": "the-new-york-times-lindsay-zoladz-2026"
+      },
+      {
+       "list": "the-philadelphia-inquirer-dan-deluca-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:volii|anginedepoitrine",
      "title": "Vol.II",
      "artist": "Angine de Poitrine",
@@ -6911,109 +7034,6 @@
       },
       {
        "list": "new-bands-for-old-heads-gabbie-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:beforetheworldblows|erykahbadu",
-     "title": "Before The World Blows",
-     "artist": "Erykah Badu & The Alchemist",
-     "year": "2026",
-     "appleMusicID": "6797941897",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ce/18/1c/ce181c37-98a4-463e-9336-7c3e55aa44e0/889030051578.png/600x600bb.jpg",
-     "genres": [
-      "rnb"
-     ],
-     "points": 57,
-     "lists": 24,
-     "top10": 4,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "complex-2026",
-       "rank": 7
-      },
-      {
-       "list": "the-observer-kitty-empire-2026",
-       "rank": 7
-      },
-      {
-       "list": "the-bitter-southerner-2026",
-       "rank": 9
-      },
-      {
-       "list": "flood-magazine-2026",
-       "rank": 10
-      },
-      {
-       "list": "across-the-margin-2026",
-       "rank": 11
-      },
-      {
-       "list": "double-j-2026",
-       "rank": 12
-      },
-      {
-       "list": "pow-mag-2026",
-       "rank": 15
-      },
-      {
-       "list": "time-out-2026",
-       "rank": 18
-      },
-      {
-       "list": "albumism-2026",
-       "rank": 27
-      },
-      {
-       "list": "mondo-sonoro-2026",
-       "rank": 31
-      },
-      {
-       "list": "the-guardian-2026",
-       "rank": 37
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 43
-      },
-      {
-       "list": "clash-magazine-2026",
-       "rank": 50
-      },
-      {
-       "list": "mojo-magazine-2026",
-       "rank": 70
-      },
-      {
-       "list": "bandcamp-daily-2026"
-      },
-      {
-       "list": "bleep-2026"
-      },
-      {
-       "list": "dallas-observer-2026"
-      },
-      {
-       "list": "glide-magazine-2026"
-      },
-      {
-       "list": "post-trash-2026"
-      },
-      {
-       "list": "shatter-the-standards-2026"
-      },
-      {
-       "list": "the-boston-globe-2026"
-      },
-      {
-       "list": "the-new-york-times-jon-caramanica-2026"
-      },
-      {
-       "list": "the-new-york-times-lindsay-zoladz-2026"
-      },
-      {
-       "list": "the-philadelphia-inquirer-dan-deluca-2026"
       }
      ]
     },
@@ -8578,6 +8598,81 @@
      ]
     },
     {
+     "id": "2026:womacksisters|womacksisters",
+     "title": "The Womack Sisters",
+     "artist": "The Womack Sisters",
+     "year": "2026",
+     "appleMusicID": "1892924754",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d6/53/4c/d6534c0d-f9d3-2075-5c59-e7dbcc1dc797/125866.jpg/600x600bb.jpg",
+     "genres": [
+      "rnb"
+     ],
+     "points": 41,
+     "lists": 16,
+     "top10": 5,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-philadelphia-inquirer-dan-deluca-2026",
+       "rank": 3
+      },
+      {
+       "list": "record-collector-2026",
+       "rank": 6
+      },
+      {
+       "list": "the-new-york-times-lindsay-zoladz-2026",
+       "rank": 7
+      },
+      {
+       "list": "wxpn-2026",
+       "rank": 9
+      },
+      {
+       "list": "variety-chris-willman-2026",
+       "rank": 10
+      },
+      {
+       "list": "flood-magazine-2026",
+       "rank": 13
+      },
+      {
+       "list": "mojo-magazine-2026",
+       "rank": 14
+      },
+      {
+       "list": "double-j-2026",
+       "rank": 15
+      },
+      {
+       "list": "uncut-magazine-2026",
+       "rank": 22
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 47
+      },
+      {
+       "list": "allmusic-2026"
+      },
+      {
+       "list": "essence-2026"
+      },
+      {
+       "list": "glide-magazine-2026"
+      },
+      {
+       "list": "post-trash-2026"
+      },
+      {
+       "list": "shatter-the-standards-2026"
+      },
+      {
+       "list": "the-boston-globe-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:rolemodelhermit|maryinthejunkyard",
      "title": "Role Model Hermit",
      "artist": "mary in the junkyard",
@@ -8846,78 +8941,6 @@
       },
       {
        "list": "vogue-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:womacksisters|womacksisters",
-     "title": "The Womack Sisters",
-     "artist": "The Womack Sisters",
-     "year": "2026",
-     "appleMusicID": "1892924754",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d6/53/4c/d6534c0d-f9d3-2075-5c59-e7dbcc1dc797/125866.jpg/600x600bb.jpg",
-     "genres": [
-      "rnb"
-     ],
-     "points": 38,
-     "lists": 15,
-     "top10": 5,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-philadelphia-inquirer-dan-deluca-2026",
-       "rank": 3
-      },
-      {
-       "list": "record-collector-2026",
-       "rank": 6
-      },
-      {
-       "list": "the-new-york-times-lindsay-zoladz-2026",
-       "rank": 7
-      },
-      {
-       "list": "wxpn-2026",
-       "rank": 9
-      },
-      {
-       "list": "variety-chris-willman-2026",
-       "rank": 10
-      },
-      {
-       "list": "flood-magazine-2026",
-       "rank": 13
-      },
-      {
-       "list": "mojo-magazine-2026",
-       "rank": 14
-      },
-      {
-       "list": "double-j-2026",
-       "rank": 15
-      },
-      {
-       "list": "uncut-magazine-2026",
-       "rank": 22
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 47
-      },
-      {
-       "list": "allmusic-2026"
-      },
-      {
-       "list": "glide-magazine-2026"
-      },
-      {
-       "list": "post-trash-2026"
-      },
-      {
-       "list": "shatter-the-standards-2026"
-      },
-      {
-       "list": "the-boston-globe-2026"
       }
      ]
     },
@@ -10088,6 +10111,71 @@
      ]
     },
     {
+     "id": "2026:ohyeah|stevelacy",
+     "title": "Oh yeah?",
+     "artist": "Steve Lacy",
+     "year": "2026",
+     "appleMusicID": "6773775032",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1c/b2/46/1cb246db-afae-a599-d377-44a7ea7267fa/196874346976.jpg/600x600bb.jpg",
+     "genres": [
+      "indie"
+     ],
+     "points": 31,
+     "lists": 13,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-new-yorker-amanda-petrusich-2026",
+       "rank": 4
+      },
+      {
+       "list": "les-inrockuptibles-2026",
+       "rank": 8
+      },
+      {
+       "list": "dazed-2026",
+       "rank": 11
+      },
+      {
+       "list": "complex-2026",
+       "rank": 18
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 24
+      },
+      {
+       "list": "mondo-sonoro-2026",
+       "rank": 26
+      },
+      {
+       "list": "soul-in-stereo-2026",
+       "rank": 29
+      },
+      {
+       "list": "hot-press-2026",
+       "rank": 30
+      },
+      {
+       "list": "billboard-billboard-2026",
+       "rank": 46
+      },
+      {
+       "list": "essence-2026"
+      },
+      {
+       "list": "new-york-magazine-craig-jenkins-2026"
+      },
+      {
+       "list": "off-the-record-2026"
+      },
+      {
+       "list": "stereofox-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:tigrayfunk|sideshow",
      "title": "Tigray Funk",
      "artist": "Sideshow",
@@ -10514,68 +10602,6 @@
       },
       {
        "list": "under-the-radar-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:ohyeah|stevelacy",
-     "title": "Oh yeah?",
-     "artist": "Steve Lacy",
-     "year": "2026",
-     "appleMusicID": "6773775032",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1c/b2/46/1cb246db-afae-a599-d377-44a7ea7267fa/196874346976.jpg/600x600bb.jpg",
-     "genres": [
-      "indie"
-     ],
-     "points": 28,
-     "lists": 12,
-     "top10": 2,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-new-yorker-amanda-petrusich-2026",
-       "rank": 4
-      },
-      {
-       "list": "les-inrockuptibles-2026",
-       "rank": 8
-      },
-      {
-       "list": "dazed-2026",
-       "rank": 11
-      },
-      {
-       "list": "complex-2026",
-       "rank": 18
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 24
-      },
-      {
-       "list": "mondo-sonoro-2026",
-       "rank": 26
-      },
-      {
-       "list": "soul-in-stereo-2026",
-       "rank": 29
-      },
-      {
-       "list": "hot-press-2026",
-       "rank": 30
-      },
-      {
-       "list": "billboard-billboard-2026",
-       "rank": 46
-      },
-      {
-       "list": "new-york-magazine-craig-jenkins-2026"
-      },
-      {
-       "list": "off-the-record-2026"
-      },
-      {
-       "list": "stereofox-2026"
       }
      ]
     },
@@ -11197,6 +11223,94 @@
      ]
     },
     {
+     "id": "2026:kehlani|kehlani",
+     "title": "Kehlani",
+     "artist": "Kehlani",
+     "year": "2026",
+     "appleMusicID": "1895059387",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/a9/73/eea973e3-0b43-973a-9a60-12f2a7d50c8f/075679591555.jpg/600x600bb.jpg",
+     "genres": [
+      "rnb"
+     ],
+     "points": 26,
+     "lists": 8,
+     "top10": 3,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "soul-in-stereo-2026",
+       "rank": 3
+      },
+      {
+       "list": "variety-steven-j-horowitz-2026",
+       "rank": 3
+      },
+      {
+       "list": "turn-2026",
+       "rank": 6
+      },
+      {
+       "list": "complex-2026",
+       "rank": 12
+      },
+      {
+       "list": "billboard-billboard-2026",
+       "rank": 14
+      },
+      {
+       "list": "cosmopolitan-2026"
+      },
+      {
+       "list": "essence-2026"
+      },
+      {
+       "list": "shatter-the-standards-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:octane|dontoliver",
+     "title": "OCTANE",
+     "artist": "Don Toliver",
+     "year": "2026",
+     "appleMusicID": "1873328276",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/c1/dd/00c1dd09-3f86-7288-01dc-63b9f4262f57/075679599377.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
+     "points": 26,
+     "lists": 7,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "complex-2026",
+       "rank": 2
+      },
+      {
+       "list": "hotnewhiphop-2026",
+       "rank": 3
+      },
+      {
+       "list": "billboard-billboard-2026",
+       "rank": 11
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 12
+      },
+      {
+       "list": "black-america-web-2026"
+      },
+      {
+       "list": "essence-2026"
+      },
+      {
+       "list": "the-hollywood-reporter-carly-thomas-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:nobodyscomingtosaveyou|gurriers",
      "title": "Nobody's Coming To Save You",
      "artist": "Gurriers",
@@ -11631,6 +11745,49 @@
      ]
     },
     {
+     "id": "2026:gentlewoman|cleosol",
+     "title": "Gentlewoman",
+     "artist": "Cleo Sol",
+     "year": "2026",
+     "appleMusicID": "6799813734",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/42/4b/08/424b084b-8779-45f7-7cad-602926bbdb82/859743823069_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "rnb"
+     ],
+     "points": 24,
+     "lists": 7,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "complex-uk-2026",
+       "rank": 2
+      },
+      {
+       "list": "turn-2026",
+       "rank": 10
+      },
+      {
+       "list": "soul-in-stereo-2026",
+       "rank": 13
+      },
+      {
+       "list": "albumism-2026",
+       "rank": 20
+      },
+      {
+       "list": "across-the-margin-2026",
+       "rank": 44
+      },
+      {
+       "list": "essence-2026"
+      },
+      {
+       "list": "shatter-the-standards-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:dayandnight|carlyraejepsen",
      "title": "Day and Night",
      "artist": "Carly Rae Jepsen",
@@ -11914,88 +12071,6 @@
       },
       {
        "list": "shatter-the-standards-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:kehlani|kehlani",
-     "title": "Kehlani",
-     "artist": "Kehlani",
-     "year": "2026",
-     "appleMusicID": "1895059387",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/a9/73/eea973e3-0b43-973a-9a60-12f2a7d50c8f/075679591555.jpg/600x600bb.jpg",
-     "genres": [
-      "rnb"
-     ],
-     "points": 23,
-     "lists": 7,
-     "top10": 3,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "soul-in-stereo-2026",
-       "rank": 3
-      },
-      {
-       "list": "variety-steven-j-horowitz-2026",
-       "rank": 3
-      },
-      {
-       "list": "turn-2026",
-       "rank": 6
-      },
-      {
-       "list": "complex-2026",
-       "rank": 12
-      },
-      {
-       "list": "billboard-billboard-2026",
-       "rank": 14
-      },
-      {
-       "list": "cosmopolitan-2026"
-      },
-      {
-       "list": "shatter-the-standards-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:octane|dontoliver",
-     "title": "OCTANE",
-     "artist": "Don Toliver",
-     "year": "2026",
-     "appleMusicID": "1873328276",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/c1/dd/00c1dd09-3f86-7288-01dc-63b9f4262f57/075679599377.jpg/600x600bb.jpg",
-     "genres": [
-      "hiphop"
-     ],
-     "points": 23,
-     "lists": 6,
-     "top10": 2,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "complex-2026",
-       "rank": 2
-      },
-      {
-       "list": "hotnewhiphop-2026",
-       "rank": 3
-      },
-      {
-       "list": "billboard-billboard-2026",
-       "rank": 11
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 12
-      },
-      {
-       "list": "black-america-web-2026"
-      },
-      {
-       "list": "the-hollywood-reporter-carly-thomas-2026"
       }
      ]
     },
@@ -12392,46 +12467,6 @@
       },
       {
        "list": "allmusic-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:gentlewoman|cleosol",
-     "title": "Gentlewoman",
-     "artist": "Cleo Sol",
-     "year": "2026",
-     "appleMusicID": "6799813734",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/42/4b/08/424b084b-8779-45f7-7cad-602926bbdb82/859743823069_cover.jpg/600x600bb.jpg",
-     "genres": [
-      "rnb"
-     ],
-     "points": 21,
-     "lists": 6,
-     "top10": 2,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "complex-uk-2026",
-       "rank": 2
-      },
-      {
-       "list": "turn-2026",
-       "rank": 10
-      },
-      {
-       "list": "soul-in-stereo-2026",
-       "rank": 13
-      },
-      {
-       "list": "albumism-2026",
-       "rank": 20
-      },
-      {
-       "list": "across-the-margin-2026",
-       "rank": 44
-      },
-      {
-       "list": "shatter-the-standards-2026"
       }
      ]
     },
@@ -13021,6 +13056,49 @@
      ]
     },
     {
+     "id": "2026:casino|babykeem",
+     "title": "Ca$ino",
+     "artist": "Baby Keem",
+     "year": "2026",
+     "appleMusicID": "1878399948",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/86/97/c7/8697c7d8-2565-118e-b461-bfcc22193cfe/196874126554.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
+     "points": 19,
+     "lists": 7,
+     "top10": 2,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "hotnewhiphop-2026",
+       "rank": 7
+      },
+      {
+       "list": "complex-2026",
+       "rank": 10
+      },
+      {
+       "list": "pow-mag-2026",
+       "rank": 22
+      },
+      {
+       "list": "billboard-billboard-2026",
+       "rank": 45
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 56
+      },
+      {
+       "list": "black-america-web-2026"
+      },
+      {
+       "list": "essence-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:happinessanytime|leonbridges",
      "title": "Happiness Anytime",
      "artist": "Leon Bridges",
@@ -13053,6 +13131,46 @@
       },
       {
        "list": "dallas-observer-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:frequencyoflove|victoriamonet",
+     "title": "Frequency Of Love",
+     "artist": "Victoria Monét",
+     "year": "2026",
+     "appleMusicID": "6791645195",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/61/fa/63/61fa635a-fc24-b63a-00eb-a88371c28eab/196874323458.jpg/600x600bb.jpg",
+     "genres": [
+      "rnb"
+     ],
+     "points": 18,
+     "lists": 6,
+     "top10": 4,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "new-york-magazine-craig-jenkins-2026",
+       "rank": 3
+      },
+      {
+       "list": "the-los-angeles-times-mikael-wood-2026",
+       "rank": 5
+      },
+      {
+       "list": "variety-jem-aswad-2026",
+       "rank": 9
+      },
+      {
+       "list": "variety-steven-j-horowitz-2026",
+       "rank": 9
+      },
+      {
+       "list": "soul-in-stereo-2026",
+       "rank": 28
+      },
+      {
+       "list": "essence-2026"
       }
      ]
     },
@@ -13367,6 +13485,56 @@
       },
       {
        "list": "vogue-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:dontbedumb|asaprocky",
+     "title": "Don't Be Dumb",
+     "artist": "A$AP Rocky",
+     "year": "2026",
+     "appleMusicID": "1862934946",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/58/99/f1/5899f1b4-674b-3033-9e12-14348a9de396/196873986029.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
+     "points": 17,
+     "lists": 9,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "hotnewhiphop-2026",
+       "rank": 10
+      },
+      {
+       "list": "complex-2026",
+       "rank": 20
+      },
+      {
+       "list": "billboard-billboard-2026",
+       "rank": 33
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 45
+      },
+      {
+       "list": "across-the-margin-2026",
+       "rank": 47
+      },
+      {
+       "list": "rough-trade-2026",
+       "rank": 50
+      },
+      {
+       "list": "black-america-web-2026"
+      },
+      {
+       "list": "essence-2026"
+      },
+      {
+       "list": "shatter-the-standards-2026"
       }
      ]
     },
@@ -13837,46 +14005,6 @@
      ]
     },
     {
-     "id": "2026:casino|babykeem",
-     "title": "Ca$ino",
-     "artist": "Baby Keem",
-     "year": "2026",
-     "appleMusicID": "1878399948",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/86/97/c7/8697c7d8-2565-118e-b461-bfcc22193cfe/196874126554.jpg/600x600bb.jpg",
-     "genres": [
-      "hiphop"
-     ],
-     "points": 16,
-     "lists": 6,
-     "top10": 2,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "hotnewhiphop-2026",
-       "rank": 7
-      },
-      {
-       "list": "complex-2026",
-       "rank": 10
-      },
-      {
-       "list": "pow-mag-2026",
-       "rank": 22
-      },
-      {
-       "list": "billboard-billboard-2026",
-       "rank": 45
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 56
-      },
-      {
-       "list": "black-america-web-2026"
-      }
-     ]
-    },
-    {
      "id": "2026:tiarn|hanastretton",
      "title": "tiarn",
      "artist": "Hana Stretton",
@@ -13911,6 +14039,40 @@
       },
       {
        "list": "the-wall-street-journal-mark-richardson-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:umemyego|chxrry",
+     "title": "U, Me & My Ego",
+     "artist": "Chxrry",
+     "year": "2026",
+     "appleMusicID": "6769259239",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/94/76/c1/9476c180-e179-a8df-df4b-f2a7e2173be6/26UMGIM63460.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "rnb"
+     ],
+     "points": 16,
+     "lists": 5,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "the-fader-2026",
+       "rank": 2
+      },
+      {
+       "list": "nme-2026",
+       "rank": 33
+      },
+      {
+       "list": "cosmopolitan-2026"
+      },
+      {
+       "list": "essence-2026"
+      },
+      {
+       "list": "shatter-the-standards-2026"
       }
      ]
     },
@@ -14080,43 +14242,6 @@
       },
       {
        "list": "the-ringer-yasi-salek-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:frequencyoflove|victoriamonet",
-     "title": "Frequency Of Love",
-     "artist": "Victoria Monét",
-     "year": "2026",
-     "appleMusicID": "6791645195",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/61/fa/63/61fa635a-fc24-b63a-00eb-a88371c28eab/196874323458.jpg/600x600bb.jpg",
-     "genres": [
-      "rnb"
-     ],
-     "points": 15,
-     "lists": 5,
-     "top10": 4,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "new-york-magazine-craig-jenkins-2026",
-       "rank": 3
-      },
-      {
-       "list": "the-los-angeles-times-mikael-wood-2026",
-       "rank": 5
-      },
-      {
-       "list": "variety-jem-aswad-2026",
-       "rank": 9
-      },
-      {
-       "list": "variety-steven-j-horowitz-2026",
-       "rank": 9
-      },
-      {
-       "list": "soul-in-stereo-2026",
-       "rank": 28
       }
      ]
     },
@@ -14430,53 +14555,6 @@
       },
       {
        "list": "vogue-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:dontbedumb|asaprocky",
-     "title": "Don't Be Dumb",
-     "artist": "A$AP Rocky",
-     "year": "2026",
-     "appleMusicID": "1862934946",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/58/99/f1/5899f1b4-674b-3033-9e12-14348a9de396/196873986029.jpg/600x600bb.jpg",
-     "genres": [
-      "hiphop"
-     ],
-     "points": 14,
-     "lists": 8,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "hotnewhiphop-2026",
-       "rank": 10
-      },
-      {
-       "list": "complex-2026",
-       "rank": 20
-      },
-      {
-       "list": "billboard-billboard-2026",
-       "rank": 33
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 45
-      },
-      {
-       "list": "across-the-margin-2026",
-       "rank": 47
-      },
-      {
-       "list": "rough-trade-2026",
-       "rank": 50
-      },
-      {
-       "list": "black-america-web-2026"
-      },
-      {
-       "list": "shatter-the-standards-2026"
       }
      ]
     },
@@ -15316,37 +15394,6 @@
       },
       {
        "list": "allmusic-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:umemyego|chxrry",
-     "title": "U, Me & My Ego",
-     "artist": "Chxrry",
-     "year": "2026",
-     "appleMusicID": "6769259239",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/94/76/c1/9476c180-e179-a8df-df4b-f2a7e2173be6/26UMGIM63460.rgb.jpg/600x600bb.jpg",
-     "genres": [
-      "rnb"
-     ],
-     "points": 13,
-     "lists": 4,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "the-fader-2026",
-       "rank": 2
-      },
-      {
-       "list": "nme-2026",
-       "rank": 33
-      },
-      {
-       "list": "cosmopolitan-2026"
-      },
-      {
-       "list": "shatter-the-standards-2026"
       }
      ]
     },
@@ -19046,6 +19093,38 @@
      ]
     },
     {
+     "id": "2026:westsidewhimsy|jheneaiko",
+     "title": "Westside Whimsy",
+     "artist": "Jhené Aiko",
+     "year": "2026",
+     "appleMusicID": "6810781932",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/5a/90/715a9057-5ed3-26e0-a706-0fc39b1a1a64/26UM1IM17018.rgb.jpg/600x600bb.jpg",
+     "genres": [
+      "rnb"
+     ],
+     "points": 8,
+     "lists": 4,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "complex-2026",
+       "rank": 11
+      },
+      {
+       "list": "soul-in-stereo-2026",
+       "rank": 50
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 73
+      },
+      {
+       "list": "essence-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:standingonthecornerii|standingonthecorner",
      "title": "Standing On The Corner “II\"",
      "artist": "Standing On The Corner",
@@ -20752,6 +20831,34 @@
       },
       {
        "list": "at-the-barrier-2026"
+      }
+     ]
+    },
+    {
+     "id": "2026:heelmatic|westsidegunn",
+     "title": "HEELMATIC",
+     "artist": "Westside Gunn",
+     "year": "2026",
+     "appleMusicID": "6825097873",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/52/57/b0525718-8b45-0dbc-5ca8-fa839ad1707a/711641044048.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
+     "points": 7,
+     "lists": 3,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "soul-in-stereo-2026",
+       "rank": 14
+      },
+      {
+       "list": "hip-hop-golden-age-2026",
+       "rank": 27
+      },
+      {
+       "list": "essence-2026"
       }
      ]
     },
@@ -23647,35 +23754,6 @@
      ]
     },
     {
-     "id": "2026:westsidewhimsy|jheneaiko",
-     "title": "Westside Whimsy",
-     "artist": "Jhené Aiko",
-     "year": "2026",
-     "appleMusicID": "6810781932",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/5a/90/715a9057-5ed3-26e0-a706-0fc39b1a1a64/26UM1IM17018.rgb.jpg/600x600bb.jpg",
-     "genres": [
-      "rnb"
-     ],
-     "points": 5,
-     "lists": 3,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "complex-2026",
-       "rank": 11
-      },
-      {
-       "list": "soul-in-stereo-2026",
-       "rank": 50
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 73
-      }
-     ]
-    },
-    {
      "id": "2026:brillianceofafallingmoon|dalek",
      "title": "Brilliance of a Falling Moon",
      "artist": "Dälek",
@@ -24294,6 +24372,33 @@
      ]
     },
     {
+     "id": "2026:machiko|joycewrice",
+     "title": "MACHIKO",
+     "artist": "Joyce Wrice",
+     "year": "2026",
+     "appleMusicID": "6831790559",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/5d/fa/7a5dfa50-e168-35a3-ae9d-1faeedd55b87/4099964306286.jpg/600x600bb.jpg",
+     "genres": [
+      "rnb"
+     ],
+     "points": 5,
+     "lists": 3,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "soul-in-stereo-2026",
+       "rank": 38
+      },
+      {
+       "list": "essence-2026"
+      },
+      {
+       "list": "shatter-the-standards-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:losojosdelcondor|hermanosgutierrez",
      "title": "Los Ojos Del Cóndor",
      "artist": "Hermanos Gutiérrez",
@@ -24572,48 +24677,6 @@
      "placements": [
       {
        "list": "far-out-magazine-2026",
-       "rank": 5
-      }
-     ]
-    },
-    {
-     "id": "2026:tellyourmotherisavedyourlife|ruari",
-     "title": "Tell Your Mother I Saved Your Life",
-     "artist": "Rua Rí",
-     "year": "2026",
-     "appleMusicID": "6810154507",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4a/77/b8/4a77b825-3092-119e-97e4-a3b0c236e9b9/1200220082018.jpg/600x600bb.jpg",
-     "genres": [
-      "folk"
-     ],
-     "points": 5,
-     "lists": 1,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "nialler9-niall-byrne-2026",
-       "rank": 5
-      }
-     ]
-    },
-    {
-     "id": "2026:sanctuarypark|jayhawks",
-     "title": "Sanctuary Park",
-     "artist": "The Jayhawks",
-     "year": "2026",
-     "appleMusicID": "6771536073",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/11/4c/92114c2f-8eb3-7bb6-2df9-905be8bf0645/820200845955.jpg/600x600bb.jpg",
-     "genres": [
-      "country"
-     ],
-     "points": 5,
-     "lists": 1,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "god-is-in-the-tv-2026",
        "rank": 5
       }
      ]
