@@ -28430,7 +28430,7 @@
    "checked": true
   },
   "y2025|m3ll155x|fkatwigs": {
-   "missAt": "2026-12-29T03:00:33Z"
+   "missAt": "2026-12-31T04:16:41Z"
   },
   "burnoutdays|flipturn": {
    "id": "1769679579",
@@ -28798,7 +28798,7 @@
    "checked": true
   },
   "y2025|sheezus|lilyallen": {
-   "missAt": "2026-12-29T03:00:43Z"
+   "missAt": "2026-12-31T04:16:52Z"
   },
   "strangeheavens|lindamayhanoh": {
    "id": "1818892436",
@@ -30981,6 +30981,41 @@
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7b/5e/0e/7b5e0ed6-65d9-6cf0-e1e1-0d6ef8e30b99/25CRGIM52199.rgb.jpg/600x600bb.jpg",
    "year": "2026",
    "genre": "Alternative",
+   "checked": true
+  },
+  "balance|clairedickson": {
+   "id": "1849685830",
+   "artist": "Claire Dickson",
+   "album": "Balance",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/79/20/f3/7920f35f-9967-c77a-7db3-93f4a40502a6/4062548129533.png/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Electronic",
+   "checked": true
+  },
+  "transcend|davedouglas": {
+   "id": "1872416361",
+   "artist": "Dave Douglas",
+   "album": "Transcend",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/1f/94/681f941d-d45c-83ad-3ab9-23bda9cd1262/123637.jpg/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Jazz",
+   "checked": true
+  },
+  "tenderlovingcarethe83yearoldbritishdirectorrefusestobeanythingotherthanwry|speakingabouthisfinalfilm": {
+   "missAt": "2026-12-31T04:16:24Z",
+   "v": 4
+  },
+  "norestingplace|talisscholars": {
+   "missAt": "2026-12-31T04:16:31Z",
+   "v": 4
+  },
+  "nicomuhlynorestingplace|tallisscholarspeterphillips": {
+   "id": "1865103959",
+   "artist": "The Tallis Scholars & Peter Phillips",
+   "album": "Nico Muhly: No Resting Place",
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bc/11/27/bc1127de-aea1-9a4b-6042-e9f227041e1a/691062079020.png/600x600bb.jpg",
+   "year": "2026",
+   "genre": "Classical",
    "checked": true
   }
  },
@@ -80739,6 +80774,68 @@
    ],
    "how": "page",
    "at": "2026-12-31T01:06:39Z",
+   "version": 5
+  },
+  "https://www.thenation.com/article/culture/the-best-albums-of-2026/": {
+   "entries": [
+    [
+     null,
+     "Claire Dickson",
+     "Balance"
+    ],
+    [
+     null,
+     "Dave Douglas",
+     "Transcend"
+    ],
+    [
+     null,
+     "Empress Of",
+     "Dream House"
+    ],
+    [
+     null,
+     "Fontaines D.C.",
+     "Dopamine Chamber"
+    ],
+    [
+     null,
+     "Rhiannon Giddens",
+     "Hope Is the Thing with Feathers"
+    ],
+    [
+     null,
+     "Armand Hammer",
+     "Snakes & Ladders"
+    ],
+    [
+     null,
+     "The Talis Scholars",
+     "No Resting Place"
+    ],
+    [
+     null,
+     "Olivia Rodrigo",
+     "you seem pretty sad for a girl so in love"
+    ],
+    [
+     null,
+     "Cecile McLorin Salvant",
+     "With Every Breath I Take"
+    ],
+    [
+     null,
+     "Tinashe",
+     "Popstar"
+    ],
+    [
+     null,
+     "Speaking about his final film",
+     "Tender Loving Care , the 83-year-old British director refuses to be anything other than wry"
+    ]
+   ],
+   "how": "page",
+   "at": "2026-12-31T04:13:38Z",
    "version": 5
   }
  },
@@ -137301,6 +137398,79 @@
    ],
    "solo": false,
    "version": 3
+  },
+  "/2026/david-hajdu-the-best-albums-of-2026": {
+   "outlet": "The Nation",
+   "writer": "David Hajdu",
+   "title": "The Best Albums of 2026",
+   "url": "https://www.thenation.com/article/culture/the-best-albums-of-2026/",
+   "ranked": false,
+   "entries": [
+    [
+     null,
+     "Claire Dickson",
+     "Balance"
+    ],
+    [
+     null,
+     "Dave Douglas",
+     "Transcend"
+    ],
+    [
+     null,
+     "Empress Of",
+     "Dream House"
+    ],
+    [
+     null,
+     "Fontaines D.C.",
+     "Dopamine Chamber"
+    ],
+    [
+     null,
+     "Rhiannon Giddens",
+     "Hope Is the Thing with Feathers"
+    ],
+    [
+     null,
+     "Armand Hammer",
+     "Snakes & Ladders"
+    ],
+    [
+     null,
+     "The Tallis Scholars & Peter Phillips",
+     "Nico Muhly: No Resting Place"
+    ],
+    [
+     null,
+     "Olivia Rodrigo",
+     "You Seem Pretty Sad for a Girl So in Love"
+    ],
+    [
+     null,
+     "Cécile McLorin Salvant",
+     "With Every Breath I Take"
+    ],
+    [
+     null,
+     "Tinashe",
+     "Popstar"
+    ]
+   ],
+   "solo": false,
+   "version": 3
+  },
+  "/2026/new-statesman-films-of-the-year-2026": {
+   "skip": true,
+   "version": 3
+  },
+  "/2026/chuck-bowen-best-movies-of-2026": {
+   "skip": true,
+   "version": 3
+  },
+  "/2026/anthony-domestico-the-year-in-books-2026": {
+   "skip": true,
+   "version": 3
   }
  },
  "elsewhere": {
@@ -140927,11 +141097,6 @@
    "v": 3
   },
   "1884677057": {
-   "streams": true,
-   "at": "2026-12-26",
-   "v": 3
-  },
-  "1888635271": {
    "streams": true,
    "at": "2026-12-26",
    "v": 3

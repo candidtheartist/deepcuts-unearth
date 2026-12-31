@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T01:06:39Z",
+ "generatedAt": "2026-12-31T04:13:38Z",
  "points": {
   "ranked": {
    "1": 10,
@@ -978,6 +978,15 @@
      "size": 20
     },
     {
+     "id": "the-nation-david-hajdu-2026",
+     "outlet": "The Nation",
+     "writer": "David Hajdu",
+     "title": "The Best Albums of 2026",
+     "url": "https://www.thenation.com/article/culture/the-best-albums-of-2026/",
+     "ranked": false,
+     "size": 12
+    },
+    {
      "id": "the-needle-drop-anthony-fantano-2026",
      "outlet": "The Needle Drop",
      "writer": "Anthony Fantano",
@@ -1233,7 +1242,7 @@
      "size": 20
     }
    ],
-   "total": 2120,
+   "total": 2125,
    "albums": [
     {
      "id": "2026:lostweekend|phoebebridgers",
@@ -1575,8 +1584,8 @@
      "genres": [
       "pop"
      ],
-     "points": 376,
-     "lists": 79,
+     "points": 379,
+     "lists": 80,
      "top10": 45,
      "firsts": 8,
      "placements": [
@@ -1872,6 +1881,9 @@
        "list": "the-hollywood-reporter-ethan-millman-2026"
       },
       {
+       "list": "the-nation-david-hajdu-2026"
+      },
+      {
        "list": "the-ringer-julianna-ress-2026"
       },
       {
@@ -1892,8 +1904,8 @@
      "genres": [
       "pop"
      ],
-     "points": 359,
-     "lists": 72,
+     "points": 362,
+     "lists": 73,
      "top10": 42,
      "firsts": 11,
      "placements": [
@@ -2161,6 +2173,9 @@
        "list": "the-hollywood-reporter-nicole-fell-2026"
       },
       {
+       "list": "the-nation-david-hajdu-2026"
+      },
+      {
        "list": "the-verge-terrence-o-brien-2026"
       },
       {
@@ -2181,8 +2196,8 @@
      "genres": [
       "indie"
      ],
-     "points": 262,
-     "lists": 64,
+     "points": 265,
+     "lists": 65,
      "top10": 32,
      "firsts": 2,
      "placements": [
@@ -2418,6 +2433,9 @@
       },
       {
        "list": "the-economist-2026"
+      },
+      {
+       "list": "the-nation-david-hajdu-2026"
       },
       {
        "list": "the-philadelphia-inquirer-dan-deluca-2026"
@@ -5550,6 +5568,118 @@
      ]
     },
     {
+     "id": "2026:snakesladders|armandhammer",
+     "title": "Snakes & Ladders",
+     "artist": "Armand Hammer, billy woods & E L U C I D",
+     "year": "2026",
+     "appleMusicID": "6826321007",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d1/0a/05/d10a0553-e6a3-3b4f-ac66-f5f62f630ea1/5064158251634_cover.jpg/600x600bb.jpg",
+     "genres": [
+      "hiphop"
+     ],
+     "points": 71,
+     "lists": 25,
+     "top10": 7,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "sound-opinions-greg-kot-2026",
+       "rank": 3
+      },
+      {
+       "list": "pow-mag-2026",
+       "rank": 4
+      },
+      {
+       "list": "paste-magazine-2026",
+       "rank": 7
+      },
+      {
+       "list": "the-atlantic-spencer-kornhaber-2026",
+       "rank": 7
+      },
+      {
+       "list": "obscure-sound-2026",
+       "rank": 8
+      },
+      {
+       "list": "stereogum-2026",
+       "rank": 8
+      },
+      {
+       "list": "treble-2026",
+       "rank": 9
+      },
+      {
+       "list": "npr-music-2026",
+       "rank": 12
+      },
+      {
+       "list": "gorilla-vs-bear-2026",
+       "rank": 13
+      },
+      {
+       "list": "spectrum-culture-2026",
+       "rank": 15
+      },
+      {
+       "list": "hip-hop-golden-age-2026",
+       "rank": 17
+      },
+      {
+       "list": "the-needle-drop-anthony-fantano-2026",
+       "rank": 17
+      },
+      {
+       "list": "still-listening-2026",
+       "rank": 19
+      },
+      {
+       "list": "northern-transmissions-2026",
+       "rank": 20
+      },
+      {
+       "list": "our-culture-2026",
+       "rank": 20
+      },
+      {
+       "list": "flood-magazine-2026",
+       "rank": 28
+      },
+      {
+       "list": "pitchfork-2026",
+       "rank": 36
+      },
+      {
+       "list": "slant-magazine-2026",
+       "rank": 38
+      },
+      {
+       "list": "the-quietus-2026",
+       "rank": 62
+      },
+      {
+       "list": "rolling-stone-2026",
+       "rank": 78
+      },
+      {
+       "list": "allmusic-2026"
+      },
+      {
+       "list": "post-trash-2026"
+      },
+      {
+       "list": "shatter-the-standards-2026"
+      },
+      {
+       "list": "the-nation-david-hajdu-2026"
+      },
+      {
+       "list": "the-verge-terrence-o-brien-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:littlewideopen|kevinmorby",
      "title": "Little Wide Open",
      "artist": "Kevin Morby",
@@ -5887,115 +6017,6 @@
       },
       {
        "list": "shatter-the-standards-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:snakesladders|armandhammer",
-     "title": "Snakes & Ladders",
-     "artist": "Armand Hammer, billy woods & E L U C I D",
-     "year": "2026",
-     "appleMusicID": "6826321007",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d1/0a/05/d10a0553-e6a3-3b4f-ac66-f5f62f630ea1/5064158251634_cover.jpg/600x600bb.jpg",
-     "genres": [
-      "hiphop"
-     ],
-     "points": 68,
-     "lists": 24,
-     "top10": 7,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "sound-opinions-greg-kot-2026",
-       "rank": 3
-      },
-      {
-       "list": "pow-mag-2026",
-       "rank": 4
-      },
-      {
-       "list": "paste-magazine-2026",
-       "rank": 7
-      },
-      {
-       "list": "the-atlantic-spencer-kornhaber-2026",
-       "rank": 7
-      },
-      {
-       "list": "obscure-sound-2026",
-       "rank": 8
-      },
-      {
-       "list": "stereogum-2026",
-       "rank": 8
-      },
-      {
-       "list": "treble-2026",
-       "rank": 9
-      },
-      {
-       "list": "npr-music-2026",
-       "rank": 12
-      },
-      {
-       "list": "gorilla-vs-bear-2026",
-       "rank": 13
-      },
-      {
-       "list": "spectrum-culture-2026",
-       "rank": 15
-      },
-      {
-       "list": "hip-hop-golden-age-2026",
-       "rank": 17
-      },
-      {
-       "list": "the-needle-drop-anthony-fantano-2026",
-       "rank": 17
-      },
-      {
-       "list": "still-listening-2026",
-       "rank": 19
-      },
-      {
-       "list": "northern-transmissions-2026",
-       "rank": 20
-      },
-      {
-       "list": "our-culture-2026",
-       "rank": 20
-      },
-      {
-       "list": "flood-magazine-2026",
-       "rank": 28
-      },
-      {
-       "list": "pitchfork-2026",
-       "rank": 36
-      },
-      {
-       "list": "slant-magazine-2026",
-       "rank": 38
-      },
-      {
-       "list": "the-quietus-2026",
-       "rank": 62
-      },
-      {
-       "list": "rolling-stone-2026",
-       "rank": 78
-      },
-      {
-       "list": "allmusic-2026"
-      },
-      {
-       "list": "post-trash-2026"
-      },
-      {
-       "list": "shatter-the-standards-2026"
-      },
-      {
-       "list": "the-verge-terrence-o-brien-2026"
       }
      ]
     },
@@ -17261,6 +17282,36 @@
      ]
     },
     {
+     "id": "2026:hopeisthethingwithfeathers|rhiannongiddens",
+     "title": "Hope Is the Thing with Feathers",
+     "artist": "Rhiannon Giddens",
+     "year": "2026",
+     "appleMusicID": "6773958885",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/96/41/f59641b9-4fb7-97c0-369d-71e3495f0cd7/075597891973.jpg/600x600bb.jpg",
+     "genres": [
+      "folk"
+     ],
+     "points": 10,
+     "lists": 4,
+     "top10": 0,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "popmatters-2026",
+       "rank": 63
+      },
+      {
+       "list": "americana-highways-2026"
+      },
+      {
+       "list": "shatter-the-standards-2026"
+      },
+      {
+       "list": "the-nation-david-hajdu-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:animative|joshjohnson",
      "title": "Animative",
      "artist": "Josh Johnson",
@@ -19254,6 +19305,30 @@
      ]
     },
     {
+     "id": "2026:witheverybreathitake|cecilemclorinsalvant",
+     "title": "With Every Breath I Take",
+     "artist": "Cécile McLorin Salvant, Metropole Orkest & Jules Buckley",
+     "year": "2026",
+     "appleMusicID": "1888635271",
+     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/55/9f/a9559fc7-82bb-d2b3-cbd6-d3fe9d471db6/075597896169.jpg/600x600bb.jpg",
+     "genres": [
+      "jazz"
+     ],
+     "points": 8,
+     "lists": 2,
+     "top10": 1,
+     "firsts": 0,
+     "placements": [
+      {
+       "list": "npr-music-2026",
+       "rank": 9
+      },
+      {
+       "list": "the-nation-david-hajdu-2026"
+      }
+     ]
+    },
+    {
      "id": "2026:massa|fatoumatadiawara",
      "title": "Massa",
      "artist": "Fatoumata Diawara",
@@ -20805,33 +20880,6 @@
       },
       {
        "list": "vinyl-factory-2026"
-      }
-     ]
-    },
-    {
-     "id": "2026:hopeisthethingwithfeathers|rhiannongiddens",
-     "title": "Hope Is the Thing with Feathers",
-     "artist": "Rhiannon Giddens",
-     "year": "2026",
-     "appleMusicID": "6773958885",
-     "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/96/41/f59641b9-4fb7-97c0-369d-71e3495f0cd7/075597891973.jpg/600x600bb.jpg",
-     "genres": [
-      "folk"
-     ],
-     "points": 7,
-     "lists": 3,
-     "top10": 0,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "popmatters-2026",
-       "rank": 63
-      },
-      {
-       "list": "americana-highways-2026"
-      },
-      {
-       "list": "shatter-the-standards-2026"
       }
      ]
     },
@@ -24484,120 +24532,6 @@
        "rank": 6
       }
      ]
-    },
-    {
-     "id": "2026:verticallondon|katecarr",
-     "title": "Vertical London (New Year’s Day)",
-     "artist": "Kate Carr",
-     "year": "2026",
-     "appleMusicID": null,
-     "artworkURL": "https://coverartarchive.org/release/5b72eea2-e723-4818-98d4-420b0a401533/front-500",
-     "genres": [],
-     "points": 5,
-     "lists": 1,
-     "top10": 1,
-     "firsts": 0,
-     "placements": [
-      {
-       "list": "a-closer-listen-2026",
-       "rank": 6
-      }
-     ],
-     "elsewhere": {
-      "url": "https://katecarr.bandcamp.com/album/vertical-london-new-year-s-day",
-      "site": "Bandcamp",
-      "page": true,
-      "tracks": [
-       {
-        "title": "Early birds and planes in Loughborough Junction",
-        "length": 40
-       },
-       {
-        "title": "I am not sure which tube station is the furthest below sea level, but I am visiting quite a few",
-        "length": 134
-       },
-       {
-        "title": "Under the Thames with cyclists, joggers and echoes in the Greenwich Foot Tunnel",
-        "length": 198
-       },
-       {
-        "title": "Popping up at Island Gardens",
-        "length": 165
-       },
-       {
-        "title": "The DLR is quite possibly the best sounding London train, electromagnetically speaking",
-        "length": 123
-       },
-       {
-        "title": "Celebrating a squeaky transport barrier",
-        "length": 154
-       },
-       {
-        "title": "Walking through Soho with tourists and delivery guys",
-        "length": 256
-       },
-       {
-        "title": "Arriving in Bloomsbury: yes I heard my first 'Happy New Year'",
-        "length": 164
-       },
-       {
-        "title": "An inaugural trip to Kilburn, which I have always wanted to visit because Doreen Massey lived here",
-        "length": 174
-       },
-       {
-        "title": "Overground then all uphill to Hampstead, a whispered neighbourhood of private security signs",
-        "length": 127
-       },
-       {
-        "title": "Daydream interlude (eating a not very nice lunch)",
-        "length": 84
-       },
-       {
-        "title": "Dramatic build-up to when I dipped into the shopping centre to find a man playing piano outside Aldi",
-        "length": 240
-       },
-       {
-        "title": "Why did I decide to go all the way across town to Crystal Palace park?",
-        "length": 245
-       },
-       {
-        "title": "I should never have doubted coming to Crystal Palace, a wonderland of crows and dinosaurs",
-        "length": 100
-       },
-       {
-        "title": "It was New Year's Day after all, and yes someone really was playing this at the overground station",
-        "length": 180
-       },
-       {
-        "title": "I don't think you can hear but people largely discussed dogs all the way back to central London",
-        "length": 157
-       },
-       {
-        "title": "A very long queue for the London Eye which is quite shit, and has awful commentary, although the view to be fair is beautiful",
-        "length": 87
-       },
-       {
-        "title": "Dramatic drummers on the street as I ran due to being late for my Shard viewing platform booking",
-        "length": 76
-       },
-       {
-        "title": "Taking two lifts inside the (rather divisive) Shard",
-        "length": 137
-       },
-       {
-        "title": "‘Hello everyone and welcome to the View’, a sort of cupboard / bar, with London stretched out and twinkling below",
-        "length": 67
-       },
-       {
-        "title": "Said cupboard / bar is closing soon but let's have a cocktail still",
-        "length": 69
-       },
-       {
-        "title": "Tipsy aboard a Thameslink chariot home on this first day of 2026",
-        "length": 119
-       }
-      ]
-     }
     }
    ]
   },
