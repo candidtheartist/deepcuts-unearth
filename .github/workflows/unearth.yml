@@ -27,7 +27,11 @@ jobs:
     if: github.event_name != 'schedule' || vars.RELAY_STARTS_BUILDS != 'true'
     runs-on: ubuntu-latest
     steps:
+      # The newest main, not the commit that asked for the run: one that waited its turn behind another would build
+      # on files that one has since replaced, and its push would conflict and be thrown away (as in lists.yml).
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
