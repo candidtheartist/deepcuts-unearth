@@ -6,7 +6,8 @@
         "components": [
           { "/": "/album/*", "comment": "An album: /album/<Apple Music id>/<words>" },
           { "/": "/song/*", "comment": "A song: /song/<Apple Music id>/<words>" },
-          { "/": "/artist/*", "comment": "An artist: /artist/<Apple Music id>/<words>" }
+          { "/": "/artist/*", "comment": "An artist: /artist/<Apple Music id>/<words>" },
+          { "/": "/tv", "comment": "A TV's code, to link it: /tv#h=<address>&p=<port>&k=<key>&n=<name>" }
         ]
       }
     ]

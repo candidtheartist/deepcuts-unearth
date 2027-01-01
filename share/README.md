@@ -32,4 +32,10 @@ a day near the visitor. If neither answers, the page still opens with the link's
 **When the app is on the App Store**, put the number from its address in `APP_STORE_ID` (`share/page.js`): the page then
 links to it and iOS shows its own Open/Get banner.
 
+**`/tv`** is the code Deep Cuts shows on a TV, to link it to an iPhone. It opens the app the same way; `site/tv.html` is for a
+phone without it. Publish `/tv` in `apple-app-site-association` only once the version of the app that knows it is on the
+App Store: from then on iOS opens whatever version is installed, and an older one (1.0 included) does nothing with the code and
+never shows the page. So the TV's own screen has to say which version is needed. The code's contents come after a #, so they never reach the website.
+The app's side is `docs/dev/tv-plays.md` in its repository.
+
 **Free for later, and not used by anything else:** `/invite/`, `/w/`, `/@name`, `/m/`, `/playlist/`, `/station/`, `/label/`.
